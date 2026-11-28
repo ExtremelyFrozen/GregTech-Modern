@@ -3,6 +3,9 @@ package com.modularmc.gtpm.api.item.component;
 import com.modularmc.gtpm.api.data.chemical.material.properties.FluidPipeProperties;
 import com.modularmc.gtpm.api.misc.forge.SimpleThermalFluidHandlerItemStack;
 import com.modularmc.gtpm.api.misc.forge.ThermalFluidHandlerItemStack;
+import com.modularmc.gtpm.api.tooltip.TipLine;
+import com.modularmc.gtpm.api.tooltip.TipMeter;
+import com.modularmc.gtpm.api.tooltip.TipRole;
 import com.modularmc.gtpm.client.TooltipsHandler;
 import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
@@ -68,13 +71,15 @@ public class ThermalFluidStats implements IItemComponent, IComponentCapability, 
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents,
                                 TooltipFlag isAdvanced) {
         FluidUtil.getFluidContained(stack).ifPresentOrElse(tank -> {
-            tooltipComponents
-                    .add(Component.translatable("gtpm.universal.tooltip.fluid_stored", tank.getHoverName(),
-                            tank.getAmount()));
+            tooltipComponents.add(new TipLine(
+                    Component.translatable("gtpm.universal.tooltip.fluid_stored", tank.getHoverName(),
+                            tank.getAmount()),
+                    TipRole.STAT, TipMeter.of(tank.getAmount(), capacity, TipMeter.FLUID_START, TipMeter.FLUID_END)));
             TooltipsHandler.appendFluidTooltips(tank, tooltipComponents::add, isAdvanced, context);
         }, () -> {
-            tooltipComponents.add(Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity",
-                    FormattingUtil.formatNumbers(capacity)));
+            tooltipComponents.add(new TipLine(Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity",
+                    FormattingUtil.formatNumbers(capacity)), TipRole.STAT,
+                    TipMeter.of(0, capacity, TipMeter.FLUID_START, TipMeter.FLUID_END)));
         });
         if (GTUtil.isShiftDown()) {
             tooltipComponents.add(Component.translatable("gtpm.fluid_pipe.max_temperature",

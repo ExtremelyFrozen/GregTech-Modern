@@ -21,6 +21,9 @@ import com.modularmc.gtpm.api.item.tool.TreeFellingHelper;
 import com.modularmc.gtpm.api.item.tool.behavior.IToolBehavior;
 import com.modularmc.gtpm.api.item.tool.behavior.IToolUIBehavior;
 import com.modularmc.gtpm.api.sound.SoundEntry;
+import com.modularmc.gtpm.api.tooltip.TipLine;
+import com.modularmc.gtpm.api.tooltip.TipMeter;
+import com.modularmc.gtpm.api.tooltip.TipRole;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.data.GTToolBehaviors;
@@ -65,6 +68,7 @@ import net.neoforged.neoforge.common.ItemAbility;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -766,15 +770,17 @@ public interface IGTTool extends HeldItemUIProvider, ItemLike {
         if (!stack.has(DataComponents.UNBREAKABLE)) {
             // Plus 1 to match vanilla behavior where tools can still be used once at zero durability. We want to not
             // show this
-            int damageRemaining = tool.getTotalMaxDurability(stack) - stack.getDamageValue() + 1;
+            int durability = tool.getTotalMaxDurability(stack);
+            int damageRemaining = durability - stack.getDamageValue() + 1;
             if (toolStats.isSuitableForCrafting(stack)) {
                 tooltip.add(Component.translatable("item.gtpm.tool.tooltip.crafting_uses", FormattingUtil
                         .formatNumbers(damageRemaining / Math.max(1, toolStats.getToolDamagePerCraft(stack)))));
             }
             tooltip.add(Component.translatable("item.gtpm.tool.tooltip.max_uses",
-                    FormattingUtil.formatNumbers(tool.getTotalMaxDurability(stack))));
-            tooltip.add(Component.translatable("item.gtpm.tool.tooltip.general_uses",
-                    FormattingUtil.formatNumbers(damageRemaining)));
+                    FormattingUtil.formatNumbers(durability)));
+            tooltip.add(new TipLine(Component.translatable("item.gtpm.tool.tooltip.general_uses",
+                    FormattingUtil.formatNumbers(damageRemaining)), TipRole.STAT,
+                    TipMeter.of(damageRemaining, durability + 1L, TipMeter.DURABILITY_START, TipMeter.DURABILITY_END)));
         }
 
         // attack info
@@ -854,7 +860,7 @@ public interface IGTTool extends HeldItemUIProvider, ItemLike {
             if (GTUtil.isShiftDown()) {
                 Material material = getToolMaterial(stack);
 
-                Collection<Component> repairItems = new ArrayList<>();
+                var repairItems = new ObjectArrayList<Component>(2);
                 if (!VanillaRecipeHelper.isMaterialWood(material)) {
                     if (material.hasProperty(PropertyKey.INGOT)) {
                         repairItems.add(TagPrefix.ingot.getLocalizedName(material));
@@ -866,9 +872,9 @@ public interface IGTTool extends HeldItemUIProvider, ItemLike {
                     repairItems.add(TagPrefix.plate.getLocalizedName(material));
                 }
                 if (!repairItems.isEmpty()) {
-                    tooltip.add(Component.translatable("item.gtpm.tool.tooltip.repair_material", repairItems.stream()
-                            .collect(Component::empty, FormattingUtil::combineComponents,
-                                    FormattingUtil::combineComponents)));
+                    var joined = Component.empty();
+                    for (Component item : repairItems) FormattingUtil.combineComponents(joined, item);
+                    tooltip.add(Component.translatable("item.gtpm.tool.tooltip.repair_material", joined));
                 }
             } else {
                 tooltip.add(Component.translatable("item.gtpm.tool.tooltip.repair_info"));

@@ -14,7 +14,6 @@ import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.common.data.GTFluids;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.fluid.potion.PotionFluidHelper;
-import com.modularmc.gtpm.data.lang.LangHandler;
 import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
@@ -26,7 +25,6 @@ import com.modularmc.registrate.localization.annotation.Variant;
 import net.minecraft.ChatFormatting;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.material.EmptyFluid;
@@ -127,8 +125,7 @@ public class TooltipsHandler {
             if (Language.getInstance().has(tooltipKey)) {
                 tooltips.add(1, Component.translatable(tooltipKey));
             } else {
-                List<MutableComponent> multiLang = LangHandler.getMultiLang(tooltipKey);
-                tooltips.addAll(1, multiLang);
+                tooltips.addAll(1, TipSpec.resourceLines(tooltipKey, false));
             }
         }
 

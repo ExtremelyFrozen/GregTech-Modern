@@ -15,9 +15,11 @@ import com.modularmc.gtpm.api.data.tag.TagPrefix;
 import com.modularmc.gtpm.api.item.PipeBlockItem;
 import com.modularmc.gtpm.api.machine.multiblock.IBatteryData;
 import com.modularmc.gtpm.api.pipenet.longdistance.LongDistancePipeBlock;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.common.block.*;
 import com.modularmc.gtpm.common.block.explosive.IndustrialTNTBlock;
 import com.modularmc.gtpm.common.block.explosive.PowderbarrelBlock;
+import com.modularmc.gtpm.common.data.blocks.tooltip.BlockTooltips;
 import com.modularmc.gtpm.common.data.models.GTModels;
 import com.modularmc.gtpm.common.item.LampBlockItem;
 import com.modularmc.gtpm.common.item.LaserPipeBlockItem;
@@ -35,7 +37,6 @@ import com.modularmc.gtpm.utils.memoization.GTMemoizer;
 import com.modularmc.registrate.builders.BlockBuilder;
 import com.modularmc.registrate.localization.LocalizationDeclaration;
 import com.modularmc.registrate.localization.MinecraftLocale;
-import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
 import com.modularmc.registrate.localization.annotation.Variant;
@@ -51,7 +52,6 @@ import net.minecraft.client.color.item.ItemColor;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -119,12 +119,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                        @Variant(id = "seal.name",
                                 source = "Sealed Block",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "密封方块")),
-                       @Variant(id = "brittle_charcoal.tooltip.0",
-                                source = "Produced by the Charcoal Pile Igniter.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "产自木炭堆点火器。")),
-                       @Variant(id = "brittle_charcoal.tooltip.1",
-                                source = "Mine this to get Charcoal.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "挖掘可掉落木炭。")),
                })
 @SuppressWarnings({ "removal", "unchecked" })
 public class GTBlocks {
@@ -138,13 +132,7 @@ public class GTBlocks {
     //////////////////////////////////////
     // ***** Procedural Blocks *****//
 
-    @Trans(key = "block.gtpm.normal_laser_pipe.tooltip",
-           source = "§7Transmitting power with §fno loss§7 in straight lines",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§f无损§7传递能量，仅限直线摆放"))
     public static final BlockEntry<LaserPipeBlock>[] LASER_PIPES = new BlockEntry[LaserPipeType.values().length];
-    @Trans(key = "block.gtpm.normal_optical_pipe.tooltip",
-           source = "§7Transmitting §fComputation§7 or §fResearch Data§7",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7传递§f算力§7或§f研究数据§7"))
     public static final BlockEntry<OpticalPipeBlock>[] OPTICAL_PIPES = new BlockEntry[OpticalPipeType.values().length];
     public static final BlockEntry<DuctPipeBlock>[] DUCT_PIPES = new BlockEntry[DuctPipeType.VALUES.length];
 
@@ -168,6 +156,7 @@ public class GTBlocks {
         var type = LaserPipeType.values()[index];
         var entry = REGISTRATE
                 .block("%s_laser_pipe".formatted(type.getSerializedName()), (p) -> new LaserPipeBlock(p, type))
+                .tips(BlockTooltips.LASER_PIPE)
                 .localization(text -> text.source("Normal Laser Pipe")
                         .translation(MinecraftLocale.ZH_CN, "标准激光管道"))
                 .initialProperties(() -> Blocks.IRON_BLOCK)
@@ -199,6 +188,7 @@ public class GTBlocks {
         var type = OpticalPipeType.values()[index];
         var entry = REGISTRATE
                 .block("%s_optical_pipe".formatted(type.getSerializedName()), (p) -> new OpticalPipeBlock(p, type))
+                .tips(BlockTooltips.OPTICAL_PIPE)
                 .localization(text -> text.source("Optical Fiber Cable")
                         .translation(MinecraftLocale.ZH_CN, "光缆"))
                 .initialProperties(() -> Blocks.IRON_BLOCK)
@@ -505,28 +495,20 @@ public class GTBlocks {
     public static final BlockEntry<Block> HERMETIC_CASING_UV = createHermeticCasing(UV);
     public static final BlockEntry<Block> HERMETIC_CASING_UHV = createHermeticCasing(UHV);
 
-    @Trans(key = "block.gtpm.bronze_machine_casing.tooltip",
-           source = "§7For your first Steam Machines",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7用来制作你的第一批蒸汽机器"))
     public static final BlockEntry<Block> BRONZE_HULL = createSteamCasing("bronze_machine_casing", "bronze",
+            BlockTooltips.BRONZE_CASING,
             text -> text.source("Bronze Machine Casing")
                     .translation(MinecraftLocale.ZH_CN, "青铜机器外壳"));
-    @Trans(key = "block.gtpm.bronze_brick_casing.tooltip",
-           source = "§7For your first Steam Machines",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7用来制作你的第一批蒸汽机器"))
     public static final BlockEntry<Block> BRONZE_BRICKS_HULL = createSteamCasing("bronze_brick_casing", "bricked_bronze",
+            BlockTooltips.BRONZE_CASING,
             text -> text.source("Bricked Bronze Casing")
                     .translation(MinecraftLocale.ZH_CN, "砖砌青铜外壳"));
-    @Trans(key = "block.gtpm.steel_machine_casing.tooltip",
-           source = "§7For improved Steam Machines",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7用来制作更高等级的蒸汽机器"))
     public static final BlockEntry<Block> STEEL_HULL = createSteamCasing("steel_machine_casing", "steel",
+            BlockTooltips.STEEL_CASING,
             text -> text.source("Solid Steel Machine Casing")
                     .translation(MinecraftLocale.ZH_CN, "牢固机械方块"));
-    @Trans(key = "block.gtpm.steel_brick_casing.tooltip",
-           source = "§7For improved Steam Machines",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7用来制作更高等级的蒸汽机器"))
     public static final BlockEntry<Block> STEEL_BRICKS_HULL = createSteamCasing("steel_brick_casing", "bricked_steel",
+            BlockTooltips.STEEL_CASING,
             text -> text.source("Bricked Wrought Iron Casing")
                     .translation(MinecraftLocale.ZH_CN, "砖砌锻铁外壳"));
 
@@ -619,16 +601,12 @@ public class GTBlocks {
     public static final BlockEntry<Block> PLASTCRETE = createCasingBlock("plascrete", GTPM.id("block/casings/cleanroom/plascrete"),
             text -> text.source("Plascrete")
                     .translation(MinecraftLocale.ZH_CN, "塑料混凝土"));
-    @Trans(key = "block.gtpm.filter_casing.tooltip",
-           source = "Creates a §aParticle-Free§7 environment",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "创建一个§a无尘§7环境"))
     public static final BlockEntry<Block> FILTER_CASING = createCleanroomFilter(CleanroomFilterType.FILTER_CASING,
+            BlockTooltips.FILTER_CASING,
             text -> text.source("Filter Casing")
                     .translation(MinecraftLocale.ZH_CN, "过滤器机械方块"));
-    @Trans(key = "block.gtpm.sterilizing_filter_casing.tooltip",
-           source = "Creates a §aSterilized§7 environment",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "创造一个§a无菌§7环境"))
     public static final BlockEntry<Block> FILTER_CASING_STERILE = createCleanroomFilter(CleanroomFilterType.FILTER_CASING_STERILE,
+            BlockTooltips.STERILIZING_FILTER_CASING,
             text -> text.source("Sterilizing Filter Casing")
                     .translation(MinecraftLocale.ZH_CN, "除菌过滤器机械方块"));
     public static final BlockEntry<TransparentBlock> CLEANROOM_GLASS = createGlassCasingBlock("cleanroom_glass", GTPM.id("block/casings/transparent/cleanroom_glass"), () -> RenderType::cutoutMipped,
@@ -830,9 +808,10 @@ public class GTBlocks {
         return entry;
     }
 
-    private static BlockEntry<Block> createSteamCasing(String name, String material,
+    private static BlockEntry<Block> createSteamCasing(String name, String material, TipSpec tips,
                                                        Consumer<LocalizationDeclaration.Builder> localization) {
         return REGISTRATE.block(name, Block::new)
+                .tips(tips)
                 .localization(localization)
                 .initialProperties(() -> Blocks.IRON_BLOCK)
                 .blockstate(() -> GTModels.createSteamCasingModel(material))
@@ -894,9 +873,10 @@ public class GTBlocks {
         return casingBlock;
     }
 
-    private static BlockEntry<Block> createCleanroomFilter(IFilterType filterType,
+    private static BlockEntry<Block> createCleanroomFilter(IFilterType filterType, TipSpec tips,
                                                            Consumer<LocalizationDeclaration.Builder> localization) {
         var filterBlock = REGISTRATE.block(filterType.getSerializedName(), Block::new)
+                .tips(tips)
                 .localization(localization)
                 .initialProperties(() -> Blocks.IRON_BLOCK)
                 .properties(properties -> properties.strength(2.0f, 8.0f).sound(SoundType.METAL)
@@ -1600,6 +1580,7 @@ public class GTBlocks {
 
     public static BlockEntry<Block> BRITTLE_CHARCOAL = REGISTRATE
             .block("brittle_charcoal", Block::new)
+            .tips(BlockTooltips.BRITTLE_CHARCOAL)
             .properties(p -> p.strength(0.5f).explosionResistance(8.0f).sound(SoundType.STONE))
             .loot((table, block) -> table.add(block,
                     table.createSingleItemTable(Items.CHARCOAL, UniformGenerator.between(1.0F, 3.0F))))
@@ -1608,16 +1589,7 @@ public class GTBlocks {
                     .translation(MinecraftLocale.ZH_CN, "脆木炭块"))
             .defaultBlockstate()
             .tag(BlockTags.MINEABLE_WITH_SHOVEL)
-            .item((b, p) -> new BlockItem(b, p) {
-
-                @Override
-                public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context,
-                                            @NotNull List<Component> tooltip, @NotNull TooltipFlag isAdvanced) {
-                    super.appendHoverText(stack, context, tooltip, isAdvanced);
-                    tooltip.add(1, Component.translatable("tile.gtpm.brittle_charcoal.tooltip.0"));
-                    tooltip.add(2, Component.translatable("tile.gtpm.brittle_charcoal.tooltip.1"));
-                }
-            })
+            .item()
             .build()
             .register();
 

@@ -20,6 +20,7 @@ import com.modularmc.gtpm.api.item.IComponentItem;
 import com.modularmc.gtpm.api.item.TagPrefixItem;
 import com.modularmc.gtpm.api.item.armor.ArmorComponentItem;
 import com.modularmc.gtpm.api.item.component.*;
+import com.modularmc.gtpm.common.data.items.tooltip.ItemTooltips;
 import com.modularmc.gtpm.common.data.materials.GTFoods;
 import com.modularmc.gtpm.common.item.armor.*;
 import com.modularmc.gtpm.common.item.armor.GTArmorMaterials;
@@ -29,9 +30,7 @@ import com.modularmc.gtpm.common.item.datacomponents.DataItem;
 import com.modularmc.gtpm.common.item.modules.ImageModuleBehaviour;
 import com.modularmc.gtpm.common.item.modules.TextModuleBehaviour;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.data.lang.LangHandler;
 import com.modularmc.gtpm.data.recipe.CustomTags;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 import com.modularmc.gtpm.utils.TagUtil;
 import com.modularmc.gtpm.utils.memoization.GTMemoizer;
@@ -167,29 +166,6 @@ import static com.modularmc.gtpm.utils.FormattingUtil.toEnglishName;
                        @Variant(id = "uxv_voltage_coil.tooltip",
                                 source = "Epic Coil",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "史诗线圈")),
-                       @Variant(id = "conveyor.module.tooltip",
-                                source = "§7Transfers §fItems§7 at specific rates as §fCover§7.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "§7作§f覆盖板§7时以特定速率传输§f物品§7。")),
-                       @Variant(id = "electric.pump.tooltip",
-                                source = "§7Transfers §fFluids§7 at specific rates as §fCover§7.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "§7作§f覆盖板§7时以特定速率传输§f流体§7。")),
-                       @Variant(id = "fluid.regulator.tooltip",
-                                source = "§7Limits §fFluids§7 to specific quantities as §fCover§7.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "§7作§f覆盖板§7时§7限制§f§f流体§7的流量。")),
-                       @Variant(id = "robot.arm.tooltip",
-                                source = "§7Limits §fItems§7 to specific quantities as §fCover§7.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "作§f覆盖板§7时限制§f物品§7到特定数量。")),
-                       @Variant(id = "solar_panel.tooltip.0",
-                                source = "§7May the Sun be with you.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7愿太阳与你同在。")),
-                       @Variant(id = "solar_panel.tooltip.1",
-                                source = "Produces §fEnergy§7 from the §eSun§7 as §fCover§7.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "§7作§f覆盖板§7时利用§e太阳§7生产§f能量§7。")),
                })
 @Trans(key = "gtpm.fluid.empty",
        source = "Empty",
@@ -640,6 +616,7 @@ public class GTItems {
             .onRegister(attach(new ColorSprayBehaviour(() -> SPRAY_EMPTY.asStack(), 1024, -1))).register();
 
     public static ItemEntry<ComponentItem> PORTABLE_SCANNER = REGISTRATE.item("portable_scanner", ComponentItem::new)
+            .tips(ItemTooltips.PORTABLE_SCANNER)
             .localization(text -> text
                     .source("Portable Scanner")
                     .translation(MinecraftLocale.ZH_CN, "便携式扫描仪"))
@@ -1272,336 +1249,238 @@ public class GTItems {
             null;
 
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_LV = REGISTRATE.item("lv_electric_pump", ComponentItem::new)
+            .tips(ItemTooltips.pump(GTValues.LV))
             .localization(text -> text
                     .source("LV Electric Pump")
                     .translation(MinecraftLocale.ZH_CN, "§7LV§r电动泵"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[0])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                        FormattingUtil.formatNumbers(1280 / 20)));
-            })))
             .tag(CustomTags.ELECTRIC_PUMPS)
             .register();
 
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_MV = REGISTRATE.item("mv_electric_pump", ComponentItem::new)
+            .tips(ItemTooltips.pump(GTValues.MV))
             .localization(text -> text
                     .source("MV Electric Pump")
                     .translation(MinecraftLocale.ZH_CN, "§bMV§r电动泵"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[1])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                        FormattingUtil.formatNumbers(1280 * 4 / 20)));
-            })))
             .tag(CustomTags.ELECTRIC_PUMPS)
             .register();
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_HV = REGISTRATE.item("hv_electric_pump", ComponentItem::new)
+            .tips(ItemTooltips.pump(GTValues.HV))
             .localization(text -> text
                     .source("HV Electric Pump")
                     .translation(MinecraftLocale.ZH_CN, "§6HV§r电动泵"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[2])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                        FormattingUtil.formatNumbers(1280 * 16 / 20)));
-            })))
             .tag(CustomTags.ELECTRIC_PUMPS)
             .register();
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_EV = REGISTRATE.item("ev_electric_pump", ComponentItem::new)
+            .tips(ItemTooltips.pump(GTValues.EV))
             .localization(text -> text
                     .source("EV Electric Pump")
                     .translation(MinecraftLocale.ZH_CN, "§5EV§r电动泵"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[3])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                        FormattingUtil.formatNumbers(1280 * 64 / 20)));
-            })))
             .tag(CustomTags.ELECTRIC_PUMPS)
             .register();
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_IV = REGISTRATE.item("iv_electric_pump", ComponentItem::new)
+            .tips(ItemTooltips.pump(GTValues.IV))
             .localization(text -> text
                     .source("IV Electric Pump")
                     .translation(MinecraftLocale.ZH_CN, "§9IV§r电动泵"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[4])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                        FormattingUtil.formatNumbers(1280 * 64 * 4 / 20)));
-            })))
             .tag(CustomTags.ELECTRIC_PUMPS)
             .register();
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_LuV = REGISTRATE
             .item("luv_electric_pump", ComponentItem::new)
+            .tips(ItemTooltips.pump(GTValues.LuV))
             .localization(text -> text
                     .source("LuV Electric Pump")
                     .translation(MinecraftLocale.ZH_CN, "§dLuV§r电动泵"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[5])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                        FormattingUtil.formatNumbers(1280 * 64 * 16 / 20)));
-            })))
             .tag(CustomTags.ELECTRIC_PUMPS)
             .register();
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_ZPM = REGISTRATE
             .item("zpm_electric_pump", ComponentItem::new)
+            .tips(ItemTooltips.pump(GTValues.ZPM))
             .localization(text -> text
                     .source("ZPM Electric Pump")
                     .translation(MinecraftLocale.ZH_CN, "§cZPM§r电动泵"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[6])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                        FormattingUtil.formatNumbers(1280 * 64 * 64 / 20)));
-            })))
             .tag(CustomTags.ELECTRIC_PUMPS)
             .register();
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_UV = REGISTRATE.item("uv_electric_pump", ComponentItem::new)
+            .tips(ItemTooltips.pump(GTValues.UV))
             .localization(text -> text
                     .source("UV Electric Pump")
                     .translation(MinecraftLocale.ZH_CN, "§3UV§r电动泵"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[7])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                lines.add(
-                        Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                                FormattingUtil.formatNumbers(1280 * 64 * 64 * 4 / 20)));
-            })))
             .tag(CustomTags.ELECTRIC_PUMPS)
             .register();
 
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_UHV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uhv_electric_pump", ComponentItem::new)
+                    .tips(ItemTooltips.pump(GTValues.UHV))
                     .localization(text -> text
                             .source("UHV Electric Pump")
                             .translation(MinecraftLocale.ZH_CN, "§4UHV§r电动泵"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[8])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                                1280 * 64 * 64 * 4 / 20));
-                    })))
                     .register() :
             null;
 
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_UEV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uev_electric_pump", ComponentItem::new)
+                    .tips(ItemTooltips.pump(GTValues.UEV))
                     .localization(text -> text
                             .source("UEV Electric Pump")
                             .translation(MinecraftLocale.ZH_CN, "§aUEV§r电动泵"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[9])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                                1280 * 64 * 64 * 4 / 20));
-                    })))
                     .register() :
             null;
 
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_UIV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uiv_electric_pump", ComponentItem::new)
+                    .tips(ItemTooltips.pump(GTValues.UIV))
                     .localization(text -> text
                             .source("UIV Electric Pump")
                             .translation(MinecraftLocale.ZH_CN, "§2UIV§r电动泵"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[10])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                                1280 * 64 * 64 * 4 / 20));
-                    })))
                     .register() :
             null;
 
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_UXV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uxv_electric_pump", ComponentItem::new)
+                    .tips(ItemTooltips.pump(GTValues.UXV))
                     .localization(text -> text
                             .source("UXV Electric Pump")
                             .translation(MinecraftLocale.ZH_CN, "§eUXV§r§r电动泵"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[11])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                                1280 * 64 * 64 * 4 / 20));
-                    })))
                     .register() :
             null;
 
     public static ItemEntry<ComponentItem> ELECTRIC_PUMP_OpV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("opv_electric_pump", ComponentItem::new)
+                    .tips(ItemTooltips.pump(GTValues.OpV))
                     .localization(text -> text
                             .source("OpV Electric Pump")
                             .translation(MinecraftLocale.ZH_CN, "§9§lOpV§r电动泵"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.PUMPS[12])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.electric.pump.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                                1280 * 64 * 64 * 4 / 20));
-                    })))
                     .register() :
             null;
 
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_LV = REGISTRATE
             .item("lv_fluid_regulator", ComponentItem::new)
+            .tips(ItemTooltips.regulator(GTValues.LV))
             .localization(text -> text
                     .source("LV Fluid Regulator")
                     .translation(MinecraftLocale.ZH_CN, "§7LV§r流体校准器"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[0])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate", 1280 / 20));
-            })))
             .tag(CustomTags.FLUID_REGULATORS)
             .register();
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_MV = REGISTRATE
             .item("mv_fluid_regulator", ComponentItem::new)
+            .tips(ItemTooltips.regulator(GTValues.MV))
             .localization(text -> text
                     .source("MV Fluid Regulator")
                     .translation(MinecraftLocale.ZH_CN, "§bMV§r流体校准器"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[1])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate", 1280 * 4 / 20));
-            })))
             .tag(CustomTags.FLUID_REGULATORS)
             .register();
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_HV = REGISTRATE
             .item("hv_fluid_regulator", ComponentItem::new)
+            .tips(ItemTooltips.regulator(GTValues.HV))
             .localization(text -> text
                     .source("HV Fluid Regulator")
                     .translation(MinecraftLocale.ZH_CN, "§6HV§r流体校准器"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[2])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate", 1280 * 16 / 20));
-            })))
             .tag(CustomTags.FLUID_REGULATORS)
             .register();
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_EV = REGISTRATE
             .item("ev_fluid_regulator", ComponentItem::new)
+            .tips(ItemTooltips.regulator(GTValues.EV))
             .localization(text -> text
                     .source("EV Fluid Regulator")
                     .translation(MinecraftLocale.ZH_CN, "§5EV§r流体校准器"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[3])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate", 1280 * 64 / 20));
-            })))
             .tag(CustomTags.FLUID_REGULATORS)
             .register();
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_IV = REGISTRATE
             .item("iv_fluid_regulator", ComponentItem::new)
+            .tips(ItemTooltips.regulator(GTValues.IV))
             .localization(text -> text
                     .source("IV Fluid Regulator")
                     .translation(MinecraftLocale.ZH_CN, "§9IV§r流体校准器"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[4])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate", 1280 * 64 * 4 / 20));
-            })))
             .tag(CustomTags.FLUID_REGULATORS)
             .register();
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_LuV = REGISTRATE
             .item("luv_fluid_regulator", ComponentItem::new)
+            .tips(ItemTooltips.regulator(GTValues.LuV))
             .localization(text -> text
                     .source("LuV Fluid Regulator")
                     .translation(MinecraftLocale.ZH_CN, "§dLuV§r流体校准器"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[5])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate", 1280 * 64 * 16 / 20));
-            })))
             .tag(CustomTags.FLUID_REGULATORS)
             .register();
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_ZPM = REGISTRATE
             .item("zpm_fluid_regulator", ComponentItem::new)
+            .tips(ItemTooltips.regulator(GTValues.ZPM))
             .localization(text -> text
                     .source("ZPM Fluid Regulator")
                     .translation(MinecraftLocale.ZH_CN, "§cZPM§r流体校准器"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[6])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate", 1280 * 64 * 64 / 20));
-            })))
             .tag(CustomTags.FLUID_REGULATORS)
             .register();
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_UV = REGISTRATE
             .item("uv_fluid_regulator", ComponentItem::new)
+            .tips(ItemTooltips.regulator(GTValues.UV))
             .localization(text -> text
                     .source("UV Fluid Regulator")
                     .translation(MinecraftLocale.ZH_CN, "§3UV§r流体校准器"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[7])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                lines.add(
-                        Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate", 1280 * 64 * 64 * 4 / 20));
-            })))
             .tag(CustomTags.FLUID_REGULATORS)
             .register();
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_UHV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uhv_fluid_regulator", ComponentItem::new)
+                    .tips(ItemTooltips.regulator(GTValues.UHV))
                     .localization(text -> text
                             .source("UHV Fluid Regulator")
                             .translation(MinecraftLocale.ZH_CN, "§4UHV§r流体校准器"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[8])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                                1280 * 64 * 64 * 4 / 20));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_UEV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uev_fluid_regulator", ComponentItem::new)
+                    .tips(ItemTooltips.regulator(GTValues.UEV))
                     .localization(text -> text
                             .source("UEV Fluid Regulator")
                             .translation(MinecraftLocale.ZH_CN, "§aUEV§r流体校准器"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[9])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                                1280 * 64 * 64 * 4 / 20));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_UIV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uiv_fluid_regulator", ComponentItem::new)
+                    .tips(ItemTooltips.regulator(GTValues.UIV))
                     .localization(text -> text
                             .source("UIV Fluid Regulator")
                             .translation(MinecraftLocale.ZH_CN, "§2UIV§r流体校准器"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[10])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                                1280 * 64 * 64 * 4 / 20));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_UXV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uxv_fluid_regulator", ComponentItem::new)
+                    .tips(ItemTooltips.regulator(GTValues.UXV))
                     .localization(text -> text
                             .source("UXV Fluid Regulator")
                             .translation(MinecraftLocale.ZH_CN, "§eUXV§r流体校准器"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[11])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                                1280 * 64 * 64 * 4 / 20));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> FLUID_REGULATOR_OpV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("opv_fluid_regulator", ComponentItem::new)
+                    .tips(ItemTooltips.regulator(GTValues.OpV))
                     .localization(text -> text
                             .source("OpV Fluid Regulator")
                             .translation(MinecraftLocale.ZH_CN, "§9§lOpV§r流体校准器"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.FLUID_REGULATORS[12])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.fluid.regulator.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                                1280 * 64 * 64 * 4 / 20));
-                    })))
                     .register() :
             null;
 
@@ -1615,158 +1494,119 @@ public class GTItems {
 
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_LV = REGISTRATE
             .item("lv_conveyor_module", ComponentItem::new)
+            .tips(ItemTooltips.conveyor(GTValues.LV))
             .localization(text -> text
                     .source("LV Conveyor Module")
                     .translation(MinecraftLocale.ZH_CN, "§7LV§r传送带"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[0])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate", 8));
-            })))
             .tag(CustomTags.CONVEYOR_MODULES)
             .register();
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_MV = REGISTRATE
             .item("mv_conveyor_module", ComponentItem::new)
+            .tips(ItemTooltips.conveyor(GTValues.MV))
             .localization(text -> text
                     .source("MV Conveyor Module")
                     .translation(MinecraftLocale.ZH_CN, "§bMV§r传送带"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[1])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate", 32));
-            })))
             .tag(CustomTags.CONVEYOR_MODULES)
             .register();
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_HV = REGISTRATE
             .item("hv_conveyor_module", ComponentItem::new)
+            .tips(ItemTooltips.conveyor(GTValues.HV))
             .localization(text -> text
                     .source("HV Conveyor Module")
                     .translation(MinecraftLocale.ZH_CN, "§6HV§r传送带"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[2])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate", 64));
-            })))
             .tag(CustomTags.CONVEYOR_MODULES)
             .register();
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_EV = REGISTRATE
             .item("ev_conveyor_module", ComponentItem::new)
+            .tips(ItemTooltips.conveyor(GTValues.EV))
             .localization(text -> text
                     .source("EV Conveyor Module")
                     .translation(MinecraftLocale.ZH_CN, "§5EV§r传送带"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[3])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 3));
-            })))
             .tag(CustomTags.CONVEYOR_MODULES)
             .register();
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_IV = REGISTRATE
             .item("iv_conveyor_module", ComponentItem::new)
+            .tips(ItemTooltips.conveyor(GTValues.IV))
             .localization(text -> text
                     .source("IV Conveyor Module")
                     .translation(MinecraftLocale.ZH_CN, "§9IV§r传送带"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[4])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 8));
-            })))
             .tag(CustomTags.CONVEYOR_MODULES)
             .register();
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_LuV = REGISTRATE
             .item("luv_conveyor_module", ComponentItem::new)
+            .tips(ItemTooltips.conveyor(GTValues.LuV))
             .localization(text -> text
                     .source("LuV Conveyor Module")
                     .translation(MinecraftLocale.ZH_CN, "§dLuV§r传送带"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[5])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-            })))
             .tag(CustomTags.CONVEYOR_MODULES)
             .register();
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_ZPM = REGISTRATE
             .item("zpm_conveyor_module", ComponentItem::new)
+            .tips(ItemTooltips.conveyor(GTValues.ZPM))
             .localization(text -> text
                     .source("ZPM Conveyor Module")
                     .translation(MinecraftLocale.ZH_CN, "§cZPM§r传送带"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[6])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-            })))
             .tag(CustomTags.CONVEYOR_MODULES)
             .register();
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_UV = REGISTRATE
             .item("uv_conveyor_module", ComponentItem::new)
+            .tips(ItemTooltips.conveyor(GTValues.UV))
             .localization(text -> text
                     .source("UV Conveyor Module")
                     .translation(MinecraftLocale.ZH_CN, "§3UV§r传送带"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[7])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-            })))
             .tag(CustomTags.CONVEYOR_MODULES)
             .register();
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_UHV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uhv_conveyor_module", ComponentItem::new)
+                    .tips(ItemTooltips.conveyor(GTValues.UHV))
                     .localization(text -> text
                             .source("UHV Conveyor Module")
                             .translation(MinecraftLocale.ZH_CN, "§4UHV§r传送带"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[8])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_UEV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uev_conveyor_module", ComponentItem::new)
+                    .tips(ItemTooltips.conveyor(GTValues.UEV))
                     .localization(text -> text
                             .source("UEV Conveyor Module")
                             .translation(MinecraftLocale.ZH_CN, "§aUEV§r传送带"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[9])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_UIV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uiv_conveyor_module", ComponentItem::new)
+                    .tips(ItemTooltips.conveyor(GTValues.UIV))
                     .localization(text -> text
                             .source("UIV Conveyor Module")
                             .translation(MinecraftLocale.ZH_CN, "§2UIV§r传送带"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[10])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_UXV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uxv_conveyor_module", ComponentItem::new)
+                    .tips(ItemTooltips.conveyor(GTValues.UXV))
                     .localization(text -> text
                             .source("UXV Conveyor Module")
                             .translation(MinecraftLocale.ZH_CN, "§eUXV§r传送带"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[11])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> CONVEYOR_MODULE_OpV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("opv_conveyor_module", ComponentItem::new)
+                    .tips(ItemTooltips.conveyor(GTValues.OpV))
                     .localization(text -> text
                             .source("OpV Conveyor Module")
                             .translation(MinecraftLocale.ZH_CN, "§9§lOpV§r传送带"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.CONVEYORS[12])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.conveyor.module.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-                    })))
                     .register() :
             null;
 
@@ -1855,151 +1695,112 @@ public class GTItems {
             null;
 
     public static ItemEntry<ComponentItem> ROBOT_ARM_LV = REGISTRATE.item("lv_robot_arm", ComponentItem::new)
+            .tips(ItemTooltips.robotArm(GTValues.LV))
             .localization(text -> text
                     .source("LV Robot Arm")
                     .translation(MinecraftLocale.ZH_CN, "§7LV§r机械臂"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[0])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate", 8));
-            })))
             .tag(CustomTags.ROBOT_ARMS)
             .register();
     public static ItemEntry<ComponentItem> ROBOT_ARM_MV = REGISTRATE.item("mv_robot_arm", ComponentItem::new)
+            .tips(ItemTooltips.robotArm(GTValues.MV))
             .localization(text -> text
                     .source("MV Robot Arm")
                     .translation(MinecraftLocale.ZH_CN, "§bMV§r机械臂"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[1])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate", 32));
-            })))
             .tag(CustomTags.ROBOT_ARMS)
             .register();
     public static ItemEntry<ComponentItem> ROBOT_ARM_HV = REGISTRATE.item("hv_robot_arm", ComponentItem::new)
+            .tips(ItemTooltips.robotArm(GTValues.HV))
             .localization(text -> text
                     .source("HV Robot Arm")
                     .translation(MinecraftLocale.ZH_CN, "§6HV§r机械臂"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[2])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate", 64));
-            })))
             .tag(CustomTags.ROBOT_ARMS)
             .register();
     public static ItemEntry<ComponentItem> ROBOT_ARM_EV = REGISTRATE.item("ev_robot_arm", ComponentItem::new)
+            .tips(ItemTooltips.robotArm(GTValues.EV))
             .localization(text -> text
                     .source("EV Robot Arm")
                     .translation(MinecraftLocale.ZH_CN, "§5EV§r机械臂"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[3])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 3));
-            })))
             .tag(CustomTags.ROBOT_ARMS)
             .register();
     public static ItemEntry<ComponentItem> ROBOT_ARM_IV = REGISTRATE.item("iv_robot_arm", ComponentItem::new)
+            .tips(ItemTooltips.robotArm(GTValues.IV))
             .localization(text -> text
                     .source("IV Robot Arm")
                     .translation(MinecraftLocale.ZH_CN, "§9IV§r机械臂"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[4])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 8));
-            })))
             .tag(CustomTags.ROBOT_ARMS)
             .register();
     public static ItemEntry<ComponentItem> ROBOT_ARM_LuV = REGISTRATE.item("luv_robot_arm", ComponentItem::new)
+            .tips(ItemTooltips.robotArm(GTValues.LuV))
             .localization(text -> text
                     .source("LuV Robot Arm")
                     .translation(MinecraftLocale.ZH_CN, "§dLuV§r机械臂"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[5])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-            })))
             .tag(CustomTags.ROBOT_ARMS)
             .register();
     public static ItemEntry<ComponentItem> ROBOT_ARM_ZPM = REGISTRATE.item("zpm_robot_arm", ComponentItem::new)
+            .tips(ItemTooltips.robotArm(GTValues.ZPM))
             .localization(text -> text
                     .source("ZPM Robot Arm")
                     .translation(MinecraftLocale.ZH_CN, "§cZPM§r机械臂"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[6])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-            })))
             .tag(CustomTags.ROBOT_ARMS)
             .register();
     public static ItemEntry<ComponentItem> ROBOT_ARM_UV = REGISTRATE.item("uv_robot_arm", ComponentItem::new)
+            .tips(ItemTooltips.robotArm(GTValues.UV))
             .localization(text -> text
                     .source("UV Robot Arm")
                     .translation(MinecraftLocale.ZH_CN, "§3UV§r机械臂"))
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[7])))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-            })))
             .tag(CustomTags.ROBOT_ARMS)
             .register();
     public static ItemEntry<ComponentItem> ROBOT_ARM_UHV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uhv_robot_arm", ComponentItem::new)
+                    .tips(ItemTooltips.robotArm(GTValues.UHV))
                     .localization(text -> text
                             .source("UHV Robot Arm")
                             .translation(MinecraftLocale.ZH_CN, "§4UHV§r机械臂"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[8])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> ROBOT_ARM_UEV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uev_robot_arm", ComponentItem::new)
+                    .tips(ItemTooltips.robotArm(GTValues.UEV))
                     .localization(text -> text
                             .source("UEV Robot Arm")
                             .translation(MinecraftLocale.ZH_CN, "§aUEV§r机械臂"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[9])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> ROBOT_ARM_UIV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uiv_robot_arm", ComponentItem::new)
+                    .tips(ItemTooltips.robotArm(GTValues.UIV))
                     .localization(text -> text
                             .source("UIV Robot Arm")
                             .translation(MinecraftLocale.ZH_CN, "§2UIV§r机械臂"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[10])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> ROBOT_ARM_UXV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("uxv_robot_arm", ComponentItem::new)
+                    .tips(ItemTooltips.robotArm(GTValues.UXV))
                     .localization(text -> text
                             .source("UXV Robot Arm")
                             .translation(MinecraftLocale.ZH_CN, "§eUXV§r机械臂"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[11])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-                    })))
                     .register() :
             null;
     public static ItemEntry<ComponentItem> ROBOT_ARM_OpV = GTCEuAPI.isHighTier() ?
             REGISTRATE.item("opv_robot_arm", ComponentItem::new)
+                    .tips(ItemTooltips.robotArm(GTValues.OpV))
                     .localization(text -> text
                             .source("OpV Robot Arm")
                             .translation(MinecraftLocale.ZH_CN, "§9§lOpV§r机械臂"))
                     .onRegister(attach(new CoverPlaceBehavior(GTCovers.ROBOT_ARMS[12])))
-                    .onRegister(attach(new TooltipBehavior(lines -> {
-                        lines.add(Component.translatable("item.gtpm.robot.arm.tooltip"));
-                        lines.add(Component.translatable("gtpm.universal.tooltip.item_transfer_rate_stacks", 16));
-                    })))
                     .register() :
             null;
 
@@ -3639,17 +3440,13 @@ public class GTItems {
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.SHUTTER)))
             .register();
 
-    @Trans(key = "item.gtpm.infinite_water_cover.tooltip",
-           source = "§7Fills attached containers with §9Water§7 as §fCover§7.",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7作§f覆盖板§7时为所附着的容器供§9水§7。"))
     public static ItemEntry<ComponentItem> COVER_INFINITE_WATER = REGISTRATE
             .item("infinite_water_cover", ComponentItem::new)
+            .tips(ItemTooltips.INFINITE_WATER)
             .localization(text -> text
                     .source("Infinite Water Cover")
                     .translation(MinecraftLocale.ZH_CN, "无限水覆盖板"))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("gtpm.universal.tooltip.produces_fluid", 16_000 / 20));
-            }), new CoverPlaceBehavior(GTCovers.INFINITE_WATER))).register();
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.INFINITE_WATER))).register();
 
     @Trans(key = "item.gtpm.ender_fluid_link_cover.tooltip",
            source = "§7Transports §fFluids§7 with a §fWireless §dEnder§f Connection§7 as §fCover§7.",
@@ -3771,111 +3568,83 @@ public class GTItems {
 
     // Solar Panels: ID 331-346
     public static ItemEntry<ComponentItem> COVER_SOLAR_PANEL = REGISTRATE.item("solar_panel", ComponentItem::new)
+            .tips(ItemTooltips.BASIC_SOLAR_PANEL)
             .localization(text -> text
                     .source("Solar Panel")
                     .translation(MinecraftLocale.ZH_CN, "太阳能板"))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("gtpm.universal.tooltip.voltage_out", 1, GTValues.VNF[GTValues.ULV]));
-            }))).onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL_BASIC)))
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL_BASIC)))
             .register();
     public static ItemEntry<ComponentItem> COVER_SOLAR_PANEL_ULV = REGISTRATE
             .item("ulv_solar_panel", ComponentItem::new)
+            .tips(ItemTooltips.solarPanel(GTValues.ULV))
             .localization(text -> text
                     .source("Ultra Low Voltage Solar Panel")
                     .translation(MinecraftLocale.ZH_CN, "超低压太阳能板（§8ULV§r）"))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.addAll(LangHandler.getMultiLang("item.gtpm.solar_panel.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.voltage_out", GTValues.V[GTValues.ULV],
-                        GTValues.VNF[GTValues.ULV]));
-            }))).onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[0])))
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[0])))
             .register();
     public static ItemEntry<ComponentItem> COVER_SOLAR_PANEL_LV = REGISTRATE
             .item("lv_solar_panel", ComponentItem::new)
+            .tips(ItemTooltips.solarPanel(GTValues.LV))
             .localization(text -> text
                     .source("Low Voltage Solar Panel")
                     .translation(MinecraftLocale.ZH_CN, "低压太阳能板（§7LV§r）"))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.addAll(LangHandler.getMultiLang("item.gtpm.solar_panel.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.voltage_out", GTValues.V[GTValues.LV],
-                        GTValues.VNF[GTValues.LV]));
-            }))).onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[1])))
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[1])))
             .register();
     public static ItemEntry<ComponentItem> COVER_SOLAR_PANEL_MV = REGISTRATE
             .item("mv_solar_panel", ComponentItem::new)
+            .tips(ItemTooltips.solarPanel(GTValues.MV))
             .localization(text -> text
                     .source("Medium Voltage Solar Panel")
                     .translation(MinecraftLocale.ZH_CN, "中压太阳能板（§bMV§r）"))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.addAll(LangHandler.getMultiLang("item.gtpm.solar_panel.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.voltage_out", GTValues.V[GTValues.MV],
-                        GTValues.VNF[GTValues.MV]));
-            }))).onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[2])))
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[2])))
             .register();
     public static ItemEntry<ComponentItem> COVER_SOLAR_PANEL_HV = REGISTRATE
             .item("hv_solar_panel", ComponentItem::new)
+            .tips(ItemTooltips.solarPanel(GTValues.HV))
             .localization(text -> text
                     .source("High Voltage Solar Panel")
                     .translation(MinecraftLocale.ZH_CN, "高压太阳能板（§6HV§r）"))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.addAll(LangHandler.getMultiLang("item.gtpm.solar_panel.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.voltage_out", GTValues.V[GTValues.HV],
-                        GTValues.VNF[GTValues.HV]));
-            }))).onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[3])))
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[3])))
             .register();
     public static ItemEntry<ComponentItem> COVER_SOLAR_PANEL_EV = REGISTRATE
             .item("ev_solar_panel", ComponentItem::new)
+            .tips(ItemTooltips.solarPanel(GTValues.EV))
             .localization(text -> text
                     .source("Extreme Voltage Solar Panel")
                     .translation(MinecraftLocale.ZH_CN, "超高压太阳能板（§5EV§r）"))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.addAll(LangHandler.getMultiLang("item.gtpm.solar_panel.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.voltage_out", GTValues.V[GTValues.EV],
-                        GTValues.VNF[GTValues.EV]));
-            }))).onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[4])))
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[4])))
             .register();
     public static ItemEntry<ComponentItem> COVER_SOLAR_PANEL_IV = REGISTRATE
             .item("iv_solar_panel", ComponentItem::new)
+            .tips(ItemTooltips.solarPanel(GTValues.IV))
             .localization(text -> text
                     .source("Insane Voltage Solar Panel")
                     .translation(MinecraftLocale.ZH_CN, "强导压太阳能板（§9IV§r）"))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.addAll(LangHandler.getMultiLang("item.gtpm.solar_panel.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.voltage_out", GTValues.V[GTValues.IV],
-                        GTValues.VNF[GTValues.IV]));
-            }))).onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[5])))
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[5])))
             .register();
     public static ItemEntry<ComponentItem> COVER_SOLAR_PANEL_LuV = REGISTRATE
             .item("luv_solar_panel", ComponentItem::new)
+            .tips(ItemTooltips.solarPanel(GTValues.LuV))
             .localization(text -> text
                     .source("Ludicrous Voltage Solar Panel")
                     .translation(MinecraftLocale.ZH_CN, "剧差压太阳能板（§dLuV§r）"))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.addAll(LangHandler.getMultiLang("item.gtpm.solar_panel.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.voltage_out", GTValues.V[GTValues.LuV],
-                        GTValues.VNF[GTValues.LuV]));
-            }))).onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[6])))
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[6])))
             .register();
     public static ItemEntry<ComponentItem> COVER_SOLAR_PANEL_ZPM = REGISTRATE
             .item("zpm_solar_panel", ComponentItem::new)
+            .tips(ItemTooltips.solarPanel(GTValues.ZPM))
             .localization(text -> text
                     .source("Zero Point Module Solar Panel")
                     .translation(MinecraftLocale.ZH_CN, "零点压太阳能板（§cZPM§r）"))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.addAll(LangHandler.getMultiLang("item.gtpm.solar_panel.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.voltage_out", GTValues.V[GTValues.ZPM],
-                        GTValues.VNF[GTValues.ZPM]));
-            }))).onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[7])))
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[7])))
             .register();
     public static ItemEntry<ComponentItem> COVER_SOLAR_PANEL_UV = REGISTRATE
             .item("uv_solar_panel", ComponentItem::new)
+            .tips(ItemTooltips.solarPanel(GTValues.UV))
             .localization(text -> text
                     .source("Ultimate Voltage Solar Panel")
                     .translation(MinecraftLocale.ZH_CN, "极限压太阳能板（§3UV§r）"))
-            .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.addAll(LangHandler.getMultiLang("item.gtpm.solar_panel.tooltip"));
-                lines.add(Component.translatable("gtpm.universal.tooltip.voltage_out", GTValues.V[GTValues.UV],
-                        GTValues.VNF[GTValues.UV]));
-            }))).onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[8])))
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.SOLAR_PANEL[8])))
             .register();
 
     // Plugin
@@ -4372,31 +4141,25 @@ public class GTItems {
             .item("face_mask",
                     (p) -> new ArmorComponentItem(GTArmorMaterials.BAD_PPE_EQUIPMENT, ArmorItem.Type.HELMET, p)
                             .setArmorLogic(new HazmatSuit(ArmorItem.Type.HELMET, "bad_hazmat")))
+            .tips(ItemTooltips.FACE_MASK)
             .localization(text -> text
                     .source("Face Mask")
                     .translation(MinecraftLocale.ZH_CN, "面罩"))
             .transform(addArmorClientExtensions())
             .tag(ItemTags.HEAD_ARMOR)
             .tag(CustomTags.PPE_ARMOR)
-            .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("gtpm.hazard_trigger.protection.description"));
-                tooltips.add(Component.translatable("gtpm.hazard_trigger.inhalation"));
-            })))
             .register();
     public static ItemEntry<ArmorComponentItem> RUBBER_GLOVES = REGISTRATE
             .item("rubber_gloves",
                     (p) -> new ArmorComponentItem(GTArmorMaterials.BAD_PPE_EQUIPMENT, ArmorItem.Type.HELMET, p)
                             .setArmorLogic(new HazmatSuit(ArmorItem.Type.CHESTPLATE, "bad_hazmat")))
+            .tips(ItemTooltips.RUBBER_GLOVES)
             .localization(text -> text
                     .source("Rubber Gloves")
                     .translation(MinecraftLocale.ZH_CN, "橡胶手套"))
             .transform(addArmorClientExtensions())
             .tag(ItemTags.CHEST_ARMOR)
             .tag(CustomTags.PPE_ARMOR)
-            .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("gtpm.hazard_trigger.protection.description"));
-                tooltips.add(Component.translatable("gtpm.hazard_trigger.skin_contact"));
-            })))
             .register();
     public static ItemEntry<ArmorComponentItem> HAZMAT_CHESTPLATE = REGISTRATE
             .item("hazmat_chestpiece",

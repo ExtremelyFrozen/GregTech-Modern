@@ -7,6 +7,9 @@ import com.modularmc.gtpm.api.capability.GTCapabilityHelper;
 import com.modularmc.gtpm.api.capability.IElectricItem;
 import com.modularmc.gtpm.api.capability.compat.FeCompat;
 import com.modularmc.gtpm.api.item.capability.ElectricItem;
+import com.modularmc.gtpm.api.tooltip.TipLine;
+import com.modularmc.gtpm.api.tooltip.TipMeter;
+import com.modularmc.gtpm.api.tooltip.TipRole;
 import com.modularmc.gtpm.client.renderer.item.ToolChargeBarRenderer;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.utils.FormattingUtil;
@@ -223,6 +226,7 @@ public class ElectricStats implements IInteractionItem, ISubItemHandler, IAddInf
             color = ChatFormatting.YELLOW;
         }
 
+        Component chargeDetails;
         if (showTimeRemaining) {
             if (durationCurrent.getSeconds() <= 60) {
                 maxChargeTime = durationMax.getSeconds();
@@ -237,17 +241,19 @@ public class ElectricStats implements IInteractionItem, ISubItemHandler, IAddInf
                 currentChargeTime = durationCurrent.toHours();
                 unit = Component.translatable("item.gtpm.battery.charge_unit.hour");
             }
-            tooltip.add(Component.translatable("item.gtpm.battery.charge_detailed",
+            chargeDetails = Component.translatable("item.gtpm.battery.charge_detailed",
                     FormattingUtil.formatNumbers(currentCharge), FormattingUtil.formatNumbers(maxCharge),
                     GTValues.VNF[tier],
                     FormattingUtil.formatNumbers(currentChargeTime), FormattingUtil.formatNumbers(maxChargeTime),
                     unit)
-                    .withStyle(color));
+                    .withStyle(color);
         } else {
-            tooltip.add(Component.translatable("metaitem.generic.electric_item.tooltip",
+            chargeDetails = Component.translatable("metaitem.generic.electric_item.tooltip",
                     FormattingUtil.formatNumbers(currentCharge), FormattingUtil.formatNumbers(maxCharge),
-                    GTValues.VNF[tier]).withStyle(color));
+                    GTValues.VNF[tier]).withStyle(color);
         }
+        tooltip.add(new TipLine(chargeDetails, TipRole.STAT,
+                TipMeter.of(currentCharge, maxCharge, TipMeter.ENERGY_START, TipMeter.ENERGY_END)));
     }
 
     private static boolean isInDischargeMode(ItemStack itemStack) {
