@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.fluids.FluidStack;
 
+import it.unimi.dsi.fastutil.objects.ObjectImmutableList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -192,7 +193,7 @@ public class GTStringUtils {
     }
 
     public static List<Component> toImmutable(List<MutableComponent> singleOrMultiLang) {
-        return singleOrMultiLang.stream().map((c) -> (Component) c).toList();
+        return new ObjectImmutableList<>(singleOrMultiLang);
     }
 
     public static List<MutableComponent> literalLine(double d) {

@@ -71,17 +71,9 @@ public class GradientUtil {
 
     public static IntIntPair getGradient(int rgb, int luminanceDifference) {
         float[] hsl = RGBtoHSL(rgb);
-        float[] upshade = new float[3];
-        float[] downshade = new float[3];
-        System.arraycopy(hsl, 0, upshade, 0, 3);
-        System.arraycopy(hsl, 0, downshade, 0, 3);
-        upshade[2] = upshade[2] + luminanceDifference;
-        if (upshade[2] > 100.0F) upshade[2] = 100.0F;
-        downshade[2] = downshade[2] - luminanceDifference;
-        if (downshade[2] < 0.0F) downshade[2] = 0.0F;
-        int upshadeRgb = toRGB(upshade);
-        int downshadeRgb = toRGB(downshade);
-        return IntIntPair.of(downshadeRgb, upshadeRgb);
+        int darker = toRGB(hsl[0], hsl[1], Math.max(0.0F, hsl[2] - luminanceDifference));
+        int lighter = toRGB(hsl[0], hsl[1], Math.min(100.0F, hsl[2] + luminanceDifference));
+        return IntIntPair.of(darker, lighter);
     }
 
     public static float[] RGBtoHSL(int rgbColor) {

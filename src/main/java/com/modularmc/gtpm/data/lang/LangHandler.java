@@ -13,6 +13,8 @@ import java.util.List;
 
 public class LangHandler {
 
+    private static final Object[] NO_ARGUMENTS = {};
+
     /**
      * Returns the sub-key consisting of the given key plus the given index.<br>
      * E.g.,<br>
@@ -106,15 +108,7 @@ public class LangHandler {
      * @return Returns all translation components from a multi lang's sub-keys
      */
     public static List<MutableComponent> getMultiLang(String key) {
-        var components = new ObjectArrayList<MutableComponent>();
-        var language = Language.getInstance();
-        int index = 0;
-        String line = getSubKey(key, index);
-        while (language.has(line)) {
-            components.add(Component.translatable(line));
-            line = getSubKey(key, ++index);
-        }
-        return components;
+        return getMultiLang(key, NO_ARGUMENTS);
     }
 
     /**

@@ -34,6 +34,8 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -98,10 +100,8 @@ public class TooltipsHandler {
         // Formula
         var materialEntry = ChemicalHelper.getMaterialEntry(stack.getItem());
         if (!materialEntry.isEmpty()) {
-            var formula = materialEntry.material().getChemicalFormula();
-            if (formula != null && !formula.isEmpty()) {
-                tooltips.add(1, Component.literal(formula).withStyle(ChatFormatting.YELLOW));
-            }
+            Component formula = chemicalFormula(materialEntry.material());
+            if (formula != null) tooltips.add(1, formula);
         }
         if (stack.getItem() instanceof BucketItem bucket) {
             var fluid = bucket.content;
@@ -120,9 +120,7 @@ public class TooltipsHandler {
                 tooltips.add(1, Component.translatable(tooltipKey));
             } else {
                 List<MutableComponent> multiLang = LangHandler.getMultiLang(tooltipKey);
-                if (multiLang != null && !multiLang.isEmpty()) {
-                    tooltips.addAll(1, multiLang);
-                }
+                tooltips.addAll(1, multiLang);
             }
         }
 
@@ -149,10 +147,8 @@ public class TooltipsHandler {
 
         var material = ChemicalHelper.getMaterial(fluid);
         if (!material.isNull()) {
-            var formula = material.getChemicalFormula();
-            if (formula != null && !formula.isEmpty()) {
-                tooltips.accept(Component.literal(formula).withStyle(ChatFormatting.YELLOW));
-            }
+            Component formula = chemicalFormula(material);
+            if (formula != null) tooltips.accept(formula);
 
             if (material.hasProperty(PropertyKey.INGOT)) {
                 if (GTUtil.isShiftDown() && amount >= GTValues.L) {
@@ -186,5 +182,11 @@ public class TooltipsHandler {
         if (fluidType.getTemperature() < FluidConstants.CRYOGENIC_FLUID_THRESHOLD) {
             tooltips.accept(Component.translatable("gtpm.fluid.temperature.cryogenic"));
         }
+    }
+
+    private static @Nullable Component chemicalFormula(Material material) {
+        String formula = material.getChemicalFormula();
+        return formula == null || formula.isEmpty() ? null :
+                Component.literal(formula).withStyle(ChatFormatting.YELLOW);
     }
 }
