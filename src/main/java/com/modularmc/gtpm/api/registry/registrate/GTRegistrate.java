@@ -25,6 +25,7 @@ import com.modularmc.gtpm.api.recipe.chance.logic.ChanceLogic;
 import com.modularmc.gtpm.api.recipe.condition.RecipeConditionType;
 import com.modularmc.gtpm.api.registry.GTRegistries;
 import com.modularmc.gtpm.api.registry.registrate.provider.GTLanguageProvider;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 
 import com.modularmc.registrate.AbstractRegistrate;
 import com.modularmc.registrate.builders.base.Builder;
@@ -48,6 +49,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -67,6 +69,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -79,6 +82,7 @@ public class GTRegistrate extends AbstractRegistrate<GTRegistrate> {
     private final AtomicBoolean registered = new AtomicBoolean(false);
     private final Map<String, LocalizationDeclaration> defaultLocalizations = new Object2ObjectLinkedOpenHashMap<>();
     private @Nullable PackOutput languageOutput;
+    private @Nullable ResourceKey<CreativeModeTab> defaultItemTab = CreativeModeTabs.SEARCH;
 
     protected GTRegistrate(String modId) {
         super(modId);
@@ -339,6 +343,41 @@ public class GTRegistrate extends AbstractRegistrate<GTRegistrate> {
 
     public SoundEntryBuilder sound(ResourceLocation name) {
         return new SoundEntryBuilder(this, name);
+    }
+
+    /** Declares bilingual tooltip lines using keys derived from this mod's namespace and the description. */
+    public TipSpec tips(String name, BiConsumer<TipSpec.Builder, TipSpec.Text> define) {
+        return TipSpec.localized(this, name, define);
+    }
+
+    @Override
+    public GTRegistrate defaultCreativeTab(@Nullable ResourceKey<CreativeModeTab> key) {
+        defaultItemTab = key;
+        return super.defaultCreativeTab(key);
+    }
+
+    @Override
+    public <T extends Item> GTItemBuilder<T, GTRegistrate> item(NonNullFunction<Item.Properties, T> factory) {
+        return item(this, factory);
+    }
+
+    @Override
+    public <T extends Item> GTItemBuilder<T, GTRegistrate> item(String name, NonNullFunction<Item.Properties, T> factory) {
+        return item(this, name, factory);
+    }
+
+    @Override
+    public <T extends Item, P> GTItemBuilder<T, P> item(P parent, NonNullFunction<Item.Properties, T> factory) {
+        return item(parent, currentName(), factory);
+    }
+
+    @Override
+    public <T extends Item, P> GTItemBuilder<T, P> item(P parent, String name, NonNullFunction<Item.Properties, T> factory) {
+        return (GTItemBuilder<T, P>) entry(name, callback -> {
+            var builder = new GTItemBuilder<>(this, parent, name, callback, factory);
+            if (defaultItemTab != null) builder.tab(defaultItemTab);
+            return builder;
+        });
     }
 
     // Blocks

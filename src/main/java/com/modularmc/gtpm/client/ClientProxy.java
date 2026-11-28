@@ -12,6 +12,8 @@ import com.modularmc.gtpm.client.model.pipe.PipeModel;
 import com.modularmc.gtpm.client.model.pipe.PipeModelLoader;
 import com.modularmc.gtpm.client.particle.GTParticleManager;
 import com.modularmc.gtpm.client.particle.HazardParticle;
+import com.modularmc.gtpm.client.tooltip.ClientTipLine;
+import com.modularmc.gtpm.client.tooltip.TooltipLayout;
 import com.modularmc.gtpm.client.particle.MufflerParticle;
 import com.modularmc.gtpm.client.renderer.MultiblockInWorldPreviewRenderer;
 import com.modularmc.gtpm.client.renderer.block.LampItemRendererHelper;
@@ -61,10 +63,16 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 public class ClientProxy {
+
+    @SubscribeEvent
+    public static void registerTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
+        event.register(TooltipLayout.Row.class, ClientTipLine::new);
+    }
 
     public static void init(IEventBus modBus) {
         modBus.register(ClientProxy.class);

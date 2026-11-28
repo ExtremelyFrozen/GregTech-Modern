@@ -257,7 +257,7 @@ public class RenderUtil {
      * @param colorFrom the starting color of the gradient.
      * @param colorTo   the ending color of the gradient.
      */
-    private static void fillHorizontalGradient(GuiGraphics graphics, VertexConsumer consumer,
+    public static void fillHorizontalGradient(GuiGraphics graphics, VertexConsumer consumer,
                                                float x1, float y1, float x2, float y2, float z,
                                                int colorFrom, int colorTo) {
         int a1 = alpha(colorFrom), r1 = red(colorFrom), g1 = green(colorFrom), b1 = blue(colorFrom);

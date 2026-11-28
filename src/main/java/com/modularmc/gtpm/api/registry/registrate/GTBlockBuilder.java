@@ -1,10 +1,13 @@
 package com.modularmc.gtpm.api.registry.registrate;
 
 import com.modularmc.gtpm.api.registry.registrate.provider.GTBlockstateProvider;
+import com.modularmc.gtpm.api.tooltip.ItemTooltipRegistry;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 
 import com.modularmc.registrate.AbstractRegistrate;
 import com.modularmc.registrate.builders.BlockBuilder;
 import com.modularmc.registrate.builders.BlockEntityBuilder;
+import com.modularmc.registrate.builders.ItemBuilder;
 import com.modularmc.registrate.builders.base.BuilderCallback;
 import com.modularmc.registrate.localization.LocalizationDeclaration;
 import com.modularmc.registrate.providers.DataGenContext;
@@ -17,6 +20,7 @@ import com.modularmc.registrate.util.nullness.*;
 
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -25,6 +29,8 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class GTBlockBuilder<T extends Block, P> extends BlockBuilder<T, P> {
+
+    private final TipSpec.Builder tips = TipSpec.builder();
 
     // spotless:off
     public static <T extends Block, P> GTBlockBuilder<T, P> createGTBlock(AbstractRegistrate<?> owner, P parent, String name,
@@ -38,6 +44,20 @@ public class GTBlockBuilder<T extends Block, P> extends BlockBuilder<T, P> {
                              NonNullFunction<BlockBehaviour.Properties, T> factory,
                              NonNullSupplier<BlockBehaviour.Properties> initialProperties) {
         super(owner, parent, name, callback, factory, initialProperties);
+    }
+
+    public GTBlockBuilder<T, P> tips(TipSpec spec) {
+        tips.include(spec);
+        return this;
+    }
+
+    @Override
+    public <I extends Item> ItemBuilder<I, BlockBuilder<T, P>> item(
+                                                                   NonNullBiFunction<? super T, Item.Properties, ? extends I> factory) {
+        ItemBuilder<I, BlockBuilder<T, P>> item = super.item(factory);
+        TipSpec spec = tips.build();
+        if (spec != TipSpec.EMPTY) item.onRegister(registered -> ItemTooltipRegistry.register(registered, spec));
+        return item;
     }
 
     public GTBlockBuilder<T, P> exBlockstate(NonNullBiConsumer<DataGenContext<Block, ? extends Block>, GTBlockstateProvider> cons) {

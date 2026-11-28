@@ -9,6 +9,8 @@ import com.modularmc.gtpm.api.data.chemical.material.properties.PropertyKey;
 import com.modularmc.gtpm.api.fluids.FluidConstants;
 import com.modularmc.gtpm.api.fluids.FluidState;
 import com.modularmc.gtpm.api.fluids.GTFluid;
+import com.modularmc.gtpm.api.tooltip.ItemTooltipRegistry;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.common.data.GTFluids;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.fluid.potion.PotionFluidHelper;
@@ -34,6 +36,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -114,7 +117,12 @@ public class TooltipsHandler {
 
         // Block/Item custom tooltips
         String translationKey = stack.getDescriptionId();
-        if (translationKey.startsWith(ITEM_PREFIX) || translationKey.startsWith(BLOCK_PREFIX)) {
+        TipSpec spec = ItemTooltipRegistry.get(stack.getItem());
+        if (spec != TipSpec.EMPTY) {
+            var lines = new ObjectArrayList<Component>();
+            spec.append(stack, lines);
+            tooltips.addAll(Math.min(1, tooltips.size()), lines);
+        } else if (translationKey.startsWith(ITEM_PREFIX) || translationKey.startsWith(BLOCK_PREFIX)) {
             String tooltipKey = translationKey + ".tooltip";
             if (Language.getInstance().has(tooltipKey)) {
                 tooltips.add(1, Component.translatable(tooltipKey));
