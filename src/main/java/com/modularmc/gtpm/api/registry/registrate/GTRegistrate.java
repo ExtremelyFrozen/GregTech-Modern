@@ -362,7 +362,8 @@ public class GTRegistrate extends AbstractRegistrate<GTRegistrate> {
     }
 
     @Override
-    public <T extends Item> GTItemBuilder<T, GTRegistrate> item(String name, NonNullFunction<Item.Properties, T> factory) {
+    public <T extends Item> GTItemBuilder<T, GTRegistrate> item(String name,
+                                                                NonNullFunction<Item.Properties, T> factory) {
         return item(this, name, factory);
     }
 
@@ -372,7 +373,8 @@ public class GTRegistrate extends AbstractRegistrate<GTRegistrate> {
     }
 
     @Override
-    public <T extends Item, P> GTItemBuilder<T, P> item(P parent, String name, NonNullFunction<Item.Properties, T> factory) {
+    public <T extends Item, P> GTItemBuilder<T, P> item(P parent, String name,
+                                                        NonNullFunction<Item.Properties, T> factory) {
         return (GTItemBuilder<T, P>) entry(name, callback -> {
             var builder = new GTItemBuilder<>(this, parent, name, callback, factory);
             if (defaultItemTab != null) builder.tab(defaultItemTab);

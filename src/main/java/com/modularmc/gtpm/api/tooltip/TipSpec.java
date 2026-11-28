@@ -1,35 +1,41 @@
 package com.modularmc.gtpm.api.tooltip;
 
+import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.machine.MetaMachine;
+import com.modularmc.gtpm.api.registry.registrate.GTRegistrate;
+import com.modularmc.gtpm.api.registry.registrate.provider.GTLanguageProvider;
 import com.modularmc.gtpm.utils.GTUtil;
 
 import com.modularmc.mmclutils.utils.CollectionUtils;
-import com.modularmc.registrate.AbstractRegistrate;
-import com.modularmc.registrate.localization.MinecraftLocale;
-import com.modularmc.registrate.localization.TranslationKey;
+import com.modularmc.registrate.localization.LocalizationDeclaration;
+import com.modularmc.registrate.providers.core.ProviderType;
 
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import it.unimi.dsi.fastutil.objects.ObjectList;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 /** A reusable description of ordered tooltip lines, including lines evaluated for the hovered item or machine. */
 @NullMarked
 public final class TipSpec {
 
-    public static final TipSpec EMPTY = new TipSpec(List.of());
-    private static final Component EXPAND = new TipLine(Component.translatable("gtpm.tooltip.hold_shift"), TipRole.EXPAND);
+    public static final TipSpec EMPTY = new TipSpec(ObjectList.of());
+    private static final Component EXPAND = new TipLine(Component.translatable("gtpm.tooltip.hold_shift"),
+            TipRole.EXPAND);
 
-    private final List<BiConsumer<Context, Output>> entries;
+    private final ObjectList<BiConsumer<Context, Output>> entries;
 
-    private TipSpec(List<BiConsumer<Context, Output>> entries) {
+    private TipSpec(ObjectList<BiConsumer<Context, Output>> entries) {
         this.entries = entries;
     }
 
@@ -41,7 +47,24 @@ public final class TipSpec {
         return builder().lines(TipRole.PLAIN, lines).build();
     }
 
-    public static TipSpec localized(AbstractRegistrate<?> owner, String name, BiConsumer<Builder, Text> define) {
+    /** Reads numbered tooltip lines declared by resources, optionally falling back to the unnumbered key. */
+    public static ObjectList<Component> resourceLines(String key, boolean fallbackToSingle) {
+        var language = Language.getInstance();
+        String prefix = key + '.';
+        String line = prefix + '0';
+        if (!language.has(line)) {
+            return fallbackToSingle ? ObjectList.of(Component.translatable(key)) : ObjectList.of();
+        }
+        var lines = new ObjectArrayList<Component>();
+        int index = 0;
+        do {
+            lines.add(Component.translatable(line));
+            line = prefix + ++index;
+        } while (language.has(line));
+        return lines;
+    }
+
+    public static TipSpec localized(GTRegistrate owner, String name, BiConsumer<Builder, Text> define) {
         Builder builder = builder();
         define.accept(builder, new Text(owner, name));
         return builder.build();
@@ -68,23 +91,28 @@ public final class TipSpec {
     /** Assigns keys in declaration order and registers bilingual text with the owning Registrate instance. */
     public static final class Text {
 
-        private final AbstractRegistrate<?> owner;
+        private final GTRegistrate owner;
         private final String prefix;
         private int index;
 
-        private Text(AbstractRegistrate<?> owner, String name) {
+        private Text(GTRegistrate owner, String name) {
             this.owner = owner;
             this.prefix = owner.getModid() + ".tooltip." + name + '.';
         }
 
-        public MutableComponent line(String english, String chinese, Object... arguments) {
-            return template(english, chinese).component(arguments);
+        public MutableComponent line(Consumer<LocalizationDeclaration.Builder> configure, Object... arguments) {
+            return template(configure).component(arguments);
         }
 
-        public Template template(String english, String chinese) {
-            String key = prefix + index++ + '.' + english.hashCode();
-            owner.addLocalization(new TranslationKey(owner.getModid(), key),
-                    declaration -> declaration.source(english).translation(MinecraftLocale.ZH_CN, chinese));
+        public Template template(Consumer<LocalizationDeclaration.Builder> configure) {
+            var builder = new LocalizationDeclaration.Builder();
+            configure.accept(builder);
+            var declaration = builder.build();
+            String key = prefix + index++ + '.' + declaration.source().hashCode();
+            if (GTPM.isDataGen()) {
+                owner.addDataGenerator(ProviderType.LANG,
+                        provider -> GTLanguageProvider.addLocalization(provider, owner, key, declaration));
+            }
             return new Template(key);
         }
     }
