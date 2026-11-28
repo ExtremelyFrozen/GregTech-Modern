@@ -9,6 +9,7 @@ import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.element.GTItemSlotElement;
 import com.modularmc.gtpm.api.gui.fancy.FancyMachineUIWidget;
+import com.modularmc.gtpm.api.machine.SimpleTieredMachine;
 import com.modularmc.gtpm.api.machine.TickableSubscription;
 import com.modularmc.gtpm.api.machine.TieredEnergyMachine;
 import com.modularmc.gtpm.api.machine.feature.IFancyUIMachine;
@@ -18,7 +19,6 @@ import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
 import com.modularmc.gtpm.api.transfer.item.CustomItemStackHandler;
 import com.modularmc.gtpm.common.machine.trait.AutoOutputTrait;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.data.lang.LangHandler;
 import com.modularmc.gtpm.utils.ISubscription;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -326,9 +326,8 @@ public class BlockBreakerMachine extends TieredEnergyMachine
                 .setCanPutItems(true)
                 .setCanTakeItems(true)
                 .setBackgroundTexture(GuiTextures.group(GuiTextures.SLOT, GuiTextures.CHARGER_OVERLAY))
-                .setOnAddedTooltips((slotElement, tooltips) -> tooltips.addAll(
-                        LangHandler.getMultiLang("gtpm.gui.charger_slot.tooltip",
-                                GTValues.VNF[getTier()], GTValues.VNF[getTier()])));
+                .setOnAddedTooltips(
+                        (slotElement, tooltips) -> SimpleTieredMachine.addChargerSlotTooltips(tooltips, getTier()));
         return UITemplate.setBounds(slot, x, y, SLOT_SIZE, SLOT_SIZE);
     }
 

@@ -23,10 +23,10 @@ import com.modularmc.gtpm.api.transfer.item.CustomItemStackHandler;
 import com.modularmc.gtpm.common.item.behavior.IntCircuitBehaviour;
 import com.modularmc.gtpm.common.machine.trait.AutoOutputTrait;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.data.lang.LangHandler;
 import com.modularmc.gtpm.utils.ISubscription;
 
 import net.minecraft.Util;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 import it.unimi.dsi.fastutil.ints.Int2IntFunction;
@@ -170,9 +170,14 @@ public class SimpleTieredMachine extends WorkableTieredMachine
         return slot.bind(chargerInventory, 0)
                 .setCanPutItems(true)
                 .setCanTakeItems(true)
-                .setOnAddedTooltips((slotElement, tooltips) -> tooltips.addAll(
-                        LangHandler.getMultiLang("gtpm.gui.charger_slot.tooltip",
-                                GTValues.VNF[tier], GTValues.VNF[tier])));
+                .setOnAddedTooltips((slotElement, tooltips) -> addChargerSlotTooltips(tooltips, tier));
+    }
+
+    public static void addChargerSlotTooltips(List<Component> tooltips, int tier) {
+        String voltage = GTValues.VNF[tier];
+        tooltips.add(Component.translatable("gtpm.gui.charger_slot.tooltip.0"));
+        tooltips.add(Component.translatable("gtpm.gui.charger_slot.tooltip.1", voltage));
+        tooltips.add(Component.translatable("gtpm.gui.charger_slot.tooltip.2", voltage));
     }
 
     /**

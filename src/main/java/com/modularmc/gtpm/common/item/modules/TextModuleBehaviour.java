@@ -15,12 +15,11 @@ import com.modularmc.gtpm.api.placeholder.PlaceholderContext;
 import com.modularmc.gtpm.api.placeholder.PlaceholderHandler;
 import com.modularmc.gtpm.client.renderer.monitor.IMonitorRenderer;
 import com.modularmc.gtpm.client.renderer.monitor.MonitorTextRenderer;
+import com.modularmc.gtpm.common.cover.ComputerMonitorCover;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.item.datacomponents.TextLineList;
 import com.modularmc.gtpm.common.machine.multiblock.electric.CentralMonitorMachine;
 import com.modularmc.gtpm.common.machine.multiblock.electric.monitor.MonitorGroup;
-import com.modularmc.gtpm.data.lang.LangHandler;
-import com.modularmc.gtpm.utils.GTStringUtils;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -36,7 +35,6 @@ import com.lowdragmc.lowdraglib2.gui.ui.elements.codeeditor.CodeEditor;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -224,8 +222,7 @@ public class TextModuleBehaviour implements IMonitorModuleItem, IAddInformation 
         UITemplate.setBounds(root, 0, 0, PLACEHOLDER_REFERENCE_WIDTH, CONFIGURATION_HEIGHT);
 
         root.addChild(createLabel(0,
-                Component.literal(GTStringUtils.componentsToString(
-                        LangHandler.getMultiLang("gtpm.gui.computer_monitor_cover.placeholder_reference")))));
+                ComputerMonitorCover.placeholderReferenceTitle()));
 
         GTScrollerViewElement placeholderReference = new GTScrollerViewElement(0, 15, PLACEHOLDER_REFERENCE_WIDTH,
                 CONFIGURATION_HEIGHT - 15);
@@ -239,8 +236,7 @@ public class TextModuleBehaviour implements IMonitorModuleItem, IAddInformation 
         placeholders.sort(Comparator.naturalOrder());
         for (String placeholder : placeholders) {
             GTLabelElement placeholderName = createLabel(y, Component.literal(placeholder));
-            placeholderName.style(style -> style.tooltips(tooltips(
-                    LangHandler.getSingleOrMultiLang("gtpm.placeholder_info." + placeholder))));
+            placeholderName.style(style -> style.tooltips(ComputerMonitorCover.placeholderTooltips(placeholder)));
             placeholderReference.addScrollViewChild(placeholderName);
             y += 15;
         }
@@ -256,10 +252,6 @@ public class TextModuleBehaviour implements IMonitorModuleItem, IAddInformation 
                 .textAlignHorizontal(Horizontal.LEFT)
                 .textAlignVertical(Vertical.CENTER));
         return label;
-    }
-
-    private static Component[] tooltips(List<MutableComponent> tooltips) {
-        return GTStringUtils.toImmutable(tooltips).toArray(Component[]::new);
     }
 
     @Override

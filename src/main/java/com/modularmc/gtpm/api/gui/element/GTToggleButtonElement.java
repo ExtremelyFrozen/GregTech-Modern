@@ -4,14 +4,13 @@ import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.texture.IGuiTexture;
-import com.modularmc.gtpm.data.lang.LangHandler;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 
 import com.lowdragmc.lowdraglib2.registry.annotation.LDLRegister;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.network.chat.Component;
 
-import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
@@ -126,8 +125,8 @@ public class GTToggleButtonElement extends GTButtonElement {
         }
         String tooltipKey = tooltipText + (lastPressed ? ".enabled" : ".disabled");
         if (multiLang) {
-            List<Component> tooltips = List.copyOf(LangHandler.getMultiLang(tooltipKey));
-            style(style -> style.tooltips(tooltips.toArray(Component[]::new)));
+            Component[] tooltips = TipSpec.resourceLines(tooltipKey, false).toArray(Component[]::new);
+            style(style -> style.tooltips(tooltips));
         } else {
             style(style -> style.tooltips(tooltipKey));
         }

@@ -14,7 +14,6 @@ import com.modularmc.gtpm.api.machine.feature.IHasCircuitSlot;
 import com.modularmc.gtpm.api.machine.trait.NotifiableItemStackHandler;
 import com.modularmc.gtpm.common.item.behavior.IntCircuitBehaviour;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.data.lang.LangHandler;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -31,7 +30,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import java.util.ArrayList;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+
 import java.util.List;
 
 /**
@@ -151,8 +151,14 @@ public class CircuitFancyConfigurator implements IFancyConfigurator, IFancyCusto
 
     @Override
     public List<Component> getTooltips() {
-        List<Component> tooltips = new ArrayList<>(IFancyConfigurator.super.getTooltips());
-        tooltips.addAll(LangHandler.getMultiLang("gtpm.gui.configurator_slot.tooltip"));
+        List<Component> base = IFancyConfigurator.super.getTooltips();
+        var tooltips = new ObjectArrayList<Component>(base.size() + 5);
+        tooltips.addAll(base);
+        tooltips.add(Component.translatable("gtpm.gui.configurator_slot.tooltip.0"));
+        tooltips.add(Component.translatable("gtpm.gui.configurator_slot.tooltip.1"));
+        tooltips.add(Component.translatable("gtpm.gui.configurator_slot.tooltip.2"));
+        tooltips.add(Component.translatable("gtpm.gui.configurator_slot.tooltip.3"));
+        tooltips.add(Component.translatable("gtpm.gui.configurator_slot.tooltip.4"));
         return tooltips;
     }
 

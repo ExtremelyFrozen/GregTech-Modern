@@ -18,7 +18,6 @@ import com.modularmc.gtpm.api.machine.MetaMachine;
 import com.modularmc.gtpm.api.machine.feature.DirectionalAutoOutputMachine;
 import com.modularmc.gtpm.client.gui.fancy.DirectionalSceneFactory;
 import com.modularmc.gtpm.common.machine.trait.AutoOutputTrait;
-import com.modularmc.gtpm.data.lang.LangHandler;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -35,6 +34,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+import it.unimi.dsi.fastutil.objects.ObjectList;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
@@ -209,7 +209,7 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
 
     @Override
     public List<Component> getTabTooltips() {
-        return List.of(Component.translatable("gtpm.gui.directional_setting.tab_tooltip"));
+        return ObjectList.of(Component.translatable("gtpm.gui.directional_setting.tab_tooltip"));
     }
 
     @Override
@@ -341,12 +341,15 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
     private List<Component> getItemModeTooltips() {
         Direction side = selectedSide;
         if (side == null) {
-            return List.copyOf(LangHandler.getMultiLang("gtpm.gui.item_auto_output.unselected"));
+            return ObjectList.of(Component.translatable("gtpm.gui.item_auto_output.unselected.0"),
+                    Component.translatable("gtpm.gui.item_auto_output.unselected.1"));
         }
         if (output.getItemOutputDirection() != side) {
-            return List.copyOf(LangHandler.getMultiLang("gtpm.gui.item_auto_output.other_direction"));
+            return ObjectList.of(Component.translatable("gtpm.gui.item_auto_output.other_direction.0"),
+                    Component.translatable("gtpm.gui.item_auto_output.other_direction.1"),
+                    Component.translatable("gtpm.gui.item_auto_output.other_direction.2"));
         }
-        return List.of(Component.translatable(output.isAutoOutputItems() ?
+        return ObjectList.of(Component.translatable(output.isAutoOutputItems() ?
                 "gtpm.gui.item_auto_output.enabled" : "gtpm.gui.item_auto_output.disabled"));
     }
 
@@ -361,12 +364,15 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
     private List<Component> getFluidModeTooltips() {
         Direction side = selectedSide;
         if (side == null) {
-            return List.copyOf(LangHandler.getMultiLang("gtpm.gui.fluid_auto_output.unselected"));
+            return ObjectList.of(Component.translatable("gtpm.gui.fluid_auto_output.unselected.0"),
+                    Component.translatable("gtpm.gui.fluid_auto_output.unselected.1"));
         }
         if (output.getFluidOutputDirection() != side) {
-            return List.copyOf(LangHandler.getMultiLang("gtpm.gui.fluid_auto_output.other_direction"));
+            return ObjectList.of(Component.translatable("gtpm.gui.fluid_auto_output.other_direction.0"),
+                    Component.translatable("gtpm.gui.fluid_auto_output.other_direction.1"),
+                    Component.translatable("gtpm.gui.fluid_auto_output.other_direction.2"));
         }
-        return List.of(Component.translatable(output.isAutoOutputFluids() ?
+        return ObjectList.of(Component.translatable(output.isAutoOutputFluids() ?
                 "gtpm.gui.fluid_auto_output.enabled" : "gtpm.gui.fluid_auto_output.disabled"));
     }
 

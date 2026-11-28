@@ -22,12 +22,12 @@ import com.modularmc.gtpm.api.placeholder.PlaceholderHandler;
 import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
 import com.modularmc.gtpm.api.sync_system.rpc.RPCMethod;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.api.transfer.item.CustomItemStackHandler;
 import com.modularmc.gtpm.client.renderer.cover.CoverTextRenderer;
 import com.modularmc.gtpm.client.renderer.cover.IDynamicCoverRenderer;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.item.datacomponents.ComputerMonitorConfig;
-import com.modularmc.gtpm.data.lang.LangHandler;
 import com.modularmc.gtpm.utils.GTStringUtils;
 import com.modularmc.gtpm.utils.GTUtil;
 
@@ -267,8 +267,10 @@ public class ComputerMonitorCover extends CoverBehavior
         GTTextFieldElement field = createFormatTextField(index);
         field.setText(formatStringLines.get(index), false);
         field.setTextResponder(value -> setFormatStringLine(player, holder, index, value));
-        field.style(style -> style.tooltips(tooltips(
-                LangHandler.getMultiLang("gtpm.gui.computer_monitor_cover.main_textbox_tooltip", index + 1))));
+        field.style(style -> style.tooltips(
+                Component.translatable("gtpm.gui.computer_monitor_cover.main_textbox_tooltip.0", index + 1),
+                Component.translatable("gtpm.gui.computer_monitor_cover.main_textbox_tooltip.1"),
+                Component.translatable("gtpm.gui.computer_monitor_cover.main_textbox_tooltip.2")));
         return field;
     }
 
@@ -276,9 +278,10 @@ public class ComputerMonitorCover extends CoverBehavior
         GTTextFieldElement field = createFormatTextField(index);
         field.setText(formatStringArgs.get(index), false);
         field.setTextResponder(value -> setFormatStringArg(player, holder, index, value));
-        field.style(style -> style.tooltips(tooltips(
-                LangHandler.getMultiLang("gtpm.gui.computer_monitor_cover.second_page_textbox_tooltip",
-                        GTStringUtils.getIntOrderingSuffix(index + 1)))));
+        field.style(style -> style.tooltips(
+                Component.translatable("gtpm.gui.computer_monitor_cover.second_page_textbox_tooltip.0",
+                        GTStringUtils.getIntOrderingSuffix(index + 1)),
+                Component.translatable("gtpm.gui.computer_monitor_cover.second_page_textbox_tooltip.1")));
         return field;
     }
 
@@ -299,8 +302,7 @@ public class ComputerMonitorCover extends CoverBehavior
         GTItemSlotElement slot = new GTItemSlotElement(itemStackHandler, index)
                 .setBackgroundTexture(GuiTextures.SLOT);
         UITemplate.setBounds(slot, HORIZONTAL_PADDING + 50, 20 * index, 18, 18);
-        slot.style(style -> style.tooltips(tooltips(
-                LangHandler.getMultiLang("gtpm.gui.computer_monitor_cover.slot_tooltip", index + 1))));
+        slot.style(style -> style.tooltips(placeholderSlotTooltips(index + 1)));
         return slot;
     }
 
@@ -308,8 +310,7 @@ public class ComputerMonitorCover extends CoverBehavior
         UIElement root = new UIElement();
         UITemplate.setBounds(root, 280, 0, 110, CONTENT_HEIGHT);
 
-        root.addChild(createLabel(0, 0, 110, 15, Component.literal(GTStringUtils.componentsToString(
-                LangHandler.getMultiLang("gtpm.gui.computer_monitor_cover.placeholder_reference")))));
+        root.addChild(createLabel(0, 0, 110, 15, placeholderReferenceTitle()));
 
         GTScrollerViewElement placeholderReference = new GTScrollerViewElement(0, 15, 100, CONTENT_HEIGHT - 15);
         int y = 2;
@@ -318,8 +319,7 @@ public class ComputerMonitorCover extends CoverBehavior
         placeholders.sort(Comparator.naturalOrder());
         for (String placeholder : placeholders) {
             GTLabelElement placeholderName = createLabel(0, y, 100, 15, Component.literal(placeholder));
-            placeholderName.style(style -> style.tooltips(tooltips(
-                    LangHandler.getSingleOrMultiLang("gtpm.placeholder_info." + placeholder))));
+            placeholderName.style(style -> style.tooltips(placeholderTooltips(placeholder)));
             placeholderReference.addChild(placeholderName);
             y += 15;
         }
@@ -392,8 +392,20 @@ public class ComputerMonitorCover extends CoverBehavior
         }
     }
 
-    private static Component[] tooltips(List<MutableComponent> tooltips) {
-        return GTStringUtils.toImmutable(tooltips).toArray(Component[]::new);
+    public static Component[] placeholderSlotTooltips(int slot) {
+        return new Component[] {
+                Component.translatable("gtpm.gui.computer_monitor_cover.slot_tooltip.0"),
+                Component.translatable("gtpm.gui.computer_monitor_cover.slot_tooltip.1", slot)
+        };
+    }
+
+    public static Component placeholderReferenceTitle() {
+        return Component.translatable("gtpm.gui.computer_monitor_cover.placeholder_reference.0").append("\n")
+                .append(Component.translatable("gtpm.gui.computer_monitor_cover.placeholder_reference.1"));
+    }
+
+    public static Component[] placeholderTooltips(String placeholder) {
+        return TipSpec.resourceLines("gtpm.placeholder_info." + placeholder, true).toArray(Component[]::new);
     }
 
     @Override

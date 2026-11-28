@@ -1,7 +1,6 @@
 package com.modularmc.gtpm.api.multiblock.structurepredicate
 
 import com.modularmc.gtpm.api.multiblock.MultiblockBlockInfo
-import com.modularmc.gtpm.data.lang.LangHandler
 
 import net.minecraft.network.chat.Component
 import net.minecraft.world.level.block.state.BlockState
@@ -38,8 +37,8 @@ data class StructurePreviewChoice(val candidates: ObjectList<MultiblockBlockInfo
 				min >= 0 && max >= 0 -> result.add(Component.translatable("gtpm.multiblock.pattern.error.limited_within", min, max))
 
 				else -> {
-					if (min >= 0) result.add(LangHandler.getFromMultiLang("gtpm.multiblock.pattern.error.limited", 1, min))
-					if (max >= 0) result.add(LangHandler.getFromMultiLang("gtpm.multiblock.pattern.error.limited", 0, max))
+					if (min >= 0) result.add(Component.translatable("gtpm.multiblock.pattern.error.limited.1", min))
+					if (max >= 0) result.add(Component.translatable("gtpm.multiblock.pattern.error.limited.0", max))
 				}
 			}
 		}

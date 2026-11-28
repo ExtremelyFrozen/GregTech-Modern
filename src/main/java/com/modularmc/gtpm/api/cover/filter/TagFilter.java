@@ -2,7 +2,7 @@ package com.modularmc.gtpm.api.cover.filter;
 
 import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.element.GTTextFieldElement;
-import com.modularmc.gtpm.data.lang.LangHandler;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.utils.TagExprFilter;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -128,7 +128,7 @@ public abstract class TagFilter<T, S extends Filter<T, S>> implements Filter<T, 
         UIElement icon = new UIElement();
         icon.style(style -> style
                 .backgroundTexture(GuiTextures.INFO_ICON)
-                .tooltips(LangHandler.getMultiLang("cover.tag_filter.info").toArray(Component[]::new)));
+                .tooltips(TipSpec.resourceLines("cover.tag_filter.info", false).toArray(Component[]::new)));
         setBounds(icon, 0, 0, 20, 20);
         return icon;
     }

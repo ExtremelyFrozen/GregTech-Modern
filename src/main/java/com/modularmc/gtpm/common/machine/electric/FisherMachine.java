@@ -10,6 +10,7 @@ import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.element.GTItemSlotElement;
 import com.modularmc.gtpm.api.gui.element.GTToggleButtonElement;
 import com.modularmc.gtpm.api.gui.fancy.FancyMachineUIWidget;
+import com.modularmc.gtpm.api.machine.SimpleTieredMachine;
 import com.modularmc.gtpm.api.machine.TickableSubscription;
 import com.modularmc.gtpm.api.machine.TieredEnergyMachine;
 import com.modularmc.gtpm.api.machine.feature.IFancyUIMachine;
@@ -20,7 +21,6 @@ import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
 import com.modularmc.gtpm.api.transfer.item.CustomItemStackHandler;
 import com.modularmc.gtpm.common.machine.trait.AutoOutputTrait;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.data.lang.LangHandler;
 import com.modularmc.gtpm.utils.ISubscription;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -371,9 +371,8 @@ public class FisherMachine extends TieredEnergyMachine
                 .setCanPutItems(true)
                 .setCanTakeItems(true)
                 .setBackgroundTexture(GuiTextures.group(GuiTextures.SLOT, GuiTextures.CHARGER_OVERLAY))
-                .setOnAddedTooltips((slotElement, tooltips) -> tooltips.addAll(
-                        LangHandler.getMultiLang("gtpm.gui.charger_slot.tooltip",
-                                GTValues.VNF[getTier()], GTValues.VNF[getTier()])));
+                .setOnAddedTooltips(
+                        (slotElement, tooltips) -> SimpleTieredMachine.addChargerSlotTooltips(tooltips, getTier()));
         return UITemplate.setBounds(slot, x, y, SLOT_SIZE, SLOT_SIZE);
     }
 
@@ -382,8 +381,8 @@ public class FisherMachine extends TieredEnergyMachine
                 GuiTextures.itemStack(Items.NAME_TAG).scale(0.9F), this::isJunkEnabled,
                 value -> junkEnabled = value)
                 .setShouldUseBaseBackground();
-        button.style(style -> style.tooltips(LangHandler.getMultiLang("gtpm.gui.fisher_mode.tooltip",
-                GTValues.VNF[getTier()], GTValues.VNF[getTier()]).toArray(Component[]::new)));
+        button.style(style -> style.tooltips(Component.translatable("gtpm.gui.fisher_mode.tooltip.0"),
+                Component.translatable("gtpm.gui.fisher_mode.tooltip.1")));
         return button;
     }
 

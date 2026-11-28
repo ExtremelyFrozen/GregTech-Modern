@@ -11,6 +11,7 @@ import com.modularmc.gtpm.api.gui.element.GTComponentPanelElement;
 import com.modularmc.gtpm.api.gui.element.GTItemSlotElement;
 import com.modularmc.gtpm.api.gui.element.GTScrollerViewElement;
 import com.modularmc.gtpm.api.gui.fancy.FancyMachineUIWidget;
+import com.modularmc.gtpm.api.machine.SimpleTieredMachine;
 import com.modularmc.gtpm.api.machine.TickableSubscription;
 import com.modularmc.gtpm.api.machine.WorkableTieredMachine;
 import com.modularmc.gtpm.api.machine.feature.IDataInfoProvider;
@@ -22,7 +23,6 @@ import com.modularmc.gtpm.common.item.behavior.PortableScannerBehavior;
 import com.modularmc.gtpm.common.machine.trait.AutoOutputTrait;
 import com.modularmc.gtpm.common.machine.trait.miner.MinerLogic;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.data.lang.LangHandler;
 import com.modularmc.gtpm.utils.ExtendedUseOnContext;
 import com.modularmc.gtpm.utils.ISubscription;
 
@@ -229,9 +229,8 @@ public class MinerMachine extends WorkableTieredMachine
                 .setCanPutItems(true)
                 .setCanTakeItems(true)
                 .setBackgroundTexture(GuiTextures.group(GuiTextures.SLOT, GuiTextures.CHARGER_OVERLAY))
-                .setOnAddedTooltips((slotElement, tooltips) -> tooltips.addAll(
-                        LangHandler.getMultiLang("gtpm.gui.charger_slot.tooltip",
-                                GTValues.VNF[getTier()], GTValues.VNF[getTier()])));
+                .setOnAddedTooltips(
+                        (slotElement, tooltips) -> SimpleTieredMachine.addChargerSlotTooltips(tooltips, getTier()));
         return UITemplate.setBounds(slot, x, y, SLOT_SIZE, SLOT_SIZE);
     }
 

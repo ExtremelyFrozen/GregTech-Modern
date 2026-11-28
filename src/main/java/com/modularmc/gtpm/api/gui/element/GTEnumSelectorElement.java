@@ -4,7 +4,7 @@ import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.SelectableEnum;
 import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.texture.IGuiTexture;
-import com.modularmc.gtpm.data.lang.LangHandler;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 
 import net.minecraft.network.chat.Component;
 
@@ -26,8 +26,7 @@ public class GTEnumSelectorElement<T extends Enum<T>> extends GTButtonElement {
     private final Consumer<T> onChanged;
     private final Function<T, IGuiTexture> iconGetter;
     private final Function<T, String> tooltipKeyGetter;
-    private BiFunction<T, String, List<Component>> tooltipSupplier = (value, key) -> List
-            .copyOf(LangHandler.getSingleOrMultiLang(key));
+    private BiFunction<T, String, List<Component>> tooltipSupplier = (value, key) -> TipSpec.resourceLines(key, true);
     private T lastSelected;
 
     public static <T extends Enum<T> & SelectableEnum> GTEnumSelectorElement<T> selectable(int x, int y, int width,
@@ -101,8 +100,8 @@ public class GTEnumSelectorElement<T extends Enum<T>> extends GTButtonElement {
         lastSelected = selected;
         setButtonTexture(GuiTextures.group(GuiTextures.VANILLA_BUTTON, iconGetter.apply(selected)));
         String tooltipKey = tooltipKeyGetter.apply(selected);
-        List<Component> tooltips = List.copyOf(tooltipSupplier.apply(selected, tooltipKey));
-        style(style -> style.tooltips(tooltips.toArray(Component[]::new)));
+        Component[] tooltips = tooltipSupplier.apply(selected, tooltipKey).toArray(Component[]::new);
+        style(style -> style.tooltips(tooltips));
     }
 
     private int getSelectedIndex(T selected) {

@@ -29,12 +29,13 @@ import com.modularmc.gtpm.api.machine.fancyconfigurator.VoidingModeConfigurator;
 import com.modularmc.gtpm.api.machine.fancyconfigurator.WorkingEnabledConfigurator;
 import com.modularmc.gtpm.api.machine.feature.multiblock.IMaintenanceMachine;
 import com.modularmc.gtpm.api.machine.feature.multiblock.IMultiPart;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
+import com.modularmc.gtpm.common.cover.ComputerMonitorCover;
 import com.modularmc.gtpm.common.item.modules.ImageModuleBehaviour;
 import com.modularmc.gtpm.common.item.modules.TextModuleBehaviour;
 import com.modularmc.gtpm.common.machine.multiblock.electric.monitor.CentralMonitorGroupItemHandler;
 import com.modularmc.gtpm.common.machine.multiblock.electric.monitor.CentralMonitorGroupTargetState;
 import com.modularmc.gtpm.common.machine.multiblock.electric.monitor.MonitorGroup;
-import com.modularmc.gtpm.data.lang.LangHandler;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -433,7 +434,7 @@ final class CentralMonitorElement extends UIElement implements IFancyUIProvider 
         GTButtonElement info = new GTButtonElement(58, 6, 18, 18, GuiTextures.INFO_ICON, event -> {});
         info.noText();
         info.style(style -> style.tooltips(
-                LangHandler.getSingleOrMultiLang("gtpm.central_monitor.info_tooltip").toArray(Component[]::new)));
+                TipSpec.resourceLines("gtpm.central_monitor.info_tooltip", true).toArray(Component[]::new)));
         return info;
     }
 
@@ -489,9 +490,7 @@ final class CentralMonitorElement extends UIElement implements IFancyUIProvider 
                 x = (slotIndex % 4) * 18;
                 y = (slotIndex / 4) * 18;
                 int placeholderNumber = slotIndex + 1;
-                slot.style(style -> style.tooltips(
-                        LangHandler.getMultiLang("gtpm.gui.computer_monitor_cover.slot_tooltip", placeholderNumber)
-                                .toArray(Component[]::new)));
+                slot.style(style -> style.tooltips(ComputerMonitorCover.placeholderSlotTooltips(placeholderNumber)));
             } else {
                 x = 82;
                 y = 9;

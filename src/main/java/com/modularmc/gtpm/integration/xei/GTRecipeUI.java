@@ -22,12 +22,13 @@ import com.modularmc.gtpm.api.recipe.content.ContentListMap;
 import com.modularmc.gtpm.api.recipe.ui.GTRecipeTypeUI;
 import com.modularmc.gtpm.api.recipe.ui.GTRecipeTypeUI.RecipeUISize;
 import com.modularmc.gtpm.api.registry.GTRegistries;
+import com.modularmc.gtpm.api.tooltip.TipLine;
+import com.modularmc.gtpm.api.tooltip.TipRole;
 import com.modularmc.gtpm.api.transfer.item.CustomItemStackHandler;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
 import com.modularmc.gtpm.common.machine.multiblock.electric.FusionReactorMachine;
 import com.modularmc.gtpm.common.recipe.condition.DimensionCondition;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.data.lang.LangHandler;
 import com.modularmc.gtpm.utils.FormattingUtil;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -402,7 +403,13 @@ public final class GTRecipeUI {
         }
 
         private List<Component> getVoltageTierTooltips() {
-            return new ArrayList<>(LangHandler.getMultiLang("gtpm.oc.tooltip", GTValues.VNF[minTier]));
+            var lines = new ObjectArrayList<Component>(5);
+            lines.add(new TipLine(Component.translatable("gtpm.oc.tooltip.0", GTValues.VNF[minTier]), TipRole.STAT));
+            lines.add(new TipLine(Component.translatable("gtpm.oc.tooltip.1"), TipRole.LEFT_CLICK));
+            lines.add(new TipLine(Component.translatable("gtpm.oc.tooltip.2"), TipRole.RIGHT_CLICK));
+            lines.add(new TipLine(Component.translatable("gtpm.oc.tooltip.3"), TipRole.MIDDLE_CLICK));
+            lines.add(new TipLine(Component.translatable("gtpm.oc.tooltip.4"), TipRole.KEY));
+            return lines;
         }
 
         private Component createRecipeVoltageTooltip() {

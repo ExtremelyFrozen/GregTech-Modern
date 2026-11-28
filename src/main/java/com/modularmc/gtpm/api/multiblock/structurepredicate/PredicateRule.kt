@@ -7,7 +7,6 @@ import com.modularmc.gtpm.api.multiblock.MultiblockState
 import com.modularmc.gtpm.api.multiblock.error.SinglePredicateError
 import com.modularmc.gtpm.api.multiblock.error.StructureIssue
 import com.modularmc.gtpm.api.multiblock.pattern.match.PatternDiagnostic
-import com.modularmc.gtpm.data.lang.LangHandler
 
 import net.minecraft.network.chat.Component
 import net.minecraft.world.item.Item
@@ -182,10 +181,10 @@ open class PredicateRule {
 
 			else -> {
 				if (minCount != -1) {
-					result.add(LangHandler.getFromMultiLang("gtpm.multiblock.pattern.error.limited", 1, minCount))
+					result.add(Component.translatable("gtpm.multiblock.pattern.error.limited.1", minCount))
 				}
 				if (maxCount != -1) {
-					result.add(LangHandler.getFromMultiLang("gtpm.multiblock.pattern.error.limited", 0, maxCount))
+					result.add(Component.translatable("gtpm.multiblock.pattern.error.limited.0", maxCount))
 				}
 			}
 		}
