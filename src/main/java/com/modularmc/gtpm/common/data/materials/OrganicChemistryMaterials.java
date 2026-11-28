@@ -1,7 +1,5 @@
 package com.modularmc.gtpm.common.data.materials;
 
-import com.modularmc.gtpm.GTPM;
-import com.modularmc.gtpm.api.data.chemical.material.Material;
 import com.modularmc.gtpm.api.data.chemical.material.properties.HazardProperty;
 import com.modularmc.gtpm.api.data.chemical.material.properties.ToolProperty;
 import com.modularmc.gtpm.api.fluids.FluidBuilder;
@@ -15,6 +13,7 @@ import static com.modularmc.gtpm.api.data.chemical.material.info.MaterialFlags.*
 import static com.modularmc.gtpm.api.data.chemical.material.info.MaterialIconSet.FINE;
 import static com.modularmc.gtpm.api.data.chemical.material.info.MaterialIconSet.ROUGH;
 import static com.modularmc.gtpm.common.data.GTMaterials.*;
+import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
 
 public class OrganicChemistryMaterials {
 
@@ -22,7 +21,7 @@ public class OrganicChemistryMaterials {
      * ID RANGE: 1000-1068 (incl.)
      */
     public static void register() {
-        SiliconeRubber = new Material.Builder(GTPM.id("silicone_rubber"))
+        SiliconeRubber = REGISTRATE.material("silicone_rubber")
                 .localization(text -> text.source("Silicone Rubber")
                         .translation(MinecraftLocale.ZH_CN, "硅橡胶"))
                 .polymer()
@@ -32,9 +31,9 @@ public class OrganicChemistryMaterials {
                 .color(0xF0F0F0).secondaryColor(0xE8E8E0)
                 .flags(GENERATE_GEAR, GENERATE_RING, GENERATE_FOIL)
                 .components(Carbon, 2, Hydrogen, 6, Oxygen, 1, Silicon, 1)
-                .buildAndRegister();
+                .register();
 
-        Nitrobenzene = new Material.Builder(GTPM.id("nitrobenzene"))
+        Nitrobenzene = REGISTRATE.material("nitrobenzene")
                 .localization(text -> text.source("Nitrobenzene")
                         .translation(MinecraftLocale.ZH_CN, "硝基苯"))
                 .gas()
@@ -42,27 +41,27 @@ public class OrganicChemistryMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 6, Hydrogen, 5, Nitrogen, 1, Oxygen, 2)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.CARCINOGEN)
-                .buildAndRegister();
+                .register();
 
-        RawRubber = new Material.Builder(GTPM.id("raw_rubber"))
+        RawRubber = REGISTRATE.material("raw_rubber")
                 .localization(text -> text.source("Raw Rubber")
                         .translation(MinecraftLocale.ZH_CN, "生橡胶"))
                 .polymer()
                 .color(0x54503D).secondaryColor(0x54403D)
                 .components(Carbon, 5, Hydrogen, 8)
-                .buildAndRegister();
+                .register();
 
-        RawStyreneButadieneRubber = new Material.Builder(GTPM.id("raw_styrene_butadiene_rubber"))
+        RawStyreneButadieneRubber = REGISTRATE.material("raw_styrene_butadiene_rubber")
                 .localization(text -> text.source("Raw Styrene Butadiene Rubber")
                         .translation(MinecraftLocale.ZH_CN, "生丁苯橡胶"))
                 .dust()
                 .color(0x54403D).secondaryColor(0x241520)
                 .flags(DISABLE_DECOMPOSITION, FLAMMABLE)
                 .components(Carbon, 20, Hydrogen, 26)
-                .buildAndRegister()
-                .setFormula("(C4H6)3C8H8", true);
+                .formula("(C4H6)3C8H8")
+                .register();
 
-        StyreneButadieneRubber = new Material.Builder(GTPM.id("styrene_butadiene_rubber"))
+        StyreneButadieneRubber = REGISTRATE.material("styrene_butadiene_rubber")
                 .localization(text -> text.source("Styrene Butadiene Rubber")
                         .translation(MinecraftLocale.ZH_CN, "丁苯橡胶"))
                 .polymer()
@@ -72,19 +71,19 @@ public class OrganicChemistryMaterials {
                 .color(0x34312b).secondaryColor(0x110B09)
                 .flags(GENERATE_FOIL, GENERATE_RING)
                 .components(Carbon, 20, Hydrogen, 26)
-                .buildAndRegister()
-                .setFormula("(C4H6)3C8H8", true);
+                .formula("(C4H6)3C8H8")
+                .register();
 
-        PolyvinylAcetate = new Material.Builder(GTPM.id("polyvinyl_acetate"))
+        PolyvinylAcetate = REGISTRATE.material("polyvinyl_acetate")
                 .localization(text -> text.source("Polyvinyl Acetate")
                         .translation(MinecraftLocale.ZH_CN, "聚乙酸乙烯酯"))
                 .fluid()
                 .color(0xFF9955)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 4, Hydrogen, 6, Oxygen, 2)
-                .buildAndRegister();
+                .register();
 
-        ReinforcedEpoxyResin = new Material.Builder(GTPM.id("reinforced_epoxy_resin"))
+        ReinforcedEpoxyResin = REGISTRATE.material("reinforced_epoxy_resin")
                 .localization(text -> text.source("Reinforced Epoxy Resin")
                         .translation(MinecraftLocale.ZH_CN, "强化环氧树脂"))
                 .polymer()
@@ -92,9 +91,9 @@ public class OrganicChemistryMaterials {
                 .color(0x9ecaad).secondaryColor(0xb1b2a1).iconSet(ROUGH)
                 .appendFlags(STD_METAL)
                 .components(Carbon, 6, Hydrogen, 4, Oxygen, 1)
-                .buildAndRegister();
+                .register();
 
-        PolyvinylChloride = new Material.Builder(GTPM.id("polyvinyl_chloride"))
+        PolyvinylChloride = REGISTRATE.material("polyvinyl_chloride")
                 .localization(text -> text.source("Polyvinyl Chloride")
                         .translation(MinecraftLocale.ZH_CN, "聚氯乙烯"))
                 .polymer()
@@ -103,9 +102,9 @@ public class OrganicChemistryMaterials {
                 .appendFlags(EXT_METAL, GENERATE_FOIL, GENERATE_RING)
                 .components(Carbon, 2, Hydrogen, 3, Chlorine, 1)
                 .itemPipeProperties(512, 4)
-                .buildAndRegister();
+                .register();
 
-        PolyphenyleneSulfide = new Material.Builder(GTPM.id("polyphenylene_sulfide"))
+        PolyphenyleneSulfide = REGISTRATE.material("polyphenylene_sulfide")
                 .localization(text -> text.source("Polyphenylene Sulfide")
                         .translation(MinecraftLocale.ZH_CN, "聚苯硫醚"))
                 .polymer()
@@ -113,17 +112,17 @@ public class OrganicChemistryMaterials {
                 .color(0x5e5e08).secondaryColor(0x2c373c)
                 .appendFlags(EXT_METAL, GENERATE_FOIL)
                 .components(Carbon, 6, Hydrogen, 4, Sulfur, 1)
-                .buildAndRegister();
+                .register();
 
-        GlycerylTrinitrate = new Material.Builder(GTPM.id("glyceryl_trinitrate"))
+        GlycerylTrinitrate = REGISTRATE.material("glyceryl_trinitrate")
                 .localization(text -> text.source("Glyceryl Trinitrate")
                         .translation(MinecraftLocale.ZH_CN, "硝酸甘油"))
                 .liquid(new FluidBuilder().customStill())
                 .flags(FLAMMABLE, EXPLOSIVE)
                 .components(Carbon, 3, Hydrogen, 5, Nitrogen, 3, Oxygen, 9)
-                .buildAndRegister();
+                .register();
 
-        Polybenzimidazole = new Material.Builder(GTPM.id("polybenzimidazole"))
+        Polybenzimidazole = REGISTRATE.material("polybenzimidazole")
                 .localization(text -> text.source("Polybenzimidazole")
                         .translation(MinecraftLocale.ZH_CN, "聚苯并咪唑"))
                 .polymer()
@@ -135,18 +134,18 @@ public class OrganicChemistryMaterials {
                                 .build())
                 .components(Carbon, 20, Hydrogen, 12, Nitrogen, 4)
                 .fluidPipeProperties(1000, 350, true)
-                .buildAndRegister();
+                .register();
 
-        Polydimethylsiloxane = new Material.Builder(GTPM.id("polydimethylsiloxane"))
+        Polydimethylsiloxane = REGISTRATE.material("polydimethylsiloxane")
                 .localization(text -> text.source("Polydimethylsiloxane")
                         .translation(MinecraftLocale.ZH_CN, "聚二甲基硅氧烷"))
                 .dust()
                 .color(0xF5F5F5).secondaryColor(0x9d9fa1)
                 .flags(DISABLE_DECOMPOSITION, FLAMMABLE)
                 .components(Carbon, 2, Hydrogen, 6, Oxygen, 1, Silicon, 1)
-                .buildAndRegister();
+                .register();
 
-        Polyethylene = new Material.Builder(GTPM.id("polyethylene"))
+        Polyethylene = REGISTRATE.material("polyethylene")
                 .localization(text -> text.source("Polyethylene")
                         .translation(MinecraftLocale.ZH_CN, "聚乙烯"))
                 .polymer(1)
@@ -157,9 +156,9 @@ public class OrganicChemistryMaterials {
                         ToolProperty.Builder.of(1.0F, 1.0F, 256, 1, GTToolType.SOFT_MALLET, GTToolType.PLUNGER).build())
                 .components(Carbon, 2, Hydrogen, 4)
                 .fluidPipeProperties(370, 60, true)
-                .buildAndRegister();
+                .register();
 
-        Epoxy = new Material.Builder(GTPM.id("epoxy"))
+        Epoxy = REGISTRATE.material("epoxy")
                 .localization(text -> text.source("Epoxy")
                         .translation(MinecraftLocale.ZH_CN, "环氧树脂"))
                 .polymer(1)
@@ -167,9 +166,9 @@ public class OrganicChemistryMaterials {
                 .color(0xf6fabd).secondaryColor(0xC88C14).iconSet(ROUGH)
                 .appendFlags(STD_METAL)
                 .components(Carbon, 21, Hydrogen, 25, Chlorine, 1, Oxygen, 5)
-                .buildAndRegister();
+                .register();
 
-        Polycaprolactam = new Material.Builder(GTPM.id("polycaprolactam"))
+        Polycaprolactam = REGISTRATE.material("polycaprolactam")
                 .localization(text -> text.source("Polycaprolactam")
                         .translation(MinecraftLocale.ZH_CN, "聚己内酰胺"))
                 .polymer(1)
@@ -177,9 +176,9 @@ public class OrganicChemistryMaterials {
                 .color(0x3f3d2d).secondaryColor(0x43432e)
                 .appendFlags(STD_METAL, GENERATE_FOIL)
                 .components(Carbon, 6, Hydrogen, 11, Nitrogen, 1, Oxygen, 1)
-                .buildAndRegister();
+                .register();
 
-        Polytetrafluoroethylene = new Material.Builder(GTPM.id("polytetrafluoroethylene"))
+        Polytetrafluoroethylene = REGISTRATE.material("polytetrafluoroethylene")
                 .localization(text -> text.source("Polytetrafluoroethylene")
                         .translation(MinecraftLocale.ZH_CN, "聚四氟乙烯"))
                 .polymer(1)
@@ -190,175 +189,175 @@ public class OrganicChemistryMaterials {
                         ToolProperty.Builder.of(1.0F, 1.0F, 512, 1, GTToolType.SOFT_MALLET, GTToolType.PLUNGER).build())
                 .components(Carbon, 2, Fluorine, 4)
                 .fluidPipeProperties(600, 100, true, true, false, false)
-                .buildAndRegister();
+                .register();
 
-        Sugar = new Material.Builder(GTPM.id("sugar"))
+        Sugar = REGISTRATE.material("sugar")
                 .localization(text -> text.source("Sugar")
                         .translation(MinecraftLocale.ZH_CN, "糖"))
                 .gem(1)
                 .color(0xFFFFFF).secondaryColor(0x545468).iconSet(FINE)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 6, Hydrogen, 12, Oxygen, 6)
-                .buildAndRegister();
+                .register();
 
-        Methane = new Material.Builder(GTPM.id("methane"))
+        Methane = REGISTRATE.material("methane")
                 .localization(text -> text.source("Methane")
                         .translation(MinecraftLocale.ZH_CN, "甲烷"))
                 .gas(new FluidBuilder()
                         .translation("gtpm.fluid.gas_generic"))
                 .color(0xFF0078)
                 .components(Carbon, 1, Hydrogen, 4)
-                .buildAndRegister();
+                .register();
 
-        Epichlorohydrin = new Material.Builder(GTPM.id("epichlorohydrin"))
+        Epichlorohydrin = REGISTRATE.material("epichlorohydrin")
                 .localization(text -> text.source("Epichlorohydrin")
                         .translation(MinecraftLocale.ZH_CN, "环氧氯丙烷"))
                 .liquid(new FluidBuilder().customStill())
                 .color(0x712400)
                 .components(Carbon, 3, Hydrogen, 5, Chlorine, 1, Oxygen, 1)
-                .buildAndRegister();
+                .register();
 
-        Monochloramine = new Material.Builder(GTPM.id("monochloramine"))
+        Monochloramine = REGISTRATE.material("monochloramine")
                 .localization(text -> text.source("Monochloramine")
                         .translation(MinecraftLocale.ZH_CN, "氯胺"))
                 .gas()
                 .color(0x3F9F80)
                 .components(Nitrogen, 1, Hydrogen, 2, Chlorine, 1)
-                .buildAndRegister();
+                .register();
 
-        Chloroform = new Material.Builder(GTPM.id("chloroform"))
+        Chloroform = REGISTRATE.material("chloroform")
                 .localization(text -> text.source("Chloroform")
                         .translation(MinecraftLocale.ZH_CN, "氯仿"))
                 .fluid()
                 .color(0x892CA0)
                 .components(Carbon, 1, Hydrogen, 1, Chlorine, 3)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.POISON)
-                .buildAndRegister();
+                .register();
 
-        Cumene = new Material.Builder(GTPM.id("cumene"))
+        Cumene = REGISTRATE.material("cumene")
                 .localization(text -> text.source("Cumene")
                         .translation(MinecraftLocale.ZH_CN, "异丙苯"))
                 .gas()
                 .color(0x552200)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 9, Hydrogen, 12)
-                .buildAndRegister();
+                .register();
 
-        Tetrafluoroethylene = new Material.Builder(GTPM.id("tetrafluoroethylene"))
+        Tetrafluoroethylene = REGISTRATE.material("tetrafluoroethylene")
                 .localization(text -> text.source("Tetrafluoroethylene")
                         .translation(MinecraftLocale.ZH_CN, "四氟乙烯"))
                 .gas()
                 .color(0x7D7D7D)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 2, Fluorine, 4)
-                .buildAndRegister();
+                .register();
 
-        Chloromethane = new Material.Builder(GTPM.id("chloromethane"))
+        Chloromethane = REGISTRATE.material("chloromethane")
                 .localization(text -> text.source("Chloromethane")
                         .translation(MinecraftLocale.ZH_CN, "氯甲烷"))
                 .gas()
                 .color(0xC82CA0)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 1, Hydrogen, 3, Chlorine, 1)
-                .buildAndRegister();
+                .register();
 
-        AllylChloride = new Material.Builder(GTPM.id("allyl_chloride"))
+        AllylChloride = REGISTRATE.material("allyl_chloride")
                 .localization(text -> text.source("Allyl Chloride")
                         .translation(MinecraftLocale.ZH_CN, "烯丙基氯"))
                 .fluid()
                 .color(0x87DEAA)
                 .components(Carbon, 2, Methane, 1, HydrochloricAcid, 1)
-                .buildAndRegister()
-                .setFormula("C3H5Cl", true);
+                .formula("C3H5Cl")
+                .register();
 
-        Isoprene = new Material.Builder(GTPM.id("isoprene"))
+        Isoprene = REGISTRATE.material("isoprene")
                 .localization(text -> text.source("Isoprene")
                         .translation(MinecraftLocale.ZH_CN, "异戊二烯"))
                 .fluid()
                 .color(0x141414)
                 .components(Carbon, 5, Hydrogen, 8)
-                .buildAndRegister();
+                .register();
 
-        Propane = new Material.Builder(GTPM.id("propane"))
+        Propane = REGISTRATE.material("propane")
                 .localization(text -> text.source("Propane")
                         .translation(MinecraftLocale.ZH_CN, "丙烷"))
                 .gas()
                 .color(0xFAE250)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 3, Hydrogen, 8)
-                .buildAndRegister();
+                .register();
 
-        Propene = new Material.Builder(GTPM.id("propene"))
+        Propene = REGISTRATE.material("propene")
                 .localization(text -> text.source("Propene")
                         .translation(MinecraftLocale.ZH_CN, "丙烯"))
                 .gas()
                 .color(0xFFDD55)
                 .components(Carbon, 3, Hydrogen, 6)
-                .buildAndRegister();
+                .register();
 
-        Ethane = new Material.Builder(GTPM.id("ethane"))
+        Ethane = REGISTRATE.material("ethane")
                 .localization(text -> text.source("Ethane")
                         .translation(MinecraftLocale.ZH_CN, "乙烷"))
                 .gas()
                 .color(0xC8C8FF)
                 .components(Carbon, 2, Hydrogen, 6)
-                .buildAndRegister();
+                .register();
 
-        Butene = new Material.Builder(GTPM.id("butene"))
+        Butene = REGISTRATE.material("butene")
                 .localization(text -> text.source("Butene")
                         .translation(MinecraftLocale.ZH_CN, "丁烯"))
                 .gas()
                 .color(0xCF5005)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 4, Hydrogen, 8)
-                .buildAndRegister();
+                .register();
 
-        Butane = new Material.Builder(GTPM.id("butane"))
+        Butane = REGISTRATE.material("butane")
                 .localization(text -> text.source("Butane")
                         .translation(MinecraftLocale.ZH_CN, "丁烷"))
                 .gas()
                 .color(0xB6371E)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 4, Hydrogen, 10)
-                .buildAndRegister();
+                .register();
 
-        DissolvedCalciumAcetate = new Material.Builder(GTPM.id("dissolved_calcium_acetate"))
+        DissolvedCalciumAcetate = REGISTRATE.material("dissolved_calcium_acetate")
                 .localization(text -> text.source("Dissolved Calcium Acetate")
                         .translation(MinecraftLocale.ZH_CN, "乙酸钙溶液"))
                 .fluid()
                 .color(0xDCC8B4)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Calcium, 1, Carbon, 4, Oxygen, 4, Hydrogen, 6, Water, 1)
-                .buildAndRegister();
+                .register();
 
-        VinylAcetate = new Material.Builder(GTPM.id("vinyl_acetate"))
+        VinylAcetate = REGISTRATE.material("vinyl_acetate")
                 .localization(text -> text.source("Vinyl Acetate")
                         .translation(MinecraftLocale.ZH_CN, "乙酸乙烯酯"))
                 .fluid()
                 .color(0xE1B380)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 4, Hydrogen, 6, Oxygen, 2)
-                .buildAndRegister();
+                .register();
 
-        MethylAcetate = new Material.Builder(GTPM.id("methyl_acetate"))
+        MethylAcetate = REGISTRATE.material("methyl_acetate")
                 .localization(text -> text.source("Methyl Acetate")
                         .translation(MinecraftLocale.ZH_CN, "乙酸甲酯"))
                 .fluid()
                 .color(0xEEC6AF)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 3, Hydrogen, 6, Oxygen, 2)
-                .buildAndRegister();
+                .register();
 
-        Ethenone = new Material.Builder(GTPM.id("ethenone"))
+        Ethenone = REGISTRATE.material("ethenone")
                 .localization(text -> text.source("Ethenone")
                         .translation(MinecraftLocale.ZH_CN, "乙烯酮"))
                 .fluid()
                 .color(0x141446)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 2, Hydrogen, 2, Oxygen, 1)
-                .buildAndRegister();
+                .register();
 
-        Tetranitromethane = new Material.Builder(GTPM.id("tetranitromethane"))
+        Tetranitromethane = REGISTRATE.material("tetranitromethane")
                 .localization(text -> text.source("Tetranitromethane")
                         .translation(MinecraftLocale.ZH_CN, "四硝基甲烷"))
                 .fluid()
@@ -366,18 +365,18 @@ public class OrganicChemistryMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 1, Nitrogen, 4, Oxygen, 8)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.WEAK_POISON)
-                .buildAndRegister();
+                .register();
 
-        Dimethylamine = new Material.Builder(GTPM.id("dimethylamine"))
+        Dimethylamine = REGISTRATE.material("dimethylamine")
                 .localization(text -> text.source("Dimethylamine")
                         .translation(MinecraftLocale.ZH_CN, "二甲胺"))
                 .gas()
                 .color(0x554469)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 2, Hydrogen, 7, Nitrogen, 1)
-                .buildAndRegister();
+                .register();
 
-        Dimethylhydrazine = new Material.Builder(GTPM.id("dimethylhydrazine"))
+        Dimethylhydrazine = REGISTRATE.material("dimethylhydrazine")
                 .localization(text -> text.source("Dimethylhydrazine")
                         .translation(MinecraftLocale.ZH_CN, "二甲基肼"))
                 .fluid()
@@ -385,62 +384,62 @@ public class OrganicChemistryMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 2, Hydrogen, 8, Nitrogen, 2)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.CARCINOGEN)
-                .buildAndRegister();
+                .register();
 
-        DinitrogenTetroxide = new Material.Builder(GTPM.id("dinitrogen_tetroxide"))
+        DinitrogenTetroxide = REGISTRATE.material("dinitrogen_tetroxide")
                 .localization(text -> text.source("Dinitrogen Tetroxide")
                         .translation(MinecraftLocale.ZH_CN, "四氧化二氮"))
                 .gas()
                 .color(0x004184)
                 .components(Nitrogen, 2, Oxygen, 4)
-                .buildAndRegister();
+                .register();
 
-        Dimethyldichlorosilane = new Material.Builder(GTPM.id("dimethyldichlorosilane"))
+        Dimethyldichlorosilane = REGISTRATE.material("dimethyldichlorosilane")
                 .localization(text -> text.source("Dimethyldichlorosilane")
                         .translation(MinecraftLocale.ZH_CN, "二甲基二氯硅烷"))
                 .gas()
                 .color(0x441650)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 2, Hydrogen, 6, Chlorine, 2, Silicon, 1)
-                .buildAndRegister();
+                .register();
 
-        Styrene = new Material.Builder(GTPM.id("styrene"))
+        Styrene = REGISTRATE.material("styrene")
                 .localization(text -> text.source("Styrene")
                         .translation(MinecraftLocale.ZH_CN, "苯乙烯"))
                 .fluid()
                 .color(0xD2C8BE)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 8, Hydrogen, 8)
-                .buildAndRegister();
+                .register();
 
-        Butadiene = new Material.Builder(GTPM.id("butadiene"))
+        Butadiene = REGISTRATE.material("butadiene")
                 .localization(text -> text.source("Butadiene")
                         .translation(MinecraftLocale.ZH_CN, "丁二烯"))
                 .gas()
                 .color(0xB55A10)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 4, Hydrogen, 6)
-                .buildAndRegister();
+                .register();
 
-        Dichlorobenzene = new Material.Builder(GTPM.id("dichlorobenzene"))
+        Dichlorobenzene = REGISTRATE.material("dichlorobenzene")
                 .localization(text -> text.source("Dichlorobenzene")
                         .translation(MinecraftLocale.ZH_CN, "二氯苯"))
                 .fluid()
                 .color(0x004455)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 6, Hydrogen, 4, Chlorine, 2)
-                .buildAndRegister();
+                .register();
 
-        AceticAcid = new Material.Builder(GTPM.id("acetic_acid"))
+        AceticAcid = REGISTRATE.material("acetic_acid")
                 .localization(text -> text.source("Acetic Acid")
                         .translation(MinecraftLocale.ZH_CN, "乙酸"))
                 .liquid(new FluidBuilder().attribute(FluidAttributes.ACID))
                 .color(0xC8B4A0)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 2, Hydrogen, 4, Oxygen, 2)
-                .buildAndRegister();
+                .register();
 
-        Phenol = new Material.Builder(GTPM.id("phenol"))
+        Phenol = REGISTRATE.material("phenol")
                 .localization(text -> text.source("Phenol")
                         .translation(MinecraftLocale.ZH_CN, "苯酚"))
                 .fluid()
@@ -448,18 +447,18 @@ public class OrganicChemistryMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 6, Hydrogen, 6, Oxygen, 1)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.CARCINOGEN)
-                .buildAndRegister();
+                .register();
 
-        BisphenolA = new Material.Builder(GTPM.id("bisphenol_a"))
+        BisphenolA = REGISTRATE.material("bisphenol_a")
                 .localization(text -> text.source("Bisphenol A")
                         .translation(MinecraftLocale.ZH_CN, "双酚A"))
                 .fluid()
                 .color(0xD4AA00)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 15, Hydrogen, 16, Oxygen, 2)
-                .buildAndRegister();
+                .register();
 
-        VinylChloride = new Material.Builder(GTPM.id("vinyl_chloride"))
+        VinylChloride = REGISTRATE.material("vinyl_chloride")
                 .localization(text -> text.source("Vinyl Chloride")
                         .translation(MinecraftLocale.ZH_CN, "氯乙烯"))
                 .gas()
@@ -467,18 +466,18 @@ public class OrganicChemistryMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 2, Hydrogen, 3, Chlorine, 1)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.CARCINOGEN)
-                .buildAndRegister();
+                .register();
 
-        Ethylene = new Material.Builder(GTPM.id("ethylene"))
+        Ethylene = REGISTRATE.material("ethylene")
                 .localization(text -> text.source("Ethylene")
                         .translation(MinecraftLocale.ZH_CN, "乙烯"))
                 .gas()
                 .color(0xE1E1E1)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 2, Hydrogen, 4)
-                .buildAndRegister();
+                .register();
 
-        Benzene = new Material.Builder(GTPM.id("benzene"))
+        Benzene = REGISTRATE.material("benzene")
                 .localization(text -> text.source("Benzene")
                         .translation(MinecraftLocale.ZH_CN, "苯"))
                 .fluid()
@@ -486,110 +485,110 @@ public class OrganicChemistryMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 6, Hydrogen, 6)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.CARCINOGEN)
-                .buildAndRegister();
+                .register();
 
-        Acetone = new Material.Builder(GTPM.id("acetone"))
+        Acetone = REGISTRATE.material("acetone")
                 .localization(text -> text.source("Acetone")
                         .translation(MinecraftLocale.ZH_CN, "丙酮"))
                 .fluid()
                 .color(0xAFAFAF)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 3, Hydrogen, 6, Oxygen, 1)
-                .buildAndRegister();
+                .register();
 
-        Glycerol = new Material.Builder(GTPM.id("glycerol"))
+        Glycerol = REGISTRATE.material("glycerol")
                 .localization(text -> text.source("Glycerol")
                         .translation(MinecraftLocale.ZH_CN, "甘油"))
                 .fluid()
                 .color(0x87DE87)
                 .components(Carbon, 3, Hydrogen, 8, Oxygen, 3)
-                .buildAndRegister();
+                .register();
 
-        Methanol = new Material.Builder(GTPM.id("methanol"))
+        Methanol = REGISTRATE.material("methanol")
                 .localization(text -> text.source("Methanol")
                         .translation(MinecraftLocale.ZH_CN, "甲醇"))
                 .fluid()
                 .color(0xAA8800)
                 .components(Carbon, 1, Hydrogen, 4, Oxygen, 1)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.METHANOL_POISONING)
-                .buildAndRegister();
+                .register();
 
-        Ethanol = new Material.Builder(GTPM.id("ethanol"))
+        Ethanol = REGISTRATE.material("ethanol")
                 .localization(text -> text.source("Ethanol")
                         .translation(MinecraftLocale.ZH_CN, "乙醇"))
                 .liquid(new FluidBuilder().customStill())
                 .components(Carbon, 2, Hydrogen, 6, Oxygen, 1)
                 .flags(DISABLE_DECOMPOSITION)
                 // TODO ethanol intoxication .hazard(HazardProperty.HazardTrigger.INHALATION,
-                .buildAndRegister();
+                .register();
 
-        Toluene = new Material.Builder(GTPM.id("toluene"))
+        Toluene = REGISTRATE.material("toluene")
                 .localization(text -> text.source("Toluene")
                         .translation(MinecraftLocale.ZH_CN, "甲苯"))
                 .liquid(new FluidBuilder().customStill())
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 7, Hydrogen, 8)
-                .buildAndRegister();
+                .register();
 
-        DiphenylIsophtalate = new Material.Builder(GTPM.id("diphenyl_isophthalate"))
+        DiphenylIsophtalate = REGISTRATE.material("diphenyl_isophthalate")
                 .localization(text -> text.source("Diphenyl Isophthalate")
                         .translation(MinecraftLocale.ZH_CN, "间苯二甲酸二苯酯"))
                 .fluid()
                 .color(0x246E57)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 20, Hydrogen, 14, Oxygen, 4)
-                .buildAndRegister();
+                .register();
 
-        PhthalicAcid = new Material.Builder(GTPM.id("phthalic_acid"))
+        PhthalicAcid = REGISTRATE.material("phthalic_acid")
                 .localization(text -> text.source("Phthalic Acid")
                         .translation(MinecraftLocale.ZH_CN, "邻苯二甲酸"))
                 .liquid(new FluidBuilder().attribute(FluidAttributes.ACID))
                 .color(0xD1D1D1)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 8, Hydrogen, 6, Oxygen, 4)
-                .buildAndRegister()
-                .setFormula("C6H4(CO2H)2", true);
+                .formula("C6H4(CO2H)2")
+                .register();
 
-        Dimethylbenzene = new Material.Builder(GTPM.id("dimethylbenzene"))
+        Dimethylbenzene = REGISTRATE.material("dimethylbenzene")
                 .localization(text -> text.source("Dimethylbenzene")
                         .translation(MinecraftLocale.ZH_CN, "二甲苯"))
                 .fluid()
                 .color(0x669C40)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 8, Hydrogen, 10)
-                .buildAndRegister()
-                .setFormula("C6H4(CH3)2", true);
+                .formula("C6H4(CH3)2")
+                .register();
 
-        Diaminobenzidine = new Material.Builder(GTPM.id("diaminobenzidine"))
+        Diaminobenzidine = REGISTRATE.material("diaminobenzidine")
                 .localization(text -> text.source("Diaminobenzidine")
                         .translation(MinecraftLocale.ZH_CN, "二氨基联苯胺"))
                 .fluid()
                 .color(0x337D59)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 12, Hydrogen, 14, Nitrogen, 4)
-                .buildAndRegister()
-                .setFormula("(C6H3(NH2)2)2", true);
+                .formula("(C6H3(NH2)2)2")
+                .register();
 
-        Dichlorobenzidine = new Material.Builder(GTPM.id("dichlorobenzidine"))
+        Dichlorobenzidine = REGISTRATE.material("dichlorobenzidine")
                 .localization(text -> text.source("Dichlorobenzidine")
                         .translation(MinecraftLocale.ZH_CN, "二氯联苯胺"))
                 .fluid()
                 .color(0xA1DEA6)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 12, Hydrogen, 10, Chlorine, 2, Nitrogen, 2)
-                .buildAndRegister()
-                .setFormula("(C6H3Cl(NH2))2", true);
+                .formula("(C6H3Cl(NH2))2")
+                .register();
 
-        Nitrochlorobenzene = new Material.Builder(GTPM.id("nitrochlorobenzene"))
+        Nitrochlorobenzene = REGISTRATE.material("nitrochlorobenzene")
                 .localization(text -> text.source("Nitrochlorobenzene")
                         .translation(MinecraftLocale.ZH_CN, "硝基氯苯"))
                 .fluid()
                 .color(0x8FB51A)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 6, Hydrogen, 4, Chlorine, 1, Nitrogen, 1, Oxygen, 2)
-                .buildAndRegister();
+                .register();
 
-        Chlorobenzene = new Material.Builder(GTPM.id("chlorobenzene"))
+        Chlorobenzene = REGISTRATE.material("chlorobenzene")
                 .localization(text -> text.source("Chlorobenzene")
                         .translation(MinecraftLocale.ZH_CN, "氯苯"))
                 .fluid()
@@ -597,45 +596,45 @@ public class OrganicChemistryMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 6, Hydrogen, 5, Chlorine, 1)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.CARCINOGEN)
-                .buildAndRegister();
+                .register();
 
-        Octane = new Material.Builder(GTPM.id("octane"))
+        Octane = REGISTRATE.material("octane")
                 .localization(text -> text.source("Octane")
                         .translation(MinecraftLocale.ZH_CN, "辛烷"))
                 .fluid()
                 .flags(DISABLE_DECOMPOSITION)
                 .color(0x8A0A09)
                 .components(Carbon, 8, Hydrogen, 18)
-                .buildAndRegister();
+                .register();
 
-        EthylTertButylEther = new Material.Builder(GTPM.id("ethyl_tertbutyl_ether"))
+        EthylTertButylEther = REGISTRATE.material("ethyl_tertbutyl_ether")
                 .localization(text -> text.source("Ethyl Tertbutyl Ether")
                         .translation(MinecraftLocale.ZH_CN, "乙基叔丁基醚"))
                 .fluid()
                 .flags(DISABLE_DECOMPOSITION)
                 .color(0xB15C06)
                 .components(Carbon, 6, Hydrogen, 14, Oxygen, 1)
-                .buildAndRegister();
+                .register();
 
-        Ethylbenzene = new Material.Builder(GTPM.id("ethylbenzene"))
+        Ethylbenzene = REGISTRATE.material("ethylbenzene")
                 .localization(text -> text.source("Ethylbenzene")
                         .translation(MinecraftLocale.ZH_CN, "乙苯"))
                 .fluid()
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 8, Hydrogen, 10)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.CARCINOGEN)
-                .buildAndRegister();
+                .register();
 
-        Naphthalene = new Material.Builder(GTPM.id("naphthalene"))
+        Naphthalene = REGISTRATE.material("naphthalene")
                 .localization(text -> text.source("Naphthalene")
                         .translation(MinecraftLocale.ZH_CN, "萘"))
                 .fluid()
                 .flags(DISABLE_DECOMPOSITION)
                 .color(0xF4F4D7)
                 .components(Carbon, 10, Hydrogen, 8)
-                .buildAndRegister();
+                .register();
 
-        Rubber = new Material.Builder(GTPM.id("rubber"))
+        Rubber = REGISTRATE.material("rubber")
                 .localization(text -> text.source("Rubber")
                         .translation(MinecraftLocale.ZH_CN, "橡胶"))
                 .polymer(0)
@@ -645,46 +644,46 @@ public class OrganicChemistryMaterials {
                         ToolProperty.Builder.of(1.0F, 1.0F, 256, 1, GTToolType.SOFT_MALLET, GTToolType.PLUNGER).build())
                 .flags(GENERATE_RING, GENERATE_FOIL)
                 .components(Carbon, 5, Hydrogen, 8)
-                .buildAndRegister();
+                .register();
 
-        Cyclohexane = new Material.Builder(GTPM.id("cyclohexane"))
+        Cyclohexane = REGISTRATE.material("cyclohexane")
                 .localization(text -> text.source("Cyclohexane")
                         .translation(MinecraftLocale.ZH_CN, "环己烷"))
                 .fluid()
                 .color(0xe8b113).secondaryColor(0x602a10)
                 .components(Carbon, 6, Hydrogen, 12)
-                .buildAndRegister();
+                .register();
 
-        NitrosylChloride = new Material.Builder(GTPM.id("nitrosyl_chloride"))
+        NitrosylChloride = REGISTRATE.material("nitrosyl_chloride")
                 .localization(text -> text.source("Nitrosyl Chloride")
                         .translation(MinecraftLocale.ZH_CN, "亚硝酰氯"))
                 .gas()
                 .flags(FLAMMABLE)
                 .color(0xF3F100)
                 .components(Nitrogen, 1, Oxygen, 1, Chlorine, 1)
-                .buildAndRegister();
+                .register();
 
-        CyclohexanoneOxime = new Material.Builder(GTPM.id("cyclohexanone_oxime"))
+        CyclohexanoneOxime = REGISTRATE.material("cyclohexanone_oxime")
                 .localization(text -> text.source("Cyclohexanone Oxime")
                         .translation(MinecraftLocale.ZH_CN, "环己酮肟"))
                 .dust()
                 .flags(DISABLE_DECOMPOSITION, FLAMMABLE)
                 .color(0xEBEBF0).iconSet(ROUGH)
                 .components(Carbon, 6, Hydrogen, 11, Nitrogen, 1, Oxygen, 1)
-                .buildAndRegister()
-                .setFormula("C6H11NO", true);
+                .formula("C6H11NO")
+                .register();
 
-        Caprolactam = new Material.Builder(GTPM.id("caprolactam"))
+        Caprolactam = REGISTRATE.material("caprolactam")
                 .localization(text -> text.source("Caprolactam")
                         .translation(MinecraftLocale.ZH_CN, "己内酰胺"))
                 .dust()
                 .flags(DISABLE_DECOMPOSITION, FLAMMABLE)
                 .color(0xfffef8).secondaryColor(0xbab7a2)
                 .components(Carbon, 6, Hydrogen, 11, Nitrogen, 1, Oxygen, 1)
-                .buildAndRegister()
-                .setFormula("(CH2)5C(O)NH", true);
+                .formula("(CH2)5C(O)NH")
+                .register();
 
-        Butyraldehyde = new Material.Builder(GTPM.id("butyraldehyde"))
+        Butyraldehyde = REGISTRATE.material("butyraldehyde")
                 .localization(text -> text.source("Butyraldehyde")
                         .translation(MinecraftLocale.ZH_CN, "丁醛"))
                 .fluid()
@@ -692,28 +691,28 @@ public class OrganicChemistryMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 4, Hydrogen, 8, Oxygen, 1)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.NAUSEA, false)
-                .buildAndRegister();
+                .register();
 
-        PolyvinylButyral = new Material.Builder(GTPM.id("polyvinyl_butyral"))
+        PolyvinylButyral = REGISTRATE.material("polyvinyl_butyral")
                 .localization(text -> text.source("Polyvinyl Butyral")
                         .translation(MinecraftLocale.ZH_CN, "聚乙烯醇缩丁醛"))
                 .ingot().fluid()
                 .color(0x3e7051).secondaryColor(0x535648)
                 .flags(GENERATE_PLATE, DISABLE_DECOMPOSITION, NO_SMASHING)
                 .components(Butyraldehyde, 1, PolyvinylAcetate, 1)
-                .buildAndRegister();
+                .register();
 
-        Biphenyl = new Material.Builder(GTPM.id("biphenyl"))
+        Biphenyl = REGISTRATE.material("biphenyl")
                 .localization(text -> text.source("Biphenyl")
                         .translation(MinecraftLocale.ZH_CN, "联苯"))
                 .dust()
                 .color(0x8B8C4F).iconSet(FINE)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 12, Hydrogen, 10)
-                .buildAndRegister()
-                .setFormula("(C6H5)2", true);
+                .formula("(C6H5)2")
+                .register();
 
-        PolychlorinatedBiphenyl = new Material.Builder(GTPM.id("polychlorinated_biphenyl"))
+        PolychlorinatedBiphenyl = REGISTRATE.material("polychlorinated_biphenyl")
                 .localization(text -> text.source("Polychlorinated Biphenyl")
                         .translation(MinecraftLocale.ZH_CN, "多氯联苯"))
                 .fluid()
@@ -721,54 +720,54 @@ public class OrganicChemistryMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 12, Hydrogen, 8, Chlorine, 2)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.CARCINOGEN)
-                .buildAndRegister()
-                .setFormula("(C6H4Cl)2", true);
+                .formula("(C6H4Cl)2")
+                .register();
 
-        AceticAnhydride = new Material.Builder(GTPM.id("acetic_anhydride"))
+        AceticAnhydride = REGISTRATE.material("acetic_anhydride")
                 .localization(text -> text.source("Acetic Anhydride")
                         .translation(MinecraftLocale.ZH_CN, "乙酸酐"))
                 .fluid()
                 .color(0xE0D182)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 4, Hydrogen, 6, Oxygen, 3)
-                .buildAndRegister()
-                .setFormula("(CH3CO)2O", true);
+                .formula("(CH3CO)2O")
+                .register();
 
-        AminoPhenol = new Material.Builder(GTPM.id("aminophenol"))
+        AminoPhenol = REGISTRATE.material("aminophenol")
                 .localization(text -> text.source("Aminophenol")
                         .translation(MinecraftLocale.ZH_CN, "氨基苯酚"))
                 .fluid()
                 .color(0x784421)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 6, Hydrogen, 7, Nitrogen, 1, Oxygen, 1)
-                .buildAndRegister()
-                .setFormula("H2NC6H4OH", true);
+                .formula("H2NC6H4OH")
+                .register();
 
-        Paracetamol = new Material.Builder(GTPM.id("paracetamol"))
+        Paracetamol = REGISTRATE.material("paracetamol")
                 .localization(text -> text.source("Paracetamol")
                         .translation(MinecraftLocale.ZH_CN, "对乙酰氨基酚"))
                 .dust()
                 .color(0xF2EDCB)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Carbon, 8, Hydrogen, 9, Nitrogen, 1, Oxygen, 2)
-                .buildAndRegister();
+                .register();
 
-        AmmoniumFormate = new Material.Builder(GTPM.id("ammonium_formate"))
+        AmmoniumFormate = REGISTRATE.material("ammonium_formate")
                 .localization(text -> text.source("Ammonium Formate")
                         .translation(MinecraftLocale.ZH_CN, "甲酸铵"))
                 .gas()
                 .color(0x93badb)
                 .components(Carbon, 1, Hydrogen, 5, Nitrogen, 1, Oxygen, 2)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.IRRITANT)
-                .buildAndRegister();
+                .register();
 
-        Formamide = new Material.Builder(GTPM.id("formamide"))
+        Formamide = REGISTRATE.material("formamide")
                 .localization(text -> text.source("Formamide")
                         .translation(MinecraftLocale.ZH_CN, "甲酰胺"))
                 .liquid()
                 .color(0x5cccb6)
                 .components(Carbon, 1, Hydrogen, 3, Nitrogen, 1, Oxygen, 1)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.CHEMICAL_BURNS)
-                .buildAndRegister();
+                .register();
     }
 }

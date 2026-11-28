@@ -35,7 +35,7 @@ import static com.modularmc.gtpm.api.data.tag.TagPrefix.*;
  * <p>
  * All Material Builders should follow this general formatting:
  * <p>
- * material = new MaterialBuilder(id, name)
+ * material = REGISTRATE.material(name)
  * .ingot().fluid().ore() <--- types
  * .color().iconSet() <--- appearance
  * .flags() <--- special generation
@@ -44,7 +44,7 @@ import static com.modularmc.gtpm.api.data.tag.TagPrefix.*;
  * .oreByProducts() | additional properties
  * ... <---
  * .blastTemp() <--- blast temperature
- * .build();
+ * .register();
  * <p>
  * Use defaults to your advantage! Some defaults:
  * - iconSet: DULL

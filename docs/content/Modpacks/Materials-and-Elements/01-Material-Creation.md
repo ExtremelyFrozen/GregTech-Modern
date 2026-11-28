@@ -5,16 +5,15 @@ title: Material 创建
 
 # 注册材料
 
-在附属模组的材料注册阶段，用 `Material.Builder` 定义材料，并通过 `buildAndRegister()` 注册。材料 ID 使用附属模组自己的命名空间。注册完成后可在 `PostMaterialEvent` 中为既有材料补充属性。
+在附属模组的材料注册阶段，通过自己的 `GTRegistrate` 调用 `material("id")`，配置材料后调用 `register()`。材料 ID 使用该 `GTRegistrate` 的命名空间。注册完成后可在 `PostMaterialEvent` 中为既有材料补充属性。
 
 ??? example "注册带粉末和锭的材料"
 
     ```java
-    Material exampleMetal = new Material.Builder(
-            ResourceLocation.fromNamespaceAndPath("example", "example_metal"))
+    Material exampleMetal = REGISTRATE.material("example_metal")
             .ingot()
             .color(0xB4A67A)
-            .buildAndRegister();
+            .register();
     ```
 
 材料流体可用 `FluidBuilder` 指定注册与渲染参数。显式纹理优先于材料生成的默认纹理。 [Material 源码](https://github.com/ModularMCLib/GregTech-Post-Modern/blob/1.21/src/main/java/com/modularmclib/gtpm/api/data/chemical/material/Material.java) · [FluidBuilder 源码](https://github.com/ModularMCLib/GregTech-Post-Modern/blob/1.21/src/main/java/com/modularmclib/gtpm/api/fluids/FluidBuilder.java)
@@ -97,13 +96,12 @@ Materials 是游戏内物品或流体。它们可以是 dusts、ingots、gems、
     ```java title="Ingot.java"
     public static Material ANDESITE_ALLOY;
     public static void register() {
-        ANDESITE_ALLOY = new Material.Builder(
-                your_mod_id.id("andesite_alloy"))
+        ANDESITE_ALLOY = REGISTRATE.material("andesite_alloy")
                 .ingot()
                 .components("1x andesite", "1x iron")
                 .color(0xFF0000).secondaryColor(0x840707).iconSet(GTMaterialIconSet.DULL)
                 .flags(MaterialFlags.GENERATE_PLATE, MaterialFlags.GENERATE_GEAR, MaterialFlags.GENERATE_SMALL_GEAR)
-                .buildAndRegister();
+                .register();
         }
     ```
 
@@ -122,11 +120,10 @@ Materials 是游戏内物品或流体。它们可以是 dusts、ingots、gems、
     ```java title="Dust.java"
     public static Material MYSTERIOUS_DUST;
     public static void register() {
-        MYSTERIOUS_DUST = new Material.Builder(
-            your_mod_id.id("mysterious_dust"))
+        MYSTERIOUS_DUST = REGISTRATE.material("mysterious_dust")
             .dust() // The harvest level and burn time can be specified in the brackets. Example: `.dust(2, 4000)`
             .color(0x7D2DDB)
-            .buildAndRegister();
+            .register();
     }
     ```
 
@@ -148,13 +145,12 @@ Materials 是游戏内物品或流体。它们可以是 dusts、ingots、gems、
     ```java title="Gem.java"
     public static Material PURPLE_COAL;
     public static void register() {
-        PURPLE_COAL = new Material.Builder(
-            your_mod_id.id("purple_coal"))
+        PURPLE_COAL = REGISTRATE.material("purple_coal")
             .gem(2, 4000)
             .element(GTElements.C)
             .ore(2, 3)
             .color(0x7D2DDB).iconSet(GTMaterialIconSet.LIGNITE)
-            .buildAndRegister();
+            .register();
         }
     ```
 
@@ -174,11 +170,10 @@ Materials 是游戏内物品或流体。它们可以是 dusts、ingots、gems、
     ```java title="Fluid.java"
     public static Material MYSTERIOUS_OOZE;
     public static void register() {
-        MYSTERIOUS_OOZE = new Material.Builder(
-            your_mod_id.id("mysterious_ooze"))
+        MYSTERIOUS_OOZE = REGISTRATE.material("mysterious_ooze")
             .fluid() // Or .liquid(Int Temperature)
             .color(0x500bbf)
-            .buildAndRegister();
+            .register();
         }
     ```
 

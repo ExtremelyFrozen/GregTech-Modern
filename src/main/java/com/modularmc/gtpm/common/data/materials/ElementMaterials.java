@@ -1,7 +1,5 @@
 package com.modularmc.gtpm.common.data.materials;
 
-import com.modularmc.gtpm.GTPM;
-import com.modularmc.gtpm.api.data.chemical.material.Material;
 import com.modularmc.gtpm.api.data.chemical.material.properties.ArmorProperty;
 import com.modularmc.gtpm.api.data.chemical.material.properties.BlastProperty.GasTier;
 import com.modularmc.gtpm.api.data.chemical.material.properties.HazardProperty;
@@ -21,18 +19,19 @@ import static com.modularmc.gtpm.api.GTValues.*;
 import static com.modularmc.gtpm.api.data.chemical.material.info.MaterialFlags.*;
 import static com.modularmc.gtpm.api.data.chemical.material.info.MaterialIconSet.*;
 import static com.modularmc.gtpm.common.data.GTMaterials.*;
+import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
 
 public class ElementMaterials {
 
     public static void register() {
-        Actinium = new Material.Builder(GTPM.id("actinium"))
+        Actinium = REGISTRATE.material("actinium")
                 .localization(text -> text.source("Actinium")
                         .translation(MinecraftLocale.ZH_CN, "锕"))
                 .color(0xC3D1FF).secondaryColor(0x397090).iconSet(METALLIC)
                 .element(GTElements.Ac)
-                .buildAndRegister();
+                .register();
 
-        Aluminium = new Material.Builder(GTPM.id("aluminium"))
+        Aluminium = REGISTRATE.material("aluminium")
                 .localization(text -> text.source("Aluminium")
                         .translation(MinecraftLocale.ZH_CN, "铝"))
                 .ingot()
@@ -48,9 +47,9 @@ public class ElementMaterials {
                 .cableProperties(V[EV], 1, 1)
                 .fluidPipeProperties(1166, 100, true)
                 .blast(1700, GasTier.LOW)
-                .buildAndRegister();
+                .register();
 
-        Americium = new Material.Builder(GTPM.id("americium"))
+        Americium = REGISTRATE.material("americium")
                 .localization(text -> text.source("Americium")
                         .translation(MinecraftLocale.ZH_CN, "镅"))
                 .ingot(3)
@@ -60,9 +59,9 @@ public class ElementMaterials {
                 .appendFlags(EXT_METAL, GENERATE_FOIL, GENERATE_FINE_WIRE)
                 .element(GTElements.Am)
                 .itemPipeProperties(64, 64)
-                .buildAndRegister();
+                .register();
 
-        Antimony = new Material.Builder(GTPM.id("antimony"))
+        Antimony = REGISTRATE.material("antimony")
                 .localization(text -> text.source("Antimony")
                         .translation(MinecraftLocale.ZH_CN, "锑"))
                 .ingot()
@@ -70,17 +69,17 @@ public class ElementMaterials {
                 .color(0xeaeaff).secondaryColor(0x8181bd).iconSet(SHINY)
                 .flags(MORTAR_GRINDABLE)
                 .element(GTElements.Sb)
-                .buildAndRegister();
+                .register();
 
-        Argon = new Material.Builder(GTPM.id("argon"))
+        Argon = REGISTRATE.material("argon")
                 .localization(text -> text.source("Argon")
                         .translation(MinecraftLocale.ZH_CN, "氩"))
                 .gas().plasma()
                 .color(0x00FF00)
                 .element(GTElements.Ar)
-                .buildAndRegister();
+                .register();
 
-        Arsenic = new Material.Builder(GTPM.id("arsenic"))
+        Arsenic = REGISTRATE.material("arsenic")
                 .localization(text -> text.source("Arsenic")
                         .translation(MinecraftLocale.ZH_CN, "砷"))
                 .dust()
@@ -90,31 +89,31 @@ public class ElementMaterials {
                 .color(0x9c9c8d).secondaryColor(0x676756)
                 .element(GTElements.As)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.ARSENICOSIS)
-                .buildAndRegister();
+                .register();
 
-        Astatine = new Material.Builder(GTPM.id("astatine"))
+        Astatine = REGISTRATE.material("astatine")
                 .localization(text -> text.source("Astatine")
                         .translation(MinecraftLocale.ZH_CN, "砹"))
                 .color(0x65204f).secondaryColor(0x17212b)
                 .element(GTElements.At)
-                .buildAndRegister();
+                .register();
 
-        Barium = new Material.Builder(GTPM.id("barium"))
+        Barium = REGISTRATE.material("barium")
                 .localization(text -> text.source("Barium")
                         .translation(MinecraftLocale.ZH_CN, "钡"))
                 .dust()
                 .color(0xede192).secondaryColor(0xa7ad4d).iconSet(METALLIC)
                 .element(GTElements.Ba)
-                .buildAndRegister();
+                .register();
 
-        Berkelium = new Material.Builder(GTPM.id("berkelium"))
+        Berkelium = REGISTRATE.material("berkelium")
                 .localization(text -> text.source("Berkelium")
                         .translation(MinecraftLocale.ZH_CN, "锫"))
                 .color(0x645A88).iconSet(RADIOACTIVE)
                 .element(GTElements.Bk)
-                .buildAndRegister();
+                .register();
 
-        Beryllium = new Material.Builder(GTPM.id("beryllium"))
+        Beryllium = REGISTRATE.material("beryllium")
                 .localization(text -> text.source("Beryllium")
                         .translation(MinecraftLocale.ZH_CN, "铍"))
                 .ingot()
@@ -124,99 +123,99 @@ public class ElementMaterials {
                 .appendFlags(STD_METAL)
                 .hazard(HazardProperty.HazardTrigger.SKIN_CONTACT, GTMedicalConditions.BERYLLIOSIS, false)
                 .element(GTElements.Be)
-                .buildAndRegister();
+                .register();
 
-        Bismuth = new Material.Builder(GTPM.id("bismuth"))
+        Bismuth = REGISTRATE.material("bismuth")
                 .localization(text -> text.source("Bismuth")
                         .translation(MinecraftLocale.ZH_CN, "铋"))
                 .ingot(1)
                 .liquid(new FluidBuilder().temperature(545))
                 .color(0x5fdddd).secondaryColor(0x517385).iconSet(METALLIC)
                 .element(GTElements.Bi)
-                .buildAndRegister();
+                .register();
 
-        Bohrium = new Material.Builder(GTPM.id("bohrium"))
+        Bohrium = REGISTRATE.material("bohrium")
                 .localization(text -> text.source("Bohrium")
                         .translation(MinecraftLocale.ZH_CN, "𬭛"))
                 .color(0xde67ff).secondaryColor(0xDC57FF).iconSet(RADIOACTIVE)
                 .element(GTElements.Bh)
-                .buildAndRegister();
+                .register();
 
-        Boron = new Material.Builder(GTPM.id("boron"))
+        Boron = REGISTRATE.material("boron")
                 .localization(text -> text.source("Boron")
                         .translation(MinecraftLocale.ZH_CN, "硼"))
                 .dust()
                 .color(0xbffdbf).secondaryColor(0x6d7058)
                 .element(GTElements.B)
-                .buildAndRegister();
+                .register();
 
-        Bromine = new Material.Builder(GTPM.id("bromine"))
+        Bromine = REGISTRATE.material("bromine")
                 .localization(text -> text.source("Bromine")
                         .translation(MinecraftLocale.ZH_CN, "溴"))
                 .liquid(new FluidBuilder().attribute(FluidAttributes.ACID))
                 .color(0x912200).secondaryColor(0x080101).iconSet(SHINY)
                 .element(GTElements.Br)
-                .buildAndRegister();
+                .register();
 
-        Caesium = new Material.Builder(GTPM.id("caesium"))
+        Caesium = REGISTRATE.material("caesium")
                 .localization(text -> text.source("Caesium")
                         .translation(MinecraftLocale.ZH_CN, "铯"))
                 .dust()
                 .color(0xd1821c).secondaryColor(0x231f14).iconSet(SHINY)
                 .element(GTElements.Cs)
-                .buildAndRegister();
+                .register();
 
-        Calcium = new Material.Builder(GTPM.id("calcium"))
+        Calcium = REGISTRATE.material("calcium")
                 .localization(text -> text.source("Calcium")
                         .translation(MinecraftLocale.ZH_CN, "钙"))
                 .dust()
                 .color(0xFFF5DE).secondaryColor(0xa4a4a4).iconSet(METALLIC)
                 .element(GTElements.Ca)
-                .buildAndRegister();
+                .register();
 
-        Californium = new Material.Builder(GTPM.id("californium"))
+        Californium = REGISTRATE.material("californium")
                 .localization(text -> text.source("Californium")
                         .translation(MinecraftLocale.ZH_CN, "锎"))
                 .color(0xA85A12).iconSet(RADIOACTIVE)
                 .element(GTElements.Cf)
-                .buildAndRegister();
+                .register();
 
-        Carbon = new Material.Builder(GTPM.id("carbon"))
+        Carbon = REGISTRATE.material("carbon")
                 .localization(text -> text.source("Carbon")
                         .translation(MinecraftLocale.ZH_CN, "碳"))
                 .dust()
                 .liquid(new FluidBuilder().temperature(4600))
                 .color(0x333030).secondaryColor(0x221c1c)
                 .element(GTElements.C)
-                .buildAndRegister();
+                .register();
 
-        Cadmium = new Material.Builder(GTPM.id("cadmium"))
+        Cadmium = REGISTRATE.material("cadmium")
                 .localization(text -> text.source("Cadmium")
                         .translation(MinecraftLocale.ZH_CN, "镉"))
                 .dust()
                 .color(0x636377).secondaryColor(0x431a34).iconSet(SHINY)
                 .element(GTElements.Cd)
                 .hazard(HazardProperty.HazardTrigger.ANY, GTMedicalConditions.POISON)
-                .buildAndRegister();
+                .register();
 
-        Cerium = new Material.Builder(GTPM.id("cerium"))
+        Cerium = REGISTRATE.material("cerium")
                 .localization(text -> text.source("Cerium")
                         .translation(MinecraftLocale.ZH_CN, "铈"))
                 .dust()
                 .liquid(new FluidBuilder().temperature(1068))
                 .color(0x87917D).secondaryColor(0x5e6458).iconSet(METALLIC)
                 .element(GTElements.Ce)
-                .buildAndRegister();
+                .register();
 
-        Chlorine = new Material.Builder(GTPM.id("chlorine"))
+        Chlorine = REGISTRATE.material("chlorine")
                 .localization(text -> text.source("Chlorine")
                         .translation(MinecraftLocale.ZH_CN, "氯"))
                 .gas(new FluidBuilder().state(FluidState.GAS).customStill())
                 .element(GTElements.Cl)
                 // TODO hazard
-                .buildAndRegister();
+                .register();
 
-        Chromium = new Material.Builder(GTPM.id("chromium"))
+        Chromium = REGISTRATE.material("chromium")
                 .localization(text -> text.source("Chromium")
                         .translation(MinecraftLocale.ZH_CN, "铬"))
                 .ingot(3)
@@ -228,9 +227,9 @@ public class ElementMaterials {
                 .fluidPipeProperties(2180, 35, true, true, false, false)
                 .blast(1700, GasTier.LOW)
                 .hazard(HazardProperty.HazardTrigger.SKIN_CONTACT, GTMedicalConditions.CARCINOGEN)
-                .buildAndRegister();
+                .register();
 
-        Cobalt = new Material.Builder(GTPM.id("cobalt"))
+        Cobalt = REGISTRATE.material("cobalt")
                 .localization(text -> text.source("Cobalt")
                         .translation(MinecraftLocale.ZH_CN, "钴"))
                 .ingot()
@@ -241,17 +240,17 @@ public class ElementMaterials {
                 .element(GTElements.Co)
                 .cableProperties(V[LV], 2, 2)
                 .itemPipeProperties(2560, 2.0f)
-                .buildAndRegister();
+                .register();
 
-        Copernicium = new Material.Builder(GTPM.id("copernicium"))
+        Copernicium = REGISTRATE.material("copernicium")
                 .localization(text -> text.source("Copernicium")
                         .translation(MinecraftLocale.ZH_CN, "鿔"))
                 .color(0x565c5d).secondaryColor(0xffd34b).iconSet(RADIOACTIVE)
                 .element(GTElements.Cn)
                 // .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Copper = new Material.Builder(GTPM.id("copper"))
+        Copper = REGISTRATE.material("copper")
                 .localization(text -> text.source("Copper")
                         .translation(MinecraftLocale.ZH_CN, "铜"))
                 .ingot(1)
@@ -263,63 +262,63 @@ public class ElementMaterials {
                 .element(GTElements.Cu)
                 .cableProperties(V[MV], 1, 2)
                 .fluidPipeProperties(1696, 6, true)
-                .buildAndRegister();
+                .register();
 
-        Curium = new Material.Builder(GTPM.id("curium"))
+        Curium = REGISTRATE.material("curium")
                 .localization(text -> text.source("Curium")
                         .translation(MinecraftLocale.ZH_CN, "锔"))
                 .color(0x7B544E).iconSet(RADIOACTIVE)
                 .element(GTElements.Cm)
                 // .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Darmstadtium = new Material.Builder(GTPM.id("darmstadtium"))
+        Darmstadtium = REGISTRATE.material("darmstadtium")
                 .localization(text -> text.source("Darmstadtium")
                         .translation(MinecraftLocale.ZH_CN, "𫟼"))
                 .ingot().fluid()
                 .color(0x578062).iconSet(RADIOACTIVE)
                 .appendFlags(EXT2_METAL, GENERATE_ROTOR, GENERATE_DENSE, GENERATE_SMALL_GEAR)
                 .element(GTElements.Ds)
-                .buildAndRegister();
+                .register();
 
-        Deuterium = new Material.Builder(GTPM.id("deuterium"))
+        Deuterium = REGISTRATE.material("deuterium")
                 .localization(text -> text.source("Deuterium")
                         .translation(MinecraftLocale.ZH_CN, "氘"))
                 .gas(new FluidBuilder().state(FluidState.GAS).customStill())
                 .element(GTElements.D)
-                .buildAndRegister();
+                .register();
 
-        Dubnium = new Material.Builder(GTPM.id("dubnium"))
+        Dubnium = REGISTRATE.material("dubnium")
                 .localization(text -> text.source("Dubnium")
                         .translation(MinecraftLocale.ZH_CN, "𬭊"))
                 .color(0xc7ddde).secondaryColor(0x00f3ff).iconSet(RADIOACTIVE)
                 .element(GTElements.Db)
-                .buildAndRegister();
+                .register();
 
-        Dysprosium = new Material.Builder(GTPM.id("dysprosium"))
+        Dysprosium = REGISTRATE.material("dysprosium")
                 .localization(text -> text.source("Dysprosium")
                         .translation(MinecraftLocale.ZH_CN, "镝"))
                 .color(0x6a664b).secondaryColor(0x423307)
                 .iconSet(METALLIC)
                 .element(GTElements.Dy)
-                .buildAndRegister();
+                .register();
 
-        Einsteinium = new Material.Builder(GTPM.id("einsteinium"))
+        Einsteinium = REGISTRATE.material("einsteinium")
                 .localization(text -> text.source("Einsteinium")
                         .translation(MinecraftLocale.ZH_CN, "锿"))
                 .color(0xCE9F00).iconSet(RADIOACTIVE)
                 .element(GTElements.Es)
-                .buildAndRegister();
+                .register();
 
-        Erbium = new Material.Builder(GTPM.id("erbium"))
+        Erbium = REGISTRATE.material("erbium")
                 .localization(text -> text.source("Erbium")
                         .translation(MinecraftLocale.ZH_CN, "铒"))
                 .color(0xeccbdb).secondaryColor(0x5d625a)
                 .iconSet(METALLIC)
                 .element(GTElements.Er)
-                .buildAndRegister();
+                .register();
 
-        Europium = new Material.Builder(GTPM.id("europium"))
+        Europium = REGISTRATE.material("europium")
                 .localization(text -> text.source("Europium")
                         .translation(MinecraftLocale.ZH_CN, "铕"))
                 .ingot()
@@ -333,47 +332,47 @@ public class ElementMaterials {
                 .blast(b -> b.temp(6000, GasTier.MID)
                         .blastStats(VA[IV], 180)
                         .vacuumStats(VA[HV]))
-                .buildAndRegister();
+                .register();
 
-        Fermium = new Material.Builder(GTPM.id("fermium"))
+        Fermium = REGISTRATE.material("fermium")
                 .localization(text -> text.source("Fermium")
                         .translation(MinecraftLocale.ZH_CN, "镄"))
                 .color(0xc99fe7).secondaryColor(0x890085).iconSet(METALLIC)
                 .element(GTElements.Fm)
                 // .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Flerovium = new Material.Builder(GTPM.id("flerovium"))
+        Flerovium = REGISTRATE.material("flerovium")
                 .localization(text -> text.source("Flerovium")
                         .translation(MinecraftLocale.ZH_CN, "𫓧"))
                 .color(0x2a384e).secondaryColor(0xd2ff00)
                 .iconSet(RADIOACTIVE)
                 .element(GTElements.Fl)
-                .buildAndRegister();
+                .register();
 
-        Fluorine = new Material.Builder(GTPM.id("fluorine"))
+        Fluorine = REGISTRATE.material("fluorine")
                 .localization(text -> text.source("Fluorine")
                         .translation(MinecraftLocale.ZH_CN, "氟"))
                 .gas(new FluidBuilder().state(FluidState.GAS).customStill())
                 .element(GTElements.F)
                 .hazard(HazardProperty.HazardTrigger.SKIN_CONTACT, GTMedicalConditions.CHEMICAL_BURNS, false)
-                .buildAndRegister();
+                .register();
 
-        Francium = new Material.Builder(GTPM.id("francium"))
+        Francium = REGISTRATE.material("francium")
                 .localization(text -> text.source("Francium")
                         .translation(MinecraftLocale.ZH_CN, "钫"))
                 .color(0xAAAAAA).secondaryColor(0x0000ff).iconSet(RADIOACTIVE)
                 .element(GTElements.Fr)
-                .buildAndRegister();
+                .register();
 
-        Gadolinium = new Material.Builder(GTPM.id("gadolinium"))
+        Gadolinium = REGISTRATE.material("gadolinium")
                 .localization(text -> text.source("Gadolinium")
                         .translation(MinecraftLocale.ZH_CN, "钆"))
                 .color(0x828a7a).secondaryColor(0x363420).iconSet(METALLIC)
                 .element(GTElements.Gd)
-                .buildAndRegister();
+                .register();
 
-        Gallium = new Material.Builder(GTPM.id("gallium"))
+        Gallium = REGISTRATE.material("gallium")
                 .localization(text -> text.source("Gallium")
                         .translation(MinecraftLocale.ZH_CN, "镓"))
                 .ingot()
@@ -381,16 +380,16 @@ public class ElementMaterials {
                 .color(0x7a84ca).secondaryColor(0x13132e).iconSet(SHINY)
                 .appendFlags(STD_METAL, GENERATE_FOIL)
                 .element(GTElements.Ga)
-                .buildAndRegister();
+                .register();
 
-        Germanium = new Material.Builder(GTPM.id("germanium"))
+        Germanium = REGISTRATE.material("germanium")
                 .localization(text -> text.source("Germanium")
                         .translation(MinecraftLocale.ZH_CN, "锗"))
                 .color(0x4a4a4a).secondaryColor(0x2d2612).iconSet(SHINY)
                 .element(GTElements.Ge)
-                .buildAndRegister();
+                .register();
 
-        Gold = new Material.Builder(GTPM.id("gold"))
+        Gold = REGISTRATE.material("gold")
                 .localization(text -> text.source("Gold")
                         .translation(MinecraftLocale.ZH_CN, "金"))
                 .ingot()
@@ -402,40 +401,40 @@ public class ElementMaterials {
                 .element(GTElements.Au)
                 .cableProperties(V[HV], 3, 2)
                 .fluidPipeProperties(1671, 25, true, true, false, false)
-                .buildAndRegister();
+                .register();
 
-        Hafnium = new Material.Builder(GTPM.id("hafnium"))
+        Hafnium = REGISTRATE.material("hafnium")
                 .localization(text -> text.source("Hafnium")
                         .translation(MinecraftLocale.ZH_CN, "铪"))
                 .color(0x99999A).secondaryColor(0x2b4a3a).iconSet(SHINY)
                 .element(GTElements.Hf)
-                .buildAndRegister();
+                .register();
 
-        Hassium = new Material.Builder(GTPM.id("hassium"))
+        Hassium = REGISTRATE.material("hassium")
                 .localization(text -> text.source("Hassium")
                         .translation(MinecraftLocale.ZH_CN, "𬭶"))
                 .color(0x738786).secondaryColor(0x62ffd5)
                 .iconSet(RADIOACTIVE)
                 .element(GTElements.Hs)
-                .buildAndRegister();
+                .register();
 
-        Holmium = new Material.Builder(GTPM.id("holmium"))
+        Holmium = REGISTRATE.material("holmium")
                 .localization(text -> text.source("Holmium")
                         .translation(MinecraftLocale.ZH_CN, "钬"))
                 .color(0xf6fc9c).secondaryColor(0xa3a3a3)
                 .iconSet(METALLIC)
                 .element(GTElements.Ho)
-                .buildAndRegister();
+                .register();
 
-        Hydrogen = new Material.Builder(GTPM.id("hydrogen"))
+        Hydrogen = REGISTRATE.material("hydrogen")
                 .localization(text -> text.source("Hydrogen")
                         .translation(MinecraftLocale.ZH_CN, "氢"))
                 .gas()
                 .color(0x0000B5)
                 .element(GTElements.H)
-                .buildAndRegister();
+                .register();
 
-        Helium = new Material.Builder(GTPM.id("helium"))
+        Helium = REGISTRATE.material("helium")
                 .localization(text -> text.source("Helium")
                         .translation(MinecraftLocale.ZH_CN, "氦"))
                 .gas(new FluidBuilder().state(FluidState.GAS).customStill())
@@ -446,36 +445,36 @@ public class ElementMaterials {
                         .name("liquid_helium")
                         .translation("gtpm.fluid.liquid_generic"))
                 .element(GTElements.He)
-                .buildAndRegister();
+                .register();
         Helium.getProperty(PropertyKey.FLUID).setPrimaryKey(FluidStorageKeys.GAS);
 
-        Helium3 = new Material.Builder(GTPM.id("helium_3"))
+        Helium3 = REGISTRATE.material("helium_3")
                 .localization(text -> text.source("Helium 3")
                         .translation(MinecraftLocale.ZH_CN, "氦-3"))
                 .gas(new FluidBuilder()
                         .customStill()
                         .translation("gtpm.fluid.generic"))
                 .element(GTElements.He3)
-                .buildAndRegister();
+                .register();
 
-        Indium = new Material.Builder(GTPM.id("indium"))
+        Indium = REGISTRATE.material("indium")
                 .localization(text -> text.source("Indium")
                         .translation(MinecraftLocale.ZH_CN, "铟"))
                 .ingot()
                 .liquid(new FluidBuilder().temperature(430))
                 .color(0x5c3588).secondaryColor(0x2b0b4a).iconSet(SHINY)
                 .element(GTElements.In)
-                .buildAndRegister();
+                .register();
 
-        Iodine = new Material.Builder(GTPM.id("iodine"))
+        Iodine = REGISTRATE.material("iodine")
                 .localization(text -> text.source("Iodine")
                         .translation(MinecraftLocale.ZH_CN, "碘"))
                 .dust()
                 .color(0x3e4467).secondaryColor(0x021e40).iconSet(SHINY)
                 .element(GTElements.I)
-                .buildAndRegister();
+                .register();
 
-        Iridium = new Material.Builder(GTPM.id("iridium"))
+        Iridium = REGISTRATE.material("iridium")
                 .localization(text -> text.source("Iridium")
                         .translation(MinecraftLocale.ZH_CN, "铱"))
                 .ingot(3)
@@ -488,9 +487,9 @@ public class ElementMaterials {
                 .blast(b -> b.temp(4500, GasTier.HIGH)
                         .blastStats(VA[IV], 1100)
                         .vacuumStats(VA[EV], 250))
-                .buildAndRegister();
+                .register();
 
-        Iron = new Material.Builder(GTPM.id("iron"))
+        Iron = REGISTRATE.material("iron")
                 .localization(text -> text.source("Iron")
                         .translation(MinecraftLocale.ZH_CN, "铁"))
                 .ingot()
@@ -506,9 +505,9 @@ public class ElementMaterials {
                         .enchantability(14).addTypes(GTToolType.MORTAR).build())
                 .rotorStats(115, 115, 2.5f, 256)
                 .cableProperties(V[MV], 2, 3)
-                .buildAndRegister();
+                .register();
 
-        Krypton = new Material.Builder(GTPM.id("krypton"))
+        Krypton = REGISTRATE.material("krypton")
                 .localization(text -> text.source("Krypton")
                         .translation(MinecraftLocale.ZH_CN, "氪"))
                 .gas(new FluidBuilder()
@@ -516,26 +515,26 @@ public class ElementMaterials {
                         .translation("gtpm.fluid.generic"))
                 .color(0x80FF80)
                 .element(GTElements.Kr)
-                .buildAndRegister();
+                .register();
 
-        Lanthanum = new Material.Builder(GTPM.id("lanthanum"))
+        Lanthanum = REGISTRATE.material("lanthanum")
                 .localization(text -> text.source("Lanthanum")
                         .translation(MinecraftLocale.ZH_CN, "镧"))
                 .dust()
                 .liquid(new FluidBuilder().temperature(1193))
                 .color(0xd17d50).secondaryColor(0x4a3560).iconSet(METALLIC)
                 .element(GTElements.La)
-                .buildAndRegister();
+                .register();
 
-        Lawrencium = new Material.Builder(GTPM.id("lawrencium"))
+        Lawrencium = REGISTRATE.material("lawrencium")
                 .localization(text -> text.source("Lawrencium")
                         .translation(MinecraftLocale.ZH_CN, "铹"))
                 .color(0x5D7575)
                 .iconSet(RADIOACTIVE)
                 .element(GTElements.Lr)
-                .buildAndRegister();
+                .register();
 
-        Lead = new Material.Builder(GTPM.id("lead"))
+        Lead = REGISTRATE.material("lead")
                 .localization(text -> text.source("Lead")
                         .translation(MinecraftLocale.ZH_CN, "铅"))
                 .ingot(1)
@@ -548,9 +547,9 @@ public class ElementMaterials {
                 .cableProperties(V[ULV], 2, 2)
                 .fluidPipeProperties(1200, 32, true)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.WEAK_POISON)
-                .buildAndRegister();
+                .register();
 
-        Lithium = new Material.Builder(GTPM.id("lithium"))
+        Lithium = REGISTRATE.material("lithium")
                 .localization(text -> text.source("Lithium")
                         .translation(MinecraftLocale.ZH_CN, "锂"))
                 .dust()
@@ -558,41 +557,41 @@ public class ElementMaterials {
                 .ore()
                 .color(0xd7e7ee).secondaryColor(0xBDC7DB)
                 .element(GTElements.Li)
-                .buildAndRegister();
+                .register();
 
-        Livermorium = new Material.Builder(GTPM.id("livermorium"))
+        Livermorium = REGISTRATE.material("livermorium")
                 .localization(text -> text.source("Livermorium")
                         .translation(MinecraftLocale.ZH_CN, "𫟷"))
                 .color(0x939393).secondaryColor(0xff5e5e).iconSet(RADIOACTIVE)
                 .element(GTElements.Lv)
-                .buildAndRegister();
+                .register();
 
-        Lutetium = new Material.Builder(GTPM.id("lutetium"))
+        Lutetium = REGISTRATE.material("lutetium")
                 .localization(text -> text.source("Lutetium")
                         .translation(MinecraftLocale.ZH_CN, "镥"))
                 .dust()
                 .liquid(new FluidBuilder().temperature(1925))
                 .color(0x00ccff).secondaryColor(0x4c687a).iconSet(METALLIC)
                 .element(GTElements.Lu)
-                .buildAndRegister();
+                .register();
 
-        Magnesium = new Material.Builder(GTPM.id("magnesium"))
+        Magnesium = REGISTRATE.material("magnesium")
                 .localization(text -> text.source("Magnesium")
                         .translation(MinecraftLocale.ZH_CN, "镁"))
                 .dust()
                 .liquid(new FluidBuilder().temperature(923))
                 .color(0xd6e3ff).secondaryColor(0x594d19).iconSet(FINE)
                 .element(GTElements.Mg)
-                .buildAndRegister();
+                .register();
 
-        Mendelevium = new Material.Builder(GTPM.id("mendelevium"))
+        Mendelevium = REGISTRATE.material("mendelevium")
                 .localization(text -> text.source("Mendelevium")
                         .translation(MinecraftLocale.ZH_CN, "钔"))
                 .color(0x1D4ACF).iconSet(RADIOACTIVE)
                 .element(GTElements.Md)
-                .buildAndRegister();
+                .register();
 
-        Manganese = new Material.Builder(GTPM.id("manganese"))
+        Manganese = REGISTRATE.material("manganese")
                 .localization(text -> text.source("Manganese")
                         .translation(MinecraftLocale.ZH_CN, "锰"))
                 .ingot()
@@ -601,25 +600,25 @@ public class ElementMaterials {
                 .appendFlags(STD_METAL, GENERATE_FOIL, GENERATE_BOLT_SCREW)
                 .element(GTElements.Mn)
                 .rotorStats(100, 115, 2.0f, 512)
-                .buildAndRegister();
+                .register();
 
-        Meitnerium = new Material.Builder(GTPM.id("meitnerium"))
+        Meitnerium = REGISTRATE.material("meitnerium")
                 .localization(text -> text.source("Meitnerium")
                         .translation(MinecraftLocale.ZH_CN, "鿏"))
                 .color(0x4f3c82).secondaryColor(0x6e90ff).iconSet(RADIOACTIVE)
                 .element(GTElements.Mt)
-                .buildAndRegister();
+                .register();
 
-        Mercury = new Material.Builder(GTPM.id("mercury"))
+        Mercury = REGISTRATE.material("mercury")
                 .localization(text -> text.source("Mercury")
                         .translation(MinecraftLocale.ZH_CN, "汞"))
                 .fluid()
                 .color(0xE6DCDC).iconSet(DULL)
                 .element(GTElements.Hg)
                 .hazard(HazardProperty.HazardTrigger.ANY, GTMedicalConditions.WEAK_POISON)
-                .buildAndRegister();
+                .register();
 
-        Molybdenum = new Material.Builder(GTPM.id("molybdenum"))
+        Molybdenum = REGISTRATE.material("molybdenum")
                 .localization(text -> text.source("Molybdenum")
                         .translation(MinecraftLocale.ZH_CN, "钼"))
                 .ingot()
@@ -629,16 +628,16 @@ public class ElementMaterials {
                 .element(GTElements.Mo)
                 .flags(GENERATE_FOIL, GENERATE_BOLT_SCREW)
                 .rotorStats(100, 115, 2.0f, 512)
-                .buildAndRegister();
+                .register();
 
-        Moscovium = new Material.Builder(GTPM.id("moscovium"))
+        Moscovium = REGISTRATE.material("moscovium")
                 .localization(text -> text.source("Moscovium")
                         .translation(MinecraftLocale.ZH_CN, "镆"))
                 .color(0x2a1b40).secondaryColor(0xbd91ff).iconSet(RADIOACTIVE)
                 .element(GTElements.Mc)
-                .buildAndRegister();
+                .register();
 
-        Neodymium = new Material.Builder(GTPM.id("neodymium"))
+        Neodymium = REGISTRATE.material("neodymium")
                 .localization(text -> text.source("Neodymium")
                         .translation(MinecraftLocale.ZH_CN, "钕"))
                 .ingot().fluid().ore()
@@ -647,25 +646,25 @@ public class ElementMaterials {
                 .element(GTElements.Nd)
                 .rotorStats(100, 115, 2.0f, 512)
                 .blast(1297, GasTier.MID)
-                .buildAndRegister();
+                .register();
 
-        Neon = new Material.Builder(GTPM.id("neon"))
+        Neon = REGISTRATE.material("neon")
                 .localization(text -> text.source("Neon")
                         .translation(MinecraftLocale.ZH_CN, "氖"))
                 .gas()
                 .color(0xFAB4B4)
                 .element(GTElements.Ne)
-                .buildAndRegister();
+                .register();
 
-        Neptunium = new Material.Builder(GTPM.id("neptunium"))
+        Neptunium = REGISTRATE.material("neptunium")
                 .localization(text -> text.source("Neptunium")
                         .translation(MinecraftLocale.ZH_CN, "镎"))
                 .color(0x284D7B).iconSet(RADIOACTIVE)
                 .element(GTElements.Np)
                 // .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Nickel = new Material.Builder(GTPM.id("nickel"))
+        Nickel = REGISTRATE.material("nickel")
                 .localization(text -> text.source("Nickel")
                         .translation(MinecraftLocale.ZH_CN, "镍"))
                 .ingot()
@@ -677,16 +676,16 @@ public class ElementMaterials {
                 .element(GTElements.Ni)
                 .cableProperties(V[LV], 3, 3)
                 .itemPipeProperties(2048, 1.0f)
-                .buildAndRegister();
+                .register();
 
-        Nihonium = new Material.Builder(GTPM.id("nihonium"))
+        Nihonium = REGISTRATE.material("nihonium")
                 .localization(text -> text.source("Nihonium")
                         .translation(MinecraftLocale.ZH_CN, "鿭"))
                 .color(0x323957).secondaryColor(0xbfabff).iconSet(RADIOACTIVE)
                 .element(GTElements.Nh)
-                .buildAndRegister();
+                .register();
 
-        Niobium = new Material.Builder(GTPM.id("niobium"))
+        Niobium = REGISTRATE.material("niobium")
                 .localization(text -> text.source("Niobium")
                         .translation(MinecraftLocale.ZH_CN, "铌"))
                 .ingot().fluid()
@@ -694,32 +693,32 @@ public class ElementMaterials {
                 .element(GTElements.Nb)
                 .blast(b -> b.temp(2750, GasTier.MID)
                         .blastStats(VA[HV], 900))
-                .buildAndRegister();
+                .register();
 
-        Nitrogen = new Material.Builder(GTPM.id("nitrogen"))
+        Nitrogen = REGISTRATE.material("nitrogen")
                 .localization(text -> text.source("Nitrogen")
                         .translation(MinecraftLocale.ZH_CN, "氮"))
                 .gas().plasma()
                 .color(0x00BFC1)
                 .element(GTElements.N)
-                .buildAndRegister();
+                .register();
 
-        Nobelium = new Material.Builder(GTPM.id("nobelium"))
+        Nobelium = REGISTRATE.material("nobelium")
                 .localization(text -> text.source("Nobelium")
                         .translation(MinecraftLocale.ZH_CN, "锘"))
                 .color(0x3e4758).secondaryColor(0x43deff)
                 .iconSet(RADIOACTIVE)
                 .element(GTElements.No)
-                .buildAndRegister();
+                .register();
 
-        Oganesson = new Material.Builder(GTPM.id("oganesson"))
+        Oganesson = REGISTRATE.material("oganesson")
                 .localization(text -> text.source("Oganesson")
                         .translation(MinecraftLocale.ZH_CN, "鿫"))
                 .color(0x443936).secondaryColor(0xff1dbd).iconSet(RADIOACTIVE)
                 .element(GTElements.Og)
-                .buildAndRegister();
+                .register();
 
-        Osmium = new Material.Builder(GTPM.id("osmium"))
+        Osmium = REGISTRATE.material("osmium")
                 .localization(text -> text.source("Osmium")
                         .translation(MinecraftLocale.ZH_CN, "锇"))
                 .ingot(4)
@@ -733,9 +732,9 @@ public class ElementMaterials {
                 .blast(b -> b.temp(4500, GasTier.HIGH)
                         .blastStats(VA[LuV], 1000)
                         .vacuumStats(VA[EV], 300))
-                .buildAndRegister();
+                .register();
 
-        Oxygen = new Material.Builder(GTPM.id("oxygen"))
+        Oxygen = REGISTRATE.material("oxygen")
                 .localization(text -> text.source("Oxygen")
                         .translation(MinecraftLocale.ZH_CN, "氧"))
                 .gas()
@@ -747,10 +746,10 @@ public class ElementMaterials {
                 .plasma()
                 .color(0x4CC3FF)
                 .element(GTElements.O)
-                .buildAndRegister();
+                .register();
         Oxygen.getProperty(PropertyKey.FLUID).setPrimaryKey(FluidStorageKeys.GAS);
 
-        Palladium = new Material.Builder(GTPM.id("palladium"))
+        Palladium = REGISTRATE.material("palladium")
                 .localization(text -> text.source("Palladium")
                         .translation(MinecraftLocale.ZH_CN, "钯"))
                 .ingot().fluid().ore()
@@ -760,26 +759,26 @@ public class ElementMaterials {
                 .blast(b -> b.temp(1828, GasTier.LOW)
                         .blastStats(VA[HV], 900)
                         .vacuumStats(VA[HV], 150))
-                .buildAndRegister();
+                .register();
 
-        Phosphorus = new Material.Builder(GTPM.id("phosphorus"))
+        Phosphorus = REGISTRATE.material("phosphorus")
                 .localization(text -> text.source("Phosphorus")
                         .translation(MinecraftLocale.ZH_CN, "磷"))
                 .dust()
                 .color(0x77332c).secondaryColor(0x220202)
                 .element(GTElements.P)
-                .buildAndRegister();
+                .register();
 
-        Polonium = new Material.Builder(GTPM.id("polonium"))
+        Polonium = REGISTRATE.material("polonium")
                 .localization(text -> text.source("Polonium")
                         .translation(MinecraftLocale.ZH_CN, "钋"))
                 .color(0x163b27).secondaryColor(0x00ff78)
                 .iconSet(RADIOACTIVE)
                 .element(GTElements.Po)
                 // .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Platinum = new Material.Builder(GTPM.id("platinum"))
+        Platinum = REGISTRATE.material("platinum")
                 .localization(text -> text.source("Platinum")
                         .translation(MinecraftLocale.ZH_CN, "铂"))
                 .ingot()
@@ -791,9 +790,9 @@ public class ElementMaterials {
                 .element(GTElements.Pt)
                 .cableProperties(V[IV], 2, 1)
                 .itemPipeProperties(512, 4.0f)
-                .buildAndRegister();
+                .register();
 
-        Plutonium239 = new Material.Builder(GTPM.id("plutonium_239"))
+        Plutonium239 = REGISTRATE.material("plutonium_239")
                 .localization(text -> text.source("Plutonium 239")
                         .translation(MinecraftLocale.ZH_CN, "钚-239"))
                 .ingot(3)
@@ -802,9 +801,9 @@ public class ElementMaterials {
                 .color(0xba2727).secondaryColor(0x222730).iconSet(RADIOACTIVE)
                 .element(GTElements.Pu239)
                 .radioactiveHazard(1.5f)
-                .buildAndRegister();
+                .register();
 
-        Plutonium241 = new Material.Builder(GTPM.id("plutonium_241"))
+        Plutonium241 = REGISTRATE.material("plutonium_241")
                 .localization(text -> text.source("Plutonium 241")
                         .translation(MinecraftLocale.ZH_CN, "钚-241"))
                 .ingot(3)
@@ -813,66 +812,66 @@ public class ElementMaterials {
                 .appendFlags(EXT_METAL)
                 .element(GTElements.Pu241)
                 .radioactiveHazard(1.5f)
-                .buildAndRegister();
+                .register();
 
-        Potassium = new Material.Builder(GTPM.id("potassium"))
+        Potassium = REGISTRATE.material("potassium")
                 .localization(text -> text.source("Potassium")
                         .translation(MinecraftLocale.ZH_CN, "钾"))
                 .dust(1)
                 .liquid(new FluidBuilder().temperature(337))
                 .color(0xd2e1f2).secondaryColor(0x6189b8).iconSet(METALLIC)
                 .element(GTElements.K)
-                .buildAndRegister();
+                .register();
 
-        Praseodymium = new Material.Builder(GTPM.id("praseodymium"))
+        Praseodymium = REGISTRATE.material("praseodymium")
                 .localization(text -> text.source("Praseodymium")
                         .translation(MinecraftLocale.ZH_CN, "镨"))
                 .color(0x718060).secondaryColor(0x3f3447).iconSet(METALLIC)
                 .element(GTElements.Pr)
-                .buildAndRegister();
+                .register();
 
-        Promethium = new Material.Builder(GTPM.id("promethium"))
+        Promethium = REGISTRATE.material("promethium")
                 .localization(text -> text.source("Promethium")
                         .translation(MinecraftLocale.ZH_CN, "钷"))
                 .color(0x814947).secondaryColor(0xd0ff71)
                 .iconSet(RADIOACTIVE)
                 .element(GTElements.Pm)
                 // .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Protactinium = new Material.Builder(GTPM.id("protactinium"))
+        Protactinium = REGISTRATE.material("protactinium")
                 .localization(text -> text.source("Protactinium")
                         .translation(MinecraftLocale.ZH_CN, "镤"))
                 .color(0xA78B6D).iconSet(RADIOACTIVE)
                 .element(GTElements.Pa)
                 // .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Radon = new Material.Builder(GTPM.id("radon"))
+        Radon = REGISTRATE.material("radon")
                 .localization(text -> text.source("Radon")
                         .translation(MinecraftLocale.ZH_CN, "氡"))
                 .gas()
                 .color(0xFF39FF)
                 .element(GTElements.Rn)
                 .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Radium = new Material.Builder(GTPM.id("radium"))
+        Radium = REGISTRATE.material("radium")
                 .localization(text -> text.source("Radium")
                         .translation(MinecraftLocale.ZH_CN, "镭"))
                 .color(0x838361).secondaryColor(0x89ff21).iconSet(RADIOACTIVE)
                 .element(GTElements.Ra)
                 // .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Rhenium = new Material.Builder(GTPM.id("rhenium"))
+        Rhenium = REGISTRATE.material("rhenium")
                 .localization(text -> text.source("Rhenium")
                         .translation(MinecraftLocale.ZH_CN, "铼"))
                 .color(0xcbcfd7).secondaryColor(0x37393d).iconSet(SHINY)
                 .element(GTElements.Re)
-                .buildAndRegister();
+                .register();
 
-        Rhodium = new Material.Builder(GTPM.id("rhodium"))
+        Rhodium = REGISTRATE.material("rhodium")
                 .localization(text -> text.source("Rhodium")
                         .translation(MinecraftLocale.ZH_CN, "铑"))
                 .ingot().fluid()
@@ -882,23 +881,23 @@ public class ElementMaterials {
                 .blast(b -> b.temp(2237, GasTier.MID)
                         .blastStats(VA[EV], 1200)
                         .vacuumStats(VA[HV]))
-                .buildAndRegister();
+                .register();
 
-        Roentgenium = new Material.Builder(GTPM.id("roentgenium"))
+        Roentgenium = REGISTRATE.material("roentgenium")
                 .localization(text -> text.source("Roentgenium")
                         .translation(MinecraftLocale.ZH_CN, "𬬭"))
                 .color(0x388c48).secondaryColor(0x198a92).iconSet(RADIOACTIVE)
                 .element(GTElements.Rg)
-                .buildAndRegister();
+                .register();
 
-        Rubidium = new Material.Builder(GTPM.id("rubidium"))
+        Rubidium = REGISTRATE.material("rubidium")
                 .localization(text -> text.source("Rubidium")
                         .translation(MinecraftLocale.ZH_CN, "铷"))
                 .color(0xde0f0f).secondaryColor(0x3a1f1f).iconSet(SHINY)
                 .element(GTElements.Rb)
-                .buildAndRegister();
+                .register();
 
-        Ruthenium = new Material.Builder(GTPM.id("ruthenium"))
+        Ruthenium = REGISTRATE.material("ruthenium")
                 .localization(text -> text.source("Ruthenium")
                         .translation(MinecraftLocale.ZH_CN, "钌"))
                 .ingot().fluid()
@@ -908,16 +907,16 @@ public class ElementMaterials {
                 .blast(b -> b.temp(2607, GasTier.MID)
                         .blastStats(VA[EV], 900)
                         .vacuumStats(VA[HV], 200))
-                .buildAndRegister();
+                .register();
 
-        Rutherfordium = new Material.Builder(GTPM.id("rutherfordium"))
+        Rutherfordium = REGISTRATE.material("rutherfordium")
                 .localization(text -> text.source("Rutherfordium")
                         .translation(MinecraftLocale.ZH_CN, "𬬻"))
                 .color(0x6b6157).secondaryColor(0xFFF6A1).iconSet(RADIOACTIVE)
                 .element(GTElements.Rf)
-                .buildAndRegister();
+                .register();
 
-        Samarium = new Material.Builder(GTPM.id("samarium"))
+        Samarium = REGISTRATE.material("samarium")
                 .localization(text -> text.source("Samarium")
                         .translation(MinecraftLocale.ZH_CN, "钐"))
                 .ingot()
@@ -928,31 +927,31 @@ public class ElementMaterials {
                 .blast(b -> b.temp(5400, GasTier.HIGH)
                         .blastStats(VA[EV], 1500)
                         .vacuumStats(VA[HV], 200))
-                .buildAndRegister();
+                .register();
 
-        Scandium = new Material.Builder(GTPM.id("scandium"))
+        Scandium = REGISTRATE.material("scandium")
                 .localization(text -> text.source("Scandium")
                         .translation(MinecraftLocale.ZH_CN, "钪"))
                 .color(0xb1b2ac).secondaryColor(0x1c3433)
                 .iconSet(METALLIC)
                 .element(GTElements.Sc)
-                .buildAndRegister();
+                .register();
 
-        Seaborgium = new Material.Builder(GTPM.id("seaborgium"))
+        Seaborgium = REGISTRATE.material("seaborgium")
                 .localization(text -> text.source("Seaborgium")
                         .translation(MinecraftLocale.ZH_CN, "𬭳"))
                 .color(0x19C5FF).secondaryColor(0xff19b2).iconSet(RADIOACTIVE)
                 .element(GTElements.Sg)
-                .buildAndRegister();
+                .register();
 
-        Selenium = new Material.Builder(GTPM.id("selenium"))
+        Selenium = REGISTRATE.material("selenium")
                 .localization(text -> text.source("Selenium")
                         .translation(MinecraftLocale.ZH_CN, "硒"))
                 .color(0xffdf77).secondaryColor(0x055d28).iconSet(SHINY)
                 .element(GTElements.Se)
-                .buildAndRegister();
+                .register();
 
-        Silicon = new Material.Builder(GTPM.id("silicon"))
+        Silicon = REGISTRATE.material("silicon")
                 .localization(text -> text.source("Silicon")
                         .translation(MinecraftLocale.ZH_CN, "硅"))
                 .ingot().fluid()
@@ -960,9 +959,9 @@ public class ElementMaterials {
                 .flags(GENERATE_FOIL)
                 .element(GTElements.Si)
                 .blast(2273) // no gas tier for silicon
-                .buildAndRegister();
+                .register();
 
-        Silver = new Material.Builder(GTPM.id("silver"))
+        Silver = REGISTRATE.material("silver")
                 .localization(text -> text.source("Silver")
                         .translation(MinecraftLocale.ZH_CN, "银"))
                 .ingot()
@@ -972,33 +971,33 @@ public class ElementMaterials {
                 .appendFlags(EXT2_METAL, MORTAR_GRINDABLE, GENERATE_FINE_WIRE, GENERATE_RING)
                 .element(GTElements.Ag)
                 .cableProperties(V[HV], 1, 1)
-                .buildAndRegister();
+                .register();
 
-        Sodium = new Material.Builder(GTPM.id("sodium"))
+        Sodium = REGISTRATE.material("sodium")
                 .localization(text -> text.source("Sodium")
                         .translation(MinecraftLocale.ZH_CN, "钠"))
                 .dust()
                 .color(0x7c80ff).secondaryColor(0x2b30a3).iconSet(METALLIC)
                 .element(GTElements.Na)
-                .buildAndRegister();
+                .register();
 
-        Strontium = new Material.Builder(GTPM.id("strontium"))
+        Strontium = REGISTRATE.material("strontium")
                 .localization(text -> text.source("Strontium")
                         .translation(MinecraftLocale.ZH_CN, "锶"))
                 .color(0x7a7953).secondaryColor(0x4c0b06).iconSet(METALLIC)
                 .element(GTElements.Sr)
-                .buildAndRegister();
+                .register();
 
-        Sulfur = new Material.Builder(GTPM.id("sulfur"))
+        Sulfur = REGISTRATE.material("sulfur")
                 .localization(text -> text.source("Sulfur")
                         .translation(MinecraftLocale.ZH_CN, "硫"))
                 .dust().ore()
                 .color(0xfdff31).secondaryColor(0xffb400)
                 .flags(FLAMMABLE)
                 .element(GTElements.S)
-                .buildAndRegister();
+                .register();
 
-        Tantalum = new Material.Builder(GTPM.id("tantalum"))
+        Tantalum = REGISTRATE.material("tantalum")
                 .localization(text -> text.source("Tantalum")
                         .translation(MinecraftLocale.ZH_CN, "钽"))
                 .ingot()
@@ -1006,40 +1005,40 @@ public class ElementMaterials {
                 .color(0xa8a7c6).secondaryColor(0x1f2b20).iconSet(METALLIC)
                 .appendFlags(STD_METAL, GENERATE_FOIL, GENERATE_FINE_WIRE)
                 .element(GTElements.Ta)
-                .buildAndRegister();
+                .register();
 
-        Technetium = new Material.Builder(GTPM.id("technetium"))
+        Technetium = REGISTRATE.material("technetium")
                 .localization(text -> text.source("Technetium")
                         .translation(MinecraftLocale.ZH_CN, "锝"))
                 .color(0x7430e1).secondaryColor(0x7430e1).iconSet(RADIOACTIVE)
                 .element(GTElements.Tc)
                 // .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Tellurium = new Material.Builder(GTPM.id("tellurium"))
+        Tellurium = REGISTRATE.material("tellurium")
                 .localization(text -> text.source("Tellurium")
                         .translation(MinecraftLocale.ZH_CN, "碲"))
                 .color(0x8fea66).secondaryColor(0x00bfff)
                 .iconSet(RADIOACTIVE)
                 .element(GTElements.Te)
-                .buildAndRegister();
+                .register();
 
-        Tennessine = new Material.Builder(GTPM.id("tennessine"))
+        Tennessine = REGISTRATE.material("tennessine")
                 .localization(text -> text.source("Tennessine")
                         .translation(MinecraftLocale.ZH_CN, "鿬"))
                 .color(0x785cc4).secondaryColor(0x7959d4).iconSet(RADIOACTIVE)
                 .element(GTElements.Ts)
-                .buildAndRegister();
+                .register();
 
-        Terbium = new Material.Builder(GTPM.id("terbium"))
+        Terbium = REGISTRATE.material("terbium")
                 .localization(text -> text.source("Terbium")
                         .translation(MinecraftLocale.ZH_CN, "铽"))
                 .color(0xcedab4).secondaryColor(0x263640)
                 .iconSet(METALLIC)
                 .element(GTElements.Tb)
-                .buildAndRegister();
+                .register();
 
-        Thorium = new Material.Builder(GTPM.id("thorium"))
+        Thorium = REGISTRATE.material("thorium")
                 .localization(text -> text.source("Thorium")
                         .translation(MinecraftLocale.ZH_CN, "钍"))
                 .ingot()
@@ -1048,25 +1047,25 @@ public class ElementMaterials {
                 .color(0x25411b).secondaryColor(0x051E05).iconSet(SHINY)
                 .appendFlags(STD_METAL, GENERATE_ROD)
                 .element(GTElements.Th)
-                .buildAndRegister();
+                .register();
 
-        Thallium = new Material.Builder(GTPM.id("thallium"))
+        Thallium = REGISTRATE.material("thallium")
                 .localization(text -> text.source("Thallium")
                         .translation(MinecraftLocale.ZH_CN, "铊"))
                 .color(0x5d6b8e).secondaryColor(0x815b63).iconSet(SHINY)
                 .element(GTElements.Tl)
                 // .poison(PoisonProperty.PoisonType.CONTACT)
-                .buildAndRegister();
+                .register();
 
-        Thulium = new Material.Builder(GTPM.id("thulium"))
+        Thulium = REGISTRATE.material("thulium")
                 .localization(text -> text.source("Thulium")
                         .translation(MinecraftLocale.ZH_CN, "铥"))
                 .color(0x467681).secondaryColor(0x682c2c)
                 .iconSet(METALLIC)
                 .element(GTElements.Tm)
-                .buildAndRegister();
+                .register();
 
-        Tin = new Material.Builder(GTPM.id("tin"))
+        Tin = REGISTRATE.material("tin")
                 .localization(text -> text.source("Tin")
                         .translation(MinecraftLocale.ZH_CN, "锡"))
                 .ingot(1)
@@ -1079,9 +1078,9 @@ public class ElementMaterials {
                 .element(GTElements.Sn)
                 .cableProperties(V[LV], 1, 1)
                 .itemPipeProperties(4096, 0.5f)
-                .buildAndRegister();
+                .register();
 
-        Titanium = new Material.Builder(GTPM.id("titanium")) // todo Ore? Look at EBF recipe here if we do Ti ores
+        Titanium = REGISTRATE.material("titanium") // todo Ore? Look at EBF recipe here if we do Ti ores
                 .localization(text -> text.source("Titanium")
                         .translation(MinecraftLocale.ZH_CN, "钛"))
                 .ingot(3).fluid()
@@ -1097,9 +1096,9 @@ public class ElementMaterials {
                 .blast(b -> b.temp(1941, GasTier.MID)
                         .blastStats(VA[HV], 1500)
                         .vacuumStats(VA[HV]))
-                .buildAndRegister();
+                .register();
 
-        Tritium = new Material.Builder(GTPM.id("tritium"))
+        Tritium = REGISTRATE.material("tritium")
                 .localization(text -> text.source("Tritium")
                         .translation(MinecraftLocale.ZH_CN, "氚"))
                 .gas(new FluidBuilder().state(FluidState.GAS).customStill())
@@ -1107,9 +1106,9 @@ public class ElementMaterials {
                 .iconSet(METALLIC)
                 .element(GTElements.T)
                 .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Tungsten = new Material.Builder(GTPM.id("tungsten"))
+        Tungsten = REGISTRATE.material("tungsten")
                 .localization(text -> text.source("Tungsten")
                         .translation(MinecraftLocale.ZH_CN, "钨"))
                 .ingot(3)
@@ -1124,9 +1123,9 @@ public class ElementMaterials {
                 .blast(b -> b.temp(3600, GasTier.MID)
                         .blastStats(VA[EV], 1800)
                         .vacuumStats(VA[HV], 300))
-                .buildAndRegister();
+                .register();
 
-        Uranium238 = new Material.Builder(GTPM.id("uranium_238"))
+        Uranium238 = REGISTRATE.material("uranium_238")
                 .localization(text -> text.source("Uranium 238")
                         .translation(MinecraftLocale.ZH_CN, "铀-238"))
                 .ingot(3)
@@ -1135,9 +1134,9 @@ public class ElementMaterials {
                 .appendFlags(EXT_METAL)
                 .element(GTElements.U238)
                 .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Uranium235 = new Material.Builder(GTPM.id("uranium_235"))
+        Uranium235 = REGISTRATE.material("uranium_235")
                 .localization(text -> text.source("Uranium 235")
                         .translation(MinecraftLocale.ZH_CN, "铀-235"))
                 .ingot(3)
@@ -1146,42 +1145,42 @@ public class ElementMaterials {
                 .appendFlags(EXT_METAL)
                 .element(GTElements.U235)
                 .radioactiveHazard(1)
-                .buildAndRegister();
+                .register();
 
-        Vanadium = new Material.Builder(GTPM.id("vanadium"))
+        Vanadium = REGISTRATE.material("vanadium")
                 .localization(text -> text.source("Vanadium")
                         .translation(MinecraftLocale.ZH_CN, "钒"))
                 .ingot().fluid()
                 .color(0x696d76).secondaryColor(0x240808).iconSet(METALLIC)
                 .element(GTElements.V)
                 .blast(2183, GasTier.MID)
-                .buildAndRegister();
+                .register();
 
-        Xenon = new Material.Builder(GTPM.id("xenon"))
+        Xenon = REGISTRATE.material("xenon")
                 .localization(text -> text.source("Xenon")
                         .translation(MinecraftLocale.ZH_CN, "氙"))
                 .gas()
                 .color(0x00FFFF)
                 .element(GTElements.Xe)
-                .buildAndRegister();
+                .register();
 
-        Ytterbium = new Material.Builder(GTPM.id("ytterbium"))
+        Ytterbium = REGISTRATE.material("ytterbium")
                 .localization(text -> text.source("Ytterbium")
                         .translation(MinecraftLocale.ZH_CN, "镱"))
                 .color(0xA7A7A7).iconSet(METALLIC)
                 .element(GTElements.Yb)
-                .buildAndRegister();
+                .register();
 
-        Yttrium = new Material.Builder(GTPM.id("yttrium"))
+        Yttrium = REGISTRATE.material("yttrium")
                 .localization(text -> text.source("Yttrium")
                         .translation(MinecraftLocale.ZH_CN, "钇"))
                 .ingot().fluid()
                 .color(0x7d8072).secondaryColor(0x15161a).iconSet(METALLIC)
                 .element(GTElements.Y)
                 .blast(1799)
-                .buildAndRegister();
+                .register();
 
-        Zinc = new Material.Builder(GTPM.id("zinc"))
+        Zinc = REGISTRATE.material("zinc")
                 .localization(text -> text.source("Zinc")
                         .translation(MinecraftLocale.ZH_CN, "锌"))
                 .ingot(1)
@@ -1189,16 +1188,16 @@ public class ElementMaterials {
                 .color(0xEBEBFA).secondaryColor(0x232c30).iconSet(METALLIC)
                 .appendFlags(STD_METAL, MORTAR_GRINDABLE, GENERATE_FOIL, GENERATE_RING, GENERATE_FINE_WIRE)
                 .element(GTElements.Zn)
-                .buildAndRegister();
+                .register();
 
-        Zirconium = new Material.Builder(GTPM.id("zirconium"))
+        Zirconium = REGISTRATE.material("zirconium")
                 .localization(text -> text.source("Zirconium")
                         .translation(MinecraftLocale.ZH_CN, "锆"))
                 .color(0xb99b7e).secondaryColor(0x271813).iconSet(METALLIC)
                 .element(GTElements.Zr)
-                .buildAndRegister();
+                .register();
 
-        Naquadah = new Material.Builder(GTPM.id("naquadah"))
+        Naquadah = REGISTRATE.material("naquadah")
                 .localization(text -> text.source("Naquadah")
                         .translation(MinecraftLocale.ZH_CN, "硅岩"))
                 .ingot(4)
@@ -1213,9 +1212,9 @@ public class ElementMaterials {
                 .blast(b -> b.temp(5000, GasTier.HIGH)
                         .blastStats(VA[IV], 600)
                         .vacuumStats(VA[EV], 150))
-                .buildAndRegister();
+                .register();
 
-        NaquadahEnriched = new Material.Builder(GTPM.id("enriched_naquadah"))
+        NaquadahEnriched = REGISTRATE.material("enriched_naquadah")
                 .localization(text -> text.source("Enriched Naquadah")
                         .translation(MinecraftLocale.ZH_CN, "富集硅岩"))
                 .ingot(4)
@@ -1226,9 +1225,9 @@ public class ElementMaterials {
                 .blast(b -> b.temp(7000, GasTier.HIGH)
                         .blastStats(VA[IV], 1000)
                         .vacuumStats(VA[EV], 150))
-                .buildAndRegister();
+                .register();
 
-        Naquadria = new Material.Builder(GTPM.id("naquadria"))
+        Naquadria = REGISTRATE.material("naquadria")
                 .localization(text -> text.source("Naquadria")
                         .translation(MinecraftLocale.ZH_CN, "超能硅岩"))
                 .ingot(3)
@@ -1240,9 +1239,9 @@ public class ElementMaterials {
                         .blastStats(VA[ZPM], 1200)
                         .vacuumStats(VA[LuV], 200))
                 .radioactiveHazard(3)
-                .buildAndRegister();
+                .register();
 
-        Neutronium = new Material.Builder(GTPM.id("neutronium"))
+        Neutronium = REGISTRATE.material("neutronium")
                 .localization(text -> text.source("Neutronium")
                         .translation(MinecraftLocale.ZH_CN, "中子素"))
                 .ingot(6)
@@ -1255,9 +1254,9 @@ public class ElementMaterials {
                 .rotorStats(400, 250, 12.0f, 655360)
                 .fluidPipeProperties(100_000, 5000, true, true, true, true)
                 .radioactiveHazard(10)
-                .buildAndRegister();
+                .register();
 
-        Tritanium = new Material.Builder(GTPM.id("tritanium"))
+        Tritanium = REGISTRATE.material("tritanium")
                 .localization(text -> text.source("Tritanium")
                         .translation(MinecraftLocale.ZH_CN, "三钛"))
                 .ingot(6)
@@ -1268,9 +1267,9 @@ public class ElementMaterials {
                 .element(GTElements.Tr)
                 .cableProperties(V[UV], 1, 8)
                 .rotorStats(220, 220, 6.0f, 10240)
-                .buildAndRegister();
+                .register();
 
-        Duranium = new Material.Builder(GTPM.id("duranium"))
+        Duranium = REGISTRATE.material("duranium")
                 .localization(text -> text.source("Duranium")
                         .translation(MinecraftLocale.ZH_CN, "铿铀"))
                 .ingot(5)
@@ -1281,9 +1280,9 @@ public class ElementMaterials {
                 .toolStats(ToolProperty.Builder.of(14.0F, 12.0F, 8192, 5)
                         .attackSpeed(0.3F).enchantability(33).magnetic().build())
                 .fluidPipeProperties(9625, 500, true, true, true, true)
-                .buildAndRegister();
+                .register();
 
-        Trinium = new Material.Builder(GTPM.id("trinium"))
+        Trinium = REGISTRATE.material("trinium")
                 .localization(text -> text.source("Trinium")
                         .translation(MinecraftLocale.ZH_CN, "凯金"))
                 .ingot(7).fluid()
@@ -1294,6 +1293,6 @@ public class ElementMaterials {
                 .blast(b -> b.temp(7200, GasTier.HIGH)
                         .blastStats(VA[LuV], 1500)
                         .vacuumStats(VA[IV], 300))
-                .buildAndRegister();
+                .register();
     }
 }

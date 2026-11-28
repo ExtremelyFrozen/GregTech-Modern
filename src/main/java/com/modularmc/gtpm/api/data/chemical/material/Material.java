@@ -15,6 +15,7 @@ import com.modularmc.gtpm.api.fluids.store.FluidStorageKey;
 import com.modularmc.gtpm.api.fluids.store.FluidStorageKeys;
 import com.modularmc.gtpm.api.item.tool.MaterialToolTier;
 import com.modularmc.gtpm.api.registry.GTRegistries;
+import com.modularmc.gtpm.api.registry.registrate.GTRegistrate;
 import com.modularmc.gtpm.api.sync_system.FieldCodecs;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.data.GTMedicalConditions;
@@ -160,10 +161,6 @@ public class Material {
         var text = new LocalizationDeclaration.Builder();
         configure.accept(text);
         materialInfo.localization = text.build();
-    }
-
-    protected void registerMaterial() {
-        GTRegistries.register(GTRegistries.MATERIALS, this.getResourceLocation(), this);
     }
 
     public String getName() {
@@ -645,16 +642,10 @@ public class Material {
          */
         private boolean averageRGB = false;
 
-        /**
-         * Constructs a {@link Material}. This Builder replaces the old constructors, and
-         * no longer uses a class hierarchy, instead using a {@link MaterialProperties} system.
-         *
-         * @param resourceLocation The Name of this Material. Will be formatted as
-         *                         "material.<name>" for the Translation Key.
-         * @since GTPM 2.0.0
-         */
-        public Builder(ResourceLocation resourceLocation) {
-            String name = resourceLocation.getPath();
+        /** Use {@link GTRegistrate#material(String)} to open the registration chain. */
+        @ApiStatus.Internal
+        public Builder(GTRegistrate registrate, String name) {
+            var resourceLocation = registrate.makeResourceLocation(name);
             if (name.charAt(name.length() - 1) == '_')
                 throw new IllegalArgumentException("Material name cannot end with a '_'!");
             materialInfo = new MaterialInfo(resourceLocation);
@@ -1888,11 +1879,11 @@ public class Material {
         }
 
         /**
-         * Verify the passed information and finalize the Material.
+         * Verifies the declaration and submits the material to the GT registry during registration.
          *
-         * @return The finalized Material.
+         * @return The finalized material for use by other declarations.
          */
-        public Material buildAndRegister() {
+        public Material register() {
             materialInfo.componentList = ImmutableList.copyOf(composition);
             if (!properties.hasProperty(PropertyKey.HAZARD)) {
                 for (MaterialStack materialStack : materialInfo.componentList) {
@@ -1917,7 +1908,7 @@ public class Material {
                 mat.setFormula(formula, formatFormula);
             }
             materialInfo.verifyInfo(properties, averageRGB);
-            mat.registerMaterial();
+            GTRegistries.register(GTRegistries.MATERIALS, mat.getResourceLocation(), mat);
             if (ignoredTagPrefixes != null) {
                 ignoredTagPrefixes.forEach(p -> p.setIgnored(mat));
             }

@@ -43,12 +43,11 @@ toolStats 接受以下参数：
 === "Java"
     ```java title="ExampleToolMaterial.java"
             public static Material ALUMINFROST;
-            ALUMINFROST = new Material.Builder(
-                your_mod_id.id("aluminfrost"))
+            ALUMINFROST = REGISTRATE.material("aluminfrost")
                 .color(0xadd8e6).secondaryColor(0xc0c0c0).iconSet(MaterialIconSet.DULL)
                 .toolStats(new ToolProperty(12.0F, 7.0F, 3072, 6,
                         new GTToolType[] { GTToolType.DRILL_LV, GTToolType.MINING_HAMMER }))
-                .buildAndRegister();
+                .register();
     ```
 使用 ToolProperties.Builder 时，也可以为工具添加更多参数。
 builder 拥有与构造器相同的参数，并且可以链式调用以下方法：
@@ -93,8 +92,7 @@ builder 拥有与构造器相同的参数，并且可以链式调用以下方法
 === "Java"
     ```java title="ExampleToolMaterial.java"
         public static Material ALUMINFROST;
-        ALUMINFROST = new Material.Builder(
-                your_mod_id.id("aluminfrost"))
+        ALUMINFROST = REGISTRATE.material("aluminfrost")
                 .ingot()
                 .color(0xadd8e6).secondaryColor(0xc0c0c0).iconSet(MaterialIconSet.DULL)
                 .toolStats(ToolProperty.Builder.of(1.8F, 1.7F, 700, 3)
@@ -105,7 +103,7 @@ builder 拥有与构造器相同的参数，并且可以链式调用以下方法
                         .unbreakable()
                         .enchantment(SILK_TOUCH, 1)
                         .build())
-                .buildAndRegister();
+                .register();
     ```
 
 你也可以修改已经拥有 tool property 的 GT Material 的工具属性。不过，由于当前 tool property 是不可变的，你必须先移除它。

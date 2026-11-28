@@ -23,11 +23,10 @@ title: "Material Flags（材料 Flag）"
     ```java
     public static Material MY_MATERIAL;
     public static void register() {
-       MY_MATERIAL = new Material.Builder(
-            your_mod_id.id('my_material'))
+       MY_MATERIAL = REGISTRATE.material("my_material")
             // ...
             .flags(GTMaterialFlags.FLAMMABLE)
-            .buildAndRegister();
+            .register();
         }
     ```
 

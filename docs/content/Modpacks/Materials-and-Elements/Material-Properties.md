@@ -22,11 +22,10 @@ Properties 可以应用到 Material 上，用于决定它们的行为。下面�
     ```java
     public static Material MY_MATERIAL;
     public static void register() {
-       MY_MATERIAL = new Material.Builder(
-            your_mod_id.id('my_material'))
+       MY_MATERIAL = REGISTRATE.material("my_material")
             // ...
             .blastTemp(3700, "mid", GTValues.VA[GTValues.EV], 1600)
-            .buildAndRegister();
+            .register();
         }
     ```
 
