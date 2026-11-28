@@ -13,12 +13,13 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.locale.Language;
+import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.joml.Matrix4f;
 import org.jspecify.annotations.NullMarked;
-
-import java.util.List;
 
 @NullMarked
 public final class ClientTipLine implements ClientTooltipComponent {
@@ -29,7 +30,7 @@ public final class ClientTipLine implements ClientTooltipComponent {
     private static final int LIGHT = 0xF000F0;
 
     private final TooltipLayout.Row row;
-    private final List<FormattedCharSequence> text;
+    private final ObjectArrayList<FormattedCharSequence> text;
     private final int indent;
     private final int width;
 
@@ -40,7 +41,10 @@ public final class ClientTipLine implements ClientTooltipComponent {
         indent = indent(role);
         var component = row.line().text().copy().withStyle(
                 style -> style.getColor() == null ? style.withColor(textColor(role)) : style);
-        text = font.split(component, Math.max(1, row.maxWidth() - indent));
+        text = new ObjectArrayList<>(1);
+        Language language = Language.getInstance();
+        font.getSplitter().splitLines(component, Math.max(1, row.maxWidth() - indent), Style.EMPTY,
+                (line, wrapped) -> text.add(language.getVisualOrder(line)));
         int measured = row.line().meter() == null ? 0 : Math.min(BAR_MAX_WIDTH, row.maxWidth()) + indent;
         for (FormattedCharSequence line : text) measured = Math.max(measured, font.width(line) + indent);
         width = measured;

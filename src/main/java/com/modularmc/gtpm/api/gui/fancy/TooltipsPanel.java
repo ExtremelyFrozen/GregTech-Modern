@@ -10,9 +10,7 @@ import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
 
 import net.minecraft.world.item.ItemStack;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 
 /**
  * LDLib2 right-side tooltip indicator panel for Fancy pages.
@@ -22,7 +20,7 @@ public class TooltipsPanel extends UIElement {
     private static final int ICON_SIZE = 20;
     private static final int ICON_GAP = 2;
 
-    private final List<IFancyTooltip> tooltips = new ArrayList<>();
+    private final ObjectArrayList<IFancyTooltip> tooltips = new ObjectArrayList<>();
     private int x;
     private int y;
 
@@ -38,7 +36,7 @@ public class TooltipsPanel extends UIElement {
     }
 
     public void attachTooltips(IFancyTooltip... tooltips) {
-        this.tooltips.addAll(Arrays.asList(tooltips));
+        this.tooltips.addElements(this.tooltips.size(), tooltips);
         refreshTooltips();
     }
 
