@@ -71,9 +71,9 @@ import it.unimi.dsi.fastutil.Pair;
 import it.unimi.dsi.fastutil.ints.Int2IntFunction;
 import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.BiConsumer;
@@ -1118,7 +1118,7 @@ public class GTMachineUtils {
 
     public static Component[] workableTiered(int tier, long voltage, long energyCapacity, GTRecipeType recipeType,
                                              long tankCapacity, boolean input) {
-        List<Component> tooltipComponents = new ArrayList<>();
+        var tooltipComponents = new ObjectArrayList<Component>(3);
         tooltipComponents.add(input ?
                 Component.translatable("gtpm.universal.tooltip.voltage_in",
                         FormattingUtil.formatNumbers(voltage), GTValues.VNF[tier]) :

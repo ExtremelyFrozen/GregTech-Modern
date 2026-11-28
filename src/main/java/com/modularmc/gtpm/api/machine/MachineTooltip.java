@@ -59,16 +59,6 @@ public final class MachineTooltip {
         }
         if (definition instanceof MultiblockMachineDefinition multiblock) {
             tips.deferred(context -> structureTips(multiblock));
-            if (hasParallelModifier(definition.getRecipeModifier())) {
-                tips.dynamicLine(TipRole.STAT, context -> {
-                    if (context.machine() instanceof MultiblockControllerMachine controller && controller.isFormed()) {
-                        return controller.getParallelHatch()
-                                .map(hatch -> Component.translatable(PARALLEL_SELECTED, hatch.getCurrentParallel()))
-                                .orElse(null);
-                    }
-                    return null;
-                });
-            }
         }
         return tips.build();
     }
@@ -118,7 +108,15 @@ public final class MachineTooltip {
         }
         var tips = TipSpec.builder();
         if (abilities.contains(PartAbility.PARALLEL_HATCH) && hasParallelModifier(definition.getRecipeModifier())) {
-            tips.line(TipRole.SUPPORTED, Component.translatable("gtpm.multiblock.parallelizable.tooltip"));
+            tips.line(TipRole.SUPPORTED, Component.translatable("gtpm.multiblock.parallelizable.tooltip"))
+                    .dynamicLine(TipRole.STAT, context -> {
+                        if (context.machine() instanceof MultiblockControllerMachine controller && controller.isFormed()) {
+                            return controller.getParallelHatch()
+                                    .map(hatch -> Component.translatable(PARALLEL_SELECTED, hatch.getCurrentParallel()))
+                                    .orElse(null);
+                        }
+                        return null;
+                    });
         }
         return tips.details(details.build()).build();
     }
