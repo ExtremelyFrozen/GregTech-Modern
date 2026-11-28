@@ -192,8 +192,8 @@ public final class MachineTooltips {
 
     private static TipSpec pipeline(String name, IntSupplier minDistance) {
         return REGISTRATE.tips(name, (tips, text) -> {
-            var distance = text.template(lang -> lang.source("§bMinimum Endpoint Distance: §f%d Blocks")
-                    .translation(MinecraftLocale.ZH_CN, "§b最低接口间距：§f%d格方块"));
+            var distance = text.template(lang -> lang.source("§bMinimum Endpoint Distance: §f%s Blocks")
+                    .translation(MinecraftLocale.ZH_CN, "§b最低接口间距：§f%s格方块"));
             tips.include(PIPELINE).dynamicLine(TipRole.STAT, context -> {
                 int minimum = minDistance.getAsInt();
                 return minimum > 0 ? distance.component(minimum) : null;
