@@ -258,8 +258,8 @@ public class RenderUtil {
      * @param colorTo   the ending color of the gradient.
      */
     public static void fillHorizontalGradient(GuiGraphics graphics, VertexConsumer consumer,
-                                               float x1, float y1, float x2, float y2, float z,
-                                               int colorFrom, int colorTo) {
+                                              float x1, float y1, float x2, float y2, float z,
+                                              int colorFrom, int colorTo) {
         int a1 = alpha(colorFrom), r1 = red(colorFrom), g1 = green(colorFrom), b1 = blue(colorFrom);
         int a2 = alpha(colorTo), r2 = red(colorTo), g2 = green(colorTo), b2 = blue(colorTo);
 

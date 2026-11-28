@@ -5,8 +5,6 @@ import com.modularmc.gtpm.api.tooltip.TipRole;
 import com.modularmc.gtpm.client.util.RenderUtil;
 import com.modularmc.gtpm.core.mixins.client.GuiGraphicsAccessor;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -17,6 +15,7 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.joml.Matrix4f;
 import org.jspecify.annotations.NullMarked;
@@ -33,27 +32,29 @@ public final class ClientTipLine implements ClientTooltipComponent {
     private final ObjectArrayList<FormattedCharSequence> text;
     private final int indent;
     private final int width;
+    private final int meterWidth;
 
     public ClientTipLine(TooltipLayout.Row row) {
         this.row = row;
         Font font = Minecraft.getInstance().font;
         TipRole role = row.line().role();
         indent = indent(role);
+        int contentWidth = Math.max(1, row.maxWidth() - indent);
+        meterWidth = Math.min(BAR_MAX_WIDTH, contentWidth);
         var component = row.line().text().copy().withStyle(
                 style -> style.getColor() == null ? style.withColor(textColor(role)) : style);
         text = new ObjectArrayList<>(1);
         Language language = Language.getInstance();
-        font.getSplitter().splitLines(component, Math.max(1, row.maxWidth() - indent), Style.EMPTY,
+        font.getSplitter().splitLines(component, contentWidth, Style.EMPTY,
                 (line, wrapped) -> text.add(language.getVisualOrder(line)));
-        int measured = row.line().meter() == null ? 0 : Math.min(BAR_MAX_WIDTH, row.maxWidth()) + indent;
+        int measured = row.line().meter() == null ? 0 : meterWidth + indent;
         for (FormattedCharSequence line : text) measured = Math.max(measured, font.width(line) + indent);
         width = measured;
     }
 
     static int indent(TipRole role) {
         return switch (role) {
-            case FEATURE, REQUIREMENT, BONUS, PENALTY, WARNING, SUPPORTED, UNSUPPORTED, DETAIL, KEY,
-                    LEFT_CLICK, RIGHT_CLICK, MIDDLE_CLICK, EXPAND -> 10;
+            case FEATURE, REQUIREMENT, BONUS, PENALTY, WARNING, SUPPORTED, UNSUPPORTED, DETAIL, KEY, LEFT_CLICK, RIGHT_CLICK, MIDDLE_CLICK, EXPAND -> 10;
             default -> 0;
         };
     }
@@ -102,13 +103,13 @@ public final class ClientTipLine implements ClientTooltipComponent {
                     0xFF000000 | markerColor(row.line().role()));
         }
         if (meter != null) {
-            drawMeter(graphics, buffer, x + indent, top + text.size() * LINE_HEIGHT,
-                    Math.min(BAR_MAX_WIDTH, row.maxWidth() - indent), meter);
+            drawMeter(graphics, buffer, x + indent, top + text.size() * LINE_HEIGHT, meterWidth, meter);
         }
         ((GuiGraphicsAccessor) graphics).callFlushIfUnmanaged();
     }
 
-    private static void drawMarker(GuiGraphics graphics, VertexConsumer buffer, int x, int y, Marker marker, int color) {
+    private static void drawMarker(GuiGraphics graphics, VertexConsumer buffer, int x, int y, Marker marker,
+                                   int color) {
         for (int row = 0; row < marker.rows.length; row++) {
             int bits = marker.rows[row];
             for (int column = 0; column < 5; column++) {
@@ -120,7 +121,8 @@ public final class ClientTipLine implements ClientTooltipComponent {
         }
     }
 
-    private static void drawMeter(GuiGraphics graphics, VertexConsumer buffer, int x, int y, int width, TipMeter meter) {
+    private static void drawMeter(GuiGraphics graphics, VertexConsumer buffer, int x, int y, int width,
+                                  TipMeter meter) {
         RenderUtil.fillHorizontalGradient(graphics, buffer, x, y, x + width, y + BAR_HEIGHT, 0,
                 0xFF211C29, 0xFF2C2C39);
         int innerWidth = width - 2;
