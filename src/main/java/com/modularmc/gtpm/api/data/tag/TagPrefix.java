@@ -16,13 +16,13 @@ import com.modularmc.gtpm.api.item.MaterialBlockItem;
 import com.modularmc.gtpm.api.item.TagPrefixItem;
 import com.modularmc.gtpm.api.item.tool.GTToolType;
 import com.modularmc.gtpm.api.registry.GTRegistries;
+import com.modularmc.gtpm.api.registry.registrate.GTRegistrate;
 import com.modularmc.gtpm.api.registry.registrate.provider.GTLanguageProvider;
 import com.modularmc.gtpm.api.sync_system.FieldCodecs;
 import com.modularmc.gtpm.common.data.GTBlocks;
 import com.modularmc.gtpm.common.data.GTMaterialBlocks;
 import com.modularmc.gtpm.common.data.GTMaterialItems;
 import com.modularmc.gtpm.common.data.GTMaterials;
-import com.modularmc.gtpm.common.registry.GTRegistration;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.data.recipe.CustomTags;
 import com.modularmc.gtpm.integration.xei.widgets.GTOreByProduct;
@@ -77,6 +77,7 @@ import java.util.function.*;
 import java.util.stream.Collectors;
 
 import static com.modularmc.gtpm.api.data.tag.TagPrefix.Conditions.*;
+import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
 
 @TransVariants(keyPrefix = "metaitem",
                value = {
@@ -113,9 +114,10 @@ public class TagPrefix {
         return this == NULL_PREFIX;
     }
 
-    public static final TagPrefix NULL_PREFIX = new TagPrefix("null")
+    public static final TagPrefix NULL_PREFIX = REGISTRATE.tagPrefix("null")
             .localization(text -> text.source("%s Null")
-                    .translation(MinecraftLocale.ZH_CN, "%s Null"));
+                    .translation(MinecraftLocale.ZH_CN, "%s Null"))
+            .register();
 
     @TransVariants(keyPrefix = "tag.item.c",
                    value = {
@@ -126,176 +128,221 @@ public class TagPrefix {
                                     source = "Ores in Stone",
                                     translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于石头的矿石")),
                    })
-    public static final TagPrefix ore = oreTagPrefix("stone", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix ore = REGISTRATE.tagPrefix("stone")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("%s Ore")
                     .translation(MinecraftLocale.ZH_CN, "%s矿石"))
             .registerOre(
                     Blocks.STONE::defaultBlockState, () -> GTMaterials.Stone, BlockBehaviour.Properties.of()
                             .mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(3.0F, 3.0F),
-                    ResourceLocation.withDefaultNamespace("block/stone"), false, false, true);
+                    ResourceLocation.withDefaultNamespace("block/stone"), false, false, true)
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.granite",
            source = "Ores in Granite",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于花岗岩的矿石"))
-    public static final TagPrefix oreGranite = oreTagPrefix("granite", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix oreGranite = REGISTRATE.tagPrefix("granite")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("Granite %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "花岗岩%s矿石"))
             .registerOre(
                     Blocks.GRANITE::defaultBlockState, () -> GTMaterials.Granite, BlockBehaviour.Properties.of()
                             .mapColor(MapColor.DIRT).requiresCorrectToolForDrops().strength(3.0F, 3.0F),
-                    ResourceLocation.withDefaultNamespace("block/granite"));
+                    ResourceLocation.withDefaultNamespace("block/granite"))
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.diorite",
            source = "Ores in Diorite",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于闪长岩的矿石"))
-    public static final TagPrefix oreDiorite = oreTagPrefix("diorite", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix oreDiorite = REGISTRATE.tagPrefix("diorite")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("Diorite %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "闪长岩%s矿石"))
             .registerOre(
                     Blocks.DIORITE::defaultBlockState, () -> GTMaterials.Diorite, BlockBehaviour.Properties.of()
                             .mapColor(MapColor.QUARTZ).requiresCorrectToolForDrops().strength(3.0F, 3.0F),
-                    ResourceLocation.withDefaultNamespace("block/diorite"));
+                    ResourceLocation.withDefaultNamespace("block/diorite"))
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.andesite",
            source = "Ores in Andesite",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于安山岩的矿石"))
-    public static final TagPrefix oreAndesite = oreTagPrefix("andesite", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix oreAndesite = REGISTRATE.tagPrefix("andesite")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("Andesite %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "安山岩%s矿石"))
             .registerOre(
                     Blocks.ANDESITE::defaultBlockState, () -> GTMaterials.Andesite, BlockBehaviour.Properties.of()
                             .mapColor(MapColor.DIRT).requiresCorrectToolForDrops().strength(3.0F, 3.0F),
-                    ResourceLocation.withDefaultNamespace("block/andesite"));
+                    ResourceLocation.withDefaultNamespace("block/andesite"))
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.red_granite",
            source = "Ores in Red Granite",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于红花岗岩的矿石"))
-    public static final TagPrefix oreRedGranite = oreTagPrefix("red_granite", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix oreRedGranite = REGISTRATE.tagPrefix("red_granite")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("Red Granite %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "红花岗岩%s矿石"))
             .registerOre(() -> GTBlocks.RED_GRANITE.getDefaultState(), () -> GTMaterials.RedGranite,
                     BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).requiresCorrectToolForDrops()
                             .strength(3.0F, 3.0F),
-                    GTPM.id("block/red_granite"));
+                    GTPM.id("block/red_granite"))
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.marble",
            source = "Ores in Marble",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于大理岩的矿石"))
-    public static final TagPrefix oreMarble = oreTagPrefix("marble", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix oreMarble = REGISTRATE.tagPrefix("marble")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("Marble %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "大理岩%s矿石"))
             .registerOre(
                     () -> GTBlocks.MARBLE.getDefaultState(), () -> GTMaterials.Marble, BlockBehaviour.Properties.of()
                             .mapColor(MapColor.QUARTZ).requiresCorrectToolForDrops().strength(3.0F, 3.0F),
-                    GTPM.id("block/marble"));
+                    GTPM.id("block/marble"))
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.deepslate",
            source = "Ores in Deepslate",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于深板岩的矿石"))
-    public static final TagPrefix oreDeepslate = oreTagPrefix("deepslate", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix oreDeepslate = REGISTRATE.tagPrefix("deepslate")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("Deepslate %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "深板岩%s矿石"))
             .registerOre(
                     Blocks.DEEPSLATE::defaultBlockState, () -> GTMaterials.Deepslate, BlockBehaviour.Properties.of()
                             .mapColor(MapColor.DEEPSLATE).requiresCorrectToolForDrops().strength(4.5F, 3.0F)
                             .sound(SoundType.DEEPSLATE),
-                    ResourceLocation.withDefaultNamespace("block/deepslate"), false, false, true);
+                    ResourceLocation.withDefaultNamespace("block/deepslate"), false, false, true)
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.tuff",
            source = "Ores in Tuff",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于凝灰岩的矿石"))
-    public static final TagPrefix oreTuff = oreTagPrefix("tuff", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix oreTuff = REGISTRATE.tagPrefix("tuff")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("Tuff %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "凝灰岩%s矿石"))
             .registerOre(
                     Blocks.TUFF::defaultBlockState, () -> GTMaterials.Tuff, BlockBehaviour.Properties.of()
                             .mapColor(MapColor.TERRACOTTA_GRAY).requiresCorrectToolForDrops().strength(3.0F, 3.0F)
                             .sound(SoundType.TUFF),
-                    ResourceLocation.withDefaultNamespace("block/tuff"));
+                    ResourceLocation.withDefaultNamespace("block/tuff"))
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.sand",
            source = "Ores in Sand",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于沙子的矿石"))
-    public static final TagPrefix oreSand = oreTagPrefix("sand", BlockTags.MINEABLE_WITH_SHOVEL)
+    public static final TagPrefix oreSand = REGISTRATE.tagPrefix("sand")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_SHOVEL)
             .localization(text -> text.source("Sand %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "沙子%s矿石"))
             .registerOre(Blocks.SAND::defaultBlockState, () -> GTMaterials.SiliconDioxide,
                     BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE)
                             .strength(0.5F).sound(SoundType.SAND),
-                    ResourceLocation.withDefaultNamespace("block/sand"), false, true, false);
+                    ResourceLocation.withDefaultNamespace("block/sand"), false, true, false)
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.red_sand",
            source = "Ores in Red Sand",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于红沙的矿石"))
-    public static final TagPrefix oreRedSand = oreTagPrefix("redSand", BlockTags.MINEABLE_WITH_SHOVEL)
+    public static final TagPrefix oreRedSand = REGISTRATE.tagPrefix("redSand")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_SHOVEL)
             .localization(text -> text.source("Red Sand %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "红沙%s矿石"))
             .registerOre(Blocks.RED_SAND::defaultBlockState, () -> GTMaterials.SiliconDioxide,
                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.SNARE)
                             .strength(0.5F).sound(SoundType.SAND),
-                    ResourceLocation.withDefaultNamespace("block/red_sand"), false, true, false);
+                    ResourceLocation.withDefaultNamespace("block/red_sand"), false, true, false)
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.gravel",
            source = "Ores in Gravel",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于沙砾的矿石"))
-    public static final TagPrefix oreGravel = oreTagPrefix("gravel", BlockTags.MINEABLE_WITH_SHOVEL)
+    public static final TagPrefix oreGravel = REGISTRATE.tagPrefix("gravel")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_SHOVEL)
             .localization(text -> text.source("Gravel %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "沙砾%s矿石"))
             .registerOre(Blocks.GRAVEL::defaultBlockState, () -> GTMaterials.Flint,
                     BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.SNARE)
                             .strength(0.6F).sound(SoundType.GRAVEL),
-                    ResourceLocation.withDefaultNamespace("block/gravel"), false, true, false);
+                    ResourceLocation.withDefaultNamespace("block/gravel"), false, true, false)
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.basalt",
            source = "Ores in Basalt",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于玄武岩的矿石"))
-    public static final TagPrefix oreBasalt = oreTagPrefix("basalt", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix oreBasalt = REGISTRATE.tagPrefix("basalt")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("Basalt %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "玄武岩%s矿石"))
             .registerOre(Blocks.BASALT::defaultBlockState, () -> GTMaterials.Basalt,
                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
                             .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.5F, 4.2F)
                             .sound(SoundType.BASALT),
-                    ResourceLocation.withDefaultNamespace("block/basalt"), true);
+                    ResourceLocation.withDefaultNamespace("block/basalt"), true)
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.netherrack",
            source = "Ores in Netherrack",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于下界岩的矿石"))
-    public static final TagPrefix oreNetherrack = oreTagPrefix("netherrack", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix oreNetherrack = REGISTRATE.tagPrefix("netherrack")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("Nether %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "下界岩%s矿石"))
             .registerOre(Blocks.NETHERRACK::defaultBlockState, () -> GTMaterials.Netherrack,
                     BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).instrument(NoteBlockInstrument.BASEDRUM)
                             .requiresCorrectToolForDrops().strength(3.0F, 3.0F).sound(SoundType.NETHER_ORE),
-                    ResourceLocation.withDefaultNamespace("block/netherrack"), true, false, true);
+                    ResourceLocation.withDefaultNamespace("block/netherrack"), true, false, true)
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.blackstone",
            source = "Ores in Blackstone",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于黑石的矿石"))
-    public static final TagPrefix oreBlackstone = oreTagPrefix("blackstone", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix oreBlackstone = REGISTRATE.tagPrefix("blackstone")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("Blackstone %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "黑石%s矿石"))
             .registerOre(Blocks.BLACKSTONE::defaultBlockState, () -> GTMaterials.Blackstone,
                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
                             .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
                             .strength(3.0F, 3.0F),
-                    ResourceLocation.withDefaultNamespace("block/blackstone"), true, false, false);
+                    ResourceLocation.withDefaultNamespace("block/blackstone"), true, false, false)
+            .register();
 
     @Trans(key = "tag.item.c.ores_in_ground.endstone",
            source = "Ores in End Stone",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "赋存于末地石的矿石"))
-    public static final TagPrefix oreEndstone = oreTagPrefix("endstone", BlockTags.MINEABLE_WITH_PICKAXE)
+    public static final TagPrefix oreEndstone = REGISTRATE.tagPrefix("endstone")
+            .oreTagPrefix()
+            .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .localization(text -> text.source("End %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "末地石%s矿石"))
             .registerOre(Blocks.END_STONE::defaultBlockState, () -> GTMaterials.Endstone,
                     BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASEDRUM)
                             .requiresCorrectToolForDrops().strength(4.5F, 9.0F),
-                    ResourceLocation.withDefaultNamespace("block/end_stone"), true, false, true);
+                    ResourceLocation.withDefaultNamespace("block/end_stone"), true, false, true)
+            .register();
 
     @Trans(key = "tag.item.c.raw_materials",
            source = "Raw Materials",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "粗矿"))
-    public static final TagPrefix rawOre = new TagPrefix("raw")
+    public static final TagPrefix rawOre = REGISTRATE.tagPrefix("raw")
             .localization(text -> text.source("Raw %s")
                     .translation(MinecraftLocale.ZH_CN, "粗%s"))
             .idPattern("raw_%s")
@@ -304,9 +351,10 @@ public class TagPrefix {
             .materialIconType(MaterialIconType.rawOre)
             .unificationEnabled(true)
             .generateItem(true)
-            .generationCondition(hasOreProperty);
+            .generationCondition(hasOreProperty)
+            .register();
 
-    public static final TagPrefix rawOreBlock = new TagPrefix("rawOreBlock")
+    public static final TagPrefix rawOreBlock = REGISTRATE.tagPrefix("rawOreBlock")
             .localization(text -> text.source("Block of Raw %s")
                     .translation(MinecraftLocale.ZH_CN, "粗%s块"))
             .idPattern("raw_%s_block")
@@ -316,12 +364,13 @@ public class TagPrefix {
             .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .unificationEnabled(true)
             .generateBlock(true)
-            .generationCondition(hasOreProperty);
+            .generationCondition(hasOreProperty)
+            .register();
 
     @Trans(key = "tag.item.c.refined_ores",
            source = "Refined Ores",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "精炼矿石"))
-    public static final TagPrefix crushedRefined = new TagPrefix("refinedOre")
+    public static final TagPrefix crushedRefined = REGISTRATE.tagPrefix("refinedOre")
             .localization(text -> text.source("Refined %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "精炼%s矿石"))
             .idPattern("refined_%s_ore")
@@ -330,7 +379,8 @@ public class TagPrefix {
             .materialIconType(MaterialIconType.crushedRefined)
             .unificationEnabled(true)
             .generateItem(true)
-            .generationCondition(hasOreProperty);
+            .generationCondition(hasOreProperty)
+            .register();
 
     @TransVariants(keyPrefix = "tag.item.c",
                    value = {
@@ -341,7 +391,7 @@ public class TagPrefix {
                                     source = "Siftable Materials",
                                     translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "可筛选材料")),
                    })
-    public static final TagPrefix crushedPurified = new TagPrefix("purifiedOre")
+    public static final TagPrefix crushedPurified = REGISTRATE.tagPrefix("purifiedOre")
             .localization(text -> text.source("Purified %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "纯净%s矿石"))
             .idPattern("purified_%s_ore")
@@ -351,12 +401,13 @@ public class TagPrefix {
             .materialIconType(MaterialIconType.crushedPurified)
             .unificationEnabled(true)
             .generateItem(true)
-            .generationCondition(hasOreProperty);
+            .generationCondition(hasOreProperty)
+            .register();
 
     @Trans(key = "tag.item.c.crushed_ores",
            source = "Crushed Ores",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "粉碎矿石"))
-    public static final TagPrefix crushed = new TagPrefix("crushedOre")
+    public static final TagPrefix crushed = REGISTRATE.tagPrefix("crushedOre")
             .localization(text -> text.source("Crushed %s Ore")
                     .translation(MinecraftLocale.ZH_CN, "粉碎%s矿石"))
             .idPattern("crushed_%s_ore")
@@ -366,13 +417,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .generateItem(true)
             .generationCondition(hasOreProperty)
-            .tooltip((mat, tooltips) -> tooltips.add(Component.translatable("metaitem.crushed.tooltip.purify")));
+            .tooltip((mat, tooltips) -> tooltips.add(Component.translatable("metaitem.crushed.tooltip.purify")))
+            .register();
 
     // A hot Ingot, which has to be cooled down by a Vacuum Freezer.
     @Trans(key = "tag.item.c.hot_ingots",
            source = "Hot Ingots",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "热锭"))
-    public static final TagPrefix ingotHot = new TagPrefix("hotIngot")
+    public static final TagPrefix ingotHot = REGISTRATE.tagPrefix("hotIngot")
             .localization(text -> text.source("Hot %s Ingot")
                     .translation(MinecraftLocale.ZH_CN, "热%s锭"))
             .idPattern("hot_%s_ingot")
@@ -383,13 +435,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .generateItem(true)
             .generationCondition(
-                    hasBlastProperty.and(mat -> mat.getProperty(PropertyKey.BLAST).getBlastTemperature() > 1750));
+                    hasBlastProperty.and(mat -> mat.getProperty(PropertyKey.BLAST).getBlastTemperature() > 1750))
+            .register();
 
     // A regular Ingot.
     @Trans(key = "tag.item.c.ingots",
            source = "Ingots",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "锭"))
-    public static final TagPrefix ingot = new TagPrefix("ingot")
+    public static final TagPrefix ingot = REGISTRATE.tagPrefix("ingot")
             .localization(text -> text.source("%s Ingot")
                     .translation(MinecraftLocale.ZH_CN, "%s锭"))
             .defaultTagPath("ingots/%s")
@@ -399,13 +452,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(hasIngotProperty);
+            .generationCondition(hasIngotProperty)
+            .register();
 
     // A regular Gem worth one Dust.
     @Trans(key = "tag.item.c.gems",
            source = "Gems",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "宝石"))
-    public static final TagPrefix gem = new TagPrefix("gem")
+    public static final TagPrefix gem = REGISTRATE.tagPrefix("gem")
             .localization(text -> text.source("%s")
                     .translation(MinecraftLocale.ZH_CN, "%s"))
             .defaultTagPath("gems/%s")
@@ -415,13 +469,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(hasGemProperty);
+            .generationCondition(hasGemProperty)
+            .register();
 
     // A regular Gem worth one small Dust.
     @Trans(key = "tag.item.c.chipped_gems",
            source = "Chipped Gems",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "破碎宝石"))
-    public static final TagPrefix gemChipped = new TagPrefix("chippedGem")
+    public static final TagPrefix gemChipped = REGISTRATE.tagPrefix("chippedGem")
             .localization(text -> text.source("Chipped %s")
                     .translation(MinecraftLocale.ZH_CN, "破碎的%s"))
             .idPattern("chipped_%s_gem")
@@ -433,13 +488,14 @@ public class TagPrefix {
             .enableRecycling()
             .generateItem(true)
             .generationCondition(
-                    hasGemProperty.and(unused -> GTPMConfigHolder.INSTANCE.recipes.generateLowQualityGems));
+                    hasGemProperty.and(unused -> GTPMConfigHolder.INSTANCE.recipes.generateLowQualityGems))
+            .register();
 
     // A regular Gem worth two small Dusts.
     @Trans(key = "tag.item.c.flawed_gems",
            source = "Flawed Gems",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "有瑕宝石"))
-    public static final TagPrefix gemFlawed = new TagPrefix("flawedGem")
+    public static final TagPrefix gemFlawed = REGISTRATE.tagPrefix("flawedGem")
             .localization(text -> text.source("Flawed %s")
                     .translation(MinecraftLocale.ZH_CN, "有瑕的%s"))
             .idPattern("flawed_%s_gem")
@@ -451,13 +507,14 @@ public class TagPrefix {
             .enableRecycling()
             .generateItem(true)
             .generationCondition(
-                    hasGemProperty.and(unused -> GTPMConfigHolder.INSTANCE.recipes.generateLowQualityGems));
+                    hasGemProperty.and(unused -> GTPMConfigHolder.INSTANCE.recipes.generateLowQualityGems))
+            .register();
 
     // A regular Gem worth two Dusts.
     @Trans(key = "tag.item.c.flawless_gems",
            source = "Flawless Gems",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "无瑕宝石"))
-    public static final TagPrefix gemFlawless = new TagPrefix("flawlessGem")
+    public static final TagPrefix gemFlawless = REGISTRATE.tagPrefix("flawlessGem")
             .localization(text -> text.source("Flawless %s")
                     .translation(MinecraftLocale.ZH_CN, "无瑕的%s"))
             .idPattern("flawless_%s_gem")
@@ -469,13 +526,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(hasGemProperty);
+            .generationCondition(hasGemProperty)
+            .register();
 
     // A regular Gem worth four Dusts.
     @Trans(key = "tag.item.c.exquisite_gems",
            source = "Exquisite Gems",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "精致宝石"))
-    public static final TagPrefix gemExquisite = new TagPrefix("exquisiteGem")
+    public static final TagPrefix gemExquisite = REGISTRATE.tagPrefix("exquisiteGem")
             .localization(text -> text.source("Exquisite %s")
                     .translation(MinecraftLocale.ZH_CN, "精致的%s"))
             .idPattern("exquisite_%s_gem")
@@ -487,13 +545,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(hasGemProperty);
+            .generationCondition(hasGemProperty)
+            .register();
 
     // 1/4th of a Dust.
     @Trans(key = "tag.item.c.small_dusts",
            source = "Small Piles of Dust",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "小堆粉"))
-    public static final TagPrefix dustSmall = new TagPrefix("smallDust")
+    public static final TagPrefix dustSmall = REGISTRATE.tagPrefix("smallDust")
             .localization(text -> text.source("Small Pile of %s Dust")
                     .translation(MinecraftLocale.ZH_CN, "小堆%s粉"))
             .idPattern("small_%s_dust")
@@ -503,13 +562,14 @@ public class TagPrefix {
             .materialIconType(MaterialIconType.dustSmall)
             .unificationEnabled(true)
             .generateItem(true)
-            .generationCondition(hasDustProperty);
+            .generationCondition(hasDustProperty)
+            .register();
 
     // 1/9th of a Dust.
     @Trans(key = "tag.item.c.tiny_dusts",
            source = "Tiny Piles of Dust",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "小撮粉"))
-    public static final TagPrefix dustTiny = new TagPrefix("tinyDust")
+    public static final TagPrefix dustTiny = REGISTRATE.tagPrefix("tinyDust")
             .localization(text -> text.source("Tiny Pile of %s Dust")
                     .translation(MinecraftLocale.ZH_CN, "小撮%s粉"))
             .idPattern("tiny_%s_dust")
@@ -519,13 +579,14 @@ public class TagPrefix {
             .materialIconType(MaterialIconType.dustTiny)
             .unificationEnabled(true)
             .generateItem(true)
-            .generationCondition(hasDustProperty);
+            .generationCondition(hasDustProperty)
+            .register();
 
     // Dust with impurities. 1 Unit of Main Material and 1/9 - 1/4 Unit of secondary Material
     @Trans(key = "tag.item.c.impure_dusts",
            source = "Impure Dusts",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "含杂粉"))
-    public static final TagPrefix dustImpure = new TagPrefix("impureDust")
+    public static final TagPrefix dustImpure = REGISTRATE.tagPrefix("impureDust")
             .localization(text -> text.source("Impure Pile of %s Dust")
                     .translation(MinecraftLocale.ZH_CN, "含杂%s粉"))
             .idPattern("impure_%s_dust")
@@ -536,13 +597,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .generateItem(true)
             .generationCondition(hasOreProperty)
-            .tooltip((mat, tooltips) -> tooltips.add(Component.translatable("metaitem.dust.tooltip.purify")));
+            .tooltip((mat, tooltips) -> tooltips.add(Component.translatable("metaitem.dust.tooltip.purify")))
+            .register();
 
     // Pure Dust worth of one Ingot or Gem.
     @Trans(key = "tag.item.c.pure_dusts",
            source = "Purified Dusts",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "洁净粉"))
-    public static final TagPrefix dustPure = new TagPrefix("pureDust")
+    public static final TagPrefix dustPure = REGISTRATE.tagPrefix("pureDust")
             .localization(text -> text.source("Purified Pile of %s Dust")
                     .translation(MinecraftLocale.ZH_CN, "洁净%s粉"))
             .idPattern("pure_%s_dust")
@@ -553,12 +615,13 @@ public class TagPrefix {
             .unificationEnabled(true)
             .generateItem(true)
             .generationCondition(hasOreProperty)
-            .tooltip((mat, tooltips) -> tooltips.add(Component.translatable("metaitem.dust.tooltip.purify")));
+            .tooltip((mat, tooltips) -> tooltips.add(Component.translatable("metaitem.dust.tooltip.purify")))
+            .register();
 
     @Trans(key = "tag.item.c.dusts",
            source = "Dusts",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "粉"))
-    public static final TagPrefix dust = new TagPrefix("dust")
+    public static final TagPrefix dust = REGISTRATE.tagPrefix("dust")
             .localization(text -> text.source("%s Dust")
                     .translation(MinecraftLocale.ZH_CN, "%s粉"))
             .defaultTagPath("dusts/%s")
@@ -568,13 +631,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(hasDustProperty);
+            .generationCondition(hasDustProperty)
+            .register();
 
     // A Nugget.
     @Trans(key = "tag.item.c.nuggets",
            source = "Nuggets",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "粒"))
-    public static final TagPrefix nugget = new TagPrefix("nugget")
+    public static final TagPrefix nugget = REGISTRATE.tagPrefix("nugget")
             .localization(text -> text.source("%s Nugget")
                     .translation(MinecraftLocale.ZH_CN, "%s粒"))
             .defaultTagPath("nuggets/%s")
@@ -584,13 +648,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(hasIngotProperty);
+            .generationCondition(hasIngotProperty)
+            .register();
 
     // 9 Plates combined in one Item.
     @Trans(key = "tag.item.c.dense_plates",
            source = "Dense Plates",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "致密板"))
-    public static final TagPrefix plateDense = new TagPrefix("densePlate")
+    public static final TagPrefix plateDense = REGISTRATE.tagPrefix("densePlate")
             .localization(text -> text.source("Dense %s Plate")
                     .translation(MinecraftLocale.ZH_CN, "致密%s板"))
             .idPattern("dense_%s_plate")
@@ -602,13 +667,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_DENSE));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_DENSE))
+            .register();
 
     // 2 Plates combined in one Item
     @Trans(key = "tag.item.c.double_plates",
            source = "Double Plates",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "双层板"))
-    public static final TagPrefix plateDouble = new TagPrefix("doublePlate")
+    public static final TagPrefix plateDouble = REGISTRATE.tagPrefix("doublePlate")
             .localization(text -> text.source("Double %s Plate")
                     .translation(MinecraftLocale.ZH_CN, "双层%s板"))
             .idPattern("double_%s_plate")
@@ -621,13 +687,14 @@ public class TagPrefix {
             .enableRecycling()
             .generateItem(true)
             .generationCondition(hasIngotProperty
-                    .and(mat -> mat.hasFlag(MaterialFlags.GENERATE_PLATE) && !mat.hasFlag(MaterialFlags.NO_SMASHING)));
+                    .and(mat -> mat.hasFlag(MaterialFlags.GENERATE_PLATE) && !mat.hasFlag(MaterialFlags.NO_SMASHING)))
+            .register();
 
     // Regular Plate made of one Ingot/Dust.
     @Trans(key = "tag.item.c.plates",
            source = "Plates",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "板"))
-    public static final TagPrefix plate = new TagPrefix("plate")
+    public static final TagPrefix plate = REGISTRATE.tagPrefix("plate")
             .localization(text -> text.source("%s Plate")
                     .translation(MinecraftLocale.ZH_CN, "%s板"))
             .defaultTagPath("plates/%s")
@@ -637,13 +704,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_PLATE));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_PLATE))
+            .register();
 
     // Round made of 1 Nugget
     @Trans(key = "tag.item.c.rounds",
            source = "Rounds",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "滚珠"))
-    public static final TagPrefix round = new TagPrefix("round")
+    public static final TagPrefix round = REGISTRATE.tagPrefix("round")
             .localization(text -> text.source("%s Round")
                     .translation(MinecraftLocale.ZH_CN, "%s滚珠"))
             .defaultTagPath("rounds/%s")
@@ -653,13 +721,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_ROUND));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_ROUND))
+            .register();
 
     // Foil made of 1/4 Ingot/Dust.
     @Trans(key = "tag.item.c.foils",
            source = "Foils",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "箔"))
-    public static final TagPrefix foil = new TagPrefix("foil")
+    public static final TagPrefix foil = REGISTRATE.tagPrefix("foil")
             .localization(text -> text.source("%s Foil")
                     .translation(MinecraftLocale.ZH_CN, "%s箔"))
             .defaultTagPath("foils/%s")
@@ -669,13 +738,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_FOIL));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_FOIL))
+            .register();
 
     // Stick made of an Ingot.
     @Trans(key = "tag.item.c.rods.long",
            source = "Long Rods",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "长杆"))
-    public static final TagPrefix rodLong = new TagPrefix("longRod")
+    public static final TagPrefix rodLong = REGISTRATE.tagPrefix("longRod")
             .localization(text -> text.source("Long %s Rod")
                     .translation(MinecraftLocale.ZH_CN, "长%s杆"))
             .idPattern("long_%s_rod")
@@ -686,13 +756,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_LONG_ROD));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_LONG_ROD))
+            .register();
 
     // Stick made of half an Ingot.
     @Trans(key = "tag.item.c.rods",
            source = "Rods",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "杆"))
-    public static final TagPrefix rod = new TagPrefix("rod")
+    public static final TagPrefix rod = REGISTRATE.tagPrefix("rod")
             .localization(text -> text.source("%s Rod")
                     .translation(MinecraftLocale.ZH_CN, "%s杆"))
             .defaultTagPath("rods/%s")
@@ -702,13 +773,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_ROD));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_ROD))
+            .register();
 
     // consisting out of 1/8 Ingot or 1/4 Stick.
     @Trans(key = "tag.item.c.bolts",
            source = "Bolts",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "螺栓"))
-    public static final TagPrefix bolt = new TagPrefix("bolt")
+    public static final TagPrefix bolt = REGISTRATE.tagPrefix("bolt")
             .localization(text -> text.source("%s Bolt")
                     .translation(MinecraftLocale.ZH_CN, "%s螺栓"))
             .defaultTagPath("bolts/%s")
@@ -718,13 +790,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_BOLT_SCREW));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_BOLT_SCREW))
+            .register();
 
     // consisting out of 1/9 Ingot.
     @Trans(key = "tag.item.c.screws",
            source = "Screws",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "螺丝"))
-    public static final TagPrefix screw = new TagPrefix("screw")
+    public static final TagPrefix screw = REGISTRATE.tagPrefix("screw")
             .localization(text -> text.source("%s Screw")
                     .translation(MinecraftLocale.ZH_CN, "%s螺丝"))
             .defaultTagPath("screws/%s")
@@ -734,13 +807,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_BOLT_SCREW));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_BOLT_SCREW))
+            .register();
 
     // consisting out of 1/2 Stick.
     @Trans(key = "tag.item.c.rings",
            source = "Rings",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "环"))
-    public static final TagPrefix ring = new TagPrefix("ring")
+    public static final TagPrefix ring = REGISTRATE.tagPrefix("ring")
             .localization(text -> text.source("%s Ring")
                     .translation(MinecraftLocale.ZH_CN, "%s环"))
             .defaultTagPath("rings/%s")
@@ -750,13 +824,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_RING));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_RING))
+            .register();
 
     // consisting out of 1 Fine Wire.
     @Trans(key = "tag.item.c.small_springs",
            source = "Small Springs",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "小型弹簧"))
-    public static final TagPrefix springSmall = new TagPrefix("smallSpring")
+    public static final TagPrefix springSmall = REGISTRATE.tagPrefix("smallSpring")
             .localization(text -> text.source("Small %s Spring")
                     .translation(MinecraftLocale.ZH_CN, "小型%s弹簧"))
             .idPattern("small_%s_spring")
@@ -768,13 +843,14 @@ public class TagPrefix {
             .enableRecycling()
             .generateItem(true)
             .generationCondition(
-                    mat -> mat.hasFlag(MaterialFlags.GENERATE_SPRING_SMALL) && !mat.hasFlag(MaterialFlags.NO_SMASHING));
+                    mat -> mat.hasFlag(MaterialFlags.GENERATE_SPRING_SMALL) && !mat.hasFlag(MaterialFlags.NO_SMASHING))
+            .register();
 
     // consisting out of 2 Sticks.
     @Trans(key = "tag.item.c.springs",
            source = "Springs",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "弹簧"))
-    public static final TagPrefix spring = new TagPrefix("spring")
+    public static final TagPrefix spring = REGISTRATE.tagPrefix("spring")
             .localization(text -> text.source("%s Spring")
                     .translation(MinecraftLocale.ZH_CN, "%s弹簧"))
             .defaultTagPath("springs/%s")
@@ -785,13 +861,14 @@ public class TagPrefix {
             .enableRecycling()
             .generateItem(true)
             .generationCondition(
-                    mat -> mat.hasFlag(MaterialFlags.GENERATE_SPRING) && !mat.hasFlag(MaterialFlags.NO_SMASHING));
+                    mat -> mat.hasFlag(MaterialFlags.GENERATE_SPRING) && !mat.hasFlag(MaterialFlags.NO_SMASHING))
+            .register();
 
     // consisting out of 1/8 Ingot or 1/4 Wire.
     @Trans(key = "tag.item.c.fine_wires",
            source = "Fine Wires",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "细导线"))
-    public static final TagPrefix wireFine = new TagPrefix("fineWire")
+    public static final TagPrefix wireFine = REGISTRATE.tagPrefix("fineWire")
             .localization(text -> text.source("Fine %s Wire")
                     .translation(MinecraftLocale.ZH_CN, "细%s导线"))
             .idPattern("fine_%s_wire")
@@ -802,13 +879,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_FINE_WIRE));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_FINE_WIRE))
+            .register();
 
     // consisting out of 4 Plates, 1 Ring and 1 Screw.
     @Trans(key = "tag.item.c.rotors",
            source = "Rotors",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "转子"))
-    public static final TagPrefix rotor = new TagPrefix("rotor")
+    public static final TagPrefix rotor = REGISTRATE.tagPrefix("rotor")
             .localization(text -> text.source("%s Rotor")
                     .translation(MinecraftLocale.ZH_CN, "%s转子"))
             .defaultTagPath("rotors/%s")
@@ -819,13 +897,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_ROTOR));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_ROTOR))
+            .register();
 
     // Consisting of 1 Plate.
     @Trans(key = "tag.item.c.small_gears",
            source = "Small Gears",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "小型齿轮"))
-    public static final TagPrefix gearSmall = new TagPrefix("smallGear")
+    public static final TagPrefix gearSmall = REGISTRATE.tagPrefix("smallGear")
             .localization(text -> text.source("Small %s Gear")
                     .translation(MinecraftLocale.ZH_CN, "小型%s齿轮"))
             .idPattern("small_%s_gear")
@@ -836,13 +915,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_SMALL_GEAR));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_SMALL_GEAR))
+            .register();
 
     // Consisting of 4 Plates.
     @Trans(key = "tag.item.c.gears",
            source = "Gears",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "齿轮"))
-    public static final TagPrefix gear = new TagPrefix("gear")
+    public static final TagPrefix gear = REGISTRATE.tagPrefix("gear")
             .localization(text -> text.source("%s Gear")
                     .translation(MinecraftLocale.ZH_CN, "%s齿轮"))
             .defaultTagPath("gears/%s")
@@ -853,13 +933,14 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_GEAR));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_GEAR))
+            .register();
 
     // 3/4 of a Plate or Gem used to shape a Lens. Normally only used on Transparent Materials.
     @Trans(key = "tag.item.c.lenses",
            source = "Lenses",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "透镜"))
-    public static final TagPrefix lens = new TagPrefix("lens")
+    public static final TagPrefix lens = REGISTRATE.tagPrefix("lens")
             .localization(text -> text.source("%s Lens")
                     .translation(MinecraftLocale.ZH_CN, "%s透镜"))
             .defaultTagPath("lenses/%s")
@@ -869,20 +950,22 @@ public class TagPrefix {
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
-            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_LENS));
+            .generationCondition(mat -> mat.hasFlag(MaterialFlags.GENERATE_LENS))
+            .register();
 
     @Trans(key = "tag.item.c.dyes",
            source = "Dyes",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "染料"))
-    public static final TagPrefix dye = new TagPrefix("dye")
+    public static final TagPrefix dye = REGISTRATE.tagPrefix("dye")
             .localization(text -> text.source("%s Dye")
                     .translation(MinecraftLocale.ZH_CN, "%s染料"))
             .defaultTagPath("dyes/%s")
             .unformattedTagPath("dyes")
-            .materialAmount(-1);
+            .materialAmount(-1)
+            .register();
 
     // made of 4 Ingots.
-    public static final TagPrefix toolHeadBuzzSaw = new TagPrefix("buzzSawBlade")
+    public static final TagPrefix toolHeadBuzzSaw = REGISTRATE.tagPrefix("buzzSawBlade")
             .localization(text -> text.source("%s Buzzsaw Blade")
                     .translation(MinecraftLocale.ZH_CN, "%s圆锯锯片"))
             .itemTable(() -> GTMaterialItems.MATERIAL_ITEMS)
@@ -893,10 +976,11 @@ public class TagPrefix {
             .enableRecycling()
             .generateItem(true)
             .generationCondition(hasNoCraftingToolProperty.and(mat -> mat.hasFlag(MaterialFlags.GENERATE_PLATE))
-                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.BUZZSAW_LV)));
+                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.BUZZSAW_LV)))
+            .register();
 
     // made of 1 Ingots.
-    public static final TagPrefix toolHeadScrewdriver = new TagPrefix("screwdriverTip")
+    public static final TagPrefix toolHeadScrewdriver = REGISTRATE.tagPrefix("screwdriverTip")
             .localization(text -> text.source("%s Screwdriver Tip")
                     .translation(MinecraftLocale.ZH_CN, "%s螺丝刀刀头"))
             .itemTable(() -> GTMaterialItems.MATERIAL_ITEMS)
@@ -907,10 +991,11 @@ public class TagPrefix {
             .enableRecycling()
             .generateItem(true)
             .generationCondition(hasNoCraftingToolProperty.and(mat -> mat.hasFlag(MaterialFlags.GENERATE_LONG_ROD))
-                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.SCREWDRIVER_LV)));
+                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.SCREWDRIVER_LV)))
+            .register();
 
     // made of 4 Ingots.
-    public static final TagPrefix toolHeadDrill = new TagPrefix("drillHead")
+    public static final TagPrefix toolHeadDrill = REGISTRATE.tagPrefix("drillHead")
             .localization(text -> text.source("%s Drill Head")
                     .translation(MinecraftLocale.ZH_CN, "%s钻头"))
             .itemTable(() -> GTMaterialItems.MATERIAL_ITEMS)
@@ -921,10 +1006,11 @@ public class TagPrefix {
             .enableRecycling()
             .generateItem(true)
             .generationCondition(hasToolProperty.and(mat -> mat.hasFlag(MaterialFlags.GENERATE_PLATE))
-                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.DRILL_LV)));
+                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.DRILL_LV)))
+            .register();
 
     // made of 2 Ingots.
-    public static final TagPrefix toolHeadChainsaw = new TagPrefix("chainsawHead")
+    public static final TagPrefix toolHeadChainsaw = REGISTRATE.tagPrefix("chainsawHead")
             .localization(text -> text.source("%s Chainsaw Head")
                     .translation(MinecraftLocale.ZH_CN, "%s链锯头"))
             .itemTable(() -> GTMaterialItems.MATERIAL_ITEMS)
@@ -935,10 +1021,11 @@ public class TagPrefix {
             .enableRecycling()
             .generateItem(true)
             .generationCondition(hasToolProperty.and(mat -> mat.hasFlag(MaterialFlags.GENERATE_PLATE))
-                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.CHAINSAW_LV)));
+                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.CHAINSAW_LV)))
+            .register();
 
     // made of 4 Ingots.
-    public static final TagPrefix toolHeadWrench = new TagPrefix("wrenchTip")
+    public static final TagPrefix toolHeadWrench = REGISTRATE.tagPrefix("wrenchTip")
             .localization(text -> text.source("%s Wrench Tip")
                     .translation(MinecraftLocale.ZH_CN, "%s扳手顶"))
             .itemTable(() -> GTMaterialItems.MATERIAL_ITEMS)
@@ -949,9 +1036,10 @@ public class TagPrefix {
             .enableRecycling()
             .generateItem(true)
             .generationCondition(hasNoCraftingToolProperty.and(mat -> mat.hasFlag(MaterialFlags.GENERATE_PLATE))
-                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.WRENCH_LV)));
+                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.WRENCH_LV)))
+            .register();
 
-    public static final TagPrefix toolHeadWireCutter = new TagPrefix("wireCutterHead")
+    public static final TagPrefix toolHeadWireCutter = REGISTRATE.tagPrefix("wireCutterHead")
             .localization(text -> text.source("%s Wire Cutter Head")
                     .translation(MinecraftLocale.ZH_CN, "%s剪线钳钳头"))
             .itemTable(() -> GTMaterialItems.MATERIAL_ITEMS)
@@ -962,10 +1050,11 @@ public class TagPrefix {
             .enableRecycling()
             .generateItem(true)
             .generationCondition(hasNoCraftingToolProperty.and(mat -> mat.hasFlag(MaterialFlags.GENERATE_PLATE))
-                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.WIRE_CUTTER_LV)));
+                    .and(mat -> mat.getProperty(PropertyKey.TOOL).hasType(GTToolType.WIRE_CUTTER_LV)))
+            .register();
 
     // made of 5 Ingots.
-    public static final TagPrefix turbineBlade = new TagPrefix("turbineBlade")
+    public static final TagPrefix turbineBlade = REGISTRATE.tagPrefix("turbineBlade")
             .localization(text -> text.source("%s Turbine Blade")
                     .translation(MinecraftLocale.ZH_CN, "%s涡轮扇叶"))
             .itemTable(() -> GTMaterialItems.MATERIAL_ITEMS)
@@ -976,13 +1065,14 @@ public class TagPrefix {
             .generateItem(true)
             .generationCondition(hasRotorProperty
                     .and(m -> m.hasFlags(MaterialFlags.GENERATE_BOLT_SCREW, MaterialFlags.GENERATE_PLATE) &&
-                            !m.hasProperty(PropertyKey.GEM)));
+                            !m.hasProperty(PropertyKey.GEM)))
+            .register();
 
     // Storage Block consisting out of 9 Ingots/Gems/Dusts.
     @Trans(key = "tag.item.c.storage_blocks",
            source = "Storage Blocks",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "存储方块"))
-    public static final TagPrefix block = new TagPrefix("block")
+    public static final TagPrefix block = REGISTRATE.tagPrefix("block")
             .localization(text -> text.source("Block of %s")
                     .translation(MinecraftLocale.ZH_CN, "%s块"))
             .defaultTagPath("storage_blocks/%s")
@@ -994,40 +1084,48 @@ public class TagPrefix {
             .generationCondition(material -> material.hasProperty(PropertyKey.INGOT) ||
                     material.hasProperty(PropertyKey.GEM) || material.hasFlag(MaterialFlags.FORCE_GENERATE_BLOCK))
             .unificationEnabled(true)
-            .enableRecycling();
+            .enableRecycling()
+            .register();
 
-    public static final TagPrefix log = new TagPrefix("log")
+    public static final TagPrefix log = REGISTRATE.tagPrefix("log")
             .localization(text -> text.source("%s Log")
                     .translation(MinecraftLocale.ZH_CN, "%s原木"))
-            .unformattedTagPath("logs", true);
-    public static final TagPrefix planks = new TagPrefix("planks")
+            .unformattedTagPath("logs", true)
+            .register();
+    public static final TagPrefix planks = REGISTRATE.tagPrefix("planks")
             .localization(text -> text.source("%s Planks")
                     .translation(MinecraftLocale.ZH_CN, "%s木板"))
-            .unformattedTagPath("planks", true);
-    public static final TagPrefix slab = new TagPrefix("slab")
+            .unformattedTagPath("planks", true)
+            .register();
+    public static final TagPrefix slab = REGISTRATE.tagPrefix("slab")
             .localization(text -> text.source("%s Slab")
                     .translation(MinecraftLocale.ZH_CN, "%s台阶"))
-            .unformattedTagPath("slabs", true);
-    public static final TagPrefix stairs = new TagPrefix("stairs")
+            .unformattedTagPath("slabs", true)
+            .register();
+    public static final TagPrefix stairs = REGISTRATE.tagPrefix("stairs")
             .localization(text -> text.source("%s Stairs")
                     .translation(MinecraftLocale.ZH_CN, "%s楼梯"))
-            .unformattedTagPath("stairs", true);
-    public static final TagPrefix fence = new TagPrefix("fence")
+            .unformattedTagPath("stairs", true)
+            .register();
+    public static final TagPrefix fence = REGISTRATE.tagPrefix("fence")
             .localization(text -> text.source("%s Fence")
                     .translation(MinecraftLocale.ZH_CN, "%s栅栏"))
-            .unformattedTagPath("fences");
-    public static final TagPrefix fenceGate = new TagPrefix("fenceGate")
+            .unformattedTagPath("fences")
+            .register();
+    public static final TagPrefix fenceGate = REGISTRATE.tagPrefix("fenceGate")
             .localization(text -> text.source("%s Fence Gate")
                     .translation(MinecraftLocale.ZH_CN, "%s栅栏门"))
-            .unformattedTagPath("fence_gates");
-    public static final TagPrefix door = new TagPrefix("door")
+            .unformattedTagPath("fence_gates")
+            .register();
+    public static final TagPrefix door = REGISTRATE.tagPrefix("door")
             .localization(text -> text.source("%s Door")
                     .translation(MinecraftLocale.ZH_CN, "%s门"))
-            .unformattedTagPath("doors", true);
+            .unformattedTagPath("doors", true)
+            .register();
 
     // Prefix to determine which kind of Rock this is.
     // Also has a base tag path of only the material, for things like obsidian etc.
-    public static final TagPrefix rock = new TagPrefix("rock")
+    public static final TagPrefix rock = REGISTRATE.tagPrefix("rock")
             .localization(text -> text.source("%s")
                     .translation(MinecraftLocale.ZH_CN, "%s"))
             .defaultTagPath("%ss")
@@ -1038,12 +1136,13 @@ public class TagPrefix {
             .miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
             .unificationEnabled(false)
             .generateBlock(true) // generate a block but not really, for TagPrefix#setIgnoredBlock
-            .generationCondition((material) -> false);
+            .generationCondition((material) -> false)
+            .register();
 
     @Trans(key = "tag.item.c.frames",
            source = "Frames",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "框架"))
-    public static final TagPrefix frameGt = new TagPrefix("frame")
+    public static final TagPrefix frameGt = REGISTRATE.tagPrefix("frame")
             .localization(text -> text.source("%s Frame")
                     .translation(MinecraftLocale.ZH_CN, "%s框架"))
             .defaultTagPath("frames/%s")
@@ -1056,132 +1155,148 @@ public class TagPrefix {
             .generateBlock(true)
             .blockProperties(() -> RenderType::translucent, BlockBehaviour.Properties::noOcclusion)
             .generationCondition(material -> material.hasProperty(PropertyKey.DUST) &&
-                    material.hasFlag(MaterialFlags.GENERATE_FRAME));
+                    material.hasFlag(MaterialFlags.GENERATE_FRAME))
+            .register();
 
     // Pipes
-    public static final TagPrefix pipeTinyFluid = new TagPrefix("pipeTinyFluid")
+    public static final TagPrefix pipeTinyFluid = REGISTRATE.tagPrefix("pipeTinyFluid")
             .localization(text -> text.source("Tiny %s Fluid Pipe")
                     .translation(MinecraftLocale.ZH_CN, "微型%s流体管道"))
             .itemTable(() -> GTMaterialBlocks.FLUID_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M / 2)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix pipeSmallFluid = new TagPrefix("pipeSmallFluid")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix pipeSmallFluid = REGISTRATE.tagPrefix("pipeSmallFluid")
             .localization(text -> text.source("Small %s Fluid Pipe")
                     .translation(MinecraftLocale.ZH_CN, "小型%s流体管道"))
             .itemTable(() -> GTMaterialBlocks.FLUID_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix pipeNormalFluid = new TagPrefix("pipeNormalFluid")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix pipeNormalFluid = REGISTRATE.tagPrefix("pipeNormalFluid")
             .localization(text -> text.source("Normal %s Fluid Pipe")
                     .translation(MinecraftLocale.ZH_CN, "标准%s流体管道"))
             .itemTable(() -> GTMaterialBlocks.FLUID_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M * 3)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix pipeLargeFluid = new TagPrefix("pipeLargeFluid")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix pipeLargeFluid = REGISTRATE.tagPrefix("pipeLargeFluid")
             .localization(text -> text.source("Large %s Fluid Pipe")
                     .translation(MinecraftLocale.ZH_CN, "大型%s流体管道"))
             .itemTable(() -> GTMaterialBlocks.FLUID_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M * 6)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix pipeHugeFluid = new TagPrefix("pipeHugeFluid")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix pipeHugeFluid = REGISTRATE.tagPrefix("pipeHugeFluid")
             .localization(text -> text.source("Huge %s Fluid Pipe")
                     .translation(MinecraftLocale.ZH_CN, "巨型%s流体管道"))
             .itemTable(() -> GTMaterialBlocks.FLUID_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M * 12)
             .unificationEnabled(true)
-            .enableRecycling();
+            .enableRecycling()
+            .register();
 
-    public static final TagPrefix pipeQuadrupleFluid = new TagPrefix("pipeQuadrupleFluid")
+    public static final TagPrefix pipeQuadrupleFluid = REGISTRATE.tagPrefix("pipeQuadrupleFluid")
             .localization(text -> text.source("Quadruple %s Fluid Pipe")
                     .translation(MinecraftLocale.ZH_CN, "四重%s流体管道"))
             .itemTable(() -> GTMaterialBlocks.FLUID_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M * 4)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix pipeNonupleFluid = new TagPrefix("pipeNonupleFluid")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix pipeNonupleFluid = REGISTRATE.tagPrefix("pipeNonupleFluid")
             .localization(text -> text.source("Nonuple %s Fluid Pipe")
                     .translation(MinecraftLocale.ZH_CN, "九重%s流体管道"))
             .itemTable(() -> GTMaterialBlocks.FLUID_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M * 9)
             .unificationEnabled(true)
-            .enableRecycling();
+            .enableRecycling()
+            .register();
 
-    public static final TagPrefix pipeSmallItem = new TagPrefix("pipeSmallItem")
+    public static final TagPrefix pipeSmallItem = REGISTRATE.tagPrefix("pipeSmallItem")
             .localization(text -> text.source("Small %s Item Pipe")
                     .translation(MinecraftLocale.ZH_CN, "小型%s物品管道"))
             .itemTable(() -> GTMaterialBlocks.ITEM_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix pipeNormalItem = new TagPrefix("pipeNormalItem")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix pipeNormalItem = REGISTRATE.tagPrefix("pipeNormalItem")
             .localization(text -> text.source("Normal %s Item Pipe")
                     .translation(MinecraftLocale.ZH_CN, "标准%s物品管道"))
             .itemTable(() -> GTMaterialBlocks.ITEM_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M * 3)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix pipeLargeItem = new TagPrefix("pipeLargeItem")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix pipeLargeItem = REGISTRATE.tagPrefix("pipeLargeItem")
             .localization(text -> text.source("Large %s Item Pipe")
                     .translation(MinecraftLocale.ZH_CN, "大型%s物品管道"))
             .itemTable(() -> GTMaterialBlocks.ITEM_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M * 6)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix pipeHugeItem = new TagPrefix("pipeHugeItem")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix pipeHugeItem = REGISTRATE.tagPrefix("pipeHugeItem")
             .localization(text -> text.source("Huge %s Item Pipe")
                     .translation(MinecraftLocale.ZH_CN, "巨型%s物品管道"))
             .itemTable(() -> GTMaterialBlocks.ITEM_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M * 12)
             .unificationEnabled(true)
-            .enableRecycling();
+            .enableRecycling()
+            .register();
 
-    public static final TagPrefix pipeSmallRestrictive = new TagPrefix("pipeSmallRestrictive")
+    public static final TagPrefix pipeSmallRestrictive = REGISTRATE.tagPrefix("pipeSmallRestrictive")
             .localization(text -> text.source("Small Restrictive %s Item Pipe")
                     .translation(MinecraftLocale.ZH_CN, "小型低优先%s物品管道"))
             .itemTable(() -> GTMaterialBlocks.ITEM_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
             .materialAmount(GTValues.M)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix pipeNormalRestrictive = new TagPrefix("pipeNormalRestrictive")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix pipeNormalRestrictive = REGISTRATE.tagPrefix("pipeNormalRestrictive")
             .localization(text -> text.source("Normal Restrictive %s Item Pipe")
                     .translation(MinecraftLocale.ZH_CN, "标准低优先%s物品管道"))
             .itemTable(() -> GTMaterialBlocks.ITEM_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH).materialAmount(GTValues.M * 3)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix pipeLargeRestrictive = new TagPrefix("pipeLargeRestrictive")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix pipeLargeRestrictive = REGISTRATE.tagPrefix("pipeLargeRestrictive")
             .localization(text -> text.source("Large Restrictive %s Item Pipe")
                     .translation(MinecraftLocale.ZH_CN, "大型低优先%s物品管道"))
             .itemTable(() -> GTMaterialBlocks.ITEM_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH).materialAmount(GTValues.M * 6)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix pipeHugeRestrictive = new TagPrefix("pipeHugeRestrictive")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix pipeHugeRestrictive = REGISTRATE.tagPrefix("pipeHugeRestrictive")
             .localization(text -> text.source("Huge Restrictive %s Item Pipe")
                     .translation(MinecraftLocale.ZH_CN, "巨型低优先%s物品管道"))
             .itemTable(() -> GTMaterialBlocks.ITEM_PIPE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH).materialAmount(GTValues.M * 12)
             .unificationEnabled(true)
-            .enableRecycling();
+            .enableRecycling()
+            .register();
 
     // Wires and cables
-    public static final TagPrefix wireGtHex = new TagPrefix("wireGtHex")
+    public static final TagPrefix wireGtHex = REGISTRATE.tagPrefix("wireGtHex")
             .localization(text -> text.source("16x %s Wire")
                     .translation(MinecraftLocale.ZH_CN, "16x%s导线"))
             .itemTable(() -> GTMaterialBlocks.CABLE_BLOCKS)
@@ -1189,8 +1304,9 @@ public class TagPrefix {
             .materialAmount(GTValues.M * 8)
             .materialIconType(MaterialIconType.wire)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix wireGtOctal = new TagPrefix("wireGtOctal")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix wireGtOctal = REGISTRATE.tagPrefix("wireGtOctal")
             .localization(text -> text.source("8x %s Wire")
                     .translation(MinecraftLocale.ZH_CN, "8x%s导线"))
             .itemTable(() -> GTMaterialBlocks.CABLE_BLOCKS)
@@ -1198,8 +1314,9 @@ public class TagPrefix {
             .materialAmount(GTValues.M * 4)
             .materialIconType(MaterialIconType.wire)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix wireGtQuadruple = new TagPrefix("wireGtQuadruple")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix wireGtQuadruple = REGISTRATE.tagPrefix("wireGtQuadruple")
             .localization(text -> text.source("4x %s Wire")
                     .translation(MinecraftLocale.ZH_CN, "4x%s导线"))
             .itemTable(() -> GTMaterialBlocks.CABLE_BLOCKS)
@@ -1207,8 +1324,9 @@ public class TagPrefix {
             .materialAmount(GTValues.M * 2)
             .materialIconType(MaterialIconType.wire)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix wireGtDouble = new TagPrefix("wireGtDouble")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix wireGtDouble = REGISTRATE.tagPrefix("wireGtDouble")
             .localization(text -> text.source("2x %s Wire")
                     .translation(MinecraftLocale.ZH_CN, "2x%s导线"))
             .itemTable(() -> GTMaterialBlocks.CABLE_BLOCKS)
@@ -1216,8 +1334,9 @@ public class TagPrefix {
             .materialAmount(GTValues.M)
             .materialIconType(MaterialIconType.wire)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix wireGtSingle = new TagPrefix("wireGtSingle")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix wireGtSingle = REGISTRATE.tagPrefix("wireGtSingle")
             .localization(text -> text.source("1x %s Wire")
                     .translation(MinecraftLocale.ZH_CN, "1x%s导线"))
             .itemTable(() -> GTMaterialBlocks.CABLE_BLOCKS)
@@ -1225,58 +1344,65 @@ public class TagPrefix {
             .materialAmount(GTValues.M / 2)
             .materialIconType(MaterialIconType.wire)
             .unificationEnabled(true)
-            .enableRecycling();
+            .enableRecycling()
+            .register();
 
-    public static final TagPrefix cableGtHex = new TagPrefix("cableGtHex")
+    public static final TagPrefix cableGtHex = REGISTRATE.tagPrefix("cableGtHex")
             .localization(text -> text.source("16x %s Cable")
                     .translation(MinecraftLocale.ZH_CN, "16x%s线缆"))
             .itemTable(() -> GTMaterialBlocks.CABLE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WIRE_CUTTER)
             .materialAmount(GTValues.M * 8)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix cableGtOctal = new TagPrefix("cableGtOctal")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix cableGtOctal = REGISTRATE.tagPrefix("cableGtOctal")
             .localization(text -> text.source("8x %s Cable")
                     .translation(MinecraftLocale.ZH_CN, "8x%s线缆"))
             .itemTable(() -> GTMaterialBlocks.CABLE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WIRE_CUTTER)
             .materialAmount(GTValues.M * 4)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix cableGtQuadruple = new TagPrefix("cableGtQuadruple")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix cableGtQuadruple = REGISTRATE.tagPrefix("cableGtQuadruple")
             .localization(text -> text.source("4x %s Cable")
                     .translation(MinecraftLocale.ZH_CN, "4x%s线缆"))
             .itemTable(() -> GTMaterialBlocks.CABLE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WIRE_CUTTER)
             .materialAmount(GTValues.M * 2)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix cableGtDouble = new TagPrefix("cableGtDouble")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix cableGtDouble = REGISTRATE.tagPrefix("cableGtDouble")
             .localization(text -> text.source("2x %s Cable")
                     .translation(MinecraftLocale.ZH_CN, "2x%s线缆"))
             .itemTable(() -> GTMaterialBlocks.CABLE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WIRE_CUTTER)
             .materialAmount(GTValues.M)
             .unificationEnabled(true)
-            .enableRecycling();
-    public static final TagPrefix cableGtSingle = new TagPrefix("cableGtSingle")
+            .enableRecycling()
+            .register();
+    public static final TagPrefix cableGtSingle = REGISTRATE.tagPrefix("cableGtSingle")
             .localization(text -> text.source("1x %s Cable")
                     .translation(MinecraftLocale.ZH_CN, "1x%s线缆"))
             .itemTable(() -> GTMaterialBlocks.CABLE_BLOCKS)
             .miningToolTag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WIRE_CUTTER)
             .materialAmount(GTValues.M / 2)
             .unificationEnabled(true)
-            .enableRecycling();
+            .enableRecycling()
+            .register();
 
     @Trans(key = "tag.item.c.surface_rocks",
            source = "Surface Rocks",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "地表岩石"))
-    public static final TagPrefix surfaceRock = new TagPrefix("surfaceRock")
+    public static final TagPrefix surfaceRock = REGISTRATE.tagPrefix("surfaceRock")
             .localization(text -> text.source("%s Surface Rock")
                     .translation(MinecraftLocale.ZH_CN, "地表岩石（%s）"))
             .defaultTagPath("surface_rocks/%s")
             .unformattedTagPath("surface_rocks")
-            .materialAmount(GTValues.M / 3);
+            .materialAmount(GTValues.M / 3)
+            .register();
 
     public static class Conditions {
 
@@ -1300,6 +1426,7 @@ public class TagPrefix {
 
     @Getter
     public final String name;
+    private final GTRegistrate registrate;
     @Getter
     @Setter
     private String idPattern;
@@ -1370,25 +1497,33 @@ public class TagPrefix {
     @Getter
     protected final Set<TagKey<Block>> miningToolTag = new HashSet<>();
 
-    public TagPrefix(String name) {
+    /** Use {@link GTRegistrate#tagPrefix(String)} to open the registration chain. */
+    @ApiStatus.Internal
+    public TagPrefix(GTRegistrate registrate, String name) {
+        this.registrate = registrate;
         this.name = name;
         String lowerCaseUnder = getLowerCaseName();
         this.idPattern = "%s_" + lowerCaseUnder;
         this.langValue = "%s " + FormattingUtil.toEnglishName(lowerCaseUnder);
-        var id = GTPM.id(lowerCaseUnder);
+    }
+
+    public TagPrefix register() {
+        // Material codecs resolve prefix names from the shared GT namespace.
+        var id = GTPM.id(getLowerCaseName());
         GTRegistries.register(GTRegistries.TAG_PREFIXES, id, this);
         if (GTPM.isDataGen()) {
-            GTRegistration.REGISTRATE.addDataGeneratorFirst(ProviderType.LANG, provider -> {
+            registrate.addDataGeneratorFirst(ProviderType.LANG, provider -> {
                 if (GTRegistries.TAG_PREFIXES.get(id) != this) return;
 
                 String key = getUnlocalizedName();
                 if (localization == null || !localization.source().equals(langValue)) {
                     provider.add(key, langValue);
                 } else {
-                    GTLanguageProvider.addLocalization(provider, GTRegistration.REGISTRATE, key, localization);
+                    GTLanguageProvider.addLocalization(provider, registrate, key, localization);
                 }
             });
         }
+        return this;
     }
 
     public TagPrefix localization(Consumer<LocalizationDeclaration.Builder> configure) {
@@ -1402,7 +1537,7 @@ public class TagPrefix {
     private TagPrefix tagLocalization(String path, Consumer<LocalizationDeclaration.Builder> configure) {
         if (GTPM.isDataGen()) {
             var id = TagUtil.createItemTag(path).location();
-            GTRegistration.REGISTRATE.addDefaultLocalization(itemTagTranslationKey(id), () -> {
+            registrate.addDefaultLocalization(itemTagTranslationKey(id), () -> {
                 var text = new LocalizationDeclaration.Builder();
                 configure.accept(text);
                 return text.build();
@@ -1411,13 +1546,12 @@ public class TagPrefix {
         return this;
     }
 
-    public static TagPrefix oreTagPrefix(String name, TagKey<Block> miningToolTag) {
-        return new TagPrefix(name)
-                .defaultTagPath("ores/%s")
+    /** Applies the shared ore defaults to a material prefix declaration. */
+    public TagPrefix oreTagPrefix() {
+        return defaultTagPath("ores/%s")
                 .prefixOnlyTagPath("ores_in_ground/%s")
                 .unformattedTagPath("ores")
                 .materialIconType(MaterialIconType.ore)
-                .miningToolTag(miningToolTag)
                 .unificationEnabled(true)
                 .blockConstructor(OreBlock::new)
                 .generationCondition(hasOreProperty);
@@ -1556,7 +1690,7 @@ public class TagPrefix {
 
             // Ore variants share a material tag across all host rocks.
             TagPrefix prefix = id.getPath().startsWith("ores/") ? ore : this;
-            GTRegistration.REGISTRATE.addDefaultLocalization(itemTagTranslationKey(id),
+            REGISTRATE.addDefaultLocalization(itemTagTranslationKey(id),
                     () -> prefix.materialTagLocalization(material));
         }
 

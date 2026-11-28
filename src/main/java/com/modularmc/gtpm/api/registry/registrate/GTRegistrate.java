@@ -8,6 +8,7 @@ import com.modularmc.gtpm.api.cover.CoverDefinition;
 import com.modularmc.gtpm.api.data.DimensionMarker;
 import com.modularmc.gtpm.api.data.chemical.Element;
 import com.modularmc.gtpm.api.data.chemical.material.Material;
+import com.modularmc.gtpm.api.data.tag.TagPrefix;
 import com.modularmc.gtpm.api.data.worldgen.GTOreDefinition;
 import com.modularmc.gtpm.api.data.worldgen.bedrockfluid.BedrockFluidDefinition;
 import com.modularmc.gtpm.api.item.MetaMachineItem;
@@ -305,6 +306,11 @@ public class GTRegistrate extends AbstractRegistrate<GTRegistrate> {
     /** Starts a material declaration in this mod's namespace. */
     public Material.Builder material(String name) {
         return new Material.Builder(this, name);
+    }
+
+    /** Starts a material prefix using the shared prefix IDs used by the material codecs. */
+    public TagPrefix tagPrefix(String name) {
+        return new TagPrefix(this, name);
     }
 
     public GTRegistryEntryBuilder.Definition<ToolBehaviorType<?>> toolBehavior(String name) {
