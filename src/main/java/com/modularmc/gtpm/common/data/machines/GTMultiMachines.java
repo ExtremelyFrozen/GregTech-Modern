@@ -23,7 +23,7 @@ import com.modularmc.gtpm.common.data.GTMaterialItems;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.data.GTRecipeModifiers;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
-import com.modularmc.gtpm.common.data.machines.tooltip.MachineTooltips;
+import com.modularmc.gtpm.common.data.machines.tooltip.MultiblockTooltips;
 import com.modularmc.gtpm.common.machine.multiblock.electric.*;
 import com.modularmc.gtpm.common.machine.multiblock.electric.BedrockOreMinerMachine;
 import com.modularmc.gtpm.common.machine.multiblock.primitive.CharcoalPileIgniterMachine;
@@ -313,7 +313,7 @@ public class GTMultiMachines {
                             GTMaterialItems.MATERIAL_ITEMS.get(TagPrefix.dustTiny, GTMaterials.Ash).get() })
             .workableCasingModel(GTPM.id("block/casings/solid/machine_casing_heatproof"),
                     GTPM.id("block/multiblock/electric_blast_furnace"))
-            .tooltips(MachineTooltips.ELECTRIC_BLAST_FURNACE.get())
+            .tips(MultiblockTooltips.ELECTRIC_BLAST_FURNACE)
             .additionalDisplay((controller, components) -> {
             // spotless:off
                 if (controller instanceof CoilWorkableElectricMultiblockMachine coilMachine && controller.isFormed()) {
@@ -393,8 +393,6 @@ public class GTMultiMachines {
             .recipeTypes(GTRecipeTypes.FURNACE_RECIPES, GTRecipeTypes.ALLOY_SMELTER_RECIPES)
             .recipeModifiers(GTRecipeModifiers::multiSmelterParallel, BATCH_MODE)
             .appearanceBlock(CASING_INVAR_HEATPROOF)
-            .tooltips(MachineTooltips.recipeTypes(GTRecipeTypes.FURNACE_RECIPES.getName(),
-                    GTRecipeTypes.ALLOY_SMELTER_RECIPES.getName()))
             .pattern(MultiblockControllerMachine.DEFAULT_STRUCTURE, definition -> PatternBuilder.start(definition)
                     .appendDefinition()
                     .build())

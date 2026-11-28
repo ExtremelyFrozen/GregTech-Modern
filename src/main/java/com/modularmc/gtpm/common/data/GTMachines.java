@@ -35,7 +35,6 @@ import com.modularmc.gtpm.common.machine.storage.*;
 import com.modularmc.gtpm.common.pipelike.fluidpipe.longdistance.LDFluidEndpointMachine;
 import com.modularmc.gtpm.common.pipelike.item.longdistance.LDItemEndpointMachine;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.data.lang.LangHandler;
 import com.modularmc.gtpm.utils.FormattingUtil;
 
 import com.modularmc.registrate.localization.LocalizationDeclaration;
@@ -113,21 +112,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                        @Variant(id = "machine.dual_hatch.import.tooltip",
                                 source = "Item and Fluid Input for Multiblocks",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输入物品和流体")),
-                       @Variant(id = "machine.endpoint.tooltip.0",
-                                source = "Connect with §fLong Distance Pipe§7 blocks to create a pipeline.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "使用§f长距离管道§7方块连接管道接口以创建管路。")),
-                       @Variant(id = "machine.endpoint.tooltip.1",
-                                source = "Pipelines must have exactly §f1 Input§7 and §f1 Output§7 endpoint.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "管路必须有且仅有一个§f1输入§7接口和一个§f1输出§7接口。")),
-                       @Variant(id = "machine.endpoint.tooltip.2",
-                                source = "Only pipeline endpoints need to be §fchunk-loaded§7.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "只有管道接口需要被§f区块加载§7。")),
-                       @Variant(id = "machine.endpoint.tooltip.min_length",
-                                source = "§bMinimum Endpoint Distance: §f%d Blocks",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§b最低接口间距：§f%d格方块")),
                        @Variant(id = "machine.energy_hatch.input_hi_amp.tooltip",
                                 source = "Multiple Ampere Energy Input for Multiblocks",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输入更多电流")),
@@ -174,21 +158,9 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                                 source = "§7Mines ores below the Miner! Starts as §f%sx%s §7area",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN,
                                                             text = "§7只挖掘机器下方的矿石！工作范围默认为§f%sx%s§7。")),
-                       @Variant(id = "machine.muffler_hatch.tooltip.0",
-                                source = "Recovers waste from machines",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "从机器中回收废料")),
-                       @Variant(id = "machine.muffler_hatch.tooltip.1",
-                                source = "DO NOT OBSTRUCT THE OUTPUT!",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§l切 勿 阻 隔 输 出 口！")),
                        @Variant(id = "machine.pump.tooltip",
                                 source = "§7The best way to empty Oceans!",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7抽干大海的最佳手段！")),
-                       @Variant(id = "machine.rotor_holder.tooltip.0",
-                                source = "Rotor Holder for Multiblocks",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构固定转子，")),
-                       @Variant(id = "machine.rotor_holder.tooltip.1",
-                                source = "Holds Rotor in place so it will not fly away",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "使其不能飞走")),
                        @Variant(id = "machine.steam_bus.tooltip",
                                 source = "Does not work with non-steam multiblocks",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "无法作用于非蒸汽驱动的多方块结构")),
@@ -746,13 +718,7 @@ public class GTMachines {
             .tier(LV)
             .modelProperty(IS_FORMED, false)
             .overlayTieredHullModel("long_distance_item_pipeline_endpoint")
-            .tooltips(LangHandler.getMultiLang("gtpm.machine.endpoint.tooltip"))
-            .tooltipBuilder((stack, tooltip) -> {
-                if (GTPMConfigHolder.INSTANCE.machines.ldItemPipeMinDistance > 0) {
-                    tooltip.add(Component.translatable("gtpm.machine.endpoint.tooltip.min_length",
-                            GTPMConfigHolder.INSTANCE.machines.ldItemPipeMinDistance));
-                }
-            })
+            .tips(MachineTooltips.ITEM_PIPELINE)
             .register();
 
     public static final MachineDefinition LONG_DIST_FLUID_ENDPOINT = REGISTRATE
@@ -764,15 +730,7 @@ public class GTMachines {
             .tier(LV)
             .modelProperty(IS_FORMED, false)
             .overlayTieredHullModel("long_distance_fluid_pipeline_endpoint")
-            .tooltips(Component.translatable("gtpm.machine.endpoint.tooltip.0"),
-                    Component.translatable("gtpm.machine.endpoint.tooltip.1"),
-                    Component.translatable("gtpm.machine.endpoint.tooltip.2"))
-            .tooltipBuilder((stack, tooltip) -> {
-                if (GTPMConfigHolder.INSTANCE.machines.ldFluidPipeMinDistance > 0) {
-                    tooltip.add(Component.translatable("gtpm.machine.endpoint.tooltip.min_length",
-                            GTPMConfigHolder.INSTANCE.machines.ldFluidPipeMinDistance));
-                }
-            })
+            .tips(MachineTooltips.FLUID_PIPELINE)
             .register();
 
     public static final MachineDefinition[] BATTERY_BUFFER_4 = registerBatteryBuffer(4);
@@ -1332,11 +1290,7 @@ public class GTMachines {
                     .abilities(PartAbility.MUFFLER)
                     .modelProperty(IS_FORMED, false)
                     .overlayTieredHullModel("muffler_hatch")
-                    .tooltips(LangHandler.getFromMultiLang("gtpm.machine.muffler_hatch.tooltip", 0),
-                            Component.translatable("gtpm.muffler.recovery_tooltip", Math.max(1, tier * 10)),
-                            Component.translatable("gtpm.part_sharing.enabled"),
-                            LangHandler.getFromMultiLang("gtpm.machine.muffler_hatch.tooltip", 1)
-                                    .withStyle(ChatFormatting.DARK_RED))
+                    .tips(MachineTooltips.MUFFLER_HATCH)
                     .register(),
             ELECTRIC_TIERS);
 
@@ -1603,8 +1557,7 @@ public class GTMachines {
                     .modelProperty(IS_ROTOR_SPINNING, false)
                     .modelProperty(IS_EMISSIVE_ROTOR, false)
                     .model(createRotorHolderModel())
-                    .tooltips(LangHandler.getMultiLang("gtpm.machine.rotor_holder.tooltip"))
-                    .tooltips(Component.translatable("gtpm.part_sharing.disabled"))
+                    .tips(MachineTooltips.ROTOR_HOLDER)
                     .register(),
             GTValues.tiersBetween(HV, GTCEuAPI.isHighTier() ? OpV : UV));
 

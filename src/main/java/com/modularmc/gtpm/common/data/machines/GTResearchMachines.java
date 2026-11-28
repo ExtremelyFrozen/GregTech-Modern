@@ -16,6 +16,7 @@ import com.modularmc.gtpm.api.registry.registrate.MachineBuilder;
 import com.modularmc.gtpm.client.util.TooltipHelper;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
+import com.modularmc.gtpm.common.data.machines.tooltip.MultiblockTooltips;
 import com.modularmc.gtpm.common.machine.multiblock.electric.research.DataBankMachine;
 import com.modularmc.gtpm.common.machine.multiblock.electric.research.HPCAMachine;
 import com.modularmc.gtpm.common.machine.multiblock.electric.research.NetworkSwitchMachine;
@@ -25,7 +26,6 @@ import com.modularmc.gtpm.common.machine.multiblock.part.ObjectHolderMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.OpticalComputationHatchMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.OpticalDataHatchMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.hpca.*;
-import com.modularmc.gtpm.data.lang.LangHandler;
 import com.modularmc.gtpm.utils.FormattingUtil;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -78,17 +78,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                                 source = "Uses §f%s EU/t§7 per Data/Optical Hatch when chained.",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN,
                                                             text = "安装了靶仓时，每个数据/光学仓耗能为§f%s EU/t§7。")),
-                       @Variant(id = "high_performance_computation_array.tooltip.0",
-                                source = "Just your average Supercomputer",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "只是普通的超级计算机")),
-                       @Variant(id = "high_performance_computation_array.tooltip.1",
-                                source = "Used to generate §fComputation§7 (and heat).",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "用于生产§f算力§7（同时会产生热量）。")),
-                       @Variant(id = "high_performance_computation_array.tooltip.2",
-                                source = "Requires HPCA components to generate §fCWU/t§7 (Compute Work Units).",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "需要HPCA组件来生产§fCWU/t§7（计算工作单元）。")),
                        @Variant(id = "hpca.component_general.max_eut",
                                 source = "§6Max Energy: §f%d EU/t",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§6最大能量：§f%d EU/t")),
@@ -135,20 +124,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                                 source = "Uses §f%s EU/t§7 per Computation Data Hatch.",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN,
                                                             text = "每个算力数据仓使用§f%s EU/t§7。")),
-                       @Variant(id = "research_station.tooltip.0",
-                                source = "More than just a Multiblock Scanner",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "不仅仅是一个多方块扫描仪")),
-                       @Variant(id = "research_station.tooltip.1",
-                                source = "Used to scan onto §fData Orbs§7 and §fData Modules§7.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "用于扫描§f数据球§7和§f数据模块§7。")),
-                       @Variant(id = "research_station.tooltip.2",
-                                source = "Requires §fComputation§7 to work.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "需要§f算力§7来进行工作。")),
-                       @Variant(id = "research_station.tooltip.3",
-                                source = "Providing more Computation allows the recipe to run faster.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "提供更多的算力可以使研究进展的更快。")),
                })
 @SuppressWarnings("unused")
 @MethodsReturnNonnullByDefault
@@ -163,7 +138,7 @@ public class GTResearchMachines {
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GTRecipeTypes.RESEARCH_STATION_RECIPES)
             .appearanceBlock(ADVANCED_COMPUTER_CASING)
-            .tooltips(LangHandler.getMultiLang("gtpm.machine.research_station.tooltip"))
+            .tips(MultiblockTooltips.RESEARCH_STATION)
             .pattern(MultiblockControllerMachine.DEFAULT_STRUCTURE, definition -> PatternBuilder.start(definition)
                     .appendDefinition()
                     .build())
@@ -237,7 +212,7 @@ public class GTResearchMachines {
             // good API addition for packdevs
             .appearanceBlock(COMPUTER_CASING)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)
-            .tooltips(LangHandler.getMultiLang("gtpm.machine.high_performance_computation_array.tooltip"))
+            .tips(MultiblockTooltips.HIGH_PERFORMANCE_COMPUTATION_ARRAY)
             .pattern(MultiblockControllerMachine.DEFAULT_STRUCTURE, definition -> PatternBuilder.start(definition)
                     .appendDefinition()
                     .build())

@@ -11,15 +11,14 @@ import com.modularmc.gtpm.api.item.IGTTool;
 import com.modularmc.gtpm.api.item.MetaMachineItem;
 import com.modularmc.gtpm.api.machine.MachineDefinition;
 import com.modularmc.gtpm.api.machine.MetaMachine;
-import com.modularmc.gtpm.api.machine.MultiblockMachineDefinition;
 import com.modularmc.gtpm.api.machine.feature.IUIMachine;
 import com.modularmc.gtpm.api.machine.feature.multiblock.IMaintenanceMachine;
-import com.modularmc.gtpm.api.machine.multiblock.MultiblockControllerMachine;
 import com.modularmc.gtpm.api.machine.trait.MachineTrait;
 import com.modularmc.gtpm.api.machine.trait.RecipeLogic;
 import com.modularmc.gtpm.api.misc.EnergyInfoProviderList;
 import com.modularmc.gtpm.api.misc.LaserContainerList;
 import com.modularmc.gtpm.api.sync_system.managed.ManagedSyncEntityBlock;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.common.data.GTItems;
 import com.modularmc.gtpm.common.machine.owner.MachineOwner;
 import com.modularmc.gtpm.utils.ExtendedUseOnContext;
@@ -193,20 +192,10 @@ public class MetaMachineBlock extends Block implements ManagedSyncEntityBlock {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Item.TooltipContext level, List<Component> tooltip,
                                 TooltipFlag flag) {
-        definition.getTooltipBuilder().accept(stack, tooltip);
-        String mainKey = String.format("%s.machine.%s.tooltip", definition.getId().getNamespace(),
-                definition.getId().getPath());
-        if (GTUtil.isShiftDown()) {
-            if (definition instanceof MultiblockMachineDefinition multiblockDefinition) {
-                var pattern = multiblockDefinition.getPattern(MultiblockControllerMachine.DEFAULT_STRUCTURE);
-                if (pattern != null) {
-                    tooltip.add(Component.translatable("gtpm.multiblock.dimension", pattern.getFingerLength(),
-                            pattern.getThumbLength(), pattern.getPalmLength()));
-                }
-            }
-        }
+        definition.appendTooltips(new TipSpec.Context(stack, null, GTUtil.isShiftDown()), tooltip);
+        String mainKey = definition.getId().getNamespace() + ".machine." + definition.getId().getPath() + ".tooltip";
         if (Language.getInstance().has(mainKey)) {
-            tooltip.add(1, Component.translatable(mainKey));
+            tooltip.add(Math.min(1, tooltip.size()), Component.translatable(mainKey));
         }
     }
 

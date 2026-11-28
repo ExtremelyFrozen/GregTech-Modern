@@ -1,19 +1,22 @@
 package com.modularmc.gtpm.common.data.machines.tooltip;
 
+import com.modularmc.gtpm.api.item.MetaMachineItem;
+import com.modularmc.gtpm.api.tooltip.TipRole;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
+import com.modularmc.gtpm.common.machine.multiblock.part.ParallelHatchPartMachine;
+import com.modularmc.gtpm.config.GTPMConfigHolder;
+
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
 import com.modularmc.registrate.localization.annotation.Variant;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import java.util.function.IntSupplier;
 
-import java.util.List;
-import java.util.function.Supplier;
+import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
 
 /** Reusable, styled item tooltip groups for machine registration. */
 @TransVariants(keyPrefix = "gtpm.universal.tooltip",
@@ -115,11 +118,6 @@ import java.util.function.Supplier;
                })
 public final class MachineTooltips {
 
-    @Trans(key = MachineTooltips.HEATING_COILS,
-           source = "Heating Coils",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "线圈加成"))
-    private static final String HEATING_COILS = "gtpm.machine.tooltip.section.heating_coils";
-
     @Trans(key = MachineTooltips.PARALLELIZABLE,
            source = "Can parallelize with Parallel Control Hatches.",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "通过并行控制仓让机器同时处理多个相同配方。"))
@@ -140,29 +138,68 @@ public final class MachineTooltips {
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输出物品"))
     private static final String ITEM_BUS_EXPORT = "gtpm.machine.item_bus.export.tooltip";
 
-    private static final String BLAST_FURNACE = "gtpm.machine.electric_blast_furnace.tooltip";
+    public static final TipSpec PARALLEL_HATCH = REGISTRATE.tips("parallel_hatch", (tips, text) -> {
+        var capacity = text.template(lang -> lang.source("Allows up to %s recipes to run in parallel.")
+                .translation(MinecraftLocale.ZH_CN, "允许同时处理至多 %s 个配方。"));
+        tips.dynamicLine(TipRole.STAT, context -> {
+            if (context.stack().getItem() instanceof MetaMachineItem item) {
+                return capacity.component(ParallelHatchPartMachine.parallelCapacity(item.getDefinition().getTier()));
+            }
+            return null;
+        }).line(TipRole.UNSUPPORTED, Component.translatable("gtpm.part_sharing.disabled"));
+    });
 
-    @TransVariants(keyPrefix = BLAST_FURNACE,
-                   value = {
-                           @Variant(id = "0",
-                                    source = "For every §f900K§7 above the recipe temperature, a multiplicative §f95%%§7 energy multiplier is applied pre-overclocking.",
-                                    translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                                text = "每超过配方温度§f900K§7，耗能均将乘以§f95%%§7（不计超频）。")),
-                           @Variant(id = "1",
-                                    source = "For every §f1800K§7 above the recipe temperature, one overclock becomes §f100%% efficient§7 (perfect overclock).",
-                                    translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                                text = "每超过配方温度§f1800K§7，将一次超频的效率变为§f100%%§7（无损超频）。")),
-                           @Variant(id = "2",
-                                    source = "For every voltage tier above §bMV§7, temperature is increased by §f100K§7.",
-                                    translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                                text = "超过§fMV§7后的每一级电压，都会将温度提高§f100K§7。"))
-                   })
-    public static final Supplier<List<Component>> ELECTRIC_BLAST_FURNACE = () -> section(HEATING_COILS,
-            Component.translatable(BLAST_FURNACE + ".0"),
-            Component.translatable(BLAST_FURNACE + ".1"),
-            Component.translatable(BLAST_FURNACE + ".2"));
+    private static final TipSpec PIPELINE = REGISTRATE.tips("long_distance_pipeline", (tips, text) -> tips
+            .line(TipRole.FEATURE,
+                    text.line(lang -> lang.source("Connect with §fLong Distance Pipe§7 blocks to create a pipeline.")
+                            .translation(MinecraftLocale.ZH_CN, "使用§f长距离管道§7方块连接管道接口以创建管路。")))
+            .line(TipRole.REQUIREMENT,
+                    text.line(lang -> lang.source("Pipelines must have exactly §f1 Input§7 and §f1 Output§7 endpoint.")
+                            .translation(MinecraftLocale.ZH_CN, "管路必须有且仅有一个§f1输入§7接口和一个§f1输出§7接口。")))
+            .line(TipRole.FEATURE, text.line(lang -> lang.source("Only pipeline endpoints need to be §fchunk-loaded§7.")
+                    .translation(MinecraftLocale.ZH_CN, "只有管道接口需要被§f区块加载§7。"))));
+
+    public static final TipSpec ITEM_PIPELINE = pipeline("item_pipeline",
+            () -> GTPMConfigHolder.INSTANCE.machines.ldItemPipeMinDistance);
+    public static final TipSpec FLUID_PIPELINE = pipeline("fluid_pipeline",
+            () -> GTPMConfigHolder.INSTANCE.machines.ldFluidPipeMinDistance);
+
+    public static final TipSpec MUFFLER_HATCH = REGISTRATE.tips("muffler_hatch", (tips, text) -> tips
+            .line(TipRole.FEATURE, text.line(lang -> lang.source("Recovers waste from machines")
+                    .translation(MinecraftLocale.ZH_CN, "从机器中回收废料")))
+            .dynamicLine(TipRole.STAT, context -> {
+                if (context.stack().getItem() instanceof MetaMachineItem item) {
+                    return Component.translatable("gtpm.muffler.recovery_tooltip",
+                            Math.max(1, item.getDefinition().getTier() * 10));
+                }
+                return null;
+            })
+            .line(TipRole.SUPPORTED, Component.translatable("gtpm.part_sharing.enabled"))
+            .line(TipRole.WARNING, text.line(lang -> lang.source("DO NOT OBSTRUCT THE OUTPUT!")
+                    .translation(MinecraftLocale.ZH_CN, "§l切 勿 阻 隔 输 出 口！"))));
+
+    public static final TipSpec ROTOR_HOLDER = REGISTRATE.tips("rotor_holder", (tips, text) -> tips
+            .line(TipRole.SUMMARY, text.line(lang -> lang.source("Rotor Holder for Multiblocks")
+                    .translation(MinecraftLocale.ZH_CN, "为多方块结构固定转子，")))
+            .line(TipRole.FEATURE, text.line(lang -> lang.source("Holds Rotor in place so it will not fly away")
+                    .translation(MinecraftLocale.ZH_CN, "使其不能飞走")))
+            .line(TipRole.UNSUPPORTED, Component.translatable("gtpm.part_sharing.disabled")));
+
+    public static final TipSpec SINGLE_ENERGY_HATCH = TipSpec.builder()
+            .line(TipRole.REQUIREMENT, Component.translatable(EXACTLY_ONE_ENERGY_HATCH)).build();
 
     private MachineTooltips() {}
+
+    private static TipSpec pipeline(String name, IntSupplier minDistance) {
+        return REGISTRATE.tips(name, (tips, text) -> {
+            var distance = text.template(lang -> lang.source("§bMinimum Endpoint Distance: §f%d Blocks")
+                    .translation(MinecraftLocale.ZH_CN, "§b最低接口间距：§f%d格方块"));
+            tips.include(PIPELINE).dynamicLine(TipRole.STAT, context -> {
+                int minimum = minDistance.getAsInt();
+                return minimum > 0 ? distance.component(minimum) : null;
+            });
+        });
+    }
 
     public static Component itemInput() {
         return Component.translatable(ITEM_BUS_IMPORT);
@@ -204,19 +241,5 @@ public final class MachineTooltips {
             throw new IllegalArgumentException("Expected one to four recipe types");
         }
         return Component.translatable(AVAILABLE_RECIPES + names.length + ".tooltip", (Object[]) names);
-    }
-
-    private static List<Component> section(String heading, Component... details) {
-        var result = new ObjectArrayList<Component>(1 + details.length);
-        appendSection(result, heading, details);
-        return List.copyOf(result);
-    }
-
-    private static void appendSection(List<Component> tooltip, String heading, Component... details) {
-        tooltip.add(Component.translatable(heading).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        for (Component detail : details) {
-            MutableComponent line = Component.literal("  ").withStyle(ChatFormatting.GRAY).append(detail);
-            tooltip.add(line);
-        }
     }
 }

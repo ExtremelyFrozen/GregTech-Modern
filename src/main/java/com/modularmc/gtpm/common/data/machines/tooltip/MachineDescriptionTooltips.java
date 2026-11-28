@@ -407,10 +407,6 @@ final class MachineDescriptionTooltips {
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为你带来第一块钢"))
     static final String PRIMITIVE_BLAST_FURNACE_BRONZE = "gtpm.machine.primitive_blast_furnace.bronze.tooltip";
 
-    @Trans(source = "Where's the electric smoker?",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "电力高炉有了，那电力烟熏炉呢？"))
-    static final String ELECTRIC_BLAST_FURNACE = "gtpm.machine.electric_blast_furnace.tooltip";
-
     @Trans(source = "Aluminium Ice Box",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "啊哈我的大冰箱！"))
     static final String VACUUM_FREEZER = "gtpm.machine.vacuum_freezer.tooltip";

@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
+import it.unimi.dsi.fastutil.objects.ObjectImmutableList;
 import lombok.Getter;
 import lombok.Setter;
 import org.apache.commons.lang3.function.TriFunction;
@@ -97,14 +98,14 @@ public class MultiblockMachineDefinition extends MachineDefinition {
      * Returns the stable definition order used by batch building and demolition.
      */
     public List<String> getStructureOrder() {
-        ArrayList<String> order = new ArrayList<>(patternFactories.size());
-        if (patternFactories.containsKey(MultiblockControllerMachine.DEFAULT_STRUCTURE)) {
-            order.add(MultiblockControllerMachine.DEFAULT_STRUCTURE);
+        var order = new String[patternFactories.size()];
+        String main = MultiblockControllerMachine.DEFAULT_STRUCTURE;
+        int index = 0;
+        if (patternFactories.containsKey(main)) order[index++] = main;
+        for (String name : patternFactories.keySet()) {
+            if (!main.equals(name)) order[index++] = name;
         }
-        patternFactories.keySet().stream()
-                .filter(name -> !MultiblockControllerMachine.DEFAULT_STRUCTURE.equals(name))
-                .forEach(order::add);
-        return List.copyOf(order);
+        return ObjectImmutableList.of(order);
     }
 
     /**

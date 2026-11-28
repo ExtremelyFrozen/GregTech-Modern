@@ -30,12 +30,12 @@ import com.modularmc.gtpm.api.registry.registrate.MachineBuilder;
 import com.modularmc.gtpm.api.registry.registrate.MultiblockMachineBuilder;
 import com.modularmc.gtpm.client.renderer.machine.*;
 import com.modularmc.gtpm.common.block.BoilerFireboxType;
-import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.data.GTMaterialItems;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.data.GTMedicalConditions;
 import com.modularmc.gtpm.common.data.GTRecipeModifiers;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
+import com.modularmc.gtpm.common.data.machines.tooltip.StorageTooltips;
 import com.modularmc.gtpm.common.data.models.GTMachineModels;
 import com.modularmc.gtpm.common.item.DrumMachineItem;
 import com.modularmc.gtpm.common.item.QuantumTankMachineItem;
@@ -63,12 +63,9 @@ import com.modularmc.registrate.localization.annotation.Variant;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
 import it.unimi.dsi.fastutil.Pair;
 import it.unimi.dsi.fastutil.ints.Int2IntFunction;
@@ -756,16 +753,13 @@ public class GTMachineUtils {
                         info -> new DrumMachine(info, material, capacity))
                 .rotationState(RotationState.NONE)
                 .simpleModel(GTPM.id("block/machine/template/drum/" + (wooden ? "wooden" : "metal") + "_drum"))
+                .tips(StorageTooltips.tank(capacity))
                 .tooltipBuilder((stack, list) -> {
-                    TANK_TOOLTIPS.accept(stack, list);
                     if (material.hasProperty(PropertyKey.FLUID_PIPE)) {
                         FluidPipeProperties pipeprops = material.getProperty(PropertyKey.FLUID_PIPE);
                         pipeprops.appendTooltips(list, false, true);
                     }
                 })
-                .tooltips(Component.translatable("gtpm.machine.quantum_tank.tooltip"),
-                        Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity",
-                                FormattingUtil.formatNumbers(capacity)))
                 .paintingColor(wooden ? 0xFFFFFF : material.getMaterialRGB())
                 .itemColor((s, i) -> wooden ? 0xFFFFFF : material.getMaterialRGB());
         configure.accept(builder);
@@ -802,10 +796,7 @@ public class GTMachineUtils {
                     .model(createTieredHullMachineModel(GTPM.id("block/machine/template/quantum/quantum_tank"))
                             .andThen(b -> b.addDynamicRenderer(DynamicRenderHelper::createQuantumTankRender)))
                     .hasBER(true)
-                    .tooltipBuilder(TANK_TOOLTIPS)
-                    .tooltips(Component.translatable("gtpm.machine.quantum_tank.tooltip"),
-                            Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity",
-                                    FormattingUtil.formatNumbers(maxAmount)))
+                    .tips(StorageTooltips.tank(maxAmount))
                     .tier(tier)
                     .register();
             QuantumTankMachine.TANK_CAPACITY.put(register, maxAmount);
@@ -839,11 +830,8 @@ public class GTMachineUtils {
                                 .andThen(
                                         b -> b.addDynamicRenderer(DynamicRenderHelper::createQuantumChestRender)))
                         .hasBER(true)
-                        .tooltipBuilder(CHEST_TOOLTIPS)
-                        .tooltips(Component.translatable("gtpm.machine.quantum_chest.tooltip"),
-                                Component.translatable("gtpm.universal.tooltip.item_storage_total",
-                                        FormattingUtil.formatNumbers(tier == MAX ? Long.MAX_VALUE :
-                                                4_000_000 * (long) Math.pow(2, tier - 1))))
+                        .tips(StorageTooltips.chest(tier == MAX ? Long.MAX_VALUE :
+                                4_000_000 * (long) Math.pow(2, tier - 1)))
                         .register(),
                 tiers);
     }
@@ -1127,33 +1115,6 @@ public class GTMachineUtils {
     public static Component defaultEnvironmentRequirement() {
         return environmentRequirement(GTMedicalConditions.CARBON_MONOXIDE_POISONING);
     }
-
-    public static BiConsumer<ItemStack, List<Component>> TANK_TOOLTIPS = (stack, list) -> {
-        FluidStack stored;
-        long storedAmount = 0;
-
-        var largeContent = stack.get(GTDataComponents.LARGE_FLUID_CONTENT);
-        if (largeContent != null) {
-            stored = largeContent.stored();
-            storedAmount = largeContent.amount();
-        } else {
-            stored = stack.getOrDefault(GTDataComponents.FLUID_CONTENT, SimpleFluidContent.EMPTY).copy();
-        }
-
-        if (storedAmount == 0 && !stored.isEmpty()) storedAmount = stored.getAmount();
-        list.add(1, Component.translatable("gtpm.universal.tooltip.fluid_stored", stored.getHoverName(),
-                FormattingUtil.formatNumbers(storedAmount)));
-    };
-
-    public static BiConsumer<ItemStack, List<Component>> CHEST_TOOLTIPS = (stack, list) -> {
-        var storage = stack.get(GTDataComponents.LARGE_ITEM_CONTENT);
-        if (storage != null) {
-            ItemStack itemStack = storage.stored();
-            long storedAmount = storage.amount();
-            list.add(1, Component.translatable("gtpm.universal.tooltip.item_stored", itemStack.getHoverName(),
-                    FormattingUtil.formatNumbers(storedAmount)));
-        }
-    };
 
     public static Component[] workableTiered(int tier, long voltage, long energyCapacity, GTRecipeType recipeType,
                                              long tankCapacity, boolean input) {

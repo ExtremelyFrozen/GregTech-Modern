@@ -38,6 +38,7 @@ import com.modularmc.gtpm.api.sync_system.annotations.RerenderOnChanged;
 import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
 import com.modularmc.gtpm.api.sync_system.managed.ManagedSyncBlockEntity;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.api.transfer.fluid.IFluidHandlerModifiable;
 import com.modularmc.gtpm.client.model.IBlockEntityRendererBakedModel;
 import com.modularmc.gtpm.client.model.machine.MachineRenderState;
@@ -55,6 +56,7 @@ import com.modularmc.gtpm.common.machine.trait.AutoOutputTrait;
 import com.modularmc.gtpm.common.network.packets.PacketRPCBlockEntity;
 import com.modularmc.gtpm.utils.ExtendedUseOnContext;
 import com.modularmc.gtpm.utils.GTStringUtils;
+import com.modularmc.gtpm.utils.GTUtil;
 import com.modularmc.gtpm.utils.data.TagCompatibilityFixer;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -99,6 +101,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 import com.mojang.datafixers.util.Pair;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import lombok.AccessLevel;
 import lombok.Getter;
 import org.jetbrains.annotations.*;
@@ -1056,7 +1059,7 @@ public class MetaMachine extends ManagedSyncBlockEntity implements IGregtechBloc
 
     @Override
     public final List<Component> getFancyTooltip() {
-        var tooltips = new ArrayList<Component>();
+        var tooltips = new ObjectArrayList<Component>();
         onAddFancyInformationTooltip(tooltips);
         return tooltips;
     }
@@ -1067,7 +1070,8 @@ public class MetaMachine extends ManagedSyncBlockEntity implements IGregtechBloc
     }
 
     public void onAddFancyInformationTooltip(List<Component> tooltips) {
-        getDefinition().getTooltipBuilder().accept(getDefinition().asStack(), tooltips);
+        getDefinition().appendTooltips(new TipSpec.Context(getDefinition().asStack(), this, GTUtil.isShiftDown()),
+                tooltips);
         String mainKey = String.format("%s.machine.%s.tooltip", getDefinition().getId().getNamespace(),
                 getDefinition().getId().getPath());
         if (Language.getInstance().has(mainKey)) {

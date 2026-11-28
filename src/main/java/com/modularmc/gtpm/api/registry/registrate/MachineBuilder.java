@@ -10,6 +10,7 @@ import com.modularmc.gtpm.api.gui.editor.EditableMachineUI;
 import com.modularmc.gtpm.api.item.MetaMachineItem;
 import com.modularmc.gtpm.api.machine.MachineDefinition;
 import com.modularmc.gtpm.api.machine.MachineDefinition.BeforeWorkingPredicate;
+import com.modularmc.gtpm.api.machine.MachineTooltip;
 import com.modularmc.gtpm.api.machine.MetaMachine;
 import com.modularmc.gtpm.api.machine.feature.IRecipeLogicMachine;
 import com.modularmc.gtpm.api.machine.multiblock.PartAbility;
@@ -22,6 +23,7 @@ import com.modularmc.gtpm.api.recipe.modifier.RecipeModifier;
 import com.modularmc.gtpm.api.recipe.modifier.RecipeModifierList;
 import com.modularmc.gtpm.api.registry.GTRegistries;
 import com.modularmc.gtpm.api.registry.registrate.provider.GTBlockstateProvider;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.client.model.machine.MachineRenderState;
 import com.modularmc.gtpm.client.renderer.BlockEntityWithBERModelRenderer;
 import com.modularmc.gtpm.client.renderer.ItemWithBERModelRenderer;
@@ -30,6 +32,7 @@ import com.modularmc.gtpm.common.data.GTRecipeTypes;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.data.model.builder.MachineModelBuilder;
 
+import com.modularmc.mmclutils.utils.CollectionUtils;
 import com.modularmc.registrate.AbstractRegistrate;
 import com.modularmc.registrate.builders.BlockBuilder;
 import com.modularmc.registrate.builders.ItemBuilder;
@@ -121,7 +124,8 @@ public class MachineBuilder<DEFINITION extends MachineDefinition, TYPE extends M
     private BiFunction<ItemStack, Integer, Integer> itemColor = ((itemStack, tintIndex) -> tintIndex == 2 ?
             GTValues.VC[tier] : tintIndex == 1 ? paintingColor : -1);
     private PartAbility[] abilities = new PartAbility[0];
-    private final List<Component> tooltips = new ObjectArrayList<>();
+    private final ObjectArrayList<Component> tooltips = new ObjectArrayList<>();
+    private final TipSpec.Builder tips = TipSpec.builder();
     private @Nullable BiConsumer<ItemStack, List<Component>> tooltipBuilder;
     private RecipeModifier recipeModifier = new RecipeModifierList(GTRecipeModifiers.OC_NON_PERFECT);
     private boolean alwaysTryModifyRecipe;
@@ -508,8 +512,17 @@ public class MachineBuilder<DEFINITION extends MachineDefinition, TYPE extends M
         return getThis();
     }
 
+    /** Adds a reusable tooltip to the machine item and the placed machine's information panel. */
+    public TYPE tips(TipSpec spec) {
+        tips.include(spec);
+        return getThis();
+    }
+
     public TYPE tooltips(@Nullable Component... components) {
-        return tooltips(Arrays.asList(components));
+        for (Component component : components) {
+            if (component != null) tooltips.add(component);
+        }
+        return getThis();
     }
 
     public TYPE tooltips(List<? extends @Nullable Component> components) {
@@ -687,11 +700,15 @@ public class MachineBuilder<DEFINITION extends MachineDefinition, TYPE extends M
         definition.setTier(tier);
         definition.setRecipeOutputLimits(recipeOutputLimits);
         definition.setBlockEntityTypeSupplier(blockEntity::get);
+        var staticTooltips = CollectionUtils.immutableList(tooltips);
         definition.setTooltipBuilder((itemStack, components) -> {
-            components.addAll(tooltips);
+            components.addAll(staticTooltips);
             if (tooltipBuilder != null) tooltipBuilder.accept(itemStack, components);
         });
         definition.setRecipeModifier(recipeModifier);
+        definition
+                .setTips(tips.dynamic((context, lines) -> definition.getTooltipBuilder().accept(context.stack(), lines))
+                        .include(MachineTooltip.forDefinition(definition)).build());
         definition.setAlwaysTryModifyRecipe(alwaysTryModifyRecipe);
         definition.setBeforeWorking(this.beforeWorking);
         definition.setOnWorking(this.onWorking);

@@ -17,6 +17,7 @@ import com.modularmc.gtpm.client.renderer.machine.DynamicRenderHelper;
 import com.modularmc.gtpm.common.data.GTRecipeModifiers;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
 import com.modularmc.gtpm.common.data.machines.tooltip.MachineTooltips;
+import com.modularmc.gtpm.common.data.machines.tooltip.MultiblockTooltips;
 import com.modularmc.gtpm.common.machine.multiblock.electric.DistillationTowerMachine;
 import com.modularmc.gtpm.common.machine.multiblock.electric.gcym.*;
 import com.modularmc.gtpm.common.machine.multiblock.part.ParallelHatchPartMachine;
@@ -61,25 +62,6 @@ public class GCYMMachines {
 
     public static void init() {}
 
-    @TransVariants(keyPrefix = "gtpm.machine",
-                   value = {
-                           @Variant(id = "parallel_hatch_mk5.tooltip",
-                                    source = "Allows to run up to 4 recipes in parallel.",
-                                    translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                                text = "允许同时处理至多4个配方。")),
-                           @Variant(id = "parallel_hatch_mk6.tooltip",
-                                    source = "Allows to run up to 16 recipes in parallel.",
-                                    translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                                text = "允许同时处理至多16个配方。")),
-                           @Variant(id = "parallel_hatch_mk7.tooltip",
-                                    source = "Allows to run up to 64 recipes in parallel.",
-                                    translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                                text = "允许同时处理至多64个配方。")),
-                           @Variant(id = "parallel_hatch_mk8.tooltip",
-                                    source = "Allows to run up to 256 recipes in parallel.",
-                                    translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                                text = "允许同时处理至多256个配方。")),
-                   })
     public static final MachineDefinition[] PARALLEL_HATCH = registerTieredMachines("parallel_hatch",
             ParallelHatchPartMachine::new,
             (tier, builder) -> builder
@@ -107,8 +89,7 @@ public class GCYMMachines {
                             .andThen((ctx, prov, model) -> {
                                 model.addReplaceableTextures("bottom", "top", "side");
                             }))
-                    .tooltips(Component.translatable("gtpm.machine.parallel_hatch_mk" + tier + ".tooltip"),
-                            Component.translatable("gtpm.part_sharing.disabled"))
+                    .tips(MachineTooltips.PARALLEL_HATCH)
                     .register(),
             IV, LuV, ZPM, UV);
 
@@ -117,7 +98,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Maceration Tower")
                     .translation(MinecraftLocale.ZH_CN, "大型研磨塔"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(MACERATOR_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeType(MACERATOR_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -134,8 +114,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Chemical Bath")
                     .translation(MinecraftLocale.ZH_CN, "大型化学浸洗机"))
-            .tooltips(MachineTooltips.parallelizable(),
-                    MachineTooltips.recipeTypes(ORE_WASHER_RECIPES.getName(), CHEMICAL_BATH_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeTypes(CHEMICAL_BATH_RECIPES, ORE_WASHER_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -155,8 +133,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Centrifugal Unit")
                     .translation(MinecraftLocale.ZH_CN, "大型离心机组"))
-            .tooltips(MachineTooltips.parallelizable(),
-                    MachineTooltips.recipeTypes(CENTRIFUGE_RECIPES.getName(), THERMAL_CENTRIFUGE_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeTypes(CENTRIFUGE_RECIPES, THERMAL_CENTRIFUGE_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -173,7 +149,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Mixing Vessel")
                     .translation(MinecraftLocale.ZH_CN, "大型搅拌罐"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(MIXER_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeType(MIXER_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -193,7 +168,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Electrolysis Chamber")
                     .translation(MinecraftLocale.ZH_CN, "大型电解槽"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(ELECTROLYZER_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeType(ELECTROLYZER_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -210,9 +184,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Electromagnet")
                     .translation(MinecraftLocale.ZH_CN, "大型电磁工厂"))
-            .tooltips(MachineTooltips.parallelizable(),
-                    MachineTooltips.recipeTypes(ELECTROMAGNETIC_SEPARATOR_RECIPES.getName(),
-                            POLARIZER_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeTypes(ELECTROMAGNETIC_SEPARATOR_RECIPES, POLARIZER_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -229,7 +200,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Packaging Machine")
                     .translation(MinecraftLocale.ZH_CN, "大型打包机"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(PACKER_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeType(GTRecipeTypes.PACKER_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -246,8 +216,7 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Assembling Factory")
                     .translation(MinecraftLocale.ZH_CN, "大型组装厂"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(ASSEMBLER_RECIPES.getName()))
-            .tooltips(MachineTooltips.singleEnergyHatch())
+            .tips(MachineTooltips.SINGLE_ENERGY_HATCH)
             .conditionalTooltip(GTMachineUtils.defaultEnvironmentRequirement(),
                     GTPMConfigHolder.INSTANCE.gameplay.environmentalHazards)
             .rotationState(RotationState.ALL)
@@ -267,9 +236,7 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Circuit Assembling Facility")
                     .translation(MinecraftLocale.ZH_CN, "大型电路组装设施"))
-            .tooltips(MachineTooltips.parallelizable(),
-                    MachineTooltips.recipeTypes(CIRCUIT_ASSEMBLER_RECIPES.getName()))
-            .tooltips(MachineTooltips.singleEnergyHatch())
+            .tips(MachineTooltips.SINGLE_ENERGY_HATCH)
             .conditionalTooltip(GTMachineUtils.defaultEnvironmentRequirement(),
                     GTPMConfigHolder.INSTANCE.gameplay.environmentalHazards)
             .rotationState(RotationState.ALL)
@@ -289,7 +256,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Arc Smelter")
                     .translation(MinecraftLocale.ZH_CN, "大型电弧炉"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(ARC_FURNACE_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeType(ARC_FURNACE_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -306,7 +272,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Engraving Laser")
                     .translation(MinecraftLocale.ZH_CN, "大型激光蚀刻机"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(LASER_ENGRAVER_RECIPES.getName()))
             .conditionalTooltip(GTMachineUtils.defaultEnvironmentRequirement(),
                     GTPMConfigHolder.INSTANCE.gameplay.environmentalHazards)
             .rotationState(RotationState.ALL)
@@ -326,7 +291,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Sifting Funnel")
                     .translation(MinecraftLocale.ZH_CN, "大型筛选漏斗"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(SIFTER_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeType(SIFTER_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -343,8 +307,7 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Alloy Blast Smelter")
                     .translation(MinecraftLocale.ZH_CN, "合金冶炼炉"))
-            .tooltips(MachineTooltips.recipeTypes(ALLOY_BLAST_RECIPES.getName()))
-            .tooltips(MachineTooltips.ELECTRIC_BLAST_FURNACE.get())
+            .tips(MultiblockTooltips.HEATING_COILS)
             .rotationState(RotationState.ALL)
             .recipeType(ALLOY_BLAST_RECIPES)
             .recipeModifiers(GTRecipeModifiers::ebfOverclock)
@@ -373,7 +336,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Crystallization Chamber")
                     .translation(MinecraftLocale.ZH_CN, "大型高压结晶室"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(AUTOCLAVE_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeType(AUTOCLAVE_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -390,9 +352,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Material Press")
                     .translation(MinecraftLocale.ZH_CN, "大型挤压机"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(
-                    BENDER_RECIPES.getName(), COMPRESSOR_RECIPES.getName(),
-                    FORGE_HAMMER_RECIPES.getName(), FORMING_PRESS_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeTypes(BENDER_RECIPES, COMPRESSOR_RECIPES, FORGE_HAMMER_RECIPES, FORMING_PRESS_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -409,8 +368,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Brewing Vat")
                     .translation(MinecraftLocale.ZH_CN, "大型酿造厂"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(
-                    BREWING_RECIPES.getName(), FERMENTING_RECIPES.getName(), FLUID_HEATER_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeTypes(BREWING_RECIPES, FERMENTING_RECIPES, FLUID_HEATER_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -427,8 +384,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Cutting Saw")
                     .translation(MinecraftLocale.ZH_CN, "大型切割机"))
-            .tooltips(MachineTooltips.parallelizable(),
-                    MachineTooltips.recipeTypes(CUTTER_RECIPES.getName(), LATHE_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeTypes(CUTTER_RECIPES, LATHE_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -445,8 +400,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Fractionating Distillery")
                     .translation(MinecraftLocale.ZH_CN, "大型分馏蒸馏厂"))
-            .tooltips(MachineTooltips.parallelizable(),
-                    MachineTooltips.recipeTypes(DISTILLATION_RECIPES.getName(), DISTILLERY_RECIPES.getName()))
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeTypes(DISTILLATION_RECIPES, DISTILLERY_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -466,8 +419,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Extraction Machine")
                     .translation(MinecraftLocale.ZH_CN, "大型提取机"))
-            .tooltips(MachineTooltips.parallelizable(),
-                    MachineTooltips.recipeTypes(EXTRACTOR_RECIPES.getName(), CANNER_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeTypes(EXTRACTOR_RECIPES, CANNER_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -484,7 +435,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Extrusion Machine")
                     .translation(MinecraftLocale.ZH_CN, "大型压模机"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(EXTRUDER_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeType(EXTRUDER_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -501,8 +451,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Solidification Array")
                     .translation(MinecraftLocale.ZH_CN, "大型固化阵列"))
-            .tooltips(MachineTooltips.parallelizable(),
-                    MachineTooltips.recipeTypes(FLUID_SOLIDFICATION_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeType(FLUID_SOLIDFICATION_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -519,7 +467,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Large Wire Factory")
                     .translation(MinecraftLocale.ZH_CN, "大型线材工厂"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(WIREMILL_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeType(WIREMILL_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
@@ -537,8 +484,7 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Rotary Hearth Furnace")
                     .translation(MinecraftLocale.ZH_CN, "转底炉"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(BLAST_RECIPES.getName()))
-            .tooltips(MachineTooltips.ELECTRIC_BLAST_FURNACE.get())
+            .tips(MultiblockTooltips.HEATING_COILS)
             .rotationState(RotationState.ALL)
             .recipeType(BLAST_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers::ebfOverclock, BATCH_MODE)
@@ -564,7 +510,6 @@ public class GCYMMachines {
             .localization(text -> text
                     .source("Bulk Blast Chiller")
                     .translation(MinecraftLocale.ZH_CN, "巨型真空冷冻机"))
-            .tooltips(MachineTooltips.parallelizable(), MachineTooltips.recipeTypes(VACUUM_RECIPES.getName()))
             .rotationState(RotationState.ALL)
             .recipeType(VACUUM_RECIPES)
             .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)

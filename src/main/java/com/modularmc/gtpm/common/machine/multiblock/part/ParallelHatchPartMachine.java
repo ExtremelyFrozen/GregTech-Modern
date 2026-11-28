@@ -48,8 +48,12 @@ public class ParallelHatchPartMachine extends TieredPartMachine {
 
     public ParallelHatchPartMachine(BlockEntityCreationInfo info, int tier) {
         super(info, tier);
-        this.maxParallel = (int) Math.pow(4, tier - GTValues.EV);
+        this.maxParallel = parallelCapacity(tier);
         this.currentParallel = maxParallel;
+    }
+
+    public static int parallelCapacity(int tier) {
+        return (int) Math.pow(4, tier - GTValues.EV);
     }
 
     public void setCurrentParallel(int parallelAmount) {

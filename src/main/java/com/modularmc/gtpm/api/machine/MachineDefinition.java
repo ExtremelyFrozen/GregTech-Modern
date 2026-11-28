@@ -9,6 +9,7 @@ import com.modularmc.gtpm.api.machine.feature.IRecipeLogicMachine;
 import com.modularmc.gtpm.api.recipe.GTRecipe;
 import com.modularmc.gtpm.api.recipe.GTRecipeType;
 import com.modularmc.gtpm.api.recipe.modifier.RecipeModifier;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.client.model.machine.MachineRenderState;
 
 import com.lowdragmc.lowdraglib2.utils.ShapeUtils;
@@ -112,6 +113,8 @@ public class MachineDefinition implements Supplier<MetaMachineBlock> {
     @Getter
     @Setter
     private BiConsumer<ItemStack, List<Component>> tooltipBuilder;
+    @Setter
+    private TipSpec tips = TipSpec.EMPTY;
     @Getter
     @Setter
     private Supplier<BlockState> appearance;
@@ -231,5 +234,9 @@ public class MachineDefinition implements Supplier<MetaMachineBlock> {
 
         @Nullable
         Component apply(IRecipeLogicMachine machine, @Nullable GTRecipe recipe);
+    }
+
+    public void appendTooltips(TipSpec.Context context, List<Component> lines) {
+        tips.append(context, lines);
     }
 }
