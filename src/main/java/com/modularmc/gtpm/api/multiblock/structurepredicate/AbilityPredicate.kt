@@ -32,7 +32,9 @@ import java.util.Optional
 
 /** One ability definition owns block candidates, real part/tier checks and all published ability facts. */
 @JvmRecord
-data class AbilityPredicate(val abilities: ObjectList<PartAbility>, val range: Optional<TierRange>, val allowedTiers: Optional<IntSet>, val io: Optional<String>, val facing: Optional<RelativeDirection>) : StructurePredicate {
+data class AbilityPredicate(val abilities: ObjectList<PartAbility>, val range: Optional<TierRange>, val allowedTiers: Optional<IntSet>, val io: Optional<String>, val facing: Optional<RelativeDirection>) : PartPredicate.Entry {
+	override val selection: AbilityPredicate get() = this
+
 	override fun hasPositionDependencies(): Boolean = true
 	override fun canReuseObservation(): Boolean = true
 	constructor(abilities: ObjectList<PartAbility>) : this(abilities, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty())
@@ -111,7 +113,7 @@ data class AbilityPredicate(val abilities: ObjectList<PartAbility>, val range: O
 			instance.group(Codec.INT.fieldOf("min").forGetter(TierRange::min), Codec.INT.fieldOf("max").forGetter(TierRange::max)).apply(instance, ::TierRange)
 		}
 		private val TIERS_CODEC: Codec<IntSet> = Codec.INT.listOf().xmap({ IntOpenHashSet(it) }, { ObjectArrayList(it) })
-		val TYPE: StructurePredicateType<AbilityPredicate> by lazy { REGISTRATE.structurePredicate("part").codec(CODEC).register() }
+		val TYPE: StructurePredicateType<PartPredicate> by lazy { REGISTRATE.structurePredicate("part").codec(PartPredicate.CODEC).register() }
 		val CODEC: MapCodec<AbilityPredicate> = RecordCodecBuilder.mapCodec { instance ->
 			instance.group(
 				PredicateCodecs.oneOrMore(ABILITY_CODEC).fieldOf("abilities").forGetter(AbilityPredicate::abilities),

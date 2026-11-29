@@ -12,8 +12,8 @@ import com.modularmc.gtpm.api.multiblock.pattern.constraint.PatternRequirement;
 import com.modularmc.gtpm.api.multiblock.pattern.layout.PatternAxis;
 import com.modularmc.gtpm.api.multiblock.pattern.layout.PatternLayout;
 import com.modularmc.gtpm.api.multiblock.pattern.match.MultiBlockPattern;
-import com.modularmc.gtpm.api.multiblock.structurepredicate.AbilityPredicate;
 import com.modularmc.gtpm.api.multiblock.structurepredicate.AlternativePredicate;
+import com.modularmc.gtpm.api.multiblock.structurepredicate.PartPredicate;
 import com.modularmc.gtpm.api.multiblock.structurepredicate.PatternObservation;
 import com.modularmc.gtpm.api.multiblock.structurepredicate.PatternPredicate;
 import com.modularmc.gtpm.api.multiblock.structurepredicate.PredicateRule;
@@ -309,7 +309,7 @@ public final class CandidateExpansion {
                     .flatMap(child -> structureChoices(child, definition, constraintIds, layout).stream())
                     .collect(ObjectImmutableList.toList());
         }
-        boolean hatch = predicate instanceof AbilityPredicate;
+        boolean hatch = predicate instanceof PartPredicate;
         ObjectArrayList<StructureChoice> result = new ObjectArrayList<>();
         for (StructurePreviewChoice choice : predicate.previewChoices(definition)) {
             ObjectList<ConstraintLimit> limits = choice.constraints().stream()

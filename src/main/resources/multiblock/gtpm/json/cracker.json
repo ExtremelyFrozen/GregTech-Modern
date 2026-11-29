@@ -43,10 +43,11 @@
 					"abilities": "export_fluids"
 				},
 				{
-					"type": "gtpm:auto_maintenance",
-					"checkMaintenance": true,
-					"checkMuffler": true,
-					"checkParallel": false
+					"type": "gtpm:part",
+					"parts": [
+						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
+						{ "abilities": "muffler", "minCount": 1, "maxCount": 1 }
+					]
 				}
 			]
 		},
@@ -78,10 +79,11 @@
 					"abilities": "export_fluids"
 				},
 				{
-					"type": "gtpm:auto_maintenance",
-					"checkMaintenance": true,
-					"checkMuffler": true,
-					"checkParallel": false
+					"type": "gtpm:part",
+					"parts": [
+						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
+						{ "abilities": "muffler", "minCount": 1, "maxCount": 1 }
+					]
 				}
 			]
 		},

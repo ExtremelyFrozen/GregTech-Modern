@@ -2,10 +2,7 @@ package com.modularmc.gtpm.api.multiblock.structurepredicate
 
 import com.modularmc.gtpm.api.block.MetaMachineBlock
 import com.modularmc.gtpm.api.block.property.GTBlockStateProperties.ACTIVE
-import com.modularmc.gtpm.api.capability.recipe.EURecipeCapability
-import com.modularmc.gtpm.api.capability.recipe.FluidRecipeCapability
 import com.modularmc.gtpm.api.capability.recipe.IO
-import com.modularmc.gtpm.api.capability.recipe.ItemRecipeCapability
 import com.modularmc.gtpm.api.data.chemical.material.Material
 import com.modularmc.gtpm.api.machine.MachineDefinition
 import com.modularmc.gtpm.api.machine.MultiblockMachineDefinition
@@ -15,7 +12,6 @@ import com.modularmc.gtpm.api.multiblock.MultiblockState
 import com.modularmc.gtpm.api.multiblock.error.StructureIssue
 import com.modularmc.gtpm.api.multiblock.pattern.match.PatternDiagnostic
 import com.modularmc.gtpm.api.multiblock.util.RelativeDirection
-import com.modularmc.gtpm.api.recipe.GTRecipeType
 import com.modularmc.gtpm.common.block.LampBlock
 import com.modularmc.gtpm.common.data.GTBlocks.BORDERLESS_LAMPS
 import com.modularmc.gtpm.common.data.GTBlocks.LAMPS
@@ -562,58 +558,6 @@ open class PatternPredicate {
 			abilities(ability)
 		} else {
 			PatternPredicate(AbilityPredicate(ObjectList.of(ability), Optional.empty(), Optional.of(IntOpenHashSet(tiers)), Optional.empty(), Optional.empty()))
-		}
-
-		@JvmStatic
-		fun autoAbilities(vararg recipeType: GTRecipeType): PatternPredicate = autoAbilities(recipeType, true, true, true, true, true, true)
-
-		@JvmStatic
-		fun autoAbilities(recipeType: Array<out GTRecipeType>, checkEnergyIn: Boolean, checkEnergyOut: Boolean, checkItemIn: Boolean, checkItemOut: Boolean, checkFluidIn: Boolean, checkFluidOut: Boolean): PatternPredicate {
-			var predicate = PatternPredicate()
-			if (checkEnergyIn && recipeType.any { it.getMaxInputs(EURecipeCapability.CAP) > 0 }) {
-				predicate = predicate.or(
-					abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1)
-						.setMaxGlobalLimited(2).setPreviewCount(1),
-				)
-			}
-			if (checkEnergyOut && recipeType.any { it.getMaxOutputs(EURecipeCapability.CAP) > 0 }) {
-				predicate = predicate.or(
-					abilities(PartAbility.OUTPUT_ENERGY).setMinGlobalLimited(1)
-						.setMaxGlobalLimited(2).setPreviewCount(1),
-				)
-			}
-			if (checkItemIn && recipeType.any { it.getMaxInputs(ItemRecipeCapability.CAP) > 0 }) {
-				predicate = predicate.or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
-			}
-			if (checkItemOut && recipeType.any { it.getMaxOutputs(ItemRecipeCapability.CAP) > 0 }) {
-				predicate = predicate.or(abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
-			}
-			if (checkFluidIn && recipeType.any { it.getMaxInputs(FluidRecipeCapability.CAP) > 0 }) {
-				predicate = predicate.or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
-			}
-			if (checkFluidOut && recipeType.any { it.getMaxOutputs(FluidRecipeCapability.CAP) > 0 }) {
-				predicate = predicate.or(abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1))
-			}
-			return predicate
-		}
-
-		@JvmStatic
-		fun autoAbilities(checkMaintenance: Boolean, checkMuffler: Boolean, checkParallel: Boolean): PatternPredicate {
-			var predicate = PatternPredicate()
-			if (checkMaintenance) {
-				predicate = predicate.or(
-					abilities(PartAbility.MAINTENANCE)
-						.setMinGlobalLimited(if (GTPMConfigHolder.INSTANCE.machines.enableMaintenance) 1 else 0)
-						.setMaxGlobalLimited(1),
-				)
-			}
-			if (checkMuffler) {
-				predicate = predicate.or(abilities(PartAbility.MUFFLER).setMinGlobalLimited(1).setMaxGlobalLimited(1))
-			}
-			if (checkParallel) {
-				predicate = predicate.or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1).setPreviewCount(1))
-			}
-			return predicate
 		}
 
 		@JvmStatic

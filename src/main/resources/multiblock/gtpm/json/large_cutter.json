@@ -27,13 +27,15 @@
 					"minCount": 65
 				},
 				{
-					"type": "gtpm:auto_recipe_abilities"
-				},
-				{
-					"type": "gtpm:auto_maintenance",
-					"checkMaintenance": true,
-					"checkMuffler": false,
-					"checkParallel": true
+					"type": "gtpm:part",
+					"parts": [
+						{ "abilities": "input_energy", "minCount": 1, "maxCount": 2, "previewCount": 1 },
+						{ "abilities": "import_items", "previewCount": 1 },
+						{ "abilities": "export_items", "previewCount": 1 },
+						{ "abilities": "import_fluids", "previewCount": 1 },
+						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
+						{ "abilities": "parallel_hatch", "maxCount": 1, "previewCount": 1 }
+					]
 				}
 			]
 		},

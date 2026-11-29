@@ -38,8 +38,6 @@ data class StructurePredicateType<T : StructurePredicate>(val id: ResourceLocati
 			FluidPredicate.TYPE
 			FluidTagPredicate.TYPE
 			AbilityPredicate.TYPE
-			AutoRecipeAbilityPredicate.TYPE
-			AutoMaintenancePredicate.TYPE
 			ActiveTransformerHatchPredicate.TYPE
 			CentralMonitorComponentPredicate.TYPE
 			CharcoalLogOrAirPredicate.TYPE

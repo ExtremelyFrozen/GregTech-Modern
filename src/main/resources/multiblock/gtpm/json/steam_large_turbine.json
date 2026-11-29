@@ -54,19 +54,12 @@
 					"ids": "gtpm:steel_turbine_casing"
 				},
 				{
-					"type": "gtpm:auto_recipe_abilities",
-					"checkEnergyIn": false,
-					"checkEnergyOut": false,
-					"checkItemIn": true,
-					"checkItemOut": true,
-					"checkFluidIn": true,
-					"checkFluidOut": true
-				},
-				{
-					"type": "gtpm:auto_maintenance",
-					"checkMaintenance": true,
-					"checkMuffler": false,
-					"checkParallel": false
+					"type": "gtpm:part",
+					"parts": [
+						{ "abilities": "import_fluids", "previewCount": 1 },
+						{ "abilities": "export_fluids", "previewCount": 1 },
+						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
+					]
 				}
 			]
 		}

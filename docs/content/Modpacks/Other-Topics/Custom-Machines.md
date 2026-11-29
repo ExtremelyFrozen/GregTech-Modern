@@ -43,7 +43,10 @@ title: 自定义机器
                             .aisle("XXX", "X~X", "XXX")
                             .aisle("XXX", "X#X", "XXX")
                             .where('X', PatternPredicate.blocks(GTBlocks.CASING_STEEL_SOLID.get())
-                                    .or(PatternPredicate.autoAbilities(definition.getRecipeTypes())))
+                                    .or(PatternPredicate.abilities(PartAbility.INPUT_ENERGY)
+                                            .setMinGlobalLimited(1).setMaxGlobalLimited(2).setPreviewCount(1))
+                                    .or(PatternPredicate.abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
+                                    .or(PatternPredicate.abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1)))
                             .where('#', PatternPredicate.air())
                             .build())
             .workableCasingModel(
@@ -52,6 +55,6 @@ title: 自定义机器
             .register();
     ```
 
-结构中的 `~` 对应主机，`X` 接受指定机壳或配方类型需要的舱室，`#` 要求空气。通过 `PatternPredicate` 可加入线圈、维护仓、消声仓及各项数量限制。终端和 JEI、EMI 从机器定义及其结构资源计算预览。通过谓词中的候选与数量规则控制默认展示。 [多方块结构文件](Multiblock-Structures.md) · [多方块结构开发](../../Development/General-Topics/Multiblock-Structures.md)
+结构中的 `~` 对应主机，`X` 接受指定机壳、能源仓和物品输入输出总线，`#` 要求空气。通过 `PatternPredicate` 可加入线圈、维护仓、消声仓及各项数量限制。终端和 JEI、EMI 从机器定义及其结构资源计算预览。通过谓词中的候选与数量规则控制默认展示。 [多方块结构文件](Multiblock-Structures.md) · [多方块结构开发](../../Development/General-Topics/Multiblock-Structures.md)
 
 给控制器添加文本、配置页或工作钩子的方式见相关页面。 [控制器界面](Modifying-Multiblock-Controller-UI.md) · [自定义机器行为](Custom-Machine-Behavior.md)

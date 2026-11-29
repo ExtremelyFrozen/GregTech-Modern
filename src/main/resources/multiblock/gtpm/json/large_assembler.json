@@ -52,10 +52,11 @@
 					"maxCount": 1
 				},
 				{
-					"type": "gtpm:auto_maintenance",
-					"checkMaintenance": true,
-					"checkMuffler": false,
-					"checkParallel": true
+					"type": "gtpm:part",
+					"parts": [
+						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
+						{ "abilities": "parallel_hatch", "maxCount": 1, "previewCount": 1 }
+					]
 				}
 			]
 		},

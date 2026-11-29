@@ -73,9 +73,22 @@ title: 多方块结构文件
 | --- | --- |
 | `gtpm:block` | `ids` 指定一个方块 ID 或一组方块 ID。 |
 | `gtpm:air`、`gtpm:any` | 分别要求空气或接受任意方块。 |
-| `gtpm:part` | `abilities` 指定舱室能力，例如 `input_energy` 或 `import_fluids`。 |
+| `gtpm:part` | `abilities` 指定同用一组数量限制的能力。`parts` 按顺序声明多项，各项可分别填写全局和分层限额及预览数量。 |
 | `gtpm:concatenated` | `predicates` 按定义组合可用候选，例如在同一位置接受外壳或指定舱室。 |
 | `gtpm:restricted` | `predicate` 指定被限制的谓词。`minCount`、`maxCount` 和按层的 `minCountByLayer`、`maxCountByLayer` 设置数量，`previewCount` 设置预览优先展示的数量。 |
+
+在槽位按顺序填写允许的能力、数量和预览数量。下例允许一到两个普通能源仓、物品输入总线和一个维护仓。修改配方 IO 时需要在结构文件中同步调整仓室。
+
+```json
+{
+    "type": "gtpm:part",
+    "parts": [
+        { "abilities": "input_energy", "minCount": 1, "maxCount": 2, "previewCount": 1 },
+        { "abilities": "import_items", "previewCount": 1 },
+        { "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
+    ]
+}
+```
 
 用 `facts` 标记谓词产生的事实，再用顶层 `constraints` 的 `count` 约束统计这些事实。数量条件填写 `fact`、`min`、`max` 和 `scope`。作用域可覆盖全结构（`all`）、片段（`fragment:<id>`）、节点（`node:<id>`）或重复段（`repeat:<id>`）。终端与 JEI、EMI 的预览规划会使用同一套候选和数量规则。
 

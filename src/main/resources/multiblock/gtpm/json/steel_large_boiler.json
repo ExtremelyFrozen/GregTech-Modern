@@ -58,10 +58,10 @@
 					"maxCount": 1
 				},
 				{
-					"type": "gtpm:auto_maintenance",
-					"checkMaintenance": true,
-					"checkMuffler": false,
-					"checkParallel": false
+					"type": "gtpm:part",
+					"abilities": "maintenance",
+					"minCount": 1,
+					"maxCount": 1
 				}
 			]
 		},

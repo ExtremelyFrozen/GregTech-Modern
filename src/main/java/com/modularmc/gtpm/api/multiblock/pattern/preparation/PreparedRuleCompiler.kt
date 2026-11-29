@@ -112,7 +112,8 @@ internal class PreparedRuleCompiler(private val capturedBlocks: CapturedPatternB
 		return PreparedNode.Combined(id, predicate.preparedSelection, predicate.preparedPriorities, Array(branches.size) { compile(branches[it], state, loaded) }, if (aliases) predicate.facts.toTypedArray() else emptyArray()).also { native(id).node = it }
 	}
 
-	private fun compile(source: StructurePredicate, state: MultiblockState, loaded: Boolean): PreparedNode {
+	private fun compile(predicate: StructurePredicate, state: MultiblockState, loaded: Boolean): PreparedNode {
+		val source = if (predicate is CountedPartPredicate) predicate.restriction else predicate
 		val id = reserve(NativePreparedNode(source = source))
 		val node: PreparedNode = when (source) {
 			is RestrictedPredicate -> PreparedNode.Restricted(id, counter(source), compile(source.predicate, state, loaded))
@@ -299,6 +300,8 @@ internal class PreparedRuleCompiler(private val capturedBlocks: CapturedPatternB
 		private fun trusted(source: StructurePredicate): Boolean = when (source) {
 			is PreparedPositionRule -> true
 
+			is PartPredicate -> true
+
 			is RestrictedPredicate -> trusted(source.predicate)
 
 			is ConcatenatedPredicate -> {
@@ -315,10 +318,10 @@ internal class PreparedRuleCompiler(private val capturedBlocks: CapturedPatternB
 			is DataHatchOrPredicate -> trusted(source.alternative)
 
 			is AnyPredicate, is AirPredicate, is BlockPredicate, is BlockStatePredicate, is BlockTagPredicate,
-			is FluidPredicate, is FluidTagPredicate, is SnowPredicate, is FramePredicate, is AbilityPredicate,
+			is FluidPredicate, is FluidTagPredicate, is SnowPredicate, is FramePredicate,
 			is HeatingCoilPredicate, is CleanroomFilterPredicate, is PowerSubstationBatteryPredicate,
 			is CharcoalLogOrAirPredicate, is CleanroomDoorPredicate, is CleanroomInnerPredicate,
-			is RotorHolderPredicate, is AutoRecipeAbilityPredicate, is AutoMaintenancePredicate,
+			is RotorHolderPredicate,
 			is ActiveTransformerHatchPredicate, is CentralMonitorComponentPredicate, is CleanroomBasePredicate,
 			-> true
 

@@ -31,34 +31,12 @@
 					"minCount": 14
 				},
 				{
-					"type": "gtpm:auto_maintenance",
-					"checkMaintenance": true,
-					"checkMuffler": false,
-					"checkParallel": false
-				},
-				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": [
-							"input_energy",
-							"substation_input_energy",
-							"input_laser"
-						]
-					},
-					"minCount": 1
-				},
-				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": [
-							"output_energy",
-							"substation_output_energy",
-							"output_laser"
-						]
-					},
-					"minCount": 1
+					"type": "gtpm:part",
+					"parts": [
+						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
+						{ "abilities": ["input_energy", "substation_input_energy", "input_laser"], "minCount": 1 },
+						{ "abilities": ["output_energy", "substation_output_energy", "output_laser"], "minCount": 1 }
+					]
 				}
 			]
 		},

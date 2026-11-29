@@ -89,6 +89,25 @@ data class RestrictedPredicate(val predicate: StructurePredicate, val minCount: 
 	}
 	override fun hasAir(): Boolean = predicate.hasAir()
 
+	internal fun limits(): Limits = Limits(minCount, maxCount, minCountByLayer, maxCountByLayer, previewCount)
+
+	internal data class Limits(val minCount: Optional<Int>, val maxCount: Optional<Int>, val minCountByLayer: Optional<Int>, val maxCountByLayer: Optional<Int>, val previewCount: Optional<Int>) {
+		fun restrict(predicate: StructurePredicate, tooltips: Optional<ObjectList<Component>> = Optional.empty()): RestrictedPredicate = RestrictedPredicate(predicate, minCount, maxCount, minCountByLayer, maxCountByLayer, previewCount, tooltips)
+
+		companion object {
+			val EMPTY = Limits(Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty())
+			val CODEC: MapCodec<Limits> = RecordCodecBuilder.mapCodec { instance ->
+				instance.group(
+					Codec.INT.optionalFieldOf("minCount").forGetter(Limits::minCount),
+					Codec.INT.optionalFieldOf("maxCount").forGetter(Limits::maxCount),
+					Codec.INT.optionalFieldOf("minCountByLayer").forGetter(Limits::minCountByLayer),
+					Codec.INT.optionalFieldOf("maxCountByLayer").forGetter(Limits::maxCountByLayer),
+					Codec.INT.optionalFieldOf("previewCount").forGetter(Limits::previewCount),
+				).apply(instance, ::Limits)
+			}
+		}
+	}
+
 	class Builder {
 		lateinit var base: StructurePredicate
 		var minCount: Int? = null
@@ -128,13 +147,9 @@ data class RestrictedPredicate(val predicate: StructurePredicate, val minCount: 
 		val CODEC: MapCodec<RestrictedPredicate> = RecordCodecBuilder.mapCodec { instance ->
 			instance.group(
 				StructurePredicate.CODEC.fieldOf("predicate").forGetter(RestrictedPredicate::predicate),
-				Codec.INT.optionalFieldOf("minCount").forGetter(RestrictedPredicate::minCount),
-				Codec.INT.optionalFieldOf("maxCount").forGetter(RestrictedPredicate::maxCount),
-				Codec.INT.optionalFieldOf("minCountByLayer").forGetter(RestrictedPredicate::minCountByLayer),
-				Codec.INT.optionalFieldOf("maxCountByLayer").forGetter(RestrictedPredicate::maxCountByLayer),
-				Codec.INT.optionalFieldOf("previewCount").forGetter(RestrictedPredicate::previewCount),
+				Limits.CODEC.forGetter(RestrictedPredicate::limits),
 				ComponentSerialization.CODEC.listOf().xmap<ObjectList<Component>>({ ObjectArrayList(it) }, { it }).optionalFieldOf("tooltips").forGetter(RestrictedPredicate::tooltips),
-			).apply(instance, ::RestrictedPredicate)
+			).apply(instance) { predicate, limits, tooltips -> limits.restrict(predicate, tooltips) }
 		}
 	}
 }
