@@ -38,7 +38,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.math.BigInteger;
 
-import static com.modularmc.gtpm.utils.RedstoneUtil.computeLatchedRedstoneBetweenValues;
+import static com.modularmc.mmclutils.utils.RedstoneUtils.computeLatchedRedstoneBetweenValues;
 
 @TransVariants(keyPrefix = "cover.advanced_energy_detector",
                value = {

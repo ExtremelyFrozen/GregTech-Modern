@@ -22,7 +22,8 @@ import com.modularmc.gtpm.common.data.GTItems;
 import com.modularmc.gtpm.common.data.GTMachines;
 import com.modularmc.gtpm.common.machine.storage.BufferMachine;
 import com.modularmc.gtpm.gametest.util.TestUtils;
-import com.modularmc.gtpm.utils.RedstoneUtil;
+
+import com.modularmc.mmclutils.utils.RedstoneUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -131,7 +132,7 @@ public class AdvancedDetectorCoverTest {
             for (int tank = 0; tank < handler.getTanks(); tank++) {
                 storedFluid += handler.getFluidInTank(tank).getAmount();
             }
-            expected.setValue(RedstoneUtil.computeRedstoneBetweenValues(storedFluid,
+            expected.setValue(RedstoneUtils.computeRedstoneBetweenValues(storedFluid,
                     cover.getMaxValue(), cover.getMinValue(), cover.isInverted()));
         });
 

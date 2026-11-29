@@ -41,8 +41,8 @@ import lombok.Getter;
 
 import java.util.List;
 
-import static com.modularmc.gtpm.utils.RedstoneUtil.computeLatchedRedstoneBetweenValues;
-import static com.modularmc.gtpm.utils.RedstoneUtil.computeRedstoneBetweenValues;
+import static com.modularmc.mmclutils.utils.RedstoneUtils.computeLatchedRedstoneBetweenValues;
+import static com.modularmc.mmclutils.utils.RedstoneUtils.computeRedstoneBetweenValues;
 
 @TransVariants(keyPrefix = "cover.advanced_fluid_detector",
                value = {

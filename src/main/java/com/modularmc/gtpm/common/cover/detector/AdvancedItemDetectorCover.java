@@ -17,8 +17,8 @@ import com.modularmc.gtpm.api.sync_system.SyncFieldData;
 import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
 import com.modularmc.gtpm.api.sync_system.rpc.RPCMethod;
-import com.modularmc.gtpm.utils.RedstoneUtil;
 
+import com.modularmc.mmclutils.utils.RedstoneUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -134,11 +134,11 @@ public class AdvancedItemDetectorCover extends ItemDetectorCover implements Cove
         }
 
         if (isLatched) {
-            setRedstoneSignalOutput(RedstoneUtil.computeLatchedRedstoneBetweenValues(storedItems, maxValue, minValue,
+            setRedstoneSignalOutput(RedstoneUtils.computeLatchedRedstoneBetweenValues(storedItems, maxValue, minValue,
                     isInverted(), redstoneSignalOutput));
         } else {
             setRedstoneSignalOutput(
-                    RedstoneUtil.computeRedstoneBetweenValues(storedItems, maxValue, minValue, isInverted()));
+                    RedstoneUtils.computeRedstoneBetweenValues(storedItems, maxValue, minValue, isInverted()));
         }
     }
 

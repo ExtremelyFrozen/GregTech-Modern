@@ -4,8 +4,8 @@ import com.modularmc.gtpm.api.capability.ICoverable;
 import com.modularmc.gtpm.api.cover.CoverDefinition;
 import com.modularmc.gtpm.data.recipe.CustomTags;
 import com.modularmc.gtpm.utils.GTTransferUtils;
-import com.modularmc.gtpm.utils.RedstoneUtil;
 
+import com.modularmc.mmclutils.utils.RedstoneUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -56,7 +56,7 @@ public class ItemDetectorCover extends DetectorCover {
             storedItems += handler.getStackInSlot(i).getCount();
         }
 
-        setRedstoneSignalOutput(RedstoneUtil.computeRedstoneValue(storedItems, itemCapacity, isInverted()));
+        setRedstoneSignalOutput(RedstoneUtils.computeRedstoneValue(storedItems, itemCapacity, isInverted()));
     }
 
     @Nullable

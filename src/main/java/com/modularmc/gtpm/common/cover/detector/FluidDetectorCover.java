@@ -2,8 +2,8 @@ package com.modularmc.gtpm.common.cover.detector;
 
 import com.modularmc.gtpm.api.capability.ICoverable;
 import com.modularmc.gtpm.api.cover.CoverDefinition;
-import com.modularmc.gtpm.utils.RedstoneUtil;
 
+import com.modularmc.mmclutils.utils.RedstoneUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -57,7 +57,7 @@ public class FluidDetectorCover extends DetectorCover {
         if (fluidCapacity == 0)
             return;
 
-        setRedstoneSignalOutput(RedstoneUtil.computeRedstoneValue(storedFluid, fluidCapacity, isInverted()));
+        setRedstoneSignalOutput(RedstoneUtils.computeRedstoneValue(storedFluid, fluidCapacity, isInverted()));
     }
 
     protected IFluidHandler getFluidHandler() {

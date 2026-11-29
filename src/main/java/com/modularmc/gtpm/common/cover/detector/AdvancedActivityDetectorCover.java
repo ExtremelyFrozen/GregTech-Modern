@@ -3,8 +3,8 @@ package com.modularmc.gtpm.common.cover.detector;
 import com.modularmc.gtpm.api.capability.GTCapabilityHelper;
 import com.modularmc.gtpm.api.capability.ICoverable;
 import com.modularmc.gtpm.api.cover.CoverDefinition;
-import com.modularmc.gtpm.utils.RedstoneUtil;
 
+import com.modularmc.mmclutils.utils.RedstoneUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -33,13 +33,13 @@ public class AdvancedActivityDetectorCover extends ActivityDetectorCover {
             return;
 
         var workable = GTCapabilityHelper.getWorkable(coverHolder.getLevel(), coverHolder.getBlockPos(), attachedSide);
-        if (workable == null || workable.getMaxProgress() == 0) {
+        int maxProgress = workable == null ? 0 : workable.getMaxProgress();
+        if (workable == null || maxProgress == 0) {
             setRedstoneSignalOutput(0);
             return;
         }
 
-        int outputAmount = RedstoneUtil.computeRedstoneValue(workable.getProgress(), workable.getMaxProgress(),
-                isInverted());
+        int outputAmount = RedstoneUtils.computeRedstoneValue(workable.getProgress(), maxProgress, isInverted());
 
         // nonstandard logic for handling off state
         if (!workable.isWorkingEnabled() || !workable.isActive())

@@ -4,8 +4,8 @@ import com.modularmc.gtpm.api.capability.GTCapabilityHelper;
 import com.modularmc.gtpm.api.capability.ICoverable;
 import com.modularmc.gtpm.api.capability.IEnergyInfoProvider;
 import com.modularmc.gtpm.api.cover.CoverDefinition;
-import com.modularmc.gtpm.utils.RedstoneUtil;
 
+import com.modularmc.mmclutils.utils.RedstoneUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -52,13 +52,13 @@ public class EnergyDetectorCover extends DetectorCover {
             if (energyInfo.capacity().equals(BigInteger.ZERO)) return;
 
             setRedstoneSignalOutput(
-                    RedstoneUtil.computeRedstoneValue(energyInfo.stored(), energyInfo.capacity(), isInverted()));
+                    RedstoneUtils.computeRedstoneValue(energyInfo.stored(), energyInfo.capacity(), isInverted()));
         } else {
             long storedEnergy = energyInfo.stored().longValue();
             long energyCapacity = energyInfo.capacity().longValue();
             if (energyCapacity == 0) return;
 
-            setRedstoneSignalOutput(RedstoneUtil.computeRedstoneValue(storedEnergy, energyCapacity, isInverted()));
+            setRedstoneSignalOutput(RedstoneUtils.computeRedstoneValue(storedEnergy, energyCapacity, isInverted()));
         }
     }
 
