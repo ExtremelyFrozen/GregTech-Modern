@@ -62,10 +62,10 @@ public final class ClientTipLine implements ClientTooltipComponent {
     private static int textColor(TipRole role) {
         return switch (role) {
             case HEADING -> 0xE2C79B;
-            case BONUS, SUPPORTED -> 0xA1E39C;
-            case PENALTY, WARNING, UNSUPPORTED -> 0xFFAA91;
+            case BONUS -> 0xA1E39C;
+            case PENALTY, WARNING -> 0xFFAA91;
             case DETAIL, LORE, EXPAND -> 0xAAAAAA;
-            case SUMMARY, STAT -> 0xE2ECF1;
+            case SUMMARY, STAT, SUPPORTED, UNSUPPORTED -> 0xE2ECF1;
             default -> 0xFFFFFF;
         };
     }
@@ -126,6 +126,7 @@ public final class ClientTipLine implements ClientTooltipComponent {
         RenderUtil.fillHorizontalGradient(graphics, buffer, x, y, x + width, y + BAR_HEIGHT, 0,
                 0xFF211C29, 0xFF2C2C39);
         int innerWidth = width - 2;
+        if (innerWidth <= 0) return;
         double total = 0.0;
         int offset = 0;
         for (int i = 0; i < meter.size() && offset < innerWidth; i++) {
@@ -142,6 +143,8 @@ public final class ClientTipLine implements ClientTooltipComponent {
     private static int markerColor(TipRole role) {
         return switch (role) {
             case REQUIREMENT -> 0xE6BE81;
+            case SUPPORTED -> 0xA1E39C;
+            case UNSUPPORTED -> 0xFFAA91;
             case EXPAND, DETAIL -> 0xAAAAAA;
             case KEY, LEFT_CLICK, RIGHT_CLICK, MIDDLE_CLICK -> 0x8CDCE4;
             case FEATURE -> 0x91ACCE;

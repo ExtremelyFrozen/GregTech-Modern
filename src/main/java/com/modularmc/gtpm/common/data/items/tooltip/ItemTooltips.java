@@ -104,8 +104,8 @@ public final class ItemTooltips {
 
     private static TipSpec protection(String effect) {
         return TipSpec.builder()
-                .line(TipRole.HEADING, Component.translatable("gtpm.hazard_trigger.protection.description"))
-                .line(TipRole.SUPPORTED, Component.translatable(effect))
+                .group(Component.translatable("gtpm.hazard_trigger.protection.description"),
+                        TipSpec.builder().line(TipRole.SUPPORTED, Component.translatable(effect)).build())
                 .build();
     }
 }

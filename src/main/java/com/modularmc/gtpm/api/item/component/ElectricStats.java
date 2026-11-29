@@ -13,6 +13,7 @@ import com.modularmc.gtpm.api.tooltip.TipRole;
 import com.modularmc.gtpm.client.renderer.item.ToolChargeBarRenderer;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.utils.FormattingUtil;
+import com.modularmc.gtpm.utils.GTUtil;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -24,6 +25,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -41,8 +43,6 @@ import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 
-import java.time.Duration;
-import java.time.Instant;
 import java.util.List;
 
 @TransVariants(keyPrefix = "metaitem",
@@ -60,8 +60,8 @@ import java.util.List;
                                 source = "Use while sneaking to toggle discharge mode",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "潜行右击以开关释能模式")),
                        @Variant(id = "generic.electric_item.tooltip",
-                                source = "%d/%d EU - Tier %s",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "%d/%d EU - %s电压")),
+                                source = "%s/%s EU - Tier %s",
+                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "%s/%s EU - %s电压")),
                })
 public class ElectricStats implements IInteractionItem, ISubItemHandler, IAddInformation, IItemLifeCycle,
                            IComponentCapability, IItemDecoratorComponent {
@@ -201,23 +201,19 @@ public class ElectricStats implements IInteractionItem, ISubItemHandler, IAddInf
         addCurrentChargeTooltip(tooltipComponents, electricItem.getCharge(), electricItem.getMaxCharge(),
                 electricItem.getTier(), electricItem.canProvideChargeExternally());
         if (electricItem.canProvideChargeExternally()) {
-            tooltipComponents.add(Component.translatable("metaitem.electric.discharge_mode.tooltip"));
+            tooltipComponents.add(new TipLine(Component.translatable("metaitem.electric.discharge_mode.tooltip"),
+                    TipRole.RIGHT_CLICK));
         }
     }
 
     public static void addCurrentChargeTooltip(List<Component> tooltip, long currentCharge, long maxCharge, int tier,
                                                boolean showTimeRemaining) {
-        double percentage = (double) currentCharge / (double) maxCharge;
-
-        Instant start = Instant.now();
-        Instant current = Instant.now().plusSeconds(Math.clamp((long) ((currentCharge * 1.0) / GTValues.V[tier] / 20),
-                0L, Instant.MAX.getEpochSecond() - start.getEpochSecond()));
-        Instant max = Instant.now().plusSeconds((long) ((maxCharge * 1.0) / GTValues.V[tier] / 20));
-        Duration durationCurrent = Duration.between(start, current);
-        Duration durationMax = Duration.between(start, max);
-        long currentChargeTime;
-        long maxChargeTime;
-        Component unit;
+        double percentage = maxCharge > 0 ? (double) currentCharge / maxCharge : 0;
+        boolean exact = GTUtil.isShiftDown();
+        String current = exact ? FormattingUtil.formatNumbers(currentCharge) :
+                FormattingUtil.formatNumberReadable(currentCharge);
+        String max = exact ? FormattingUtil.formatNumbers(maxCharge) :
+                FormattingUtil.formatNumberReadable(maxCharge);
 
         ChatFormatting color = ChatFormatting.RED;
         if (percentage > 0.5) {
@@ -226,33 +222,35 @@ public class ElectricStats implements IInteractionItem, ISubItemHandler, IAddInf
             color = ChatFormatting.YELLOW;
         }
 
-        Component chargeDetails;
+        MutableComponent chargeDetails;
         if (showTimeRemaining) {
-            if (durationCurrent.getSeconds() <= 60) {
-                maxChargeTime = durationMax.getSeconds();
-                currentChargeTime = durationCurrent.toSeconds();
+            long currentSeconds = Math.max(0, currentCharge) / GTValues.V[tier] / 20;
+            long maxSeconds = maxCharge / GTValues.V[tier] / 20;
+            long currentChargeTime;
+            long maxChargeTime;
+            Component unit;
+            if (currentSeconds <= 60) {
+                maxChargeTime = maxSeconds;
+                currentChargeTime = currentSeconds;
                 unit = Component.translatable("item.gtpm.battery.charge_unit.second");
-            } else if (durationCurrent.toMinutes() <= 60) {
-                maxChargeTime = durationMax.toMinutes();
-                currentChargeTime = durationCurrent.toMinutes();
+            } else if (currentSeconds / 60 <= 60) {
+                maxChargeTime = maxSeconds / 60;
+                currentChargeTime = currentSeconds / 60;
                 unit = Component.translatable("item.gtpm.battery.charge_unit.minute");
             } else {
-                maxChargeTime = durationMax.toHours();
-                currentChargeTime = durationCurrent.toHours();
+                maxChargeTime = maxSeconds / 3600;
+                currentChargeTime = currentSeconds / 3600;
                 unit = Component.translatable("item.gtpm.battery.charge_unit.hour");
             }
             chargeDetails = Component.translatable("item.gtpm.battery.charge_detailed",
-                    FormattingUtil.formatNumbers(currentCharge), FormattingUtil.formatNumbers(maxCharge),
-                    GTValues.VNF[tier],
+                    current, max, GTValues.VNF[tier],
                     FormattingUtil.formatNumbers(currentChargeTime), FormattingUtil.formatNumbers(maxChargeTime),
-                    unit)
-                    .withStyle(color);
+                    unit);
         } else {
             chargeDetails = Component.translatable("metaitem.generic.electric_item.tooltip",
-                    FormattingUtil.formatNumbers(currentCharge), FormattingUtil.formatNumbers(maxCharge),
-                    GTValues.VNF[tier]).withStyle(color);
+                    current, max, GTValues.VNF[tier]);
         }
-        tooltip.add(new TipLine(chargeDetails, TipRole.STAT,
+        tooltip.add(new TipLine(chargeDetails.withStyle(color), TipRole.STAT,
                 TipMeter.of(currentCharge, maxCharge, TipMeter.ENERGY_START, TipMeter.ENERGY_END)));
     }
 

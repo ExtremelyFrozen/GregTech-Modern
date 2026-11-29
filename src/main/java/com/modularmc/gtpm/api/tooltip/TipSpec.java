@@ -15,6 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 
+import it.unimi.dsi.fastutil.Arrays;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectList;
 import org.jspecify.annotations.NullMarked;
@@ -76,9 +77,24 @@ public final class TipSpec {
 
     public void append(Context context, List<Component> lines) {
         if (entries.isEmpty()) return;
+        int firstLine = lines.size();
         Output output = new Output(lines);
         appendEntries(context, output);
+        if (lines.size() > firstLine + 1) {
+            // Leave rows already present in the caller's tooltip in place, including the item name.
+            Arrays.mergeSort(firstLine, lines.size(),
+                    (left, right) -> Integer.compare(slot(lines.get(left)).ordinal(), slot(lines.get(right)).ordinal()),
+                    (left, right) -> {
+                        Component line = lines.get(left);
+                        lines.set(left, lines.get(right));
+                        lines.set(right, line);
+                    });
+        }
         if (output.collapsed && !lines.contains(EXPAND)) lines.add(EXPAND);
+    }
+
+    private static TipSlot slot(Component line) {
+        return line instanceof TipLine tip ? tip.slot() : TipSlot.FEATURES;
     }
 
     private void appendEntries(Context context, Output output) {
@@ -130,7 +146,11 @@ public final class TipSpec {
         private final ObjectArrayList<BiConsumer<Context, Output>> entries = new ObjectArrayList<>();
 
         public Builder line(TipRole role, Component text) {
-            TipLine line = new TipLine(text, role);
+            return line(role.slot(), role, text);
+        }
+
+        public Builder line(TipSlot slot, TipRole role, Component text) {
+            TipLine line = new TipLine(text, role, null, slot);
             entries.add((context, output) -> output.lines.add(line));
             return this;
         }
@@ -141,9 +161,13 @@ public final class TipSpec {
         }
 
         public Builder dynamicLine(TipRole role, Function<Context, @Nullable Component> text) {
+            return dynamicLine(role.slot(), role, text);
+        }
+
+        public Builder dynamicLine(TipSlot slot, TipRole role, Function<Context, @Nullable Component> text) {
             entries.add((context, output) -> {
                 Component line = text.apply(context);
-                if (line != null) output.lines.add(new TipLine(line, role));
+                if (line != null) output.lines.add(new TipLine(line, role, null, slot));
             });
             return this;
         }
@@ -159,14 +183,26 @@ public final class TipSpec {
         }
 
         public Builder group(Component heading, TipSpec body) {
-            return line(TipRole.HEADING, heading).include(body);
+            entries.add((context, output) -> {
+                Output group = new Output(new ObjectArrayList<>());
+                body.appendEntries(context, group);
+                output.lines.add(new TipLine(heading, TipRole.HEADING));
+                output.appendGroup(TipSlot.FEATURES, group);
+            });
+            return this;
         }
 
         public Builder details(TipSpec body) {
             if (body != EMPTY) {
                 entries.add((context, output) -> {
-                    if (context.expanded()) body.appendEntries(context, output);
-                    else output.collapsed = true;
+                    Output group = new Output(new ObjectArrayList<>());
+                    if (context.expanded()) {
+                        body.appendEntries(context, group);
+                        output.appendGroup(TipSlot.DETAILS, group);
+                    } else if (!output.collapsed) {
+                        body.appendEntries(new Context(context.stack(), context.machine(), true), group);
+                        output.collapsed = !group.lines.isEmpty();
+                    }
                 });
             }
             return this;
@@ -189,6 +225,17 @@ public final class TipSpec {
 
         private Output(List<Component> lines) {
             this.lines = lines;
+        }
+
+        private void appendGroup(TipSlot slot, Output group) {
+            for (Component line : group.lines) {
+                if (line instanceof TipLine tip) {
+                    lines.add(tip.slot() == slot ? tip : new TipLine(tip.text(), tip.role(), tip.meter(), slot));
+                } else {
+                    lines.add(new TipLine(line, TipRole.PLAIN, null, slot));
+                }
+            }
+            collapsed |= group.collapsed;
         }
     }
 }

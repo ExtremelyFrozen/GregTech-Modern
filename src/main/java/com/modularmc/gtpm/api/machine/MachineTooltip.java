@@ -8,6 +8,7 @@ import com.modularmc.gtpm.api.recipe.GTRecipeType;
 import com.modularmc.gtpm.api.recipe.modifier.RecipeModifier;
 import com.modularmc.gtpm.api.recipe.modifier.RecipeModifierList;
 import com.modularmc.gtpm.api.tooltip.TipRole;
+import com.modularmc.gtpm.api.tooltip.TipSlot;
 import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.common.data.GTRecipeModifiers;
 import com.modularmc.gtpm.common.data.machines.tooltip.MachineTooltips;
@@ -40,6 +41,10 @@ public final class MachineTooltip {
     private static final int PARALLEL_HATCH = 1;
     private static final int LASER_INPUT = 1 << 1;
     private static final int LASER_OUTPUT = 1 << 2;
+    private static final int BATCH_MODE = 1 << 3;
+    private static final int PERFECT_OC = 1 << 4;
+    private static final int PERFECT_SUBTICK_OC = 1 << 5;
+    private static final int NON_PERFECT_SUBTICK_OC = 1 << 6;
 
     private static final Reference2ObjectOpenHashMap<MultiblockMachineDefinition, TipSpec> STRUCTURES = new Reference2ObjectOpenHashMap<>();
     private static final Reference2IntOpenHashMap<Block> HATCH_ABILITIES = new Reference2IntOpenHashMap<>();
@@ -60,8 +65,9 @@ public final class MachineTooltip {
                 if (types.add(type)) names.add(type.getName());
             }
             var namesText = ComponentUtils.join(names, LIST_SEPARATOR).copy().withStyle(ChatFormatting.WHITE);
-            tips.line(TipRole.STAT, Component.translatable(TRANSLATION_PREFIX + '.' + Text.RECIPES, namesText)
-                    .withStyle(ChatFormatting.YELLOW));
+            tips.line(TipSlot.ATTRIBUTES, TipRole.STAT,
+                    Component.translatable(TRANSLATION_PREFIX + '.' + Text.RECIPES, namesText)
+                            .withStyle(ChatFormatting.YELLOW));
         }
         return tips.build();
     }
@@ -88,14 +94,16 @@ public final class MachineTooltip {
     private static TipSpec describeStructure(MultiblockMachineDefinition definition) {
         var tips = TipSpec.builder();
         int abilities = collectHatchAbilities(definition);
-        if ((abilities & PARALLEL_HATCH) != 0 && hasParallelModifier(definition.getRecipeModifier())) {
+        int modifiers = recipeFeatures(definition.getRecipeModifier());
+        if ((abilities & modifiers & PARALLEL_HATCH) != 0) {
             tips.line(TipRole.SUPPORTED, Component.translatable(TRANSLATION_PREFIX + '.' + Text.PARALLEL_SUPPORTED))
                     .line(TipRole.DETAIL, MachineTooltips.parallelizable())
-                    .dynamicLine(TipRole.STAT, context -> {
+                    .dynamicLine(TipRole.DETAIL, context -> {
                         if (context.machine() instanceof MultiblockControllerMachine controller &&
                                 controller.isFormed()) {
                             return controller.getParallelHatch()
-                                    .map(hatch -> Component.translatable(TRANSLATION_PREFIX + '.' + Text.PARALLEL_SELECTED,
+                                    .map(hatch -> Component.translatable(
+                                            TRANSLATION_PREFIX + '.' + Text.PARALLEL_SELECTED,
                                             hatch.getCurrentParallel()))
                                     .orElse(null);
                         }
@@ -106,14 +114,29 @@ public final class MachineTooltip {
             tips.line(TipRole.SUPPORTED, Component.translatable(TRANSLATION_PREFIX + '.' + Text.LASER_INPUT_SUPPORTED));
         }
         if ((abilities & LASER_OUTPUT) != 0) {
-            tips.line(TipRole.SUPPORTED, Component.translatable(TRANSLATION_PREFIX + '.' + Text.LASER_OUTPUT_SUPPORTED));
+            tips.line(TipRole.SUPPORTED,
+                    Component.translatable(TRANSLATION_PREFIX + '.' + Text.LASER_OUTPUT_SUPPORTED));
+        }
+        if ((modifiers & BATCH_MODE) != 0) {
+            tips.line(TipRole.SUPPORTED, Component.translatable(TRANSLATION_PREFIX + '.' + Text.BATCH_PROCESSING));
+        }
+        if ((modifiers & PERFECT_OC) != 0) {
+            tips.line(TipSlot.MODIFIERS, TipRole.STAT, Component.translatable(TRANSLATION_PREFIX + '.' + Text.PERFECT));
+        }
+        if ((modifiers & PERFECT_SUBTICK_OC) != 0) {
+            tips.line(TipSlot.MODIFIERS, TipRole.STAT,
+                    Component.translatable(TRANSLATION_PREFIX + '.' + Text.PERFECT_SUBTICK));
+        }
+        if ((modifiers & NON_PERFECT_SUBTICK_OC) != 0) {
+            tips.line(TipSlot.MODIFIERS, TipRole.STAT,
+                    Component.translatable(TRANSLATION_PREFIX + '.' + Text.NON_PERFECT_SUBTICK));
         }
         String main = MultiblockControllerMachine.DEFAULT_STRUCTURE;
         if (definition.getStructureNames().contains(main)) {
             MultiBlockPattern pattern = definition.getPattern(main);
             var dimensions = Component.translatable("gtpm.multiblock.dimension",
                     pattern.getFingerLength(), pattern.getThumbLength(), pattern.getPalmLength());
-            tips.dynamicLine(TipRole.STAT, context -> context.expanded() ? dimensions : null);
+            tips.dynamicLine(TipSlot.DETAILS, TipRole.STAT, context -> context.expanded() ? dimensions : null);
         }
         return tips.build();
     }
@@ -132,14 +155,20 @@ public final class MachineTooltip {
         return abilities;
     }
 
-    private static boolean hasParallelModifier(RecipeModifier modifier) {
-        if (modifier == GTRecipeModifiers.PARALLEL_HATCH) return true;
+    private static int recipeFeatures(RecipeModifier modifier) {
+        if (modifier == GTRecipeModifiers.PARALLEL_HATCH) return PARALLEL_HATCH;
+        if (modifier == GTRecipeModifiers.BATCH_MODE) return BATCH_MODE;
+        if (modifier == GTRecipeModifiers.OC_PERFECT) return PERFECT_OC;
+        if (modifier == GTRecipeModifiers.OC_PERFECT_SUBTICK) return PERFECT_SUBTICK_OC;
+        if (modifier == GTRecipeModifiers.OC_NON_PERFECT_SUBTICK) return NON_PERFECT_SUBTICK_OC;
+
+        int features = 0;
         if (modifier instanceof RecipeModifierList list) {
             for (RecipeModifier entry : list.getModifiers()) {
-                if (hasParallelModifier(entry)) return true;
+                features |= recipeFeatures(entry);
             }
         }
-        return false;
+        return features;
     }
 
     @TransVariants(keyPrefix = TRANSLATION_PREFIX, useFieldValues = true)
@@ -164,6 +193,22 @@ public final class MachineTooltip {
         @Trans(source = "Supports laser output",
                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "支持激光输出"))
         private static final String LASER_OUTPUT_SUPPORTED = "laser_output_supported";
+
+        @Trans(source = "Supports batch processing",
+               translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "支持批处理"))
+        private static final String BATCH_PROCESSING = "batch_processing";
+
+        @Trans(source = "Perfect overclocking",
+               translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "无损超频"))
+        private static final String PERFECT = "perfect_overclocking";
+
+        @Trans(source = "Perfect sub-tick overclocking",
+               translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "无损亚刻超频"))
+        private static final String PERFECT_SUBTICK = "perfect_subtick_overclocking";
+
+        @Trans(source = "Non-perfect sub-tick overclocking",
+               translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "有损亚刻超频"))
+        private static final String NON_PERFECT_SUBTICK = "non_perfect_subtick_overclocking";
 
         private Text() {}
     }

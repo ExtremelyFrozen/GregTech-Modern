@@ -12,7 +12,11 @@ import java.util.List;
 
 /** Exposes ordinary component contents to text renderers and role information to the tooltip renderer. */
 @NullMarked
-public record TipLine(Component text, TipRole role, @Nullable TipMeter meter) implements Component {
+public record TipLine(Component text, TipRole role, @Nullable TipMeter meter, TipSlot slot) implements Component {
+
+    public TipLine(Component text, TipRole role, @Nullable TipMeter meter) {
+        this(text, role, meter, role.slot());
+    }
 
     public TipLine(Component text, TipRole role) {
         this(text, role, null);
