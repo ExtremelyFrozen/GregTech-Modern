@@ -14,8 +14,8 @@ import com.modularmc.gtpm.core.mixins.GrowingPlantBlockAccessor;
 import com.modularmc.gtpm.core.mixins.IntegerPropertyAccessor;
 import com.modularmc.gtpm.core.mixins.StemBlockAccessor;
 import com.modularmc.gtpm.data.recipe.CustomTags;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
 
+import com.modularmc.mmclutils.api.function.Memoization;
 import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -201,7 +201,7 @@ public class GrowingPlantRender extends DynamicRender<IRecipeLogicMachine, Growi
         return RECIPE_BLOCK_CACHE.apply(recipe);
     }
 
-    private static final Function<GTRecipe, Optional<Block>> RECIPE_BLOCK_CACHE = GTMemoizer
+    private static final Function<GTRecipe, Optional<Block>> RECIPE_BLOCK_CACHE = Memoization
             .memoizeFunctionWeakIdent(recipe -> {
                 List<Content> allItemContents = new ArrayList<>();
                 allItemContents.addAll(recipe.getInputContents(ItemRecipeCapability.CAP));
@@ -441,7 +441,7 @@ public class GrowingPlantRender extends DynamicRender<IRecipeLogicMachine, Growi
             return List.of(new StateWithOffset(state));
         };
 
-        TriFunction<IntegerProperty, OptionalInt, OptionalInt, ConfigureOnly> PROPERTY_FUNCTION_CACHE = GTMemoizer
+        TriFunction<IntegerProperty, OptionalInt, OptionalInt, ConfigureOnly> PROPERTY_FUNCTION_CACHE = Memoization
                 .memoize((property, setMin, setMax) -> {
                     IntegerPropertyAccessor accessor = (IntegerPropertyAccessor) property;
                     final int presumedMinValue = accessor.gtceu$getMin();

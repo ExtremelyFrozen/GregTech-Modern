@@ -8,8 +8,9 @@ import com.modularmc.gtpm.core.mixins.neoforge.ConfiguredModelBuilderAccessor;
 import com.modularmc.gtpm.core.mixins.neoforge.ConfiguredModelListAccessor;
 import com.modularmc.gtpm.utils.GTMath;
 import com.modularmc.gtpm.utils.GTUtil;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
-import com.modularmc.gtpm.utils.memoization.function.MemoizedBiFunction;
+
+import com.modularmc.mmclutils.api.function.Memoization;
+import com.modularmc.mmclutils.api.function.MemoizedBiFunction;
 
 import net.minecraft.Util;
 import net.minecraft.core.Direction;
@@ -350,7 +351,7 @@ public class PipeModelBuilder<T extends ModelBuilder<T>> extends CustomLoaderBui
         return RESTRICTOR_MODEL_CACHE.apply(provider, thickness);
     }
 
-    private static final MemoizedBiFunction<BlockModelProvider, Float, BlockModelBuilder[]> RESTRICTOR_MODEL_CACHE = GTMemoizer
+    private static final MemoizedBiFunction<BlockModelProvider, Float, BlockModelBuilder[]> RESTRICTOR_MODEL_CACHE = Memoization
             .memoizeFunctionWeakIdent(PipeModelBuilder::makeRestrictorModels);
 
     private static BlockModelBuilder[] makeRestrictorModels(BlockModelProvider provider, float thickness) {

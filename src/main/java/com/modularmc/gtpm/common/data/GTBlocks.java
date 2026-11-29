@@ -32,7 +32,7 @@ import com.modularmc.gtpm.core.mixins.BlockPropertiesAccessor;
 import com.modularmc.gtpm.data.recipe.CustomTags;
 import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.TagUtil;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
+import com.modularmc.gtpm.utils.memoization.MemoizedBlockSupplier;
 
 import com.modularmc.registrate.builders.BlockBuilder;
 import com.modularmc.registrate.localization.LocalizationDeclaration;
@@ -1820,7 +1820,7 @@ public class GTBlocks {
                                                                                     @NotNull Material mat) {
         return builder -> {
             builder.onRegister(block -> {
-                Supplier<Block> blockSupplier = GTMemoizer.memoizeBlockSupplier(() -> block);
+                Supplier<Block> blockSupplier = new MemoizedBlockSupplier<>(() -> block);
                 MaterialEntry entry = new MaterialEntry(tagPrefix, mat);
                 GTMaterialItems.toUnify.put(entry, blockSupplier);
                 ItemMaterialData.registerMaterialEntry(blockSupplier, entry);

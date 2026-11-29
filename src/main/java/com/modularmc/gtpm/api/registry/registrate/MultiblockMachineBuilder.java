@@ -10,7 +10,8 @@ import com.modularmc.gtpm.api.machine.feature.multiblock.IMultiPart;
 import com.modularmc.gtpm.api.machine.multiblock.MultiblockControllerMachine;
 import com.modularmc.gtpm.api.machine.property.GTMachineModelProperties;
 import com.modularmc.gtpm.api.multiblock.pattern.match.MultiBlockPattern;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
+
+import com.modularmc.mmclutils.api.function.Memoization;
 
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -135,7 +136,7 @@ public class MultiblockMachineBuilder<DEFINITION extends MultiblockMachineDefini
             definition.setRecoveryItems(
                     () -> recoveryItems.stream().map(Supplier::get).flatMap(Arrays::stream).toArray(ItemStack[]::new));
         }
-        definition.setPartSorter(GTMemoizer.memoizeFunctionWeakIdent(partSorter));
+        definition.setPartSorter(Memoization.memoizeFunctionWeakIdent(partSorter));
         if (partAppearance == null) {
             partAppearance = (controller, part, side) -> definition.getAppearance().get();
         }

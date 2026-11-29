@@ -9,7 +9,7 @@ import com.modularmc.gtpm.api.data.chemical.material.stack.MaterialStack;
 import com.modularmc.gtpm.api.data.tag.TagPrefix;
 import com.modularmc.gtpm.api.registry.GTRegistries;
 import com.modularmc.gtpm.common.data.materials.*;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
+import com.modularmc.gtpm.utils.memoization.MemoizedBlockSupplier;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -168,10 +168,10 @@ public class GTMaterials {
         block.setIgnored(Lapotron);
         block.setIgnored(Wax, Blocks.HONEYCOMB_BLOCK);
 
-        rock.setIgnored(Marble, GTMemoizer.memoizeBlockSupplier(() -> GTBlocks.MARBLE.get()));
+        rock.setIgnored(Marble, new MemoizedBlockSupplier<>(() -> GTBlocks.MARBLE.get()));
         rock.setIgnored(Granite, Blocks.GRANITE);
         rock.setIgnored(Granite, Blocks.POLISHED_GRANITE);
-        rock.setIgnored(RedGranite, GTMemoizer.memoizeBlockSupplier(() -> GTBlocks.RED_GRANITE.get()));
+        rock.setIgnored(RedGranite, new MemoizedBlockSupplier<>(() -> GTBlocks.RED_GRANITE.get()));
         rock.setIgnored(Andesite, Blocks.ANDESITE);
         rock.setIgnored(Andesite, Blocks.POLISHED_ANDESITE);
         rock.setIgnored(Diorite, Blocks.DIORITE);
@@ -185,8 +185,8 @@ public class GTMaterials {
         rock.setIgnored(Basalt, Blocks.BASALT);
         rock.setIgnored(Blackstone, Blocks.BLACKSTONE);
         block.setIgnored(Sculk, Blocks.SCULK);
-        block.setIgnored(Concrete, GTMemoizer.memoizeBlockSupplier(() -> GTBlocks.DARK_CONCRETE.get()));
-        block.setIgnored(Concrete, GTMemoizer.memoizeBlockSupplier(() -> GTBlocks.LIGHT_CONCRETE.get()));
+        block.setIgnored(Concrete, new MemoizedBlockSupplier<>(() -> GTBlocks.DARK_CONCRETE.get()));
+        block.setIgnored(Concrete, new MemoizedBlockSupplier<>(() -> GTBlocks.LIGHT_CONCRETE.get()));
 
         for (TagPrefix prefix : ORES.keySet()) {
             TagPrefix.OreType oreType = ORES.get(prefix);

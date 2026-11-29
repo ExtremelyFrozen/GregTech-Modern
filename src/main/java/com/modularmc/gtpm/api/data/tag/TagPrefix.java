@@ -28,7 +28,7 @@ import com.modularmc.gtpm.data.recipe.CustomTags;
 import com.modularmc.gtpm.integration.xei.widgets.GTOreByProduct;
 import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.TagUtil;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
+import com.modularmc.gtpm.utils.memoization.MemoizedBlockSupplier;
 
 import com.modularmc.registrate.localization.LocalizationDeclaration;
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -1872,7 +1872,7 @@ public class TagPrefix {
 
     public void setIgnoredBlock(Material material, Block... blocks) {
         this.setIgnored(material, Arrays.stream(blocks)
-                .map(block -> GTMemoizer.memoizeBlockSupplier(() -> block))
+                .map(block -> new MemoizedBlockSupplier<>(() -> block))
                 .collect(Collectors.toSet()));
     }
 

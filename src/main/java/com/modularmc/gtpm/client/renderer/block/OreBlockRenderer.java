@@ -7,8 +7,9 @@ import com.modularmc.gtpm.api.data.chemical.material.info.MaterialIconSet;
 import com.modularmc.gtpm.api.data.chemical.material.info.MaterialIconType;
 import com.modularmc.gtpm.api.data.tag.TagPrefix;
 import com.modularmc.gtpm.data.pack.GTDynamicResourcePack;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
-import com.modularmc.gtpm.utils.memoization.function.MemoizedBiFunction;
+
+import com.modularmc.mmclutils.api.function.Memoization;
+import com.modularmc.mmclutils.api.function.MemoizedBiFunction;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,7 +34,7 @@ public class OreBlockRenderer {
     protected static final Set<OreBlockRenderer> MODELS = new HashSet<>();
 
     protected static final JsonObject NULL_ELEMENT_MARKER = new JsonObject();
-    protected static final MemoizedBiFunction<MaterialIconType, MaterialIconSet, JsonObject> TEMPLATE_MODEL_CACHE = GTMemoizer
+    protected static final MemoizedBiFunction<MaterialIconType, MaterialIconSet, JsonObject> TEMPLATE_MODEL_CACHE = Memoization
             .memoizeFunctionWeakIdent(OreBlockRenderer::loadTemplateOreModel);
 
     // First format key is material set name, 2nd is stone type prefix's name, 3rd is icon type's name
