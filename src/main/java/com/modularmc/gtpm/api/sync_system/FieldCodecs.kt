@@ -7,6 +7,8 @@ import com.modularmc.gtpm.api.sync_system.serialization.StreamFieldCodec
 import com.modularmc.gtpm.api.sync_system.serialization.SyncCodec
 import com.modularmc.gtpm.api.sync_system.serialization.Types
 
+import com.modularmc.mmclutils.api.data.TriState
+
 import net.minecraft.core.BlockPos
 import net.minecraft.core.RegistryAccess
 import net.minecraft.core.UUIDUtil
@@ -373,6 +375,7 @@ object FieldCodecs {
 		register(ResourceLocation::class.java, ResourceLocation.CODEC)
 		register(String::class.java, Codec.STRING)
 		register(UUID::class.java, UUIDUtil.CODEC)
+		register(TriState::class.java, TriState.CODEC)
 
 		register(BlockPos::class.java, BlockPos.CODEC)
 		register(BlockState::class.java, BlockState.CODEC)

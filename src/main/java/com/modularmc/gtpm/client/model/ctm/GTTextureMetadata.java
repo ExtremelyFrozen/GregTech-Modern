@@ -1,7 +1,8 @@
 package com.modularmc.gtpm.client.model.ctm;
 
 import com.modularmc.gtpm.GTPM;
-import com.modularmc.gtpm.utils.TriState;
+
+import com.modularmc.mmclutils.api.data.TriState;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.metadata.MetadataSectionSerializer;

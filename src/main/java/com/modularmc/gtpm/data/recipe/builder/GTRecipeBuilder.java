@@ -29,7 +29,8 @@ import com.modularmc.gtpm.common.recipe.condition.*;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.utils.GTUtil;
 import com.modularmc.gtpm.utils.ResearchManager;
-import com.modularmc.gtpm.utils.codec.CodecUtils;
+
+import com.modularmc.mmclutils.api.data.CodecUtils;
 
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponentMap;

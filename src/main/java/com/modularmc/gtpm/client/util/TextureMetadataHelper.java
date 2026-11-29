@@ -4,7 +4,8 @@ import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.client.model.ctm.GTTextureMetadata;
 import com.modularmc.gtpm.client.util.quad.transformers.GTQuadTransformers;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.utils.TriState;
+
+import com.modularmc.mmclutils.api.data.TriState;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;

@@ -7,7 +7,8 @@ import com.modularmc.gtpm.api.recipe.RecipeData;
 import com.modularmc.gtpm.api.recipe.condition.RecipeConditionType;
 import com.modularmc.gtpm.common.data.GTRecipeConditions;
 import com.modularmc.gtpm.utils.GTUtil;
-import com.modularmc.gtpm.utils.codec.GTCodecUtils;
+
+import com.modularmc.mmclutils.api.data.CodecUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
@@ -36,7 +37,7 @@ public class AdjacentFluidCondition extends RecipeCondition<AdjacentFluidConditi
 
     // spotless:off
     public static final MapCodec<AdjacentFluidCondition> CODEC = RecordCodecBuilder.mapCodec(instance -> RecipeCondition.isReverse(instance).and(
-            GTCodecUtils.lazyParsingCodec(RegistryCodecs.homogeneousList(Registries.FLUID)).listOf()
+            CodecUtils.lazyParsingCodec(RegistryCodecs.homogeneousList(Registries.FLUID)).listOf()
                     .fieldOf("fluids").forGetter(AdjacentFluidCondition::getFluidSuppliers)
     ).apply(instance, AdjacentFluidCondition::new));
     // spotless:on
