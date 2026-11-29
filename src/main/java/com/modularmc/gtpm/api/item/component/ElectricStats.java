@@ -15,6 +15,7 @@ import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -210,9 +211,9 @@ public class ElectricStats implements IInteractionItem, ISubItemHandler, IAddInf
                                                boolean showTimeRemaining) {
         double percentage = maxCharge > 0 ? (double) currentCharge / maxCharge : 0;
         boolean exact = GTUtil.isShiftDown();
-        String current = exact ? FormattingUtil.formatNumbers(currentCharge) :
+        String current = exact ? NumberUtils.formatGrouped(currentCharge) :
                 FormattingUtil.formatNumberReadable(currentCharge);
-        String max = exact ? FormattingUtil.formatNumbers(maxCharge) :
+        String max = exact ? NumberUtils.formatGrouped(maxCharge) :
                 FormattingUtil.formatNumberReadable(maxCharge);
 
         ChatFormatting color = ChatFormatting.RED;
@@ -244,7 +245,7 @@ public class ElectricStats implements IInteractionItem, ISubItemHandler, IAddInf
             }
             chargeDetails = Component.translatable("item.gtpm.battery.charge_detailed",
                     current, max, GTValues.VNF[tier],
-                    FormattingUtil.formatNumbers(currentChargeTime), FormattingUtil.formatNumbers(maxChargeTime),
+                    NumberUtils.formatGrouped(currentChargeTime), NumberUtils.formatGrouped(maxChargeTime),
                     unit);
         } else {
             chargeDetails = Component.translatable("metaitem.generic.electric_item.tooltip",

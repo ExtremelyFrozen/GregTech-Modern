@@ -31,6 +31,7 @@ import com.modularmc.gtpm.common.recipe.condition.DimensionCondition;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -414,7 +415,7 @@ public final class GTRecipeUI {
 
         private Component createRecipeVoltageTooltip() {
             return Component.translatable("gtpm.recipe.eu.total",
-                    FormattingUtil.formatNumbers(Math.abs(recipeVoltageTooltipEUt)))
+                    NumberUtils.formatGrouped(Math.abs(recipeVoltageTooltipEUt)))
                     .withStyle(ChatFormatting.UNDERLINE);
         }
     }
@@ -430,12 +431,12 @@ public final class GTRecipeUI {
             int cwu = contents.stream().map(Content::getContent).mapToInt(CWURecipeCapability.CAP::of).sum();
             yOffset[0] += LINE_HEIGHT;
             root.addChild(createLabel(Component.translatable("gtpm.recipe.computation_per_tick",
-                    FormattingUtil.formatNumbers(cwu)), TEXT_X, yOffset[0], rootSize.width() - 2 * TEXT_X, false));
+                    NumberUtils.formatGrouped(cwu)), TEXT_X, yOffset[0], rootSize.width() - 2 * TEXT_X, false));
         }
         if (RecipeData.getBoolean(recipe.data, "duration_is_total_cwu")) {
             yOffset[0] += LINE_HEIGHT;
             root.addChild(createLabel(Component.translatable("gtpm.recipe.total_computation",
-                    FormattingUtil.formatNumbers(recipe.duration)), TEXT_X, yOffset[0],
+                    NumberUtils.formatGrouped(recipe.duration)), TEXT_X, yOffset[0],
                     rootSize.width() - 2 * TEXT_X, false));
         }
     }

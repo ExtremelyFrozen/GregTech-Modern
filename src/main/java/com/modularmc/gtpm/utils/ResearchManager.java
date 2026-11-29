@@ -16,6 +16,8 @@ import com.modularmc.gtpm.common.item.datacomponents.DataItem;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.data.recipe.builder.GTRecipeBuilder;
 
+import com.modularmc.mmclutils.utils.ItemUtils;
+import com.modularmc.mmclutils.utils.StringUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -151,7 +153,7 @@ public final class ResearchManager {
                     .totalCWU(duration)
                     .save(provider);
         } else {
-            var builder = GTRecipeTypes.SCANNER_RECIPES.recipeBuilder(FormattingUtil.toLowerCaseUnderscore(researchId))
+            var builder = GTRecipeTypes.SCANNER_RECIPES.recipeBuilder(StringUtils.toLowerUnderscore(researchId))
                     .inputItems(dataItem.getItem());
 
             if (!researchItem.isEmpty()) builder.inputItems(researchItem);
@@ -229,7 +231,7 @@ public final class ResearchManager {
 
             ItemStack output = first.copy();
             output.set(GTDataComponents.RESEARCH_ITEM, researchItem);
-            return GTRecipeTypes.SCANNER_RECIPES.recipeBuilder(GTStringUtils.itemStackToString(output))
+            return GTRecipeTypes.SCANNER_RECIPES.recipeBuilder(ItemUtils.formatStack(output))
                     .inputItems(first)
                     .notConsumable(second)
                     .outputItems(output)
@@ -247,7 +249,7 @@ public final class ResearchManager {
             resultStick.set(DataComponents.CUSTOM_NAME, Component.translatable("gtpm.scanner.copy_stick_to"));
 
             GTRecipeDefinition recipe = GTRecipeTypes.SCANNER_RECIPES
-                    .recipeBuilder("copy_" + GTStringUtils.itemStackToString(copiedStick))
+                    .recipeBuilder("copy_" + ItemUtils.formatStack(copiedStick))
                     .inputItems(emptyStick)
                     .notConsumable(copiedStick)
                     .outputItems(resultStick)

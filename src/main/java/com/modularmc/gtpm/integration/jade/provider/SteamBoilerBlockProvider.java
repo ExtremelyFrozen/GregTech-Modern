@@ -2,8 +2,8 @@ package com.modularmc.gtpm.integration.jade.provider;
 
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.machine.steam.SteamBoilerMachine;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -77,7 +77,7 @@ public class SteamBoilerBlockProvider extends MachineInfoProvider<SteamBoilerMac
         if (makingSteam) {
             // Producing some amount of steam
             extra = Component.translatable("gtpm.machine.boiler.info.production.data",
-                    Component.literal(FormattingUtil.formatNumbers(production / 10))
+                    Component.literal(NumberUtils.formatGrouped(production / 10))
                             .withStyle(ChatFormatting.GREEN));
             if (root != null) {
                 // append some nice separation here to the root

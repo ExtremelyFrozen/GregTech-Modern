@@ -1,70 +1,21 @@
 package com.modularmc.gtpm.utils;
 
-import com.modularmc.mmclutils.utils.CollectionUtils;
-
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.contents.PlainTextContents;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.fluids.FluidStack;
 
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-
-import static com.modularmc.mmclutils.utils.ComponentUtils.plainText;
 
 public class GTStringUtils {
-
-    /**
-     * Better implementation of {@link ItemStack#toString()} which respects the stack-aware
-     * {@link net.minecraft.world.item.Item#getDescriptionId(ItemStack)} method.
-     *
-     * @param stack the stack to convert
-     * @return the string form of the stack
-     */
-    @NotNull
-    public static String itemStackToString(@NotNull ItemStack stack) {
-        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return stack.getCount() + "x_" + itemId.toDebugFileName();
-    }
-
-    @NotNull
-    public static String fluidStackToString(@NotNull FluidStack stack) {
-        ResourceLocation fluidId = BuiltInRegistries.FLUID.getKey(stack.getFluid());
-        return stack.getAmount() + "x_" + fluidId.getNamespace() + "_" + fluidId.getPath();
-    }
-
-    /**
-     * This function does this:
-     * <ul>
-     * <li>{@code 1} -> {@code "1st"}</li>
-     * <li>{@code 2} -> {@code "2nd"}</li>
-     * <li>{@code 3} -> {@code "3rd"}</li>
-     * <li>{@code 4} -> {@code "4th"}</li>
-     * <li>...</li>
-     * </ul>
-     */
-    @NotNull
-    public static String getIntOrderingSuffix(int x) {
-        if ((x % 100) / 10 == 1) return x + "th";
-        if (x % 10 == 1) return x + "st";
-        if (x % 10 == 2) return x + "nd";
-        if (x % 10 == 3) return x + "rd";
-        return x + "th";
-    }
 
     /**
      * Returns a string with the result of the provided expression.
@@ -140,45 +91,6 @@ public class GTStringUtils {
             }
         } else if (args.size() == 1) return args.get(0);
         return "Invalid expression!";
-    }
-
-    public static boolean equals(List<? extends Component> components, String s) {
-        return Objects.equals(plainText(components), s);
-    }
-
-    public static double toDouble(List<? extends Component> components) throws NumberFormatException {
-        if (components.isEmpty()) return 0;
-        if (components.size() > 1) throw new NumberFormatException(plainText(components));
-        return Double.parseDouble(components.get(0).getString());
-    }
-
-    public static int toInt(List<? extends Component> components) throws NumberFormatException {
-        if (components.isEmpty()) return 0;
-        if (components.size() > 1) throw new NumberFormatException(plainText(components));
-        return Integer.parseInt(components.get(0).getString());
-    }
-
-    public static void append(List<MutableComponent> components, @Nullable String s) {
-        if (s != null)
-            components.getLast().append(s);
-    }
-
-    public static void append(List<MutableComponent> components, char c) {
-        append(components, String.valueOf(c));
-    }
-
-    public static void append(List<MutableComponent> components, @Nullable List<? extends Component> lines) {
-        if (lines == null) return;
-        if (lines.isEmpty()) return;
-        for (Component line : lines) {
-            components.getLast().append(line);
-            components.add(MutableComponent.create(PlainTextContents.EMPTY));
-        }
-        components.remove(components.size() - 1);
-    }
-
-    public static List<Component> toImmutable(List<MutableComponent> singleOrMultiLang) {
-        return CollectionUtils.immutableList(singleOrMultiLang);
     }
 
     public static String replace(String s, String regex, List<String> replacements) {

@@ -17,9 +17,9 @@ import com.modularmc.gtpm.common.data.GTBlocks;
 import com.modularmc.gtpm.common.data.GTMaterialBlocks;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.machine.trait.FluidDrillLogic;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -99,7 +99,7 @@ public class FluidDrillMachine extends WorkableElectricMultiblockMachine {
         if (veinFluid != null) {
             float tickRate = getLevel().tickRateManager().tickrate();
             float fluidPerSecond = Mth.floor(logic.getFluidToProduce() * tickRate / FluidDrillLogic.MAX_PROGRESS);
-            Component amountInfo = Component.literal(FormattingUtil.formatNumbers(fluidPerSecond) + " mB/s")
+            Component amountInfo = Component.literal(NumberUtils.formatGrouped(fluidPerSecond) + " mB/s")
                     .withStyle(ChatFormatting.BLUE);
             textList.add(Component.translatable("gtpm.multiblock.fluid_rig.fluid_amount", amountInfo)
                     .withStyle(ChatFormatting.GRAY));

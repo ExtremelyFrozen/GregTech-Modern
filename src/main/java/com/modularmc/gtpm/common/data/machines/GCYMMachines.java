@@ -23,8 +23,8 @@ import com.modularmc.gtpm.common.machine.multiblock.electric.DistillationTowerMa
 import com.modularmc.gtpm.common.machine.multiblock.electric.gcym.*;
 import com.modularmc.gtpm.common.machine.multiblock.part.ParallelHatchPartMachine;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -323,10 +323,8 @@ public class GCYMMachines {
                     components.add(Component.translatable("gtpm.multiblock.blast_furnace.max_temperature",
                             Component
                                     .translatable(
-                                            FormattingUtil
-                                                    .formatNumbers(coilMachine.getCoilType().getCoilTemperature() +
-                                                            100L * Math.max(0, coilMachine.getTier() - GTValues.MV)) +
-                                                    "K")
+                                            NumberUtils.formatGrouped(coilMachine.getCoilType().getCoilTemperature() +
+                                                    100L * Math.max(0, coilMachine.getTier() - GTValues.MV)) + "K")
                                     .setStyle(Style.EMPTY.withColor(ChatFormatting.RED))));
                 }
             })
@@ -499,7 +497,7 @@ public class GCYMMachines {
                 if (controller instanceof CoilWorkableElectricMultiblockMachine coilMachine && controller.isFormed()) {
                     components.add(Component.translatable("gtpm.multiblock.blast_furnace.max_temperature",
                             Component.translatable(
-                                    FormattingUtil.formatNumbers(coilMachine.getCoilType().getCoilTemperature() +
+                                    NumberUtils.formatGrouped(coilMachine.getCoilType().getCoilTemperature() +
                                             100L * Math.max(0, coilMachine.getTier() - GTValues.MV)) + "K")
                                     .setStyle(Style.EMPTY.withColor(ChatFormatting.RED))));
                 }

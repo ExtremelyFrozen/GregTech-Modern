@@ -2,8 +2,8 @@ package com.modularmc.gtpm.integration.jade.provider;
 
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.common.machine.multiblock.primitive.PrimitivePumpMachine;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -35,6 +35,6 @@ public class PrimitivePumpBlockProvider extends MachineInfoProvider<PrimitivePum
     protected void addTooltip(LongTag data, ITooltip tooltip, Player player, BlockAccessor block,
                               BlockEntity blockEntity, IPluginConfig config) {
         tooltip.add(Component.translatable("gtpm.top.primitive_pump_production",
-                FormattingUtil.formatNumbers(data.getAsLong())));
+                NumberUtils.formatGrouped(data.getAsLong())));
     }
 }

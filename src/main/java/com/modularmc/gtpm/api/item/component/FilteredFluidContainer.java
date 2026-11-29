@@ -1,7 +1,8 @@
 package com.modularmc.gtpm.api.item.component;
 
 import com.modularmc.gtpm.api.misc.forge.FilteredFluidHandlerItemStack;
-import com.modularmc.gtpm.utils.FormattingUtil;
+
+import com.modularmc.mmclutils.utils.NumberUtils;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -33,7 +34,7 @@ public class FilteredFluidContainer implements IItemComponent, IComponentCapabil
         FluidStack tank = FluidUtil.getFluidContained(stack).orElse(FluidStack.EMPTY);
         if (!tank.isEmpty()) {
             tooltipComponents.add(Component.translatable("gtpm.universal.tooltip.fluid_stored",
-                    tank.getHoverName(), FormattingUtil.formatNumbers(tank.getAmount())));
+                    tank.getHoverName(), NumberUtils.formatGrouped(tank.getAmount())));
         }
     }
 

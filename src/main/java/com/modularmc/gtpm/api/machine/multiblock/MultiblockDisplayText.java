@@ -14,6 +14,7 @@ import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -272,7 +273,7 @@ public class MultiblockDisplayText {
             if (energyContainer != null && energyContainer.getEnergyCapacity() > 0) {
                 long maxVoltage = energyContainer.getTotalEUt();
 
-                String energyFormatted = FormattingUtil.formatNumbers(maxVoltage);
+                String energyFormatted = NumberUtils.formatGrouped(maxVoltage);
                 // wrap in text component to keep it from being formatted
                 byte voltageTier = GTUtil.getFloorTierByVoltage(maxVoltage);
                 Component voltageName = Component.literal(
@@ -320,7 +321,7 @@ public class MultiblockDisplayText {
             if (!isStructureFormed)
                 return this;
             if (energyUsage > 0) {
-                String energyFormatted = FormattingUtil.formatNumbers(energyUsage);
+                String energyFormatted = NumberUtils.formatGrouped(energyUsage);
                 // wrap in text component to keep it from being formatted
                 Component voltageName = Component.literal(
                         GTValues.VNF[GTUtil.getTierByVoltage(energyUsage)]);
@@ -340,7 +341,7 @@ public class MultiblockDisplayText {
             if (!isStructureFormed)
                 return this;
             if (maxVoltage != 0 && maxVoltage >= -recipeEUt) {
-                String energyFormatted = FormattingUtil.formatNumbers(maxVoltage);
+                String energyFormatted = NumberUtils.formatGrouped(maxVoltage);
                 // wrap in text component to keep it from being formatted
                 Component voltageName = Component.literal(
                         GTValues.VNF[GTUtil.getFloorTierByVoltage(maxVoltage)]);
@@ -362,7 +363,7 @@ public class MultiblockDisplayText {
             if (!isStructureFormed)
                 return this;
             if (maxVoltage != 0 && amperage != 0) {
-                String energyFormatted = FormattingUtil.formatNumbers(maxVoltage);
+                String energyFormatted = NumberUtils.formatGrouped(maxVoltage);
                 // wrap in text component to keep it from being formatted
                 Component voltageName = Component.literal(
                         GTValues.VNF[GTUtil.getFloorTierByVoltage(maxVoltage)]);
@@ -382,7 +383,7 @@ public class MultiblockDisplayText {
             if (!isStructureFormed)
                 return this;
             if (maxCWUt > 0) {
-                Component computation = Component.literal(FormattingUtil.formatNumbers(maxCWUt))
+                Component computation = Component.literal(NumberUtils.formatGrouped(maxCWUt))
                         .withStyle(ChatFormatting.AQUA);
                 textList.add(Component.translatable("gtpm.multiblock.computation.max",
                         computation).withStyle(ChatFormatting.GRAY));
@@ -399,7 +400,7 @@ public class MultiblockDisplayText {
             if (!isStructureFormed)
                 return this;
             if (isActive && currentCWUt > 0) {
-                Component computation = Component.literal(FormattingUtil.formatNumbers(currentCWUt) + " CWU/t")
+                Component computation = Component.literal(NumberUtils.formatGrouped(currentCWUt) + " CWU/t")
                         .withStyle(ChatFormatting.AQUA);
                 textList.add(Component.translatable(
                         "gtpm.multiblock.computation.usage",
@@ -550,7 +551,7 @@ public class MultiblockDisplayText {
 
         public Builder addBatchModeLine(boolean batchEnabled, int batchAmount) {
             if (batchEnabled && batchAmount > 0) {
-                Component runs = Component.literal(FormattingUtil.formatNumbers(batchAmount))
+                Component runs = Component.literal(NumberUtils.formatGrouped(batchAmount))
                         .withStyle(ChatFormatting.DARK_PURPLE);
                 String key = "gtpm.multiblock.batch_enabled";
                 textList.add(Component.translatable(key, runs)
@@ -561,7 +562,7 @@ public class MultiblockDisplayText {
 
         public Builder addSubtickParallelsLine(int subtickParallels) {
             if (subtickParallels > 1) {
-                Component runs = Component.literal(FormattingUtil.formatNumbers(subtickParallels))
+                Component runs = Component.literal(NumberUtils.formatGrouped(subtickParallels))
                         .withStyle(ChatFormatting.DARK_PURPLE);
                 String key = "gtpm.multiblock.subtick_parallels";
                 textList.add(Component.translatable(key, runs)
@@ -572,7 +573,7 @@ public class MultiblockDisplayText {
 
         public Builder addTotalRunsLine(int totalRuns) {
             if (totalRuns > 1) {
-                Component runs = Component.literal(FormattingUtil.formatNumbers(totalRuns))
+                Component runs = Component.literal(NumberUtils.formatGrouped(totalRuns))
                         .withStyle(ChatFormatting.DARK_PURPLE);
                 String key = "gtpm.multiblock.total_runs";
                 textList.add(Component.translatable(key, runs)
@@ -710,7 +711,7 @@ public class MultiblockDisplayText {
             if (!isStructureFormed)
                 return this;
             if (numParallels > 1) {
-                Component parallels = Component.literal(FormattingUtil.formatNumbers(numParallels))
+                Component parallels = Component.literal(NumberUtils.formatGrouped(numParallels))
                         .withStyle(ChatFormatting.DARK_PURPLE);
                 String key = "gtpm.multiblock.parallel";
                 if (exact) key += ".exact";
@@ -847,7 +848,7 @@ public class MultiblockDisplayText {
             if (!isStructureFormed || !isActive || fuelName == null)
                 return this;
             Component fuelNeeded = Component.literal(fuelName).withStyle(ChatFormatting.RED);
-            Component numTicks = Component.literal(FormattingUtil.formatNumbers(previousRecipeDuration))
+            Component numTicks = Component.literal(NumberUtils.formatGrouped(previousRecipeDuration))
                     .withStyle(ChatFormatting.AQUA);
             textList.add(Component.translatable(
                     "gtpm.multiblock.turbine.fuel_needed",
@@ -876,7 +877,7 @@ public class MultiblockDisplayText {
          */
         public Builder addCurrentEnergyProductionLine(long euOutput) {
             textList.add(Component.translatable("gtpm.multiblock.turbine.energy_per_tick_maxed",
-                    FormattingUtil.formatNumbers(euOutput)).withStyle(ChatFormatting.GRAY));
+                    NumberUtils.formatGrouped(euOutput)).withStyle(ChatFormatting.GRAY));
             return this;
         }
     }

@@ -31,8 +31,8 @@ import com.modularmc.gtpm.api.misc.EnergyContainerList;
 import com.modularmc.gtpm.api.sync_system.FieldCodecs;
 import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -316,21 +316,21 @@ public class PowerSubstationMachine extends WorkableMultiblockMachine
 
             BigInteger stored = energyBank.getStored();
             BigInteger capacity = energyBank.getCapacity();
-            MutableComponent storedComponent = Component.literal(FormattingUtil.formatNumbers(stored));
+            MutableComponent storedComponent = Component.literal(NumberUtils.formatGrouped(stored));
             textList.add(Component.translatable("gtpm.multiblock.power_substation.stored",
                     storedComponent.setStyle(styleGold)));
 
-            MutableComponent capacityComponent = Component.literal(FormattingUtil.formatNumbers(capacity));
+            MutableComponent capacityComponent = Component.literal(NumberUtils.formatGrouped(capacity));
             textList.add(Component.translatable("gtpm.multiblock.power_substation.capacity",
                     capacityComponent.setStyle(styleGold)));
 
             MutableComponent passiveDrainComponent = Component.literal(
-                    FormattingUtil.formatNumbers(getPassiveDrain()));
+                    NumberUtils.formatGrouped(getPassiveDrain()));
             textList.add(Component.translatable("gtpm.multiblock.power_substation.passive_drain",
                     passiveDrainComponent.setStyle(styleDarkRed)));
 
             MutableComponent averageInputComponent = Component.literal(
-                    FormattingUtil.formatNumbers(inputPerSec / 20));
+                    NumberUtils.formatGrouped(inputPerSec / 20));
             textList.add(Component
                     .translatable("gtpm.multiblock.power_substation.average_in",
                             averageInputComponent.setStyle(styleGreen))
@@ -338,7 +338,7 @@ public class PowerSubstationMachine extends WorkableMultiblockMachine
                             Component.translatable("gtpm.multiblock.power_substation.average_in_hover")))));
 
             MutableComponent averageOutputComponent = Component.literal(
-                    FormattingUtil.formatNumbers(Math.abs(outputPerSec / 20)));
+                    NumberUtils.formatGrouped(Math.abs(outputPerSec / 20)));
             textList.add(Component
                     .translatable("gtpm.multiblock.power_substation.average_out",
                             averageOutputComponent.setStyle(styleRed))
@@ -388,7 +388,7 @@ public class PowerSubstationMachine extends WorkableMultiblockMachine
             return Component.translatable("gtpm.multiblock.power_substation.time_forever");
         }
 
-        return Component.translatable(key, FormattingUtil.formatNumbers(fillTime));
+        return Component.translatable(key, NumberUtils.formatGrouped(fillTime));
     }
 
     public long getPassiveDrain() {
@@ -414,11 +414,11 @@ public class PowerSubstationMachine extends WorkableMultiblockMachine
     }
 
     public String getStored() {
-        return FormattingUtil.formatNumbers(energyBank.getStored());
+        return NumberUtils.formatGrouped(energyBank.getStored());
     }
 
     public String getCapacity() {
-        return FormattingUtil.formatNumbers(energyBank.getCapacity());
+        return NumberUtils.formatGrouped(energyBank.getCapacity());
     }
 
     @Override

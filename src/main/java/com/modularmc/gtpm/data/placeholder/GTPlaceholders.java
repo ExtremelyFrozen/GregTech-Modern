@@ -820,7 +820,7 @@ public class GTPlaceholders {
                     return MultiLineComponent.literal(countItems(
                             ComponentUtils.plainText(args.getFirst()), itemHandler));
                 }
-                if (GTStringUtils.equals(args.getFirst(), "filter")) {
+                if ("filter".equals(ComponentUtils.plainText(args.getFirst()))) {
                     int slot = PlaceholderUtils.toInt(args.get(1));
                     if (ctx.itemStackHandler() == null)
                         throw new NotSupportedException();
@@ -856,7 +856,7 @@ public class GTPlaceholders {
                                             List<MultiLineComponent> args) throws PlaceholderException {
                 PlaceholderUtils.checkArgs(args, 2, true);
                 try {
-                    if (GTStringUtils.toDouble(args.get(0)) != 0) {
+                    if (ComponentUtils.parseDouble(args.get(0)) != 0) {
                         return new MultiLineComponent(args.get(1)).setIgnoreSpaces(true);
                     } else if (args.size() > 2) {
                         return new MultiLineComponent(args.get(2)).setIgnoreSpaces(true);
@@ -965,13 +965,14 @@ public class GTPlaceholders {
             public MultiLineComponent apply(PlaceholderContext ctx,
                                             List<MultiLineComponent> args) throws PlaceholderException {
                 PlaceholderUtils.checkArgs(args, 2, true);
-                if (GTStringUtils.equals(args.getFirst(), "get")) {
+                String operation = ComponentUtils.plainText(args.getFirst());
+                if ("get".equals(operation)) {
                     Direction direction = Direction.byName(ComponentUtils.plainText(args.get(1)));
                     if (direction == null)
                         throw new InvalidArgsException();
                     return MultiLineComponent.literal(ctx.level()
                             .getSignal(ctx.pos().relative(direction), direction));
-                } else if (GTStringUtils.equals(args.get(0), "set")) {
+                } else if ("set".equals(operation)) {
                     int power = PlaceholderUtils.toInt(args.get(1));
                     PlaceholderUtils.checkRange("redstone power", 0, 15, power);
                     if (ctx.cover() == null) throw new NotSupportedException();
@@ -1074,7 +1075,7 @@ public class GTPlaceholders {
                 String arg1 = ComponentUtils.plainText(args.getFirst());
                 int cnt = -1;
                 for (List<MutableComponent> arg : args) {
-                    if (GTStringUtils.equals(arg, arg1)) cnt++;
+                    if (arg1.equals(ComponentUtils.plainText(arg))) cnt++;
                 }
                 return MultiLineComponent.literal(cnt);
             }
@@ -1173,7 +1174,9 @@ public class GTPlaceholders {
             public MultiLineComponent apply(PlaceholderContext ctx,
                                             List<MultiLineComponent> args) throws PlaceholderException {
                 PlaceholderUtils.checkArgs(args, 1, true);
-                int slot = GTStringUtils.toInt(args.getFirst());
+                var slotText = args.getFirst();
+                if (slotText.size() > 1) throw new NumberFormatException(ComponentUtils.plainText(slotText));
+                int slot = ComponentUtils.parseInt(slotText);
                 if (ctx.itemStackHandler() == null) throw new NotSupportedException();
                 PlaceholderUtils.checkRange("slot index", 1, ctx.itemStackHandler().getSlots(), slot);
                 return MultiLineComponent

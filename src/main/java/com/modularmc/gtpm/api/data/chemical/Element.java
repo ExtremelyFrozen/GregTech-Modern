@@ -3,7 +3,8 @@ package com.modularmc.gtpm.api.data.chemical;
 import com.modularmc.gtpm.api.registry.GTRegistries;
 import com.modularmc.gtpm.api.registry.registrate.GTRegistrate;
 import com.modularmc.gtpm.api.registry.registrate.GTRegistryEntryBuilder;
-import com.modularmc.gtpm.utils.FormattingUtil;
+
+import com.modularmc.mmclutils.utils.StringUtils;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -49,7 +50,7 @@ public class Element {
         }
 
         public GTRegistryEntryBuilder<Element> symbol(String symbol) {
-            String path = FormattingUtil.hasUpperCase(name) ? FormattingUtil.toLowerCaseUnderscore(name) : name;
+            String path = StringUtils.hasUpperCase(name) ? StringUtils.toLowerUnderscore(name) : name;
             return registrate.registryEntry(path, GTRegistries.ELEMENTS)
                     .definition(new Element(protons, neutrons, halfLifeSeconds, decayTo, name, symbol, isotope));
         }

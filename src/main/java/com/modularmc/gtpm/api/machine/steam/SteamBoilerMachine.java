@@ -27,6 +27,7 @@ import com.modularmc.gtpm.common.item.behavior.PortableScannerBehavior;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.utils.*;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -557,7 +558,7 @@ public abstract class SteamBoilerMachine extends SteamWorkableMachine
         if (mode == PortableScannerBehavior.DisplayMode.SHOW_ALL ||
                 mode == PortableScannerBehavior.DisplayMode.SHOW_MACHINE_INFO) {
             return Collections.singletonList(Component.translatable("gtpm.machine.steam_boiler.heat_amount",
-                    FormattingUtil.formatNumbers((int) (getTemperaturePercent() * 100))));
+                    NumberUtils.formatGrouped((int) (getTemperaturePercent() * 100))));
         }
         return new ArrayList<>();
     }

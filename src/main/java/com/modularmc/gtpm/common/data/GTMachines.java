@@ -38,8 +38,8 @@ import com.modularmc.gtpm.common.machine.storage.*;
 import com.modularmc.gtpm.common.pipelike.fluidpipe.longdistance.LDFluidEndpointMachine;
 import com.modularmc.gtpm.common.pipelike.item.longdistance.LDItemEndpointMachine;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.LocalizationDeclaration;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -686,12 +686,12 @@ public class GTMachines {
                             .translation(MinecraftLocale.ZH_CN, tieredChineseName(tier, "泵")))
                     .tooltips(Component.translatable("gtpm.machine.pump.tooltip"),
                             Component.translatable("gtpm.universal.tooltip.voltage_in",
-                                    FormattingUtil.formatNumbers(GTValues.V[tier]),
+                                    NumberUtils.formatGrouped(GTValues.V[tier]),
                                     GTValues.VNF[tier]),
                             Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil.formatNumbers(GTValues.V[tier] * 64)),
+                                    NumberUtils.formatGrouped(GTValues.V[tier] * 64)),
                             Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity",
-                                    FormattingUtil.formatNumbers(16 * FluidType.BUCKET_VOLUME * Math.max(1, tier))),
+                                    NumberUtils.formatGrouped(16 * FluidType.BUCKET_VOLUME * Math.max(1, tier))),
                             Component.translatable("gtpm.universal.tooltip.working_area",
                                     PumpMachine.getMaxPumpRadius(tier) * 2,
                                     PumpMachine.getMaxPumpRadius(tier) * 2))
@@ -710,10 +710,10 @@ public class GTMachines {
                             Component.translatable("gtpm.machine.fisher.requirement", FisherMachine.WATER_CHECK_SIZE,
                                     FisherMachine.WATER_CHECK_SIZE),
                             Component.translatable("gtpm.universal.tooltip.voltage_in",
-                                    FormattingUtil.formatNumbers(GTValues.V[tier]),
+                                    NumberUtils.formatGrouped(GTValues.V[tier]),
                                     GTValues.VNF[tier]),
                             Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil.formatNumbers(GTValues.V[tier] * 64)))
+                                    NumberUtils.formatGrouped(GTValues.V[tier] * 64)))
                     .register(),
             LV, MV, HV, EV, IV, LuV);
 
@@ -730,10 +730,10 @@ public class GTMachines {
                             Component.translatable("gtpm.machine.block_breaker.speed_bonus",
                                     (int) (BlockBreakerMachine.getEfficiencyMultiplier(tier) * 100)),
                             Component.translatable("gtpm.universal.tooltip.voltage_in",
-                                    FormattingUtil.formatNumbers(GTValues.V[tier]),
+                                    NumberUtils.formatGrouped(GTValues.V[tier]),
                                     GTValues.VNF[tier]),
                             Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil.formatNumbers(GTValues.V[tier] * 64)))
+                                    NumberUtils.formatGrouped(GTValues.V[tier] * 64)))
                     .register(),
             LV, MV, HV, EV);
 
@@ -756,10 +756,10 @@ public class GTMachines {
                                 .append(Component.literal(", ").withStyle(ChatFormatting.GRAY))
                                 .append(Component.translatable("gtpm.machine.miner.per_block", tickSpeed / 20)));
                         tooltip.add(Component.translatable("gtpm.universal.tooltip.voltage_in",
-                                FormattingUtil.formatNumbers(GTValues.V[tier]),
+                                NumberUtils.formatGrouped(GTValues.V[tier]),
                                 GTValues.VNF[tier]));
                         tooltip.add(Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                FormattingUtil.formatNumbers(GTValues.V[tier] * 64L)));
+                                NumberUtils.formatGrouped(GTValues.V[tier] * 64L)));
 
                         tooltip.add(
                                 Component.translatable("gtpm.universal.tooltip.working_area_max", maxArea, maxArea));
@@ -785,10 +785,10 @@ public class GTMachines {
                         tooltip.add(Component.translatable("gtpm.machine.world_accelerator.description"));
 
                         tooltip.add(Component.translatable("gtpm.universal.tooltip.voltage_in",
-                                FormattingUtil.formatNumbers(GTValues.V[tier]),
+                                NumberUtils.formatGrouped(GTValues.V[tier]),
                                 GTValues.VNF[tier]));
                         tooltip.add(Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                FormattingUtil.formatNumbers(GTValues.V[tier] * 64L)));
+                                NumberUtils.formatGrouped(GTValues.V[tier] * 64L)));
 
                         tooltip.add(Component.translatable("gtpm.machine.world_accelerator.working_area"));
                         tooltip.add(Component.translatable("gtpm.machine.world_accelerator.working_area_tile"));
@@ -814,10 +814,10 @@ public class GTMachines {
                             Component.translatable("gtpm.machine.item_collector.gui.collect_range",
                                     IntMath.pow(2, tier + 2), IntMath.pow(2, tier + 2)),
                             Component.translatable("gtpm.universal.tooltip.voltage_in",
-                                    FormattingUtil.formatNumbers(GTValues.V[tier]),
+                                    NumberUtils.formatGrouped(GTValues.V[tier]),
                                     GTValues.VNF[tier]),
                             Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil.formatNumbers(GTValues.V[tier] * 64L)))
+                                    NumberUtils.formatGrouped(GTValues.V[tier] * 64L)))
                     .register(),
             LV, MV, HV, EV);
 
@@ -891,7 +891,7 @@ public class GTMachines {
                     var creativeInfo = stack.get(GTDataComponents.CREATIVE_MACHINE_INFO);
                     int perCycle = creativeInfo != null ? creativeInfo.outputPerCycle() : 1;
                     list.add(1, Component.translatable("gtpm.universal.tooltip.fluid_stored", f.getHoverName(),
-                            FormattingUtil.formatNumbers(perCycle)));
+                            NumberUtils.formatGrouped(perCycle)));
                 }
             })
             .model(createBasicMachineModel(GTPM.id("block/machine/template/quantum/creative_container"))
@@ -914,7 +914,7 @@ public class GTMachines {
                     var creativeInfo = stack.get(GTDataComponents.CREATIVE_MACHINE_INFO);
                     int perCycle = creativeInfo != null ? creativeInfo.outputPerCycle() : 1;
                     list.add(1, Component.translatable("gtpm.universal.tooltip.item_stored", i.getHoverName(),
-                            FormattingUtil.formatNumbers(perCycle)));
+                            NumberUtils.formatGrouped(perCycle)));
                 }
             })
             .model(createBasicMachineModel(GTPM.id("block/machine/template/quantum/creative_container"))

@@ -8,7 +8,8 @@ import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.machine.storage.DrumMachine;
 import com.modularmc.gtpm.common.machine.storage.QuantumChestMachine;
 import com.modularmc.gtpm.common.machine.storage.QuantumTankMachine;
-import com.modularmc.gtpm.utils.FormattingUtil;
+
+import com.modularmc.mmclutils.utils.NumberUtils;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +24,7 @@ public final class StorageTooltips {
         return TipSpec.builder()
                 .line(TipRole.SUMMARY, Component.translatable("gtpm.machine.quantum_tank.tooltip"))
                 .line(TipRole.STAT, Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity",
-                        FormattingUtil.formatNumbers(capacity)))
+                        NumberUtils.formatGrouped(capacity)))
                 .dynamic((context, lines) -> {
                     FluidStack fluid;
                     long amount;
@@ -47,7 +48,7 @@ public final class StorageTooltips {
                     }
                     if (amount == 0 && !fluid.isEmpty()) amount = fluid.getAmount();
                     Component text = Component.translatable("gtpm.universal.tooltip.fluid_stored", fluid.getHoverName(),
-                            FormattingUtil.formatNumbers(amount));
+                            NumberUtils.formatGrouped(amount));
                     lines.add(new TipLine(text, TipRole.STAT,
                             TipMeter.of(amount, capacity, TipMeter.FLUID_START, TipMeter.FLUID_END)));
                 })
@@ -69,12 +70,12 @@ public final class StorageTooltips {
                         amount = storage == null ? 0 : storage.amount();
                     }
                     Component capacityText = Component.translatable("gtpm.universal.tooltip.item_storage_total",
-                            FormattingUtil.formatNumbers(capacity));
+                            NumberUtils.formatGrouped(capacity));
                     Component meterText = capacityText;
                     if (!item.isEmpty()) {
                         lines.add(new TipLine(capacityText, TipRole.STAT));
                         meterText = Component.translatable("gtpm.universal.tooltip.item_stored", item.getHoverName(),
-                                FormattingUtil.formatNumbers(amount));
+                                NumberUtils.formatGrouped(amount));
                     }
                     lines.add(new TipLine(meterText, TipRole.STAT,
                             TipMeter.of(amount, capacity, TipMeter.FLUID_START, TipMeter.FLUID_END)));

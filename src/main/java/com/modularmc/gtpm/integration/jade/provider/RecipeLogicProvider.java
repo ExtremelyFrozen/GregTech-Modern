@@ -11,6 +11,7 @@ import com.modularmc.gtpm.common.machine.multiblock.steam.SteamParallelMultibloc
 import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -124,7 +125,7 @@ public class RecipeLogicProvider extends MachineTraitProvider<RecipeLogic, Compo
                     MutableComponent text;
 
                     if (isSteam) {
-                        text = Component.translatable("gtpm.jade.fluid_use", FormattingUtil.formatNumbers(EUt))
+                        text = Component.translatable("gtpm.jade.fluid_use", NumberUtils.formatGrouped(EUt))
                                 .withStyle(ChatFormatting.GREEN);
                     } else {
                         var voltage = recipeInfo.getLong("voltage");
@@ -145,12 +146,12 @@ public class RecipeLogicProvider extends MachineTraitProvider<RecipeLogic, Compo
                                     .withStyle(style -> style.withColor(TooltipHelper.rainbowColor(speed)))
                                     .append(Component.literal("+")
                                             .withStyle(style -> style.withColor(GTValues.VC[speed]))
-                                            .append(FormattingUtil.formatNumbers(speed))));
+                                            .append(NumberUtils.formatGrouped(speed))));
 
                         }
                         text.append(Component.translatable("gtpm.universal.padded_parentheses",
                                 (Component.translatable("gtpm.recipe.eu.total",
-                                        FormattingUtil.formatNumbers(EUt))))
+                                        NumberUtils.formatGrouped(EUt))))
                                 .withStyle(ChatFormatting.WHITE));
                     }
 

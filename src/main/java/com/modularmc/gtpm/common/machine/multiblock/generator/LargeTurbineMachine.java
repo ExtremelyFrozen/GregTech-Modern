@@ -12,8 +12,8 @@ import com.modularmc.gtpm.api.recipe.modifier.ModifierFunction;
 import com.modularmc.gtpm.api.recipe.modifier.ParallelLogic;
 import com.modularmc.gtpm.api.recipe.modifier.RecipeModifier;
 import com.modularmc.gtpm.common.machine.multiblock.part.RotorHolderPartMachine;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -210,8 +210,8 @@ public class LargeTurbineMachine extends WorkableElectricMultiblockMachine {
 
             if (rotorHolder != null && rotorHolder.getRotorEfficiency() > 0) {
                 textList.add(Component.translatable("gtpm.multiblock.turbine.rotor_speed",
-                        FormattingUtil.formatNumbers(rotorHolder.getRotorSpeed()),
-                        FormattingUtil.formatNumbers(rotorHolder.getMaxRotorHolderSpeed())));
+                        NumberUtils.formatGrouped(rotorHolder.getRotorSpeed()),
+                        NumberUtils.formatGrouped(rotorHolder.getMaxRotorHolderSpeed())));
                 textList.add(Component.translatable("gtpm.multiblock.turbine.efficiency",
                         rotorHolder.getTotalEfficiency()));
 
@@ -220,8 +220,8 @@ public class LargeTurbineMachine extends WorkableElectricMultiblockMachine {
 
                 if (isActive()) {
                     textList.add(3, Component.translatable("gtpm.multiblock.turbine.energy_per_tick",
-                            FormattingUtil.formatNumbers(currentProduction),
-                            FormattingUtil.formatNumbers(maxProduction)));
+                            NumberUtils.formatGrouped(currentProduction),
+                            NumberUtils.formatGrouped(maxProduction)));
                 }
 
                 int rotorDurability = rotorHolder.getRotorDurabilityPercent();

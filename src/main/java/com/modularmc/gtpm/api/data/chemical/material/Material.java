@@ -19,10 +19,10 @@ import com.modularmc.gtpm.api.registry.registrate.GTRegistrate;
 import com.modularmc.gtpm.api.sync_system.FieldCodecs;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.data.GTMedicalConditions;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.TagUtil;
 
 import com.modularmc.mmclutils.utils.MathUtils;
+import com.modularmc.mmclutils.utils.StringUtils;
 import com.modularmc.registrate.localization.LocalizationDeclaration;
 
 import net.minecraft.network.chat.Component;
@@ -106,7 +106,7 @@ public class Material {
             String[] split = materialInfo.element.symbol().split("-");
             String result;
             if (split.length > 1) {
-                split[1] = FormattingUtil.toSmallUpNumbers(split[1]);
+                split[1] = StringUtils.superscriptDigits(split[1]);
                 result = split[0] + split[1];
             } else result = materialInfo.element.symbol();
             return result;
@@ -125,7 +125,7 @@ public class Material {
     }
 
     public Material setFormula(String formula, boolean withFormatting) {
-        this.chemicalFormula = withFormatting ? FormattingUtil.toSmallDownNumbers(formula) : formula;
+        this.chemicalFormula = withFormatting ? StringUtils.subscriptDigits(formula) : formula;
         return this;
     }
 

@@ -1,9 +1,9 @@
 package com.modularmc.gtpm.common.fluid.potion;
 
 import com.modularmc.gtpm.common.data.GTFluids;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
 import com.modularmc.mmclutils.utils.MathUtils;
+import com.modularmc.mmclutils.utils.NumberUtils;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -177,7 +177,7 @@ public class PotionFluidHelper {
                 unit = Component.translatable("item.gtpm.battery.charge_unit.hour");
             }
 
-            return Component.literal(FormattingUtil.formatNumbers(time)).append(unit);
+            return Component.literal(NumberUtils.formatGrouped(time)).append(unit);
         }
     }
 }

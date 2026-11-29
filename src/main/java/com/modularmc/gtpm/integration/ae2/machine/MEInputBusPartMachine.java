@@ -32,6 +32,7 @@ import com.modularmc.gtpm.integration.ae2.slot.ExportOnlyAESlot;
 import com.modularmc.gtpm.utils.FormattingUtil;
 
 import com.modularmc.mmclutils.utils.MathUtils;
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -606,7 +607,7 @@ public class MEInputBusPartMachine extends MEBusPartMachine
                     setOnAddedTooltips((slot, tooltips) -> {
                         GenericStack stock = getMEItemConfigSlot(index).getStock();
                         if (stock != null) {
-                            tooltips.add(Component.literal(FormattingUtil.formatNumbers(stock.amount())));
+                            tooltips.add(Component.literal(NumberUtils.formatGrouped(stock.amount())));
                         }
                     });
                     addEventListener(UIEvents.MOUSE_DOWN, ItemConfigSlot.this::handleStockClick);

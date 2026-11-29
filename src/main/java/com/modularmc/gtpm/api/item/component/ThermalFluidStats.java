@@ -10,6 +10,8 @@ import com.modularmc.gtpm.client.TooltipsHandler;
 import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -78,7 +80,7 @@ public class ThermalFluidStats implements IItemComponent, IComponentCapability, 
             TooltipsHandler.appendFluidTooltips(tank, tooltipComponents::add, isAdvanced, context);
         }, () -> {
             tooltipComponents.add(new TipLine(Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity",
-                    FormattingUtil.formatNumbers(capacity)), TipRole.STAT,
+                    NumberUtils.formatGrouped(capacity)), TipRole.STAT,
                     TipMeter.of(0, capacity, TipMeter.FLUID_START, TipMeter.FLUID_END)));
         });
         if (GTUtil.isShiftDown()) {

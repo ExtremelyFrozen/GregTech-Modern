@@ -14,9 +14,9 @@ import com.modularmc.gtpm.api.machine.trait.WorkLogic;
 import com.modularmc.gtpm.api.misc.EnergyContainerList;
 import com.modularmc.gtpm.api.multiblock.structurepredicate.PatternPredicate;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -213,13 +213,13 @@ public class ActiveTransformerMachine extends WorkableElectricMultiblockMachine 
         if (!formed || !workingEnabled || !active) return;
 
         textList.add(Component.translatable("gtpm.multiblock.active_transformer.max_input",
-                FormattingUtil.formatNumbers(powerInput.getTotalEUt())));
+                NumberUtils.formatGrouped(powerInput.getTotalEUt())));
         textList.add(Component.translatable("gtpm.multiblock.active_transformer.max_output",
-                FormattingUtil.formatNumbers(powerOutput.getTotalEUt())));
+                NumberUtils.formatGrouped(powerOutput.getTotalEUt())));
         textList.add(Component.translatable("gtpm.multiblock.active_transformer.average_in",
-                FormattingUtil.formatNumbers(Math.abs(powerInput.getInputPerSec() / 20))));
+                NumberUtils.formatGrouped(Math.abs(powerInput.getInputPerSec() / 20))));
         textList.add(Component.translatable("gtpm.multiblock.active_transformer.average_out",
-                FormattingUtil.formatNumbers(Math.abs(powerOutput.getOutputPerSec() / 20))));
+                NumberUtils.formatGrouped(Math.abs(powerOutput.getOutputPerSec() / 20))));
         if (!GTPMConfigHolder.INSTANCE.machines.harmlessActiveTransformers) {
             textList.add(Component.translatable("gtpm.multiblock.active_transformer.danger_enabled"));
         }

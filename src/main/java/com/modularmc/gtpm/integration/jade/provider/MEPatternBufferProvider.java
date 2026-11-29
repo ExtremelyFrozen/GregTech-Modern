@@ -6,6 +6,7 @@ import com.modularmc.gtpm.integration.ae2.machine.MEPatternBufferPartMachine;
 import com.modularmc.gtpm.integration.jade.GTElementHelper;
 import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -95,7 +96,7 @@ public class MEPatternBufferProvider extends MachineInfoProvider<MEPatternBuffer
             if (stack.isPresent() && !stack.get().isEmpty() && count > 0) {
                 tooltip.add(helper.smallItem(stack.get()));
                 Component text = Component.literal(" ")
-                        .append(Component.literal(FormattingUtil.formatNumbers(count))
+                        .append(Component.literal(NumberUtils.formatGrouped(count))
                                 .withStyle(ChatFormatting.DARK_PURPLE))
                         .append(Component.literal("× ").withStyle(ChatFormatting.WHITE))
                         .append(stack.get().getHoverName().copy().withStyle(ChatFormatting.GOLD));

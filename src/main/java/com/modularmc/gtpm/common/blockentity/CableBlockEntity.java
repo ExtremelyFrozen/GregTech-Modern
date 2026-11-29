@@ -20,10 +20,10 @@ import com.modularmc.gtpm.common.data.GTMaterialBlocks;
 import com.modularmc.gtpm.common.data.item.GTItemAbilities;
 import com.modularmc.gtpm.common.item.behavior.PortableScannerBehavior;
 import com.modularmc.gtpm.common.pipelike.cable.*;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
 import com.modularmc.mmclutils.utils.MathUtils;
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -369,10 +369,10 @@ public class CableBlockEntity extends PipeBlockEntity<Insulation, WireProperties
         if (mode == PortableScannerBehavior.DisplayMode.SHOW_ALL ||
                 mode == PortableScannerBehavior.DisplayMode.SHOW_ELECTRICAL_INFO) {
             list.add(Component.translatable("behavior.portable_scanner.eu_per_sec",
-                    Component.translatable(FormattingUtil.formatNumbers(getAverageVoltage()))
+                    Component.translatable(NumberUtils.formatGrouped(getAverageVoltage()))
                             .withStyle(ChatFormatting.RED)));
             list.add(Component.translatable("behavior.portable_scanner.amp_per_sec",
-                    Component.translatable(FormattingUtil.formatNumbers(getAverageAmperage()))
+                    Component.translatable(NumberUtils.formatGrouped(getAverageAmperage()))
                             .withStyle(ChatFormatting.RED)));
         }
 

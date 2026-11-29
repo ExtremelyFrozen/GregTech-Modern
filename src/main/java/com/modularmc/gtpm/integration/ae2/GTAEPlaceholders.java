@@ -3,7 +3,6 @@ package com.modularmc.gtpm.integration.ae2;
 import com.modularmc.gtpm.api.cover.filter.ItemFilter;
 import com.modularmc.gtpm.api.placeholder.*;
 import com.modularmc.gtpm.api.placeholder.exceptions.*;
-import com.modularmc.gtpm.utils.GTStringUtils;
 
 import com.modularmc.mmclutils.utils.ComponentUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -254,7 +253,7 @@ public class GTAEPlaceholders {
                 if (args.size() == 1)
                     return MultiLineComponent
                             .literal(countItems(ComponentUtils.plainText(args.getFirst()), grid));
-                if (GTStringUtils.equals(args.getFirst(), "filter")) {
+                if ("filter".equals(ComponentUtils.plainText(args.getFirst()))) {
                     int slot = PlaceholderUtils.toInt(args.get(1));
                     try {
                         PlaceholderUtils.checkRange("slot index", 1, 8, slot);
@@ -318,17 +317,14 @@ public class GTAEPlaceholders {
                                             List<MultiLineComponent> args) throws PlaceholderException {
                 IGrid grid = getGrid(ctx);
                 PlaceholderUtils.checkArgs(args, 1);
-                if (GTStringUtils.equals(args.getFirst(), "power")) {
-                    return MultiLineComponent.literal(grid.getSpatialService().requiredPower());
-                } else if (GTStringUtils.equals(args.getFirst(), "efficiency")) {
-                    return MultiLineComponent.literal(grid.getSpatialService().currentEfficiency());
-                } else if (GTStringUtils.equals(args.getFirst(), "sizeX")) {
-                    return MultiLineComponent.literal(getSpatialSize(grid).x);
-                } else if (GTStringUtils.equals(args.getFirst(), "sizeY")) {
-                    return MultiLineComponent.literal(getSpatialSize(grid).y);
-                } else if (GTStringUtils.equals(args.getFirst(), "sizeZ")) {
-                    return MultiLineComponent.literal(getSpatialSize(grid).z);
-                } else throw new InvalidArgsException();
+                return switch (ComponentUtils.plainText(args.getFirst())) {
+                    case "power" -> MultiLineComponent.literal(grid.getSpatialService().requiredPower());
+                    case "efficiency" -> MultiLineComponent.literal(grid.getSpatialService().currentEfficiency());
+                    case "sizeX" -> MultiLineComponent.literal(getSpatialSize(grid).x);
+                    case "sizeY" -> MultiLineComponent.literal(getSpatialSize(grid).y);
+                    case "sizeZ" -> MultiLineComponent.literal(getSpatialSize(grid).z);
+                    default -> throw new InvalidArgsException();
+                };
             }
         });
         PlaceholderHandler.addPlaceholder(new Placeholder("ae2crafting") {
@@ -339,39 +335,41 @@ public class GTAEPlaceholders {
                 IGrid grid = getGrid(ctx);
                 PlaceholderUtils.checkArgs(args, 1, true);
                 ICraftingService crafting = grid.getCraftingService();
-                if (GTStringUtils.equals(args.getFirst(), "get")) {
-                    if (GTStringUtils.equals(args.get(1), "amount"))
+                String operation = ComponentUtils.plainText(args.getFirst());
+                if ("get".equals(operation)) {
+                    if ("amount".equals(ComponentUtils.plainText(args.get(1))))
                         return MultiLineComponent.literal(crafting.getCpus().size());
                     int index = PlaceholderUtils.toInt(args.get(1));
                     int i = 0;
                     for (ICraftingCPU cpu : crafting.getCpus()) {
                         if (index - 1 == i) {
                             CraftingJobStatus job = cpu.getJobStatus();
-                            if (GTStringUtils.equals(args.get(2), "storage"))
+                            String field = ComponentUtils.plainText(args.get(2));
+                            if ("storage".equals(field))
                                 return MultiLineComponent.literal(cpu.getAvailableStorage());
-                            else if (GTStringUtils.equals(args.get(2), "threads"))
+                            else if ("threads".equals(field))
                                 return MultiLineComponent.literal(cpu.getCoProcessors());
-                            else if (GTStringUtils.equals(args.get(2), "name"))
+                            else if ("name".equals(field))
                                 return MultiLineComponent
                                         .of(cpu.getName() == null ? Component.literal("Crafting CPU " + i) :
                                                 cpu.getName().copy());
-                            else if (GTStringUtils.equals(args.get(2), "selectionMode"))
+                            else if ("selectionMode".equals(field))
                                 return MultiLineComponent.literal(cpu.getSelectionMode().name());
                             else if (job == null) return MultiLineComponent.literal(0);
-                            else if (GTStringUtils.equals(args.get(2), "amount"))
+                            else if ("amount".equals(field))
                                 return MultiLineComponent.literal(job.crafting().amount());
-                            else if (GTStringUtils.equals(args.get(2), "item"))
+                            else if ("item".equals(field))
                                 return MultiLineComponent.of(job.crafting().what().getDisplayName().copy());
-                            else if (GTStringUtils.equals(args.get(2), "progress"))
+                            else if ("progress".equals(field))
                                 return MultiLineComponent.literal(job.progress());
-                            else if (GTStringUtils.equals(args.get(2), "time"))
+                            else if ("time".equals(field))
                                 return MultiLineComponent.literal(job.elapsedTimeNanos());
                             else throw new InvalidArgsException();
                         }
                         i++;
                     }
                     throw new OutOfRangeException("cpu number", 1, crafting.getCpus().size(), index);
-                } // else if (GTStringUtils.equals(args.get(0), "request")) {} gonna implement that someday :)
+                }
                 throw new InvalidArgsException();
             }
         });

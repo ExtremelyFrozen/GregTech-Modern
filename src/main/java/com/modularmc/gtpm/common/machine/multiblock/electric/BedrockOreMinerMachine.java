@@ -19,9 +19,9 @@ import com.modularmc.gtpm.common.data.GTMaterialBlocks;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.machine.trait.BedrockOreMinerLogic;
 import com.modularmc.gtpm.common.machine.trait.FluidDrillLogic;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -104,7 +104,7 @@ public class BedrockOreMinerMachine extends WorkableElectricMultiblockMachine {
         }
         float tickRate = getLevel().tickRateManager().tickrate();
         float orePerSecond = Mth.floor(logic.getOreToProduce() * tickRate / FluidDrillLogic.MAX_PROGRESS);
-        Component amountInfo = Component.literal(FormattingUtil.formatNumbers(orePerSecond) + "/s")
+        Component amountInfo = Component.literal(NumberUtils.formatGrouped(orePerSecond) + "/s")
                 .withStyle(ChatFormatting.BLUE);
         textList.add(Component.translatable("gtpm.multiblock.ore_rig.ore_amount", amountInfo)
                 .withStyle(ChatFormatting.GRAY));

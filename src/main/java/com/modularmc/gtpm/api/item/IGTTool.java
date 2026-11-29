@@ -32,6 +32,7 @@ import com.modularmc.gtpm.data.recipe.VanillaRecipeHelper;
 import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -773,28 +774,29 @@ public interface IGTTool extends HeldItemUIProvider, ItemLike {
             int durability = tool.getTotalMaxDurability(stack);
             int damageRemaining = durability - stack.getDamageValue() + 1;
             if (toolStats.isSuitableForCrafting(stack)) {
-                tooltip.add(Component.translatable("item.gtpm.tool.tooltip.crafting_uses", FormattingUtil
-                        .formatNumbers(damageRemaining / Math.max(1, toolStats.getToolDamagePerCraft(stack)))));
+                tooltip.add(Component.translatable("item.gtpm.tool.tooltip.crafting_uses",
+                        NumberUtils
+                                .formatGrouped(damageRemaining / Math.max(1, toolStats.getToolDamagePerCraft(stack)))));
             }
             tooltip.add(Component.translatable("item.gtpm.tool.tooltip.max_uses",
-                    FormattingUtil.formatNumbers(durability)));
+                    NumberUtils.formatGrouped(durability)));
             tooltip.add(new TipLine(Component.translatable("item.gtpm.tool.tooltip.general_uses",
-                    FormattingUtil.formatNumbers(damageRemaining)), TipRole.STAT,
+                    NumberUtils.formatGrouped(damageRemaining)), TipRole.STAT,
                     TipMeter.of(damageRemaining, durability + 1L, TipMeter.DURABILITY_START, TipMeter.DURABILITY_END)));
         }
 
         // attack info
         if (toolStats.isSuitableForAttacking(stack)) {
             tooltip.add(Component.translatable("item.gtpm.tool.tooltip.attack_damage",
-                    FormattingUtil.formatNumbers(2 + tool.getTotalAttackDamage())));
+                    NumberUtils.formatGrouped(2 + tool.getTotalAttackDamage())));
             tooltip.add(Component.translatable("item.gtpm.tool.tooltip.attack_speed",
-                    FormattingUtil.formatNumbers(4 + tool.getTotalAttackSpeed())));
+                    NumberUtils.formatGrouped(4 + tool.getTotalAttackSpeed())));
         }
 
         // mining info
         if (toolStats.isSuitableForBlockBreak(stack)) {
             tooltip.add(Component.translatable("item.gtpm.tool.tooltip.mining_speed",
-                    FormattingUtil.formatNumbers(tool.getTotalToolSpeed())));
+                    NumberUtils.formatGrouped(tool.getTotalToolSpeed())));
 
             int harvestLevel = tool.getTotalHarvestLevel();
             String harvestName = "item.gtpm.tool.harvest_level." + harvestLevel;

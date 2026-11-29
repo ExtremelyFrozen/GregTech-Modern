@@ -23,9 +23,9 @@ import com.modularmc.gtpm.common.capability.LocalizedHazardSavedData;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.data.GTSoundEntries;
 import com.modularmc.gtpm.common.network.packets.prospecting.SPacketProspectBedrockFluid;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -330,11 +330,11 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
 
             // Coordinates of the block
             list.add(Component.translatable("behavior.portable_scanner.position",
-                    Component.translatable(FormattingUtil.formatNumbers(pos.getX()))
+                    Component.translatable(NumberUtils.formatGrouped(pos.getX()))
                             .withStyle(ChatFormatting.AQUA),
-                    Component.translatable(FormattingUtil.formatNumbers(pos.getY()))
+                    Component.translatable(NumberUtils.formatGrouped(pos.getY()))
                             .withStyle(ChatFormatting.AQUA),
-                    Component.translatable(FormattingUtil.formatNumbers(pos.getZ()))
+                    Component.translatable(NumberUtils.formatGrouped(pos.getZ()))
                             .withStyle(ChatFormatting.AQUA),
                     Component.translatable(level.dimension().location().toString())
                             .withStyle(ChatFormatting.AQUA)));
@@ -342,9 +342,9 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
             // Hardness and blast resistance
             list.add(Component.translatable("behavior.portable_scanner.block_hardness",
                     Component.translatable(
-                            FormattingUtil.formatNumbers(block.defaultDestroyTime()))
+                            NumberUtils.formatGrouped(block.defaultDestroyTime()))
                             .withStyle(ChatFormatting.YELLOW),
-                    Component.translatable(FormattingUtil.formatNumbers(block.getExplosionResistance()))
+                    Component.translatable(NumberUtils.formatGrouped(block.getExplosionResistance()))
                             .withStyle(ChatFormatting.YELLOW)));
 
             // Possible block states
@@ -395,9 +395,9 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
                         energyCost += 500;
                         allTanksEmpty = false;
                         list.add(Component.translatable("behavior.portable_scanner.tank", i,
-                                Component.translatable(FormattingUtil.formatNumbers(fluidStack.getAmount()))
+                                Component.translatable(NumberUtils.formatGrouped(fluidStack.getAmount()))
                                         .withStyle(ChatFormatting.GREEN),
-                                Component.translatable(FormattingUtil.formatNumbers(fluidHandler.getTankCapacity(i)))
+                                Component.translatable(NumberUtils.formatGrouped(fluidHandler.getTankCapacity(i)))
                                         .withStyle(ChatFormatting.YELLOW),
                                 ((MutableComponent) fluidStack.getHoverName()).withStyle(ChatFormatting.GOLD)));
                     }
@@ -428,30 +428,30 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
                     if (energyContainer.getInputVoltage() > 0) {
                         list.add(Component.translatable("behavior.portable_scanner.divider"));
                         list.add(Component.translatable("behavior.portable_scanner.energy_container_in",
-                                Component.translatable(FormattingUtil.formatNumbers(energyContainer.getInputVoltage()))
+                                Component.translatable(NumberUtils.formatGrouped(energyContainer.getInputVoltage()))
                                         .withStyle(ChatFormatting.RED),
                                 Component.translatable(
                                         GTValues.VN[GTUtil.getTierByVoltage(energyContainer.getInputVoltage())])
                                         .withStyle(ChatFormatting.RED),
-                                Component.translatable(FormattingUtil.formatNumbers(energyContainer.getInputAmperage()))
+                                Component.translatable(NumberUtils.formatGrouped(energyContainer.getInputAmperage()))
                                         .withStyle(ChatFormatting.RED)));
                     }
                     if (energyContainer.getOutputVoltage() > 0) {
                         list.add(Component.translatable("behavior.portable_scanner.divider"));
                         list.add(Component.translatable("behavior.portable_scanner.energy_container_out",
-                                Component.translatable(FormattingUtil.formatNumbers(energyContainer.getOutputVoltage()))
+                                Component.translatable(NumberUtils.formatGrouped(energyContainer.getOutputVoltage()))
                                         .withStyle(ChatFormatting.RED),
                                 Component.translatable(
                                         GTValues.VN[GTUtil.getTierByVoltage(energyContainer.getOutputVoltage())])
                                         .withStyle(ChatFormatting.RED),
                                 Component.translatable(
-                                        FormattingUtil.formatNumbers(energyContainer.getOutputAmperage()))
+                                        NumberUtils.formatGrouped(energyContainer.getOutputAmperage()))
                                         .withStyle(ChatFormatting.RED)));
                     }
                     list.add(Component.translatable("behavior.portable_scanner.energy_container_storage",
-                            Component.translatable(FormattingUtil.formatNumbers(energyContainer.getEnergyStored()))
+                            Component.translatable(NumberUtils.formatGrouped(energyContainer.getEnergyStored()))
                                     .withStyle(ChatFormatting.GREEN),
-                            Component.translatable(FormattingUtil.formatNumbers(energyContainer.getEnergyCapacity()))
+                            Component.translatable(NumberUtils.formatGrouped(energyContainer.getEnergyCapacity()))
                                     .withStyle(ChatFormatting.YELLOW)));
                 }
             }
@@ -470,9 +470,9 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
                     if (workableMachine.getMaxProgress() > 0) {
                         list.add(Component.translatable("behavior.portable_scanner.divider"));
                         list.add(Component.translatable("behavior.portable_scanner.machine_progress",
-                                Component.translatable(FormattingUtil.formatNumbers(workableMachine.getProgress()))
+                                Component.translatable(NumberUtils.formatGrouped(workableMachine.getProgress()))
                                         .withStyle(ChatFormatting.GREEN),
-                                Component.translatable(FormattingUtil.formatNumbers(workableMachine.getMaxProgress()))
+                                Component.translatable(NumberUtils.formatGrouped(workableMachine.getMaxProgress()))
                                         .withStyle(ChatFormatting.YELLOW)));
                     }
                 }
@@ -500,10 +500,10 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
                                 EUt > 0 ? "behavior.portable_scanner.workable_consumption" :
                                         "behavior.portable_scanner.workable_production",
                                 // TODO is this supposed to show voltage or total EU/t?
-                                Component.translatable(FormattingUtil.formatNumbers(Math.abs(EUt)))
+                                Component.translatable(NumberUtils.formatGrouped(Math.abs(EUt)))
                                         .withStyle(ChatFormatting.RED),
                                 Component.translatable(
-                                        FormattingUtil.formatNumbers(Math.abs(EUt) / displayVoltage))
+                                        NumberUtils.formatGrouped(Math.abs(EUt) / displayVoltage))
                                         .withStyle(ChatFormatting.RED)));
                     }
                 }
@@ -585,7 +585,7 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
                 if (environmentHazardZone != null) {
                     list.add(Component.translatable("behavior.portable_scanner.environmental_hazard",
                             Component.translatable("gtpm.medical_condition." + environmentHazardZone.condition().name),
-                            Component.literal(FormattingUtil.formatNumbers(environmentHazardZone.strength()))));
+                            Component.literal(NumberUtils.formatGrouped(environmentHazardZone.strength()))));
                 } else {
                     list.add(Component.translatable("behavior.portable_scanner.environmental_hazard.nothing"));
                 }
@@ -595,7 +595,7 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
                 if (localHazardZone != null) {
                     list.add(Component.translatable("behavior.portable_scanner.local_hazard",
                             Component.translatable("gtpm.medical_condition." + localHazardZone.condition().name),
-                            Component.literal(FormattingUtil.formatNumbers(localHazardZone.strength()))));
+                            Component.literal(NumberUtils.formatGrouped(localHazardZone.strength()))));
                 } else {
                     list.add(Component.translatable("behavior.portable_scanner.local_hazard.nothing"));
                 }

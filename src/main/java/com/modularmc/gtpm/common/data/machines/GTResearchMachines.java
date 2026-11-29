@@ -26,8 +26,8 @@ import com.modularmc.gtpm.common.machine.multiblock.part.ObjectHolderMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.OpticalComputationHatchMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.OpticalDataHatchMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.hpca.*;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -130,9 +130,9 @@ public class GTResearchMachines {
                     Component.translatable("gtpm.machine.data_bank.tooltip.1"),
                     Component.translatable("gtpm.machine.data_bank.tooltip.2"),
                     Component.translatable("gtpm.machine.data_bank.tooltip.3",
-                            FormattingUtil.formatNumbers(DataBankMachine.EUT_PER_HATCH)),
+                            NumberUtils.formatGrouped(DataBankMachine.EUT_PER_HATCH)),
                     Component.translatable("gtpm.machine.data_bank.tooltip.4",
-                            FormattingUtil.formatNumbers(DataBankMachine.EUT_PER_HATCH_CHAINED)))
+                            NumberUtils.formatGrouped(DataBankMachine.EUT_PER_HATCH_CHAINED)))
             .pattern(MultiblockControllerMachine.DEFAULT_STRUCTURE, definition -> PatternBuilder.start(definition)
                     .appendDefinition()
                     .build())
@@ -152,7 +152,7 @@ public class GTResearchMachines {
                     Component.translatable("gtpm.machine.network_switch.tooltip.1"),
                     Component.translatable("gtpm.machine.network_switch.tooltip.2"),
                     Component.translatable("gtpm.machine.network_switch.tooltip.3",
-                            FormattingUtil.formatNumbers(NetworkSwitchMachine.EUT_PER_HATCH)))
+                            NumberUtils.formatGrouped(NetworkSwitchMachine.EUT_PER_HATCH)))
             .pattern(MultiblockControllerMachine.DEFAULT_STRUCTURE, definition -> PatternBuilder.start(definition)
                     .appendDefinition()
                     .build())

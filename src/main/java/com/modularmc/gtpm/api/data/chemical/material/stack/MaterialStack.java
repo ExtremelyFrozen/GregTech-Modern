@@ -2,7 +2,8 @@ package com.modularmc.gtpm.api.data.chemical.material.stack;
 
 import com.modularmc.gtpm.api.data.chemical.material.Material;
 import com.modularmc.gtpm.common.data.GTMaterials;
-import com.modularmc.gtpm.utils.FormattingUtil;
+
+import com.modularmc.mmclutils.utils.StringUtils;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -75,7 +76,7 @@ public record MaterialStack(@NotNull Material material, long amount) {
             string += material.getChemicalFormula();
         }
         if (amount > 1) {
-            string += FormattingUtil.toSmallDownNumbers(Long.toString(amount));
+            string += StringUtils.subscriptDigits(Long.toString(amount));
         }
         return string;
     }

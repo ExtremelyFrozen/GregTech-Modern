@@ -9,8 +9,8 @@ import com.modularmc.gtpm.api.recipe.GTRecipeType;
 import com.modularmc.gtpm.api.recipe.handler.RecipeHandlerList;
 import com.modularmc.gtpm.common.data.GTItems;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
-import com.modularmc.gtpm.utils.GTStringUtils;
 
+import com.modularmc.mmclutils.utils.ItemUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -56,7 +56,7 @@ public enum FormingPressLogic implements GTRecipeType.ICustomRecipeLogic {
         GTRecipe buildRecipe() {
             ItemStack output = item.copyWithCount(1);
             output.set(DataComponents.CUSTOM_NAME, mold.getHoverName());
-            return GTRecipeTypes.FORMING_PRESS_RECIPES.recipeBuilder(GTStringUtils.itemStackToString(output))
+            return GTRecipeTypes.FORMING_PRESS_RECIPES.recipeBuilder(ItemUtils.formatStack(output))
                     .notConsumable(mold)
                     .inputItems(item.copyWithCount(1))
                     .outputItems(output)

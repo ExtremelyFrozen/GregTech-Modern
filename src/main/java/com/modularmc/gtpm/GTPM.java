@@ -5,7 +5,8 @@ import com.modularmc.gtpm.api.GTValues;
 import com.modularmc.gtpm.common.CommonProxy;
 import com.modularmc.gtpm.common.network.GTNetwork;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.utils.FormattingUtil;
+
+import com.modularmc.mmclutils.utils.StringUtils;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
@@ -73,8 +74,8 @@ public class GTPM {
             path = path.substring(i + 1);
         }
         // only convert it to camel_case if it has any uppercase to begin with
-        if (FormattingUtil.hasUpperCase(path)) {
-            path = FormattingUtil.toLowerCaseUnderscore(path);
+        if (StringUtils.hasUpperCase(path)) {
+            path = StringUtils.toLowerUnderscore(path);
         }
         return TEMPLATE_LOCATION.withPath(path);
     }

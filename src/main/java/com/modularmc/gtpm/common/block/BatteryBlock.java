@@ -2,8 +2,8 @@ package com.modularmc.gtpm.common.block;
 
 import com.modularmc.gtpm.api.GTValues;
 import com.modularmc.gtpm.api.machine.multiblock.IBatteryData;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -51,7 +51,7 @@ public class BatteryBlock extends Block {
             tooltip.add(Component.translatable("block.gtpm.substation_capacitor.tooltip_empty"));
         } else {
             tooltip.add(Component.translatable("block.gtpm.substation_capacitor.tooltip_filled",
-                    FormattingUtil.formatNumbers(this.data.getCapacity())));
+                    NumberUtils.formatGrouped(this.data.getCapacity())));
         }
     }
 

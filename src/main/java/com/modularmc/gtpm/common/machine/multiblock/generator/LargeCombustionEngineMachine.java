@@ -26,9 +26,9 @@ import com.modularmc.gtpm.api.recipe.modifier.RecipeModifier;
 import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.data.recipe.builder.GTRecipeBuilder;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
 import com.modularmc.mmclutils.utils.MathUtils;
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -283,7 +283,7 @@ public class LargeCombustionEngineMachine extends WorkableElectricMultiblockMach
         var fuel = FluidRecipeCapability.CAP
                 .of(recipe.getInputContents(FluidRecipeCapability.CAP).getFirst().getContent());
         int neededAmount = MathUtils.saturatedCast(parallel * fuel.amount());
-        return ChatFormatting.RED + FormattingUtil.formatNumbers(neededAmount) + "mB";
+        return ChatFormatting.RED + NumberUtils.formatGrouped(neededAmount) + "mB";
     }
 
     @Override

@@ -30,6 +30,7 @@ import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.TagUtil;
 import com.modularmc.gtpm.utils.memoization.MemoizedBlockSupplier;
 
+import com.modularmc.mmclutils.utils.StringUtils;
 import com.modularmc.registrate.localization.LocalizationDeclaration;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
@@ -1775,7 +1776,7 @@ public class TagPrefix {
     }
 
     public String getLowerCaseName() {
-        return FormattingUtil.toLowerCaseUnderscore(this.name);
+        return StringUtils.toLowerUnderscore(this.name);
     }
 
     public String getUnlocalizedName() {

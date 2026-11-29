@@ -57,6 +57,7 @@ import com.modularmc.gtpm.common.machine.storage.QuantumTankMachine;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.LocalizationDeclaration;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -482,13 +483,13 @@ public class GTMachineUtils {
                         .tooltips(Component.translatable("gtpm.machine.transformer.description"),
                                 Component.translatable("gtpm.machine.transformer.tooltip_tool_usage"),
                                 Component.translatable("gtpm.machine.transformer.tooltip_transform_down",
-                                        baseAmp, FormattingUtil.formatNumbers(GTValues.V[tier + 1]),
+                                        baseAmp, NumberUtils.formatGrouped(GTValues.V[tier + 1]),
                                         GTValues.VNF[tier + 1],
-                                        baseAmp * 4, FormattingUtil.formatNumbers(GTValues.V[tier]),
+                                        baseAmp * 4, NumberUtils.formatGrouped(GTValues.V[tier]),
                                         GTValues.VNF[tier]),
                                 Component.translatable("gtpm.machine.transformer.tooltip_transform_up",
-                                        baseAmp * 4, FormattingUtil.formatNumbers(GTValues.V[tier]), GTValues.VNF[tier],
-                                        baseAmp, FormattingUtil.formatNumbers(GTValues.V[tier + 1]),
+                                        baseAmp * 4, NumberUtils.formatGrouped(GTValues.V[tier]), GTValues.VNF[tier],
+                                        baseAmp, NumberUtils.formatGrouped(GTValues.V[tier + 1]),
                                         GTValues.VNF[tier + 1]))
                         .register(),
                 GTValues.tiersBetween(ULV, GTCEuAPI.isHighTier() ? OpV : UV));
@@ -576,7 +577,7 @@ public class GTMachineUtils {
                                 Component.translatable("gtpm.universal.tooltip.item_storage_capacity",
                                         batterySlotSize),
                                 Component.translatable("gtpm.universal.tooltip.voltage_in_out",
-                                        FormattingUtil.formatNumbers(GTValues.V[tier]),
+                                        NumberUtils.formatGrouped(GTValues.V[tier]),
                                         GTValues.VNF[tier]),
                                 Component.translatable("gtpm.universal.tooltip.amperage_in_till",
                                         batterySlotSize * BatteryBufferMachine.AMPS_PER_BATTERY_NORMAL),
@@ -606,7 +607,7 @@ public class GTMachineUtils {
                                                 VNF[tier])))
                         .tooltips(Component.translatable("gtpm.universal.tooltip.item_storage_capacity", itemSlotSize),
                                 Component.translatable("gtpm.universal.tooltip.voltage_in_out",
-                                        FormattingUtil.formatNumbers(GTValues.V[tier]),
+                                        NumberUtils.formatGrouped(GTValues.V[tier]),
                                         GTValues.VNF[tier]),
                                 Component.translatable("gtpm.universal.tooltip.amperage_in_till",
                                         itemSlotSize * BatteryBufferMachine.AMPS_PER_BATTERY_CHARGER))
@@ -667,7 +668,7 @@ public class GTMachineUtils {
         return registerTieredMachines(registrate, amperage + "a_laser_" + name + "_hatch",
                 (holder, tier) -> new LaserHatchPartMachine(holder, io, tier, amperage), (tier, builder) -> builder
                         .localization(text -> text
-                                .source(VNF[tier] + "§r " + FormattingUtil.formatNumbers(amperage) + "§eA§r Laser " +
+                                .source(VNF[tier] + "§r " + NumberUtils.formatGrouped(amperage) + "§eA§r Laser " +
                                         FormattingUtil.toEnglishName(name) + " Hatch")
                                 .translation(MinecraftLocale.ZH_CN, "%d§e安§r%s§r激光%s仓".formatted(amperage, VNF[tier],
                                         io == IN ? "靶" : "源")))
@@ -1094,17 +1095,17 @@ public class GTMachineUtils {
         var tooltipComponents = new ObjectArrayList<Component>(3);
         tooltipComponents.add(input ?
                 Component.translatable("gtpm.universal.tooltip.voltage_in",
-                        FormattingUtil.formatNumbers(voltage), GTValues.VNF[tier]) :
+                        NumberUtils.formatGrouped(voltage), GTValues.VNF[tier]) :
                 Component.translatable("gtpm.universal.tooltip.voltage_out",
-                        FormattingUtil.formatNumbers(voltage), GTValues.VNF[tier]));
+                        NumberUtils.formatGrouped(voltage), GTValues.VNF[tier]));
         tooltipComponents.add(Component.translatable(
                 "gtpm.universal.tooltip.energy_storage_capacity",
-                FormattingUtil.formatNumbers(energyCapacity)));
+                NumberUtils.formatGrouped(energyCapacity)));
         if (recipeType.getMaxInputs(FluidRecipeCapability.CAP) > 0 ||
                 recipeType.getMaxOutputs(FluidRecipeCapability.CAP) > 0) {
             tooltipComponents.add(Component.translatable(
                     "gtpm.universal.tooltip.fluid_storage_capacity",
-                    FormattingUtil.formatNumbers(tankCapacity)));
+                    NumberUtils.formatGrouped(tankCapacity)));
         }
         return tooltipComponents.toArray(Component[]::new);
     }

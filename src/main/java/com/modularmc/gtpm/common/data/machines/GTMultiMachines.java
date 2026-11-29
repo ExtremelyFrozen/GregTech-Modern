@@ -32,9 +32,9 @@ import com.modularmc.gtpm.common.machine.multiblock.primitive.PrimitiveBlastFurn
 import com.modularmc.gtpm.common.machine.multiblock.primitive.PrimitivePumpMachine;
 import com.modularmc.gtpm.common.machine.multiblock.steam.SteamParallelMultiblockMachine;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -62,7 +62,7 @@ import static com.modularmc.gtpm.common.data.GTRecipeTypes.DUMMY_RECIPES;
 import static com.modularmc.gtpm.common.data.machines.GTMachineUtils.*;
 import static com.modularmc.gtpm.common.data.models.GTMachineModels.*;
 import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
-import static com.modularmc.gtpm.utils.FormattingUtil.toRomanNumeral;
+import static com.modularmc.mmclutils.utils.StringUtils.romanNumeral;
 
 @TransVariants(keyPrefix = "gtpm",
                value = {
@@ -319,7 +319,7 @@ public class GTMultiMachines {
                 if (controller instanceof CoilWorkableElectricMultiblockMachine coilMachine && controller.isFormed()) {
                     components.add(Component.translatable("gtpm.multiblock.blast_furnace.max_temperature",
                             Component.translatable(
-                                    FormattingUtil.formatNumbers(coilMachine.getCoilType().getCoilTemperature() +
+                                    NumberUtils.formatGrouped(coilMachine.getCoilType().getCoilTemperature() +
                                             100L * Math.max(0, coilMachine.getTier() - GTValues.MV)) + "K")
                                     .setStyle(Style.EMPTY.withColor(ChatFormatting.RED))));
                 }
@@ -556,9 +556,9 @@ public class GTMultiMachines {
             FusionReactorMachine::new, (tier, builder) -> builder
                     .rotationState(RotationState.ALL)
                     .localization(text -> text
-                            .source("Fusion Reactor Computer MK %s".formatted(toRomanNumeral(tier - 5)))
+                            .source("Fusion Reactor Computer MK %s".formatted(romanNumeral(tier - 5)))
                             .translation(MinecraftLocale.ZH_CN,
-                                    "核聚变反应堆控制电脑 MK-" + toRomanNumeral(tier - 5)))
+                                    "核聚变反应堆控制电脑 MK-" + romanNumeral(tier - 5)))
                     .recipeType(GTRecipeTypes.FUSION_RECIPES)
                     .recipeModifiers(DEFAULT_ENVIRONMENT_REQUIREMENT,
                             FusionReactorMachine::recipeModifier, BATCH_MODE)
@@ -606,12 +606,12 @@ public class GTMultiMachines {
                     .tooltips(
                             Component.translatable("gtpm.machine.fluid_drilling_rig.description"),
                             Component.translatable("gtpm.machine.fluid_drilling_rig.depletion",
-                                    FormattingUtil.formatNumbers(100.0 / FluidDrillMachine.getDepletionChance(tier))),
+                                    NumberUtils.formatGrouped(100.0 / FluidDrillMachine.getDepletionChance(tier))),
                             Component.translatable("gtpm.universal.tooltip.energy_tier_range", GTValues.VNF[tier],
                                     GTValues.VNF[tier + 1]),
                             Component.translatable("gtpm.machine.fluid_drilling_rig.production",
                                     FluidDrillMachine.getRigMultiplier(tier),
-                                    FormattingUtil.formatNumbers(FluidDrillMachine.getRigMultiplier(tier) * 1.5)))
+                                    NumberUtils.formatGrouped(FluidDrillMachine.getRigMultiplier(tier) * 1.5)))
                     .appearanceBlock(() -> FluidDrillMachine.getCasingState(tier))
                     .pattern(MultiblockControllerMachine.DEFAULT_STRUCTURE,
                             (definition) -> PatternBuilder.start(definition)
@@ -850,13 +850,13 @@ public class GTMultiMachines {
                     .tooltips(
                             Component.translatable("gtpm.machine.bedrock_ore_miner.description"),
                             Component.translatable("gtpm.machine.bedrock_ore_miner.depletion",
-                                    FormattingUtil.formatNumbers(
+                                    NumberUtils.formatGrouped(
                                             100.0 / BedrockOreMinerMachine.getDepletionChance(tier))),
                             Component.translatable("gtpm.universal.tooltip.energy_tier_range",
                                     GTValues.VNF[tier], GTValues.VNF[tier + 1]),
                             Component.translatable("gtpm.machine.bedrock_ore_miner.production",
                                     BedrockOreMinerMachine.getRigMultiplier(tier),
-                                    FormattingUtil.formatNumbers(
+                                    NumberUtils.formatGrouped(
                                             BedrockOreMinerMachine.getRigMultiplier(tier) * 1.5)))
                     .appearanceBlock(() -> BedrockOreMinerMachine.getCasingState(tier))
                     .pattern(MultiblockControllerMachine.DEFAULT_STRUCTURE,

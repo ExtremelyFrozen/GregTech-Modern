@@ -8,6 +8,7 @@ import com.modularmc.gtpm.api.recipe.chance.logic.ChanceLogic;
 import com.modularmc.gtpm.api.recipe.content.Content;
 import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -221,7 +222,7 @@ public final class GTRecipeXEIHelper {
     public static List<Component> getRecipeParaText(GTRecipeDefinition recipe, int duration, long eu) {
         List<Component> texts = new ArrayList<>();
         if (!RecipeData.getBoolean(recipe.data, "hide_duration")) {
-            texts.add(Component.translatable("gtpm.recipe.duration", FormattingUtil.formatNumbers(duration / 20f)));
+            texts.add(Component.translatable("gtpm.recipe.duration", NumberUtils.formatGrouped(duration / 20f)));
         }
         if (eu != 0) {
             long euTotal = Math.abs(eu) * duration;
@@ -231,9 +232,9 @@ public final class GTRecipeXEIHelper {
                 int minimumCWUt = Math.max(recipe.tickInputs.get(CWURecipeCapability.CAP).stream()
                         .map(Content::getContent).mapToInt(CWURecipeCapability.CAP::of).sum(), 1);
                 texts.add(Component.translatable("gtpm.recipe.max_eu",
-                        FormattingUtil.formatNumbers(euTotal / minimumCWUt)));
+                        NumberUtils.formatGrouped(euTotal / minimumCWUt)));
             } else {
-                texts.add(Component.translatable("gtpm.recipe.total", FormattingUtil.formatNumbers(euTotal)));
+                texts.add(Component.translatable("gtpm.recipe.total", NumberUtils.formatGrouped(euTotal)));
             }
         }
 

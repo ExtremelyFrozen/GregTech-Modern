@@ -15,8 +15,8 @@ import com.modularmc.gtpm.common.block.*;
 import com.modularmc.gtpm.common.pipelike.cable.Insulation;
 import com.modularmc.gtpm.common.pipelike.fluidpipe.FluidPipeType;
 import com.modularmc.gtpm.common.pipelike.item.ItemPipeType;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.StringUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -122,7 +122,7 @@ public class GTMaterialBlocks {
             final TagPrefix.OreType oreType = ore.getValue();
             String typePrefix = "";
             if (oreTag != TagPrefix.ore) {
-                typePrefix = FormattingUtil.toLowerCaseUnderscore(oreTag.name) + "_";
+                typePrefix = StringUtils.toLowerUnderscore(oreTag.name) + "_";
             }
             var entry = registrate.block("%s%s_ore".formatted(typePrefix, material.getName()),
                     properties -> oreTag.blockConstructor().create(properties, oreTag, material))

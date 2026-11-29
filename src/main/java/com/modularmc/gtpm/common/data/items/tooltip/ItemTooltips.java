@@ -4,8 +4,8 @@ import com.modularmc.gtpm.api.GTValues;
 import com.modularmc.gtpm.api.tooltip.TipRole;
 import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.client.util.TooltipHelper;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 
 import net.minecraft.network.chat.Component;
@@ -86,7 +86,7 @@ public final class ItemTooltips {
     private static TipSpec fluidTransfer(TipSpec feature, int tier) {
         return TipSpec.builder().include(feature)
                 .line(TipRole.STAT, Component.translatable("gtpm.universal.tooltip.fluid_transfer_rate",
-                        FormattingUtil.formatNumbers(PUMP_SCALING.applyAsInt(tier))))
+                        NumberUtils.formatGrouped(PUMP_SCALING.applyAsInt(tier))))
                 .build();
     }
 

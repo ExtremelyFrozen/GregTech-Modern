@@ -3,9 +3,11 @@ package com.modularmc.gtpm.api.recipe;
 import com.modularmc.gtpm.api.GTValues;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.data.recipe.builder.GTRecipeBuilder;
-import com.modularmc.gtpm.utils.GTStringUtils;
 import com.modularmc.gtpm.utils.GTUtil;
 import com.modularmc.gtpm.utils.ResearchManager;
+
+import com.modularmc.mmclutils.utils.FluidUtils;
+import com.modularmc.mmclutils.utils.ItemUtils;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -65,8 +67,8 @@ public abstract class ResearchRecipeBuilder<T extends ResearchRecipeBuilder<T>> 
         }
 
         if (researchId == null) {
-            if (!itemResearchStack.isEmpty()) researchId = GTStringUtils.itemStackToString(itemResearchStack);
-            else researchId = GTStringUtils.fluidStackToString(fluidResearchStack);
+            if (!itemResearchStack.isEmpty()) researchId = ItemUtils.formatStack(itemResearchStack);
+            else researchId = FluidUtils.formatStack(fluidResearchStack);
         }
 
         if (dataStack == null) {

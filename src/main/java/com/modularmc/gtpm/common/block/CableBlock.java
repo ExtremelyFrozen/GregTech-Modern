@@ -19,9 +19,9 @@ import com.modularmc.gtpm.common.data.GTDamageTypes;
 import com.modularmc.gtpm.common.data.GTMaterialBlocks;
 import com.modularmc.gtpm.common.pipelike.cable.Insulation;
 import com.modularmc.gtpm.common.pipelike.cable.LevelEnergyNet;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -139,11 +139,11 @@ public class CableBlock extends MaterialPipeBlock<Insulation, WireProperties, Le
         if (wireProperties.isSuperconductor())
             tooltip.add(Component.translatable("gtpm.cable.superconductor", GTValues.VN[tier]));
         tooltip.add(Component.translatable("gtpm.cable.voltage",
-                FormattingUtil.formatNumbers(wireProperties.getVoltage()), GTValues.VNF[tier]));
+                NumberUtils.formatGrouped(wireProperties.getVoltage()), GTValues.VNF[tier]));
         tooltip.add(Component.translatable("gtpm.cable.amperage",
-                FormattingUtil.formatNumbers(wireProperties.getAmperage())));
+                NumberUtils.formatGrouped(wireProperties.getAmperage())));
         tooltip.add(Component.translatable("gtpm.cable.loss_per_block",
-                FormattingUtil.formatNumbers(wireProperties.getLossPerBlock())));
+                NumberUtils.formatGrouped(wireProperties.getLossPerBlock())));
     }
 
     @Override

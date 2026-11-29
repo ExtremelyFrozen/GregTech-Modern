@@ -11,8 +11,8 @@ import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.common.machine.multiblock.part.DiodePartMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.EnergyHatchPartMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.LaserHatchPartMachine;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 
 import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
@@ -90,7 +90,7 @@ public final class EnergyHatchTooltips {
     public static TipSpec diode(int tier) {
         return TipSpec.builder().include(DIODE)
                 .line(TipRole.STAT,
-                        VOLTAGE_BOTH.component(FormattingUtil.formatNumbers(GTValues.V[tier]), GTValues.VNF[tier]))
+                        VOLTAGE_BOTH.component(NumberUtils.formatGrouped(GTValues.V[tier]), GTValues.VNF[tier]))
                 .line(TipRole.STAT, DIODE_AMPS.component(DiodePartMachine.AmpMode.MODE_1A.getAmpValue(),
                         DiodePartMachine.MAX_AMPS))
                 .include(PartTooltips.SHARED).build();
@@ -99,11 +99,11 @@ public final class EnergyHatchTooltips {
     private static TipSpec.Builder stats(int tier, IO io, int amperage, long capacity) {
         TipSpec.Template voltage = io == IO.OUT ? VOLTAGE_OUT : VOLTAGE_IN;
         TipSpec.Template amps = io == IO.OUT ? AMPERAGE_OUT : AMPERAGE_IN;
-        var capacityLine = new TipLine(CAPACITY.component(FormattingUtil.formatNumbers(capacity)), TipRole.STAT);
+        var capacityLine = new TipLine(CAPACITY.component(NumberUtils.formatGrouped(capacity)), TipRole.STAT);
         return TipSpec.builder()
                 .line(TipRole.STAT,
-                        voltage.component(FormattingUtil.formatNumbers(GTValues.V[tier]), GTValues.VNF[tier]))
-                .line(TipRole.STAT, amps.component(FormattingUtil.formatNumbers(amperage)))
+                        voltage.component(NumberUtils.formatGrouped(GTValues.V[tier]), GTValues.VNF[tier]))
+                .line(TipRole.STAT, amps.component(NumberUtils.formatGrouped(amperage)))
                 .dynamic((context, lines) -> {
                     var machine = context.machine();
                     if (machine != null) {
@@ -112,8 +112,8 @@ public final class EnergyHatchTooltips {
                         if (container != null) {
                             long stored = container.getEnergyStored();
                             long maximum = container.getEnergyCapacity();
-                            var text = STORED_ENERGY.component(FormattingUtil.formatNumbers(stored),
-                                    FormattingUtil.formatNumbers(maximum));
+                            var text = STORED_ENERGY.component(NumberUtils.formatGrouped(stored),
+                                    NumberUtils.formatGrouped(maximum));
                             lines.add(new TipLine(text, TipRole.STAT,
                                     TipMeter.of(stored, maximum, TipMeter.ENERGY_START, TipMeter.ENERGY_END)));
                             return;

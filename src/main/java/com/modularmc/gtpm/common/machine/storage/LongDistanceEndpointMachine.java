@@ -10,8 +10,8 @@ import com.modularmc.gtpm.api.pipenet.longdistance.LongDistanceNetwork;
 import com.modularmc.gtpm.api.pipenet.longdistance.LongDistancePipeType;
 import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.common.item.behavior.PortableScannerBehavior;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -243,7 +243,7 @@ public abstract class LongDistanceEndpointMachine extends MetaMachine implements
             } else {
                 textComponents.add(Component.translatable("block.gtpm.long_distance_item_pipeline_network_header"));
                 textComponents.add(Component.translatable("block.gtpm.long_distance_item_pipeline_pipe_count",
-                        FormattingUtil.formatNumbers(network.getTotalSize())));
+                        NumberUtils.formatGrouped(network.getTotalSize())));
                 ILDEndpoint in = network.getActiveInputIndex(), out = network.getActiveOutputIndex();
                 textComponents.add(Component.translatable("block.gtpm.long_distance_item_pipeline_input_pos",
                         Component.literal(in == null ? "none" : in.getBlockPos().toString())));

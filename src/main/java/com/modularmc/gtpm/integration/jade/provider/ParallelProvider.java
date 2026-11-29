@@ -5,8 +5,8 @@ import com.modularmc.gtpm.api.machine.MetaMachine;
 import com.modularmc.gtpm.api.machine.feature.IRecipeLogicMachine;
 import com.modularmc.gtpm.api.machine.multiblock.MultiblockControllerMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.ParallelHatchPartMachine;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -58,7 +58,7 @@ public class ParallelProvider extends MachineInfoProvider<MetaMachine, CompoundT
         if (data.contains("parallel")) {
             int parallel = data.getInt("parallel");
             if (!data.getBoolean("exact") && parallel > 1) {
-                Component parallels = Component.literal(FormattingUtil.formatNumbers(parallel))
+                Component parallels = Component.literal(NumberUtils.formatGrouped(parallel))
                         .withStyle(ChatFormatting.DARK_PURPLE);
                 tooltip.add(Component.translatable("gtpm.multiblock.parallel", parallels));
             } else {
@@ -66,22 +66,22 @@ public class ParallelProvider extends MachineInfoProvider<MetaMachine, CompoundT
                 int subtickParallel = data.getInt("subtickParallel");
                 int totalRuns = parallel * batch * subtickParallel;
                 if (totalRuns == 1) return;
-                Component runs = Component.literal(FormattingUtil.formatNumbers(totalRuns))
+                Component runs = Component.literal(NumberUtils.formatGrouped(totalRuns))
                         .withStyle(ChatFormatting.DARK_PURPLE);
                 tooltip.add(Component.translatable("gtpm.multiblock.total_runs", runs));
 
                 if (parallel > 1) {
-                    Component parallels = Component.literal(FormattingUtil.formatNumbers(parallel))
+                    Component parallels = Component.literal(NumberUtils.formatGrouped(parallel))
                             .withStyle(ChatFormatting.DARK_PURPLE);
                     tooltip.add(Component.translatable("gtpm.multiblock.parallel.exact", parallels));
                 }
                 if (batch > 1) {
-                    Component batches = Component.literal(FormattingUtil.formatNumbers(batch))
+                    Component batches = Component.literal(NumberUtils.formatGrouped(batch))
                             .withStyle(ChatFormatting.DARK_PURPLE);
                     tooltip.add(Component.translatable("gtpm.multiblock.batch_enabled", batches));
                 }
                 if (subtickParallel > 1) {
-                    Component subticks = Component.literal(FormattingUtil.formatNumbers(subtickParallel))
+                    Component subticks = Component.literal(NumberUtils.formatGrouped(subtickParallel))
                             .withStyle(ChatFormatting.DARK_PURPLE);
                     tooltip.add(Component.translatable("gtpm.multiblock.subtick_parallels", subticks));
                 }

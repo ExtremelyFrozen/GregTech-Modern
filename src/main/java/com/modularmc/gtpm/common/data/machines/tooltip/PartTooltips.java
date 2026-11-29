@@ -11,8 +11,8 @@ import com.modularmc.gtpm.common.machine.multiblock.part.ParallelHatchPartMachin
 import com.modularmc.gtpm.common.machine.multiblock.part.ReservoirHatchPartMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.SteamHatchPartMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.SteamItemBusPartMachine;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 
 import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
@@ -162,7 +162,7 @@ public final class PartTooltips {
     }
 
     public static TipSpec fluidStorage(int tanks, long capacityPerTank) {
-        String capacity = FormattingUtil.formatNumbers(capacityPerTank);
+        String capacity = NumberUtils.formatGrouped(capacityPerTank);
         return TipSpec.builder()
                 .line(TipRole.STAT,
                         tanks == 1 ? FLUID_CAPACITY.component(capacity) : MULTIPLE_TANKS.component(tanks, capacity))

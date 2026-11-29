@@ -17,8 +17,8 @@ import com.modularmc.gtpm.api.sound.SoundEntry;
 import com.modularmc.gtpm.api.sync_system.FieldCodecs;
 import com.modularmc.gtpm.common.recipe.condition.ResearchCondition;
 import com.modularmc.gtpm.data.recipe.builder.GTRecipeBuilder;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.StringUtils;
 import com.modularmc.registrate.localization.LocalizationDeclaration;
 import com.modularmc.registrate.providers.core.ProviderType;
 
@@ -317,7 +317,7 @@ public class GTRecipeType implements RecipeType<GTRecipeDefinition> {
         if (append.length > 0) {
             String toAppend = Arrays.stream(append)
                     .map(Object::toString)
-                    .map(FormattingUtil::toLowerCaseUnderscore)
+                    .map(StringUtils::toLowerUnderscore)
                     .reduce("", (a, b) -> a + "_" + b);
             id = id.withSuffix(toAppend);
         }

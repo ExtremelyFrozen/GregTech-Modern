@@ -12,8 +12,8 @@ import com.modularmc.gtpm.api.gui.factory.MachineUIHolder;
 import com.modularmc.gtpm.api.machine.feature.IUIMachine;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.utils.ExtendedUseOnContext;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -117,8 +117,8 @@ public class CokeOvenMachine extends PrimitiveWorkableMachine implements IUIMach
         int fluidAmount = tank.getFluid().getAmount();
         int capacity = Math.max(tank.getCapacity(), fluidAmount);
         tooltips.add(Component.translatable("gtpm.fluid.amount",
-                FormattingUtil.formatNumbers(fluidAmount),
-                FormattingUtil.formatNumbers(capacity)));
+                NumberUtils.formatGrouped(fluidAmount),
+                NumberUtils.formatGrouped(capacity)));
     }
 
     @Override

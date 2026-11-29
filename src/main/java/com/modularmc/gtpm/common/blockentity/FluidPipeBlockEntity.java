@@ -23,9 +23,10 @@ import com.modularmc.gtpm.common.item.behavior.PortableScannerBehavior;
 import com.modularmc.gtpm.common.pipelike.fluidpipe.FluidPipeType;
 import com.modularmc.gtpm.common.pipelike.fluidpipe.PipeTankList;
 import com.modularmc.gtpm.utils.EntityDamageUtil;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTTransferUtils;
 import com.modularmc.gtpm.utils.GTUtil;
+
+import com.modularmc.mmclutils.utils.NumberUtils;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -484,9 +485,9 @@ public class FluidPipeBlockEntity extends PipeBlockEntity<FluidPipeType, FluidPi
 
                         allTanksEmpty = false;
                         list.add(Component.translatable("behavior.portable_scanner.tank", i,
-                                Component.translatable(FormattingUtil.formatNumbers(fluids[i].getAmount()))
+                                Component.translatable(NumberUtils.formatGrouped(fluids[i].getAmount()))
                                         .withStyle(ChatFormatting.GREEN),
-                                Component.translatable(FormattingUtil.formatNumbers(getCapacityPerTank()))
+                                Component.translatable(NumberUtils.formatGrouped(getCapacityPerTank()))
                                         .withStyle(ChatFormatting.YELLOW),
                                 fluids[i].getHoverName().copy()
                                         .withStyle(ChatFormatting.GOLD)));

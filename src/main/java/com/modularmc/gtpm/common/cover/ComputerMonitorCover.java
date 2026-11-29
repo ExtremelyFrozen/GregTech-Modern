@@ -31,6 +31,7 @@ import com.modularmc.gtpm.common.item.datacomponents.ComputerMonitorConfig;
 import com.modularmc.gtpm.utils.GTStringUtils;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.StringUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -280,7 +281,7 @@ public class ComputerMonitorCover extends CoverBehavior
         field.setTextResponder(value -> setFormatStringArg(player, holder, index, value));
         field.style(style -> style.tooltips(
                 Component.translatable("gtpm.gui.computer_monitor_cover.second_page_textbox_tooltip.0",
-                        GTStringUtils.getIntOrderingSuffix(index + 1)),
+                        StringUtils.ordinal(index + 1)),
                 Component.translatable("gtpm.gui.computer_monitor_cover.second_page_textbox_tooltip.1")));
         return field;
     }

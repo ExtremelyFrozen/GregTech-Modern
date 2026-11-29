@@ -9,7 +9,8 @@ import com.modularmc.gtpm.common.data.GTBlocks;
 import com.modularmc.gtpm.common.data.GTItems;
 import com.modularmc.gtpm.common.pipelike.duct.DuctPipeType;
 import com.modularmc.gtpm.data.recipe.VanillaRecipeHelper;
-import com.modularmc.gtpm.utils.FormattingUtil;
+
+import com.modularmc.mmclutils.utils.StringUtils;
 
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
@@ -66,7 +67,7 @@ public final class PipeRecipeHandler {
                 .save(provider);
 
         VanillaRecipeHelper.addShapedRecipe(provider,
-                FormattingUtil.toLowerCaseUnderscore(prefix + "_" + material.getName()),
+                StringUtils.toLowerUnderscore(prefix + "_" + material.getName()),
                 ChemicalHelper.get(prefix, material), "PR", "Rh",
                 'P', new MaterialEntry(unrestrictive, material), 'R', ChemicalHelper.get(ring, Iron));
     }

@@ -10,8 +10,8 @@ import com.modularmc.gtpm.integration.jei.gui.JeiIngredient;
 import com.modularmc.gtpm.integration.xei.GTXEIIngredientRole;
 import com.modularmc.gtpm.integration.xei.GTXEIIngredientRoleAdapter;
 import com.modularmc.gtpm.integration.xei.handlers.fluid.CycleFluidEntryHandler;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -422,8 +422,8 @@ public class GTFluidSlotElement extends FluidSlot {
             tooltips.add(fluid.getHoverName());
             if (showAmount) {
                 tooltips.add(Component.translatable("gtpm.fluid.amount",
-                        FormattingUtil.formatNumbers(fluid.getAmount()),
-                        FormattingUtil.formatNumbers(tooltipCapacity)));
+                        NumberUtils.formatGrouped(fluid.getAmount()),
+                        NumberUtils.formatGrouped(tooltipCapacity)));
             }
             GTPM.runOnClient(
                     () -> () -> TooltipsHandler.appendFluidTooltips(fluid, tooltips::add,
@@ -432,7 +432,7 @@ public class GTFluidSlotElement extends FluidSlot {
             tooltips.add(Component.translatable("gtpm.fluid.empty"));
             if (showAmount) {
                 tooltips.add(Component.translatable("gtpm.fluid.amount", 0,
-                        FormattingUtil.formatNumbers(tooltipCapacity)));
+                        NumberUtils.formatGrouped(tooltipCapacity)));
             }
         }
         if (onAddedTooltips != null) {

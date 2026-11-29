@@ -30,6 +30,7 @@ import com.modularmc.gtpm.integration.ae2.slot.ExportOnlyAESlot;
 import com.modularmc.gtpm.utils.FormattingUtil;
 
 import com.modularmc.mmclutils.utils.MathUtils;
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -545,7 +546,7 @@ public class MEInputHatchPartMachine extends MEHatchPartMachine
                     setOnAddedTooltips((slot, tooltips) -> {
                         GenericStack stock = getMEFluidConfigSlot(index).getStock();
                         if (stock != null) {
-                            tooltips.add(Component.literal(FormattingUtil.formatNumbers(stock.amount()) + " B"));
+                            tooltips.add(Component.literal(NumberUtils.formatGrouped(stock.amount()) + " B"));
                         }
                     });
                     addEventListener(UIEvents.MOUSE_DOWN, FluidConfigSlot.this::handleStockClick);

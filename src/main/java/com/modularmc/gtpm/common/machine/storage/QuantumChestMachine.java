@@ -32,10 +32,10 @@ import com.modularmc.gtpm.api.transfer.item.CustomItemStackHandler;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.machine.trait.AutoOutputTrait;
 import com.modularmc.gtpm.utils.ExtendedUseOnContext;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTTransferUtils;
 
 import com.modularmc.mmclutils.utils.MathUtils;
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -303,11 +303,11 @@ public class QuantumChestMachine extends TieredMachine implements IControllable,
 
             @Override
             public void screenTick() {
-                setValue(Component.literal(FormattingUtil.formatNumbers(storedAmount)));
+                setValue(Component.literal(NumberUtils.formatGrouped(storedAmount)));
                 super.screenTick();
             }
         };
-        label.setValue(Component.literal(FormattingUtil.formatNumbers(storedAmount)));
+        label.setValue(Component.literal(NumberUtils.formatGrouped(storedAmount)));
         label.textStyle(style -> style
                 .textColor(-1)
                 .textShadow(true)

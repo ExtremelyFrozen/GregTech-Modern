@@ -38,10 +38,10 @@ import com.modularmc.gtpm.common.machine.trait.hpca.HPCAComponentTrait;
 import com.modularmc.gtpm.common.machine.trait.hpca.HPCAComputationProviderTrait;
 import com.modularmc.gtpm.common.machine.trait.hpca.HPCACoolantProviderTrait;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTTransferUtils;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -454,8 +454,8 @@ public class HPCAMachine extends WorkableElectricMultiblockMachine
                         // Energy Usage
                         tl.add(Component.translatable(
                                 "gtpm.multiblock.hpca.energy",
-                                FormattingUtil.formatNumbers(hpcaHandler.cachedEUt),
-                                FormattingUtil.formatNumbers(hpcaHandler.getMaxEUt()),
+                                NumberUtils.formatGrouped(hpcaHandler.cachedEUt),
+                                NumberUtils.formatGrouped(hpcaHandler.getMaxEUt()),
                                 GTValues.VNF[GTUtil.getTierByVoltage(hpcaHandler.getMaxEUt())])
                                 .withStyle(ChatFormatting.GRAY));
 

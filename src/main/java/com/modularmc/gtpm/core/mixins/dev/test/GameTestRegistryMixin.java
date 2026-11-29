@@ -1,6 +1,6 @@
 package com.modularmc.gtpm.core.mixins.dev.test;
 
-import com.modularmc.gtpm.utils.FormattingUtil;
+import com.modularmc.mmclutils.utils.StringUtils;
 
 import net.minecraft.gametest.framework.GameTestRegistry;
 
@@ -14,6 +14,6 @@ public class GameTestRegistryMixin {
     @ModifyExpressionValue(method = "turnMethodIntoTestFunction",
                            at = @At(value = "INVOKE", target = "Ljava/lang/reflect/Method;getName()Ljava/lang/String;"))
     private static String gtceu$makeTestMethodNameSnakeCase(String original) {
-        return FormattingUtil.toLowerCaseUnderscore(original);
+        return StringUtils.toLowerUnderscore(original);
     }
 }

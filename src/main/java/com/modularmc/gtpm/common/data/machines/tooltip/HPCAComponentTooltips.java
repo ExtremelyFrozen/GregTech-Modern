@@ -7,8 +7,8 @@ import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.machine.trait.hpca.HPCAComponentTrait;
 import com.modularmc.gtpm.common.machine.trait.hpca.HPCAComputationProviderTrait;
 import com.modularmc.gtpm.common.machine.trait.hpca.HPCACoolantProviderTrait;
-import com.modularmc.gtpm.utils.FormattingUtil;
 
+import com.modularmc.mmclutils.utils.NumberUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 
 import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
@@ -50,10 +50,10 @@ public final class HPCAComponentTooltips {
     public static TipSpec component(HPCAComponentTrait specification) {
         var tips = TipSpec.builder().include(PartTooltips.EXCLUSIVE);
         if (specification.upkeepEUt() > 0 && specification.upkeepEUt() != specification.maxEUt()) {
-            tips.line(TipRole.STAT, UPKEEP.component(FormattingUtil.formatNumbers(specification.upkeepEUt())));
+            tips.line(TipRole.STAT, UPKEEP.component(NumberUtils.formatGrouped(specification.upkeepEUt())));
         }
         if (specification.maxEUt() > 0) {
-            tips.line(TipRole.STAT, MAX_ENERGY.component(FormattingUtil.formatNumbers(specification.maxEUt())));
+            tips.line(TipRole.STAT, MAX_ENERGY.component(NumberUtils.formatGrouped(specification.maxEUt())));
         }
         if (specification instanceof HPCAComputationProviderTrait computation) {
             tips.line(TipRole.STAT, COMPUTATION.component(computation.getCWUPerTick()))
