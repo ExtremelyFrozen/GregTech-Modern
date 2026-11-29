@@ -6,11 +6,11 @@ import com.modularmc.gtpm.api.registry.registrate.provider.GTBlockstateProvider;
 import com.modularmc.gtpm.client.model.pipe.PipeModelLoader;
 import com.modularmc.gtpm.core.mixins.neoforge.ConfiguredModelBuilderAccessor;
 import com.modularmc.gtpm.core.mixins.neoforge.ConfiguredModelListAccessor;
-import com.modularmc.gtpm.utils.GTMath;
 import com.modularmc.gtpm.utils.GTUtil;
 
 import com.modularmc.mmclutils.api.function.Memoization;
 import com.modularmc.mmclutils.api.function.MemoizedBiFunction;
+import com.modularmc.mmclutils.utils.DirectionUtils;
 
 import net.minecraft.Util;
 import net.minecraft.core.Direction;
@@ -367,7 +367,7 @@ public class PipeModelBuilder<T extends ModelBuilder<T>> extends CustomLoaderBui
                 continue;
             }
 
-            var coords = GTMath.getCoordinates(dir, min, max);
+            var coords = DirectionUtils.sideBounds(dir, min, max);
             Vector3f minPos = coords.getFirst();
             Vector3f maxPos = coords.getSecond();
             BlockModelBuilder model = provider.getBuilder(modelPath);

@@ -13,7 +13,8 @@ import com.modularmc.gtpm.common.data.GTRecipeCategories;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.data.recipe.VanillaRecipeHelper;
 import com.modularmc.gtpm.data.recipe.builder.GTRecipeBuilder;
-import com.modularmc.gtpm.utils.GTUtil;
+
+import com.modularmc.mmclutils.utils.ItemUtils;
 
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.TagKey;
@@ -262,10 +263,10 @@ public final class OreRecipeHandler {
                 .category(GTRecipeCategories.ORE_CRUSHING)
                 .save(provider);
 
-        ItemStack crushedPurifiedOre = GTUtil.copyFirst(
+        ItemStack crushedPurifiedOre = ItemUtils.copyFirst(
                 ChemicalHelper.get(crushedPurified, material),
                 ChemicalHelper.get(dust, material));
-        ItemStack crushedCentrifugedOre = GTUtil.copyFirst(
+        ItemStack crushedCentrifugedOre = ItemUtils.copyFirst(
                 ChemicalHelper.get(crushedRefined, material),
                 ChemicalHelper.get(dust, material));
 

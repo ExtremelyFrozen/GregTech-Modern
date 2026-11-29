@@ -19,6 +19,7 @@ import com.modularmc.gtpm.utils.FormattingUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 import com.modularmc.gtpm.utils.TagUtil;
 
+import com.modularmc.mmclutils.utils.ItemUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -326,7 +327,7 @@ public abstract class ProspectorMode<T> {
         @Override
         public IGuiTexture getItemIcon(OreInfo item) {
             Material material = item.material;
-            ItemStack stack = GTUtil.getFirstNonEmpty(
+            ItemStack stack = ItemUtils.firstNonEmpty(
                     ChemicalHelper.get(TagPrefix.get(GTPMConfigHolder.INSTANCE.machines.bedrockOreDropTagPrefix),
                             material),
                     ChemicalHelper.get(TagPrefix.crushed, material),

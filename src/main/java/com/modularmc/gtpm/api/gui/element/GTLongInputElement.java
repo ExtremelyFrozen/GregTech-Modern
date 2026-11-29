@@ -76,7 +76,7 @@ public class GTLongInputElement extends UIElement {
     }
 
     public GTLongInputElement setValue(long value) {
-        long clamped = clamp(value);
+        long clamped = MathUtils.clamp(value, min, max);
         if (clamped != valueSupplier.getAsLong()) {
             valueConsumer.accept(clamped);
         }
@@ -145,15 +145,11 @@ public class GTLongInputElement extends UIElement {
         if (delta < 0 && value < Long.MIN_VALUE - delta) {
             return min;
         }
-        return clamp(value + delta);
-    }
-
-    private long clamp(long value) {
-        return MathUtils.clamp(value, min, max);
+        return MathUtils.clamp(value + delta, min, max);
     }
 
     private void refreshText(boolean notify) {
-        String value = Long.toString(clamp(valueSupplier.getAsLong()));
+        String value = Long.toString(MathUtils.clamp(valueSupplier.getAsLong(), min, max));
         if (!value.equals(textField.getText())) {
             textField.setText(value, notify);
         }

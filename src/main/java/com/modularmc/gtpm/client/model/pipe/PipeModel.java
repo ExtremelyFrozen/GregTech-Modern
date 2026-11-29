@@ -5,9 +5,9 @@ import com.modularmc.gtpm.api.registry.registrate.GTBlockBuilder;
 import com.modularmc.gtpm.api.registry.registrate.provider.GTBlockstateProvider;
 import com.modularmc.gtpm.data.model.builder.PipeModelBuilder;
 import com.modularmc.gtpm.data.pack.event.RegisterDynamicResourcesEvent;
-import com.modularmc.gtpm.utils.GTMath;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.registrate.util.nullness.NonNullBiConsumer;
 
 import net.minecraft.core.Direction;
@@ -385,7 +385,7 @@ public class PipeModel {
     protected final Reference2FloatMap<Direction> makeFaceEndpointMap(final float x1, final float y1, final float z1,
                                                                       final float x2, final float y2, final float z2) {
         Reference2FloatMap<Direction> faceEndpoints = new Reference2FloatOpenHashMap<>();
-        faceEndpoints.defaultReturnValue(GTMath.max(x1, y1, z1, x2, y2, z2));
+        faceEndpoints.defaultReturnValue(MathUtils.max(x1, y1, z1, x2, y2, z2));
         for (Direction dir : GTUtil.DIRECTIONS) {
             faceEndpoints.put(dir, switch (dir) {
                 case DOWN -> Math.min(y1, y2);

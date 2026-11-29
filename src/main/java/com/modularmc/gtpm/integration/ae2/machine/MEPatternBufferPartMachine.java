@@ -33,10 +33,11 @@ import com.modularmc.gtpm.common.data.machines.GTAEMachines;
 import com.modularmc.gtpm.common.item.behavior.IntCircuitBehaviour;
 import com.modularmc.gtpm.integration.ae2.gui.element.MEPatternBufferPageElement;
 import com.modularmc.gtpm.integration.ae2.machine.trait.InternalSlotRecipeHandler;
-import com.modularmc.gtpm.utils.GTMath;
 
 import com.modularmc.mmclutils.api.inventory.FluidStackStrategy;
 import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
+import com.modularmc.mmclutils.utils.FluidUtils;
+import com.modularmc.mmclutils.utils.ItemUtils;
 import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -83,12 +84,10 @@ import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
 import org.jetbrains.annotations.VisibleForTesting;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @TransVariants(keyPrefix = "gui.gtpm",
                value = {
@@ -550,19 +549,24 @@ public class MEPatternBufferPartMachine extends MEBusPartMachine
 
         public List<ItemStack> getItems() {
             if (itemStacks == null) {
-                itemStacks = new ArrayList<>();
-                itemInventory.object2LongEntrySet().stream()
-                        .map(e -> GTMath.splitStacks(e.getKey(), e.getLongValue()))
-                        .forEach(itemStacks::addAll);
+                var stacks = new ObjectArrayList<ItemStack>(itemInventory.size());
+                for (var entries = itemInventory.object2LongEntrySet().fastIterator(); entries.hasNext();) {
+                    var entry = entries.next();
+                    stacks.addAll(ItemUtils.split(entry.getKey(), entry.getLongValue(), Integer.MAX_VALUE));
+                }
+                itemStacks = stacks;
             }
             return itemStacks;
         }
 
         public List<FluidStack> getFluids() {
             if (fluidStacks == null) {
-                fluidStacks = fluidInventory.object2LongEntrySet().stream()
-                        .flatMap(e -> GTMath.splitFluidStacks(e.getKey(), e.getLongValue()).stream())
-                        .collect(Collectors.toList());
+                var stacks = new ObjectArrayList<FluidStack>(fluidInventory.size());
+                for (var entries = fluidInventory.object2LongEntrySet().fastIterator(); entries.hasNext();) {
+                    var entry = entries.next();
+                    stacks.addAll(FluidUtils.split(entry.getKey(), entry.getLongValue()));
+                }
+                fluidStacks = stacks;
             }
             return fluidStacks;
         }

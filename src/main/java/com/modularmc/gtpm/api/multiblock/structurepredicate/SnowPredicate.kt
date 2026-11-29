@@ -3,7 +3,8 @@ package com.modularmc.gtpm.api.multiblock.structurepredicate
 import com.modularmc.gtpm.api.multiblock.MultiblockBlockInfo
 import com.modularmc.gtpm.api.multiblock.MultiblockState
 import com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE
-import com.modularmc.gtpm.utils.GTUtil
+
+import com.modularmc.mmclutils.utils.LevelUtils
 
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
@@ -20,8 +21,8 @@ enum class SnowPredicate : StructurePredicate {
 	override fun canReuseObservation(): Boolean = true
 
 	override fun type(): StructurePredicateType<*> = TYPE
-	override fun observeCandidate(candidateState: BlockState): PatternObservation = PatternObservation.of(GTUtil.isBlockSnow(candidateState))
-	override fun test(multiblockState: MultiblockState, mutateCount: Boolean): Boolean = GTUtil.isBlockSnow(multiblockState.blockState)
+	override fun observeCandidate(candidateState: BlockState): PatternObservation = PatternObservation.of(LevelUtils.isSnow(candidateState))
+	override fun test(multiblockState: MultiblockState, mutateCount: Boolean): Boolean = LevelUtils.isSnow(multiblockState.blockState)
 	override fun candidates(): ObjectList<MultiblockBlockInfo> = ObjectList.of(MultiblockBlockInfo.fromBlockState(Blocks.SNOW_BLOCK.defaultBlockState()))
 	override fun blockCandidates(): ObjectList<Block> = ObjectList.of(Blocks.SNOW_BLOCK)
 

@@ -12,8 +12,8 @@ import com.modularmc.gtpm.api.fluids.store.FluidStorageKeys;
 import com.modularmc.gtpm.api.registry.registrate.GTClientFluidTypeExtensions;
 import com.modularmc.gtpm.api.registry.registrate.GTRegistrate;
 import com.modularmc.gtpm.common.item.GTBucketItem;
-import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.ColorUtils;
 import com.modularmc.registrate.localization.LocalizationDeclaration;
 import com.modularmc.registrate.providers.core.ProviderType;
 import com.modularmc.registrate.util.nullness.NonNullBiConsumer;
@@ -115,7 +115,7 @@ public class FluidBuilder {
      * @return this
      */
     public FluidBuilder color(int color) {
-        this.color = GTUtil.convertRGBtoARGB(color);
+        this.color = ColorUtils.withDefaultAlpha(color, 255);
         if (this.color == INFER_COLOR) {
             return disableColor();
         }
@@ -407,7 +407,7 @@ public class FluidBuilder {
     private void determineColor(Material material) {
         if (color != INFER_COLOR) return;
         if (isColorEnabled && !material.isNull()) {
-            color = GTUtil.convertRGBtoARGB(material.getMaterialRGB());
+            color = ColorUtils.withDefaultAlpha(material.getMaterialRGB(), 255);
         }
     }
 

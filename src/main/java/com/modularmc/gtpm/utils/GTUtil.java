@@ -139,86 +139,6 @@ public class GTUtil {
         return RVN.getOrDefault(name, -1);
     }
 
-    @Nullable
-    public static Direction determineWrenchingSide(Direction facing, float x, float y, float z) {
-        Direction opposite = facing.getOpposite();
-        switch (facing) {
-            case DOWN, UP -> {
-                if (x < 0.25) {
-                    if (z < 0.25) return opposite;
-                    if (z > 0.75) return opposite;
-                    return Direction.WEST;
-                }
-                if (x > 0.75) {
-                    if (z < 0.25) return opposite;
-                    if (z > 0.75) return opposite;
-                    return Direction.EAST;
-                }
-                if (z < 0.25) return Direction.NORTH;
-                if (z > 0.75) return Direction.SOUTH;
-                return facing;
-            }
-            case NORTH, SOUTH -> {
-                if (x < 0.25) {
-                    if (y < 0.25) return opposite;
-                    if (y > 0.75) return opposite;
-                    return Direction.WEST;
-                }
-                if (x > 0.75) {
-                    if (y < 0.25) return opposite;
-                    if (y > 0.75) return opposite;
-                    return Direction.EAST;
-                }
-                if (y < 0.25) return Direction.DOWN;
-                if (y > 0.75) return Direction.UP;
-                return facing;
-            }
-            case WEST, EAST -> {
-                if (z < 0.25) {
-                    if (y < 0.25) return opposite;
-                    if (y > 0.75) return opposite;
-                    return Direction.NORTH;
-                }
-                if (z > 0.75) {
-                    if (y < 0.25) return opposite;
-                    if (y > 0.75) return opposite;
-                    return Direction.SOUTH;
-                }
-                if (y < 0.25) return Direction.DOWN;
-                if (y > 0.75) return Direction.UP;
-                return facing;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Calculates on which side the neighbor is relative to the main pos.
-     *
-     * @param main     main pos
-     * @param neighbor neighbor pos
-     * @return position of neighbor relative to main or null the neighbor pos is not a neighbor
-     */
-    @Nullable
-    public static Direction getFacingToNeighbor(@NotNull BlockPos main, @NotNull BlockPos neighbor) {
-        int difX = neighbor.getX() - main.getX();
-        int difY = neighbor.getY() - main.getY();
-        int difZ = neighbor.getZ() - main.getZ();
-        if (difX != 0) {
-            if (difY != 0 || difZ != 0 || (difX != 1 && difX != -1)) return null;
-            return difX > 0 ? Direction.EAST : Direction.WEST;
-        }
-        if (difY != 0) {
-            if (difZ != 0 || (difY != 1 && difY != -1)) return null;
-            return difY > 0 ? Direction.UP : Direction.DOWN;
-        }
-        if (difZ != 0) {
-            if (difZ != 1 && difZ != -1) return null;
-            return difZ > 0 ? Direction.SOUTH : Direction.NORTH;
-        }
-        return null;
-    }
-
     public static float getExplosionPower(long voltage) {
         return getTierByVoltage(voltage) + 1;
     }
@@ -297,63 +217,6 @@ public class GTUtil {
         }
 
         return (byte) ((60 - Long.numberOfLeadingZeros(voltage)) >> 1);
-    }
-
-    /**
-     * Copies first non-empty ItemStack from stacks.
-     *
-     * @param stacks list of candidates for copying
-     * @return a copy of ItemStack, or {@link ItemStack#EMPTY} if all the candidates are empty
-     * @throws IllegalArgumentException if {@code stacks} is empty
-     */
-    public static @NotNull ItemStack copyFirst(@NotNull ItemStack... stacks) {
-        if (stacks.length == 0) {
-            throw new IllegalArgumentException("Empty ItemStack candidates");
-        }
-        for (ItemStack stack : stacks) {
-            if (!stack.isEmpty()) {
-                return stack.copy();
-            }
-        }
-        return ItemStack.EMPTY;
-    }
-
-    /**
-     * Copies first non-empty ItemStack from stacks, with new stack size.
-     *
-     * @param stacks list of candidates for copying
-     * @return a copy of ItemStack, or {@link ItemStack#EMPTY} if all the candidates are empty
-     * @throws IllegalArgumentException if {@code stacks} is empty
-     */
-    public static @NotNull ItemStack copyFirst(int newCount, @NotNull ItemStack... stacks) {
-        if (stacks.length == 0) {
-            throw new IllegalArgumentException("Empty ItemStack candidates");
-        }
-        for (ItemStack stack : stacks) {
-            if (!stack.isEmpty()) {
-                return stack.copyWithCount(newCount);
-            }
-        }
-        return ItemStack.EMPTY;
-    }
-
-    /**
-     * Returns first non-empty ItemStack from {@code stacks}.
-     *
-     * @param stacks list of candidates
-     * @return an ItemStack, or {@link ItemStack#EMPTY} if all the candidates are empty
-     * @throws IllegalArgumentException if {@code stacks} is empty
-     */
-    public static @NotNull ItemStack getFirstNonEmpty(@NotNull ItemStack... stacks) {
-        if (stacks.length == 0) {
-            throw new IllegalArgumentException("Empty ItemStack candidates");
-        }
-        for (ItemStack stack : stacks) {
-            if (!stack.isEmpty()) {
-                return stack;
-            }
-        }
-        return ItemStack.EMPTY;
     }
 
     public static <M> M getItem(List<? extends M> list, int index, M replacement) {
@@ -510,16 +373,6 @@ public class GTUtil {
         return minColor;
     }
 
-    public static int convertRGBtoARGB(int colorValue) {
-        return convertRGBtoARGB(colorValue, 0xFF);
-    }
-
-    public static int convertRGBtoARGB(int colorValue, int opacity) {
-        // preserve existing opacity if present
-        if (((colorValue >> 24) & 0xFF) != 0) return colorValue;
-        return opacity << 24 | colorValue;
-    }
-
     public static int getFluidColor(FluidStack fluid) {
         return IClientFluidTypeExtensions.of(fluid.getFluid()).getTintColor(fluid);
     }
@@ -544,14 +397,6 @@ public class GTUtil {
         if (GTPM.isModLoaded(GTValues.MODID_JAVD) && biome.is(javdVoidBiome)) {
             return !world.isDay();
         } else return world.isDay();
-    }
-
-    /**
-     * @param state the blockstate to check
-     * @return if the block is a snow layer or snow block
-     */
-    public static boolean isBlockSnow(@NotNull BlockState state) {
-        return state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK);
     }
 
     /**

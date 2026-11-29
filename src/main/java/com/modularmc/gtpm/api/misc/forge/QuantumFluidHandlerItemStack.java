@@ -24,11 +24,6 @@ public class QuantumFluidHandlerItemStack implements IFluidHandlerItem {
         this.capacity = capacity;
     }
 
-    // Retrieve the capacity clamped to an int.
-    protected int getClampedCapacity() {
-        return MathUtils.saturatedCast(this.capacity);
-    }
-
     // For Fluid IO, clamping to int is fine.
     // For internal structures, make sure to use getFluidAmount() alongside this.
     public @NotNull FluidStack getFluid() {
@@ -61,7 +56,7 @@ public class QuantumFluidHandlerItemStack implements IFluidHandlerItem {
 
     @Override
     public int getTankCapacity(int tank) {
-        return getClampedCapacity();
+        return MathUtils.saturatedCast(this.capacity);
     }
 
     @Override
@@ -77,7 +72,7 @@ public class QuantumFluidHandlerItemStack implements IFluidHandlerItem {
         FluidStack contained = this.getFluid();
         long amount = this.getFluidAmount();
         if (contained.isEmpty()) {
-            int fillAmount = Math.min(getClampedCapacity(), resource.getAmount());
+            int fillAmount = Math.min(MathUtils.saturatedCast(this.capacity), resource.getAmount());
             if (doFill.execute()) {
                 FluidStack filled = resource.copy();
                 this.setFluid(filled, fillAmount);

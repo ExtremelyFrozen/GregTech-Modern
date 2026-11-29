@@ -20,6 +20,8 @@ import com.modularmc.gtpm.common.data.datacomponents.CoverConfigCopyData;
 import com.modularmc.gtpm.common.item.behavior.CoverPlaceBehavior;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.utils.DirectionUtils;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -350,7 +352,7 @@ public interface ICoverable extends ITickSubscription, ISyncManaged, ICopyable {
     @Nullable
     static Direction determineGridSideHit(@Nullable BlockHitResult result) {
         if (result == null) return null;
-        return GTUtil.determineWrenchingSide(result.getDirection(),
+        return DirectionUtils.gridSide(result.getDirection(),
                 (float) (result.getLocation().x - result.getBlockPos().getX()),
                 (float) (result.getLocation().y - result.getBlockPos().getY()),
                 (float) (result.getLocation().z - result.getBlockPos().getZ()));

@@ -22,8 +22,9 @@ import com.modularmc.gtpm.common.item.behavior.CoverPlaceBehavior;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.data.recipe.VanillaRecipeHelper;
 import com.modularmc.gtpm.utils.ExtendedUseOnContext;
-import com.modularmc.gtpm.utils.GTMath;
 import com.modularmc.gtpm.utils.GTUtil;
+
+import com.modularmc.mmclutils.utils.DirectionUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -83,7 +84,7 @@ public abstract class PipeBlock<PipeType extends Enum<PipeType> & IPipeType<Node
         float max = min + pipeType.getThickness() * 16;
         shapes.put(null, Block.box(min, min, min, max, max, max));
         for (Direction dir : GTUtil.DIRECTIONS) {
-            var coords = GTMath.getCoordinates(dir, min, max);
+            var coords = DirectionUtils.sideBounds(dir, min, max);
             Vector3f minCoord = coords.getFirst();
             Vector3f maxCoord = coords.getSecond();
             shapes.put(dir, Block.box(minCoord.x, minCoord.y, minCoord.z, maxCoord.x, maxCoord.y, maxCoord.z));
@@ -159,7 +160,7 @@ public abstract class PipeBlock<PipeType extends Enum<PipeType> & IPipeType<Node
         IPipeNode<PipeType, NodeDataType> pipeTile = getPipeTile(level, pos);
 
         if (pipeTile != null) {
-            Direction facing = GTUtil.getFacingToNeighbor(pos, neighbor);
+            Direction facing = DirectionUtils.neighborSide(pos, neighbor);
             if (facing == null) return;
             CoverBehavior cover = pipeTile.getCoverContainer().getCoverAtSide(facing);
             if (!GTPMConfigHolder.INSTANCE.machines.gt6StylePipesCables) {
@@ -254,7 +255,7 @@ public abstract class PipeBlock<PipeType extends Enum<PipeType> & IPipeType<Node
         if (level.isClientSide) return;
         IPipeNode<PipeType, NodeDataType> pipeTile = getPipeTile(level, pos);
         if (pipeTile != null) {
-            Direction facing = GTUtil.getFacingToNeighbor(pos, fromPos);
+            Direction facing = DirectionUtils.neighborSide(pos, fromPos);
             if (facing == null) return;
             if (!GTPMConfigHolder.INSTANCE.machines.gt6StylePipesCables) {
                 boolean open = pipeTile.isConnected(facing);
