@@ -113,7 +113,16 @@ data class AbilityPredicate(val abilities: ObjectList<PartAbility>, val range: O
 			instance.group(Codec.INT.fieldOf("min").forGetter(TierRange::min), Codec.INT.fieldOf("max").forGetter(TierRange::max)).apply(instance, ::TierRange)
 		}
 		private val TIERS_CODEC: Codec<IntSet> = Codec.INT.listOf().xmap({ IntOpenHashSet(it) }, { ObjectArrayList(it) })
-		val TYPE: StructurePredicateType<PartPredicate> by lazy { REGISTRATE.structurePredicate("part").codec(PartPredicate.CODEC).register() }
+		val TYPE: StructurePredicateType<PartPredicate> by lazy {
+			REGISTRATE.structurePredicate("part").codec(PartPredicate.CODEC).tips { part, candidates, output ->
+				if (part is PartPredicate.Entry) {
+					for (ability in part.selection.abilities) {
+						val fact = "part.${ability.name}"
+						if (candidates.any { fact in it.observation.facts }) output.support(ability)
+					}
+				}
+			}.register()
+		}
 		val CODEC: MapCodec<AbilityPredicate> = RecordCodecBuilder.mapCodec { instance ->
 			instance.group(
 				PredicateCodecs.oneOrMore(ABILITY_CODEC).fieldOf("abilities").forGetter(AbilityPredicate::abilities),

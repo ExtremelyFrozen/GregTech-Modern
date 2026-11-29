@@ -8,6 +8,7 @@ import com.modularmc.gtpm.api.machine.feature.IOverclockMachine;
 import com.modularmc.gtpm.api.machine.feature.ITieredMachine;
 import com.modularmc.gtpm.api.machine.multiblock.CoilWorkableElectricMultiblockMachine;
 import com.modularmc.gtpm.api.machine.multiblock.MultiblockControllerMachine;
+import com.modularmc.gtpm.api.machine.multiblock.PartAbility;
 import com.modularmc.gtpm.api.recipe.GTRecipe;
 import com.modularmc.gtpm.api.recipe.OverclockingLogic;
 import com.modularmc.gtpm.api.recipe.RecipeData;
@@ -16,7 +17,11 @@ import com.modularmc.gtpm.api.recipe.content.ContentModifier;
 import com.modularmc.gtpm.api.recipe.modifier.ModifierFunction;
 import com.modularmc.gtpm.api.recipe.modifier.ParallelLogic;
 import com.modularmc.gtpm.api.recipe.modifier.RecipeModifier;
+import com.modularmc.gtpm.api.tooltip.TipRole;
+import com.modularmc.gtpm.api.tooltip.TipSlot;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.common.capability.EnvironmentalHazardSavedData;
+import com.modularmc.gtpm.common.data.machines.tooltip.MachineTooltips;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -35,6 +40,7 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 
 import static com.modularmc.gtpm.api.recipe.OverclockingLogic.*;
+import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
 
 @TransVariants(keyPrefix = "gtpm.recipe_modifier",
                value = {
@@ -62,10 +68,22 @@ public class GTRecipeModifiers {
             });
 
     // Shortcuts for common OC logics
-    public static final RecipeModifier OC_PERFECT = ELECTRIC_OVERCLOCK.apply(PERFECT_OVERCLOCK);
+    public static final RecipeModifier OC_PERFECT = ELECTRIC_OVERCLOCK.apply(PERFECT_OVERCLOCK)
+            .tips(REGISTRATE.tips("recipe_modifier.perfect_overclock", (tips, text) -> tips.line(
+                    TipSlot.MODIFIERS, TipRole.STAT, text.line(line -> line
+                            .source("Perfect overclocking")
+                            .translation(MinecraftLocale.ZH_CN, "无损超频")))));
     public static final RecipeModifier OC_NON_PERFECT = ELECTRIC_OVERCLOCK.apply(NON_PERFECT_OVERCLOCK);
-    public static final RecipeModifier OC_PERFECT_SUBTICK = ELECTRIC_OVERCLOCK.apply(PERFECT_OVERCLOCK_SUBTICK);
-    public static final RecipeModifier OC_NON_PERFECT_SUBTICK = ELECTRIC_OVERCLOCK.apply(NON_PERFECT_OVERCLOCK_SUBTICK);
+    public static final RecipeModifier OC_PERFECT_SUBTICK = ELECTRIC_OVERCLOCK.apply(PERFECT_OVERCLOCK_SUBTICK)
+            .tips(REGISTRATE.tips("recipe_modifier.perfect_subtick", (tips, text) -> tips.line(
+                    TipSlot.MODIFIERS, TipRole.STAT, text.line(line -> line
+                            .source("Perfect sub-tick overclocking")
+                            .translation(MinecraftLocale.ZH_CN, "无损亚刻超频")))));
+    public static final RecipeModifier OC_NON_PERFECT_SUBTICK = ELECTRIC_OVERCLOCK.apply(NON_PERFECT_OVERCLOCK_SUBTICK)
+            .tips(REGISTRATE.tips("recipe_modifier.non_perfect_subtick", (tips, text) -> tips.line(
+                    TipSlot.MODIFIERS, TipRole.STAT, text.line(line -> line
+                            .source("Non-perfect sub-tick overclocking")
+                            .translation(MinecraftLocale.ZH_CN, "有损亚刻超频")))));
 
     public static final BiFunction<MedicalCondition, Integer, RecipeModifier> ENVIRONMENT_REQUIREMENT = Util
             .memoize((condition, maxAllowedStrength) -> (machine, recipe) -> {
@@ -91,8 +109,31 @@ public class GTRecipeModifiers {
     public static final RecipeModifier DEFAULT_ENVIRONMENT_REQUIREMENT = ENVIRONMENT_REQUIREMENT
             .apply(GTMedicalConditions.CARBON_MONOXIDE_POISONING, 1000);
 
-    public static final RecipeModifier PARALLEL_HATCH = GTRecipeModifiers::hatchParallel;
-    public static final RecipeModifier BATCH_MODE = GTRecipeModifiers::batchMode;
+    private static final TipSpec PARALLEL_HATCH_TIPS = REGISTRATE.tips("recipe_modifier.parallel_hatch",
+            (tips, text) -> {
+                tips.line(TipRole.SUPPORTED, text.line(line -> line
+                        .source("Supports Parallel Control Hatches")
+                        .translation(MinecraftLocale.ZH_CN, "支持并行控制仓")));
+                tips.line(TipRole.DETAIL, MachineTooltips.parallelizable());
+                var selected = text.template(line -> line
+                        .source("Parallel recipes selected: %s")
+                        .translation(MinecraftLocale.ZH_CN, "当前设定的并行数：%s"));
+                tips.dynamicLine(TipRole.DETAIL, context -> {
+                    if (context.machine() instanceof MultiblockControllerMachine controller && controller.isFormed()) {
+                        return controller.getParallelHatch().map(hatch -> selected.component(hatch.getCurrentParallel()))
+                                .orElse(null);
+                    }
+                    return null;
+                });
+            });
+
+    public static final RecipeModifier PARALLEL_HATCH = ((RecipeModifier) GTRecipeModifiers::hatchParallel)
+            .tips(context -> context.supports(PartAbility.PARALLEL_HATCH) ? PARALLEL_HATCH_TIPS : TipSpec.EMPTY);
+    public static final RecipeModifier BATCH_MODE = ((RecipeModifier) GTRecipeModifiers::batchMode)
+            .tips(REGISTRATE.tips("recipe_modifier.batch_mode", (tips, text) -> tips.line(
+                    TipRole.SUPPORTED, text.line(line -> line
+                            .source("Supports batch processing")
+                            .translation(MinecraftLocale.ZH_CN, "支持批处理")))));
 
     /**
      * Recipe Modifier for <b>Parallel Multiblock Machines</b> - can be used as a valid {@link RecipeModifier}

@@ -85,12 +85,15 @@ open class PatternPredicate {
 	/** Definition-aware source choices retain their own observer and nested restrictions. */
 	open fun observeCandidate(state: BlockState, definition: MultiblockMachineDefinition): PatternObservation {
 		for (rule in limited.asSequence() + common.asSequence()) {
+			if (rule.maxCount == 0 || rule.maxLayerCount == 0) continue
 			val source = rule.source
 			if (source == null) {
-				val observation = rule.observeCandidate(state)
+				val combined = rule.observedPredicate as? CombinedPredicate
+				val observation = combined?.observeCandidate(state, definition) ?: rule.observeCandidate(state)
 				if (observation.matched) return observation.withAliases(facts)
 			} else {
 				for (choice in source.previewChoices(definition)) {
+					if (!choice.allowsPlacement()) continue
 					val observation = choice.observeCandidate(state)
 					if (observation.matched) return observation.withAliases(facts)
 				}
@@ -217,6 +220,7 @@ open class PatternPredicate {
 				}
 			} else {
 				for (choice in source.previewChoices(definition)) {
+					if (!choice.allowsPlacement()) continue
 					for (info in choice.candidates) {
 						val observation = choice.observeCandidate(info.blockState)
 						if (observation.matched) result.add(PatternPreviewCandidate(info, observation.withAliases(facts)))

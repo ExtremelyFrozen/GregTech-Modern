@@ -19,6 +19,7 @@ data class StructurePreviewChoice(val candidates: ObjectList<MultiblockBlockInfo
 
 	fun withObserver(observer: Function<BlockState, PatternObservation>): StructurePreviewChoice = copy(observer = observer)
 	fun observeCandidate(state: BlockState): PatternObservation = observer.apply(state)
+	internal fun allowsPlacement(): Boolean = constraints.none { it.maxCount.orElse(-1) == 0 || it.maxCountByLayer.orElse(-1) == 0 }
 	fun restrictedBy(constraint: StructurePreviewConstraint, additionalTooltips: ObjectList<Component>): StructurePreviewChoice {
 		val combinedConstraints = ObjectArrayList(constraints)
 		combinedConstraints.add(constraint)

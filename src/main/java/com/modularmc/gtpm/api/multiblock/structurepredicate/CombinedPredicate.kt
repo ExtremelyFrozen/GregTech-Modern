@@ -1,6 +1,8 @@
 package com.modularmc.gtpm.api.multiblock.structurepredicate
 
 import com.modularmc.gtpm.api.capability.recipe.IO
+import com.modularmc.gtpm.api.machine.MultiblockMachineDefinition
+import com.modularmc.gtpm.api.multiblock.MultiblockBlockInfo
 import com.modularmc.gtpm.api.multiblock.MultiblockState
 import com.modularmc.gtpm.api.multiblock.pattern.model.PatternPredicateDefinition
 import com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE
@@ -19,6 +21,8 @@ import it.unimi.dsi.fastutil.objects.ObjectLinkedOpenHashSet
 import it.unimi.dsi.fastutil.objects.ObjectList
 import it.unimi.dsi.fastutil.objects.ObjectLists
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet
+import it.unimi.dsi.fastutil.objects.ObjectSet
+import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap
 
 import java.util.Optional
 import java.util.function.Function
@@ -34,6 +38,23 @@ class CombinedPredicate private constructor(private val expression: Expression) 
 	) {
 	internal override fun acceptObservation(state: MultiblockState, observation: PatternObservation): Boolean = expression.accept(state, observation)
 
+	override fun observeCandidate(state: BlockState, definition: MultiblockMachineDefinition): PatternObservation = expression.observeCandidate(state, definition).withAliases(facts)
+
+	override fun getPreviewCandidates(definition: MultiblockMachineDefinition): ObjectList<PatternPreviewCandidate> {
+		val result = ObjectArrayList<PatternPreviewCandidate>()
+		for (state in expression.states(definition)) {
+			val observation = observeCandidate(state, definition)
+			if (observation.matched) result.add(PatternPreviewCandidate(MultiblockBlockInfo(state), observation))
+		}
+		return result
+	}
+
+	internal fun visitPreviewBranches(
+		definition: MultiblockMachineDefinition,
+		acceptedStates: ObjectSet<BlockState>?,
+		visitor: (PatternPredicate, ObjectSet<BlockState>) -> Unit,
+	) = expression.visitPreviewBranches(definition, acceptedStates, visitor)
+
 	internal val preparedSelection: Int get() = expression.selection.ordinal
 	internal val preparedBranches: List<PatternPredicate> get() = expression.branches.map { it.runtime }
 	internal val preparedPriorities: IntArray get() = expression.branches.map { branch -> expression.priority.indexOf(branch.id).let { if (it < 0) Int.MAX_VALUE else it } }.toIntArray()
@@ -44,8 +65,31 @@ class CombinedPredicate private constructor(private val expression: Expression) 
 	private class Expression(val selection: Selection, val branches: ObjectList<Branch>, val priority: ObjectList<String>) {
 		fun observePosition(state: MultiblockState): PatternObservation = observe(true) { PatternPredicateCompiler.observe(it, state) }
 		fun observeCandidate(state: BlockState): PatternObservation = observe(false) { it.observeCandidate(state) }
+		fun observeCandidate(state: BlockState, definition: MultiblockMachineDefinition): PatternObservation = observe(false) { it.observeCandidate(state, definition) }
 
 		private data class Position(val branches: ObjectList<Pair<Branch, PatternObservation>>) : PatternObservation.PositionMatch
+
+		fun visitPreviewBranches(definition: MultiblockMachineDefinition, acceptedStates: ObjectSet<BlockState>?, visitor: (PatternPredicate, ObjectSet<BlockState>) -> Unit) {
+			if (selection == Selection.NOT) return
+			val selected = Reference2ObjectOpenHashMap<PatternPredicate, ObjectSet<BlockState>>()
+			for (state in acceptedStates ?: states(definition)) {
+				val match = observe(true) { it.observeCandidate(state, definition) }
+				if (!match.matched) continue
+				val position = match.positionMatch as Position
+				for ((branch) in position.branches) selected.computeIfAbsent(branch.runtime) { ObjectLinkedOpenHashSet() }.add(state)
+			}
+			for (branch in branches) selected[branch.runtime]?.let { visitor(branch.runtime, it) }
+		}
+
+		fun states(definition: MultiblockMachineDefinition): ObjectSet<BlockState> = ObjectLinkedOpenHashSet<BlockState>().also { states ->
+			if (selection == Selection.NOT) {
+				BuiltInRegistries.BLOCK.firstOrNull { observeCandidate(it.defaultBlockState(), definition).matched }?.let { states.add(it.defaultBlockState()) }
+			} else {
+				for (branch in branches) {
+					for (candidate in branch.runtime.getPreviewCandidates(definition)) states.add(candidate.blockInfo.blockState)
+				}
+			}
+		}
 		fun restorePreparedPosition(observation: PatternObservation, selected: IntArray, children: List<PatternObservation>): PatternObservation = observation.withPositionMatch(
 			Position(
 				ObjectArrayList<Pair<Branch, PatternObservation>>().also { out ->

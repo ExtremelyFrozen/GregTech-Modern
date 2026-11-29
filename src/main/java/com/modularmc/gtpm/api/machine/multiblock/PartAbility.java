@@ -1,5 +1,7 @@
 package com.modularmc.gtpm.api.machine.multiblock;
 
+import com.modularmc.gtpm.api.tooltip.TipRole;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.utils.memoization.GTMemoizer;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -16,6 +18,8 @@ import org.apache.commons.lang3.ArrayUtils;
 
 import java.util.*;
 import java.util.function.Supplier;
+
+import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
 
 @TransVariants(keyPrefix = "gtpm.multiblock.ability",
                value = {
@@ -153,8 +157,16 @@ public class PartAbility {
     public static final PartAbility TANK_VALVE = new PartAbility("tank_valve");
     public static final PartAbility PASSTHROUGH_HATCH = new PartAbility("passthrough_hatch");
     public static final PartAbility PARALLEL_HATCH = new PartAbility("parallel_hatch");
-    public static final PartAbility INPUT_LASER = new PartAbility("input_laser");
-    public static final PartAbility OUTPUT_LASER = new PartAbility("output_laser");
+    public static final PartAbility INPUT_LASER = new PartAbility("input_laser")
+            .tips(REGISTRATE.tips("ability.input_laser", (tips, text) -> tips.line(
+                    TipRole.SUPPORTED, text.line(line -> line
+                            .source("Supports laser input")
+                            .translation(MinecraftLocale.ZH_CN, "支持激光输入")))));
+    public static final PartAbility OUTPUT_LASER = new PartAbility("output_laser")
+            .tips(REGISTRATE.tips("ability.output_laser", (tips, text) -> tips.line(
+                    TipRole.SUPPORTED, text.line(line -> line
+                            .source("Supports laser output")
+                            .translation(MinecraftLocale.ZH_CN, "支持激光输出")))));
 
     public static final PartAbility COMPUTATION_DATA_RECEPTION = new PartAbility("computation_data_reception");
     public static final PartAbility COMPUTATION_DATA_TRANSMISSION = new PartAbility("computation_data_transmission");
@@ -177,6 +189,9 @@ public class PartAbility {
     @Getter
     private final String name;
 
+    @Getter
+    private TipSpec tips = TipSpec.EMPTY;
+
     public PartAbility(String name) {
         this.name = name;
         PartAbility previous = REGISTRY.putIfAbsent(name, this);
@@ -191,6 +206,12 @@ public class PartAbility {
 
     public static Collection<PartAbility> values() {
         return Collections.unmodifiableCollection(REGISTRY.values());
+    }
+
+    /** Declares a tooltip to show when a structure accepts this ability. Set during registration. */
+    public PartAbility tips(TipSpec tips) {
+        this.tips = tips;
+        return this;
     }
 
     public void register(int tier, Block block) {
