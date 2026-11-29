@@ -84,6 +84,8 @@ dependencies {
     // Client-only runtime mods //
     clientLocalRuntime(forge.sodium)
     clientLocalRuntime(forge.iris)
+    clientLocalRuntime(forge.modernui)
+    clientLocalRuntime(forge.jech)
     renderNurseCfg(libs.renderNurse)
 
     //////////////////////////////////////////////////////
