@@ -1,7 +1,7 @@
 package com.modularmc.gtpm.utils;
 
-import com.modularmc.mmclutils.api.inventory.FluidStackStrategy;
-import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
+import com.modularmc.mmclutils.utils.FluidUtils;
+import com.modularmc.mmclutils.utils.ItemUtils;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -38,7 +38,7 @@ public final class GTHashMaps {
      */
     @NotNull
     public static Object2IntMap<ItemStack> fromItemHandler(@NotNull IItemHandler inputs, boolean linked) {
-        final Object2IntMap<ItemStack> map = createItemStackMap(linked);
+        final Object2IntMap<ItemStack> map = ItemUtils.createStackCountMap(linked);
 
         // Create a single stack of the combined count for each item
 
@@ -75,7 +75,7 @@ public final class GTHashMaps {
     @NotNull
     public static Object2IntMap<ItemStack> fromItemStackCollection(@NotNull Iterable<ItemStack> inputs,
                                                                    boolean linked) {
-        final Object2IntMap<ItemStack> map = createItemStackMap(linked);
+        final Object2IntMap<ItemStack> map = ItemUtils.createStackCountMap(linked);
 
         // Create a single stack of the combined count for each item
 
@@ -88,12 +88,6 @@ public final class GTHashMaps {
         return map;
     }
 
-    @NotNull
-    public static Object2IntMap<ItemStack> createItemStackMap(boolean linked) {
-        ItemStackStrategy strategy = ItemStackStrategy.comparingAllButCount();
-        return linked ? new Object2IntLinkedOpenCustomHashMap<>(strategy) : new Object2IntOpenCustomHashMap<>(strategy);
-    }
-
     /**
      * Collects the FluidStacks in an IFluidHandler into a map of FluidStack -> total amount
      * Note that FluidStacks are compared by their Fluid and Tag, not their amount
@@ -102,13 +96,12 @@ public final class GTHashMaps {
      * @return a map of FluidStack -> amount
      */
     public static Object2IntMap<FluidStack> fromFluidHandler(IFluidHandler fluidInputs) {
-        Object2IntLinkedOpenCustomHashMap<FluidStack> map = new Object2IntLinkedOpenCustomHashMap<>(
-                FluidStackStrategy.comparingAllButAmount());
+        Object2IntMap<FluidStack> map = FluidUtils.createStackCountMap(true);
         // Create a single stack of the combined count for each item
         for (int i = 0; i < fluidInputs.getTanks(); i++) {
             FluidStack fluidStack = fluidInputs.getFluidInTank(i);
             if (!fluidStack.isEmpty()) {
-                map.addTo(fluidStack, fluidStack.getAmount());
+                map.mergeInt(fluidStack, fluidStack.getAmount(), Integer::sum);
             }
         }
         return map;
@@ -122,12 +115,11 @@ public final class GTHashMaps {
      * @return a map of FluidStack -> amount
      */
     public static Object2IntMap<FluidStack> fromFluidCollection(Iterable<FluidStack> fluidInputs) {
-        Object2IntLinkedOpenCustomHashMap<FluidStack> map = new Object2IntLinkedOpenCustomHashMap<>(
-                FluidStackStrategy.comparingAllButAmount());
+        Object2IntMap<FluidStack> map = FluidUtils.createStackCountMap(true);
         // Create a single stack of the combined count for each item
         for (FluidStack fluidStack : fluidInputs) {
             if (fluidStack != null && !fluidStack.isEmpty()) {
-                map.addTo(fluidStack, fluidStack.getAmount());
+                map.mergeInt(fluidStack, fluidStack.getAmount(), Integer::sum);
             }
         }
         return map;

@@ -1,18 +1,14 @@
 package com.modularmc.gtpm.utils;
 
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.modularmc.mmclutils.utils.TagUtils.TagExprParser.MatchExpr;
 
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 public class TagExprFilter {
 
@@ -42,11 +38,6 @@ public class TagExprFilter {
                 this.lexeme = lexeme;
                 this.type = type;
             }
-        }
-
-        public static abstract class MatchExpr {
-
-            public abstract boolean matches(Set<String> input);
         }
 
         private static class BinExpr extends MatchExpr {
@@ -226,7 +217,7 @@ public class TagExprFilter {
         }
 
         private List<Token> tokenize(String expr) {
-            List<Token> result = new ArrayList<>();
+            List<Token> result = new ObjectArrayList<>();
 
             int idx = 0;
             while (idx < expr.length()) {
@@ -273,41 +264,5 @@ public class TagExprFilter {
 
             return result;
         }
-    }
-
-    /**
-     * Parses the given expression and puts them into the given list.
-     *
-     * @param expression expr to parse
-     * @return The parsed expression tree
-     */
-    @Nullable
-    public static TagExprParser.MatchExpr parseExpression(String expression) {
-        return new TagExprParser().parse(expression);
-    }
-
-    /**
-     * Matches the given item against a list of rules
-     *
-     * @param expr  to check against
-     * @param stack item to check
-     * @return if any of the item's tags matches the rules
-     */
-    public static boolean tagsMatch(@Nullable TagExprParser.MatchExpr expr, ItemStack stack) {
-        Set<String> tags = stack.getTags()
-                .map(TagKey::location)
-                .map(ResourceLocation::toString)
-                .collect(Collectors.toSet());
-
-        return expr != null && expr.matches(tags);
-    }
-
-    public static boolean tagsMatch(@Nullable TagExprParser.MatchExpr expr, FluidStack stack) {
-        Set<String> tags = stack.getFluid().defaultFluidState().getTags()
-                .map(TagKey::location)
-                .map(ResourceLocation::toString)
-                .collect(Collectors.toSet());
-
-        return expr != null && expr.matches(tags);
     }
 }

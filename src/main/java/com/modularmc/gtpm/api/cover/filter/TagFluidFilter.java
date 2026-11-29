@@ -1,7 +1,8 @@
 package com.modularmc.gtpm.api.cover.filter;
 
 import com.modularmc.gtpm.common.data.GTDataComponents;
-import com.modularmc.gtpm.utils.TagExprFilter;
+
+import com.modularmc.mmclutils.utils.TagUtils;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
@@ -35,7 +36,7 @@ public class TagFluidFilter extends TagFilter<FluidStack, FluidFilter> implement
     public boolean test(FluidStack fluidStack) {
         if (tagFilterExpression.isEmpty()) return false;
         if (cache.containsKey(fluidStack.getFluid())) return cache.getOrDefault(fluidStack.getFluid(), false);
-        if (TagExprFilter.tagsMatch(matchExpr, fluidStack)) {
+        if (TagUtils.tagsMatch(matchExpr, fluidStack)) {
             cache.put(fluidStack.getFluid(), true);
             return true;
         }

@@ -3,8 +3,9 @@ package com.modularmc.gtpm.api.cover.filter;
 import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.element.GTTextFieldElement;
 import com.modularmc.gtpm.api.tooltip.TipSpec;
-import com.modularmc.gtpm.utils.TagExprFilter;
+import com.modularmc.gtpm.utils.TagExprFilter.TagExprParser;
 
+import com.modularmc.mmclutils.utils.TagUtils.TagExprParser.MatchExpr;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -99,7 +100,7 @@ public abstract class TagFilter<T, S extends Filter<T, S>> implements Filter<T, 
     protected Consumer<S> onUpdated = filter -> itemWriter.accept(filter);
 
     @Nullable
-    protected TagExprFilter.TagExprParser.MatchExpr matchExpr = null;
+    protected MatchExpr matchExpr = null;
 
     protected TagFilter() {}
 
@@ -110,7 +111,7 @@ public abstract class TagFilter<T, S extends Filter<T, S>> implements Filter<T, 
 
     public void setFilterExpr(String filterExpr) {
         this.tagFilterExpression = filterExpr;
-        matchExpr = TagExprFilter.parseExpression(tagFilterExpression);
+        matchExpr = new TagExprParser().parse(tagFilterExpression);
         // noinspection unchecked
         onUpdated.accept((S) this);
     }

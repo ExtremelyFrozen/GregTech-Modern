@@ -1,7 +1,8 @@
 package com.modularmc.gtpm.api.cover.filter;
 
 import com.modularmc.gtpm.common.data.GTDataComponents;
-import com.modularmc.gtpm.utils.TagExprFilter;
+
+import com.modularmc.mmclutils.utils.TagUtils;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -34,7 +35,7 @@ public class TagItemFilter extends TagFilter<ItemStack, ItemFilter> implements I
     public boolean test(ItemStack itemStack) {
         if (tagFilterExpression.isEmpty()) return false;
         if (cache.containsKey(itemStack.getItem())) return cache.getOrDefault(itemStack.getItem(), false);
-        if (TagExprFilter.tagsMatch(matchExpr, itemStack)) {
+        if (TagUtils.tagsMatch(matchExpr, itemStack)) {
             cache.put(itemStack.getItem(), true);
             return true;
         }
