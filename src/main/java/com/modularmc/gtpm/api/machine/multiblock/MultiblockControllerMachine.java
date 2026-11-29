@@ -83,6 +83,8 @@ public class MultiblockControllerMachine extends MetaMachine {
     private boolean checkedPatternMatched;
     private @Nullable String committingStructure;
     private @Nullable ParallelHatchPartMachine parallelHatch = null;
+    @SyncToClient
+    private @Nullable BlockPos parallelHatchPos;
     @Getter
     @SyncToClient
     @RerenderOnChanged
@@ -377,6 +379,15 @@ public class MultiblockControllerMachine extends MetaMachine {
      * @return an {@link Optional} of the attached IParallelHatch, empty if one is not attached
      */
     public Optional<ParallelHatchPartMachine> getParallelHatch() {
+        var level = getLevel();
+        if (level != null && level.isClientSide()) {
+            BlockPos pos = parallelHatchPos;
+            if (pos != null && level.hasChunkAt(pos) &&
+                    getMachine(level, pos) instanceof ParallelHatchPartMachine hatch) {
+                return Optional.of(hatch);
+            }
+            return Optional.empty();
+        }
         return Optional.ofNullable(parallelHatch);
     }
 
@@ -637,6 +648,11 @@ public class MultiblockControllerMachine extends MetaMachine {
                     }
                 }
             }
+        }
+        BlockPos pos = parallelHatch == null ? null : parallelHatch.getBlockPos();
+        if (!Objects.equals(parallelHatchPos, pos)) {
+            parallelHatchPos = pos;
+            syncDataHolder.markClientSyncFieldDirty("parallelHatchPos");
         }
         this.parts.sort(getPartSorter());
         updatePartPositions();
