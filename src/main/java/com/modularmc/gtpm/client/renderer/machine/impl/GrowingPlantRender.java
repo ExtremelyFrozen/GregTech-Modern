@@ -14,8 +14,9 @@ import com.modularmc.gtpm.core.mixins.GrowingPlantBlockAccessor;
 import com.modularmc.gtpm.core.mixins.IntegerPropertyAccessor;
 import com.modularmc.gtpm.core.mixins.StemBlockAccessor;
 import com.modularmc.gtpm.data.recipe.CustomTags;
-import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.memoization.GTMemoizer;
+
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;

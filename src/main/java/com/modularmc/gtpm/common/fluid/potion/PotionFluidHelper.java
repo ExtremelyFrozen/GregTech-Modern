@@ -2,6 +2,7 @@ package com.modularmc.gtpm.common.fluid.potion;
 
 import com.modularmc.gtpm.common.data.GTFluids;
 import com.modularmc.gtpm.utils.FormattingUtil;
+
 import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.ChatFormatting;

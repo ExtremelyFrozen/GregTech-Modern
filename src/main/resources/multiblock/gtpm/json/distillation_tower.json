@@ -43,7 +43,11 @@
 				{
 					"type": "gtpm:part",
 					"parts": [
-						{ "abilities": "export_fluids_1x", "maxCountByLayer": 1, "previewCount": 1 },
+						{
+							"abilities": "export_fluids_1x",
+							"maxCountByLayer": 1,
+							"previewCount": 1
+						},
 						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
 					]
 				}

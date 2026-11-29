@@ -5,8 +5,9 @@ import com.modularmc.gtpm.api.machine.MetaMachine;
 import com.modularmc.gtpm.api.recipe.content.ContentModifier;
 import com.modularmc.gtpm.api.recipe.modifier.ModifierFunction;
 import com.modularmc.gtpm.api.recipe.modifier.ParallelLogic;
-import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.GTUtil;
+
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import com.google.common.math.IntMath;
 import org.jetbrains.annotations.NotNull;

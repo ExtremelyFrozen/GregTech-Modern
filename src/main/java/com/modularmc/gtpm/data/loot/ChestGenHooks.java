@@ -3,6 +3,7 @@ package com.modularmc.gtpm.data.loot;
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.core.mixins.LootPoolAccessor;
+
 import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
 import com.modularmc.mmclutils.utils.ArrayUtils;
 
@@ -102,7 +103,8 @@ public final class ChestGenHooks {
 
     private static @NotNull String createEntryName(@NotNull ItemStack stack, @NotNull String modid, int weight,
                                                    @NotNull RandomWeightLootFunction function) {
-        int hashCode = ArrayUtils.hashInts(HASH_STRATEGY.hashCode(stack), modid.hashCode(), weight, function.getMinAmount(),
+        int hashCode = ArrayUtils.hashInts(HASH_STRATEGY.hashCode(stack), modid.hashCode(), weight,
+                function.getMinAmount(),
                 function.getMaxAmount());
         return String.format("#%s:loot_%s", modid, hashCode);
     }

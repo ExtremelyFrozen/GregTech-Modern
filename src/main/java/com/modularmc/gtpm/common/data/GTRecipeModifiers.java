@@ -120,7 +120,8 @@ public class GTRecipeModifiers {
                         .translation(MinecraftLocale.ZH_CN, "当前设定的并行数：%s"));
                 tips.dynamicLine(TipRole.DETAIL, context -> {
                     if (context.machine() instanceof MultiblockControllerMachine controller && controller.isFormed()) {
-                        return controller.getParallelHatch().map(hatch -> selected.component(hatch.getCurrentParallel()))
+                        return controller.getParallelHatch()
+                                .map(hatch -> selected.component(hatch.getCurrentParallel()))
                                 .orElse(null);
                     }
                     return null;

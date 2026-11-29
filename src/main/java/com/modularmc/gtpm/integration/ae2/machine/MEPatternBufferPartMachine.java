@@ -38,7 +38,6 @@ import com.modularmc.gtpm.utils.GTMath;
 import com.modularmc.mmclutils.api.inventory.FluidStackStrategy;
 import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
 import com.modularmc.mmclutils.utils.MathUtils;
-
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;

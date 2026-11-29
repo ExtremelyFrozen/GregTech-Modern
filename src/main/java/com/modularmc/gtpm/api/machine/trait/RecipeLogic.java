@@ -21,6 +21,7 @@ import com.modularmc.gtpm.api.sync_system.annotations.RerenderOnChanged;
 import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
 import com.modularmc.gtpm.common.cover.MachineControllerCover;
+
 import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.network.chat.Component;

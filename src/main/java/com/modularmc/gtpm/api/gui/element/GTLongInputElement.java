@@ -3,8 +3,9 @@ package com.modularmc.gtpm.api.gui.element;
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
-import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.GTUtil;
+
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.data.Horizontal;

@@ -1,6 +1,7 @@
 package com.modularmc.gtpm.integration.map.cache;
 
 import com.modularmc.gtpm.config.GTPMConfigHolder;
+
 import com.modularmc.mmclutils.utils.ArrayUtils;
 
 import net.minecraft.core.BlockPos;

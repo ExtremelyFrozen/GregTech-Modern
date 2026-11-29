@@ -2,8 +2,9 @@ package com.modularmc.gtpm.api.capability.compat;
 
 import com.modularmc.gtpm.api.GTValues;
 import com.modularmc.gtpm.api.capability.IEnergyContainer;
-import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.GTUtil;
+
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.core.Direction;
 import net.neoforged.neoforge.energy.IEnergyStorage;

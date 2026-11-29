@@ -18,10 +18,7 @@ import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet
 import org.jetbrains.annotations.ApiStatus
 
 /** Collects tooltip contributions from position rules that offer usable candidates. */
-class StructureTooltip private constructor(
-	val definition: MultiblockMachineDefinition,
-	private val blockAbilities: Reference2ObjectMap<Block, ObjectList<PartAbility>>,
-) {
+class StructureTooltip private constructor(val definition: MultiblockMachineDefinition, private val blockAbilities: Reference2ObjectMap<Block, ObjectList<PartAbility>>) {
 	private val abilities = ObjectLinkedOpenHashSet<PartAbility>()
 	private val included = ReferenceOpenHashSet<TipSpec>()
 	private val tips = TipSpec.builder()
@@ -49,7 +46,9 @@ class StructureTooltip private constructor(
 		val combined = rule.observedPredicate as? CombinedPredicate
 		when {
 			source != null -> visit(source, states)
+
 			combined != null -> visit(combined, states)
+
 			else -> for (state in states ?: rule.candidateStates()) {
 				if (rule.observeCandidate(state).matched) supportBlock(state.block)
 			}

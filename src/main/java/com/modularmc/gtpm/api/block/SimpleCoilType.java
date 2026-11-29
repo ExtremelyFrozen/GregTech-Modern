@@ -1,6 +1,7 @@
 package com.modularmc.gtpm.api.block;
 
 import com.modularmc.gtpm.api.data.chemical.material.Material;
+
 import com.modularmc.mmclutils.api.function.Memoization;
 
 import net.minecraft.resources.ResourceLocation;

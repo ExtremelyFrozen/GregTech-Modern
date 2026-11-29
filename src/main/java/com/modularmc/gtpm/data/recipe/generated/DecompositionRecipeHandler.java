@@ -5,6 +5,7 @@ import com.modularmc.gtpm.api.data.chemical.material.Material;
 import com.modularmc.gtpm.api.data.chemical.material.properties.PropertyKey;
 import com.modularmc.gtpm.api.data.chemical.material.stack.MaterialStack;
 import com.modularmc.gtpm.data.recipe.builder.GTRecipeBuilder;
+
 import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.data.recipes.RecipeOutput;

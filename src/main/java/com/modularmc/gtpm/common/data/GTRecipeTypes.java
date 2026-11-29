@@ -27,9 +27,9 @@ import com.modularmc.gtpm.integration.xei.entry.fluid.FluidHolderSetList;
 import com.modularmc.gtpm.integration.xei.handlers.fluid.CycleFluidEntryHandler;
 import com.modularmc.gtpm.integration.xei.handlers.item.CycleItemEntryHandler;
 import com.modularmc.gtpm.utils.FormattingUtil;
-import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.ResearchManager;
 
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;

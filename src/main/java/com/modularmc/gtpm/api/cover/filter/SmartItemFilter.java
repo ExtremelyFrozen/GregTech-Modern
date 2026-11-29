@@ -9,8 +9,8 @@ import com.modularmc.gtpm.api.recipe.content.Content;
 import com.modularmc.gtpm.api.sync_system.FieldCodecs;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
-import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
 
+import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;

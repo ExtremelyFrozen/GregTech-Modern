@@ -2,6 +2,7 @@ package com.modularmc.gtpm.core.mixins.client.bloom;
 
 import com.modularmc.gtpm.client.bloom.BloomRenderer;
 import com.modularmc.gtpm.client.bloom.BloomShaderManager;
+
 import com.modularmc.mmclutils.api.schedule.ScopedOverride;
 
 import net.minecraft.client.renderer.RenderType;

@@ -26,8 +26,8 @@ import com.modularmc.gtpm.integration.xei.entry.fluid.FluidEntryList;
 import com.modularmc.gtpm.integration.xei.entry.fluid.FluidStackList;
 import com.modularmc.gtpm.integration.xei.entry.fluid.FluidTagList;
 import com.modularmc.gtpm.integration.xei.handlers.fluid.CycleFluidEntryHandler;
-import com.modularmc.mmclutils.utils.MathUtils;
 
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;

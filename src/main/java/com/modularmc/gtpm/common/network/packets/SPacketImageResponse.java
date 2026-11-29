@@ -4,6 +4,7 @@ import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.misc.ImageRequestLimits;
 import com.modularmc.gtpm.api.misc.ImageRequestResult;
 import com.modularmc.gtpm.client.util.ClientImageCache;
+
 import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.network.FriendlyByteBuf;

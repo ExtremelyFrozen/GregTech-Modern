@@ -11,9 +11,9 @@ import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.data.recipe.misc.RecyclingRecipes;
 import com.modularmc.gtpm.data.recipe.misc.StoneMachineRecipes;
 import com.modularmc.gtpm.data.recipe.misc.WoodMachineRecipes;
-import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
 import com.modularmc.gtpm.utils.memoization.MemoizedBlockSupplier;
 
+import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;

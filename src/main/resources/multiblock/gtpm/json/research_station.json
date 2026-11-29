@@ -40,8 +40,17 @@
 				{
 					"type": "gtpm:part",
 					"parts": [
-						{ "abilities": "input_energy", "minCount": 1, "maxCount": 2, "previewCount": 1 },
-						{ "abilities": "computation_data_reception", "minCount": 1, "maxCount": 1 },
+						{
+							"abilities": "input_energy",
+							"minCount": 1,
+							"maxCount": 2,
+							"previewCount": 1
+						},
+						{
+							"abilities": "computation_data_reception",
+							"minCount": 1,
+							"maxCount": 1
+						},
 						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
 					]
 				}

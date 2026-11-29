@@ -94,7 +94,8 @@ public interface RecipeModifier {
         }
 
         private static void collect(RecipeModifier modifier, TipContext context, TipSpec.Builder tips,
-                                    ReferenceOpenHashSet<RecipeModifier> visited, ReferenceOpenHashSet<TipSpec> included) {
+                                    ReferenceOpenHashSet<RecipeModifier> visited,
+                                    ReferenceOpenHashSet<TipSpec> included) {
             if (!visited.add(modifier)) return;
             for (var callback : get(modifier)) {
                 TipSpec tip = callback.apply(context);

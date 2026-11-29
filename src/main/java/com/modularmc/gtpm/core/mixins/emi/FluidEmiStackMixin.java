@@ -1,6 +1,7 @@
 package com.modularmc.gtpm.core.mixins.emi;
 
 import com.modularmc.gtpm.client.TooltipsHandler;
+
 import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.client.Minecraft;

@@ -2,6 +2,7 @@ package com.modularmc.gtpm.api.data.chemical.material.properties;
 
 import com.modularmc.gtpm.api.GTValues;
 import com.modularmc.gtpm.api.data.chemical.material.Material;
+
 import com.modularmc.mmclutils.utils.ArrayUtils;
 
 import static com.modularmc.gtpm.api.data.chemical.material.info.MaterialFlags.GENERATE_FOIL;

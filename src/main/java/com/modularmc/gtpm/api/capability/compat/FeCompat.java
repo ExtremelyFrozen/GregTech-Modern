@@ -1,6 +1,7 @@
 package com.modularmc.gtpm.api.capability.compat;
 
 import com.modularmc.gtpm.config.GTPMConfigHolder;
+
 import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.neoforged.neoforge.energy.IEnergyStorage;

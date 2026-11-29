@@ -34,7 +34,11 @@
 					"type": "gtpm:part",
 					"parts": [
 						{ "abilities": "data_access", "previewCount": 3 },
-						{ "abilities": "optical_data_transmission", "minCount": 1, "previewCount": 1 },
+						{
+							"abilities": "optical_data_transmission",
+							"minCount": 1,
+							"previewCount": 1
+						},
 						{ "abilities": "optical_data_reception", "previewCount": 1 }
 					]
 				}
@@ -58,7 +62,12 @@
 				{
 					"type": "gtpm:part",
 					"parts": [
-						{ "abilities": "input_energy", "minCount": 1, "maxCount": 2, "previewCount": 1 },
+						{
+							"abilities": "input_energy",
+							"minCount": 1,
+							"maxCount": 2,
+							"previewCount": 1
+						},
 						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
 					]
 				}

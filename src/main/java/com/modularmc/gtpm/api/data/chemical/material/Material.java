@@ -20,9 +20,9 @@ import com.modularmc.gtpm.api.sync_system.FieldCodecs;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.data.GTMedicalConditions;
 import com.modularmc.gtpm.utils.FormattingUtil;
-import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.TagUtil;
 
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.registrate.localization.LocalizationDeclaration;
 
 import net.minecraft.network.chat.Component;

@@ -31,7 +31,12 @@
 					"parts": [
 						{ "abilities": "import_items" },
 						{ "abilities": "export_items" },
-						{ "abilities": "input_energy", "minCount": 1, "maxCount": 2, "previewCount": 1 },
+						{
+							"abilities": "input_energy",
+							"minCount": 1,
+							"maxCount": 2,
+							"previewCount": 1
+						},
 						{ "abilities": "import_fluids" },
 						{ "abilities": "export_fluids" },
 						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }

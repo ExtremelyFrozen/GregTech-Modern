@@ -6,6 +6,7 @@ import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.integration.map.ftbchunks.FTBChunksWaypointHandler;
 import com.modularmc.gtpm.integration.map.journeymap.JourneymapWaypointHandler;
 import com.modularmc.gtpm.integration.map.xaeros.XaeroWaypointHandler;
+
 import com.modularmc.mmclutils.utils.ArrayUtils;
 
 import net.minecraft.client.multiplayer.ClientLevel;

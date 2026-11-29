@@ -24,7 +24,11 @@
 				},
 				{
 					"type": "gtpm:part",
-					"abilities": ["import_fluids_1x", "import_fluids_4x", "import_fluids_9x"],
+					"abilities": [
+						"import_fluids_1x",
+						"import_fluids_4x",
+						"import_fluids_9x"
+					],
 					"maxCount": 4
 				}
 			]

@@ -49,11 +49,7 @@ class CombinedPredicate private constructor(private val expression: Expression) 
 		return result
 	}
 
-	internal fun visitPreviewBranches(
-		definition: MultiblockMachineDefinition,
-		acceptedStates: ObjectSet<BlockState>?,
-		visitor: (PatternPredicate, ObjectSet<BlockState>) -> Unit,
-	) = expression.visitPreviewBranches(definition, acceptedStates, visitor)
+	internal fun visitPreviewBranches(definition: MultiblockMachineDefinition, acceptedStates: ObjectSet<BlockState>?, visitor: (PatternPredicate, ObjectSet<BlockState>) -> Unit) = expression.visitPreviewBranches(definition, acceptedStates, visitor)
 
 	internal val preparedSelection: Int get() = expression.selection.ordinal
 	internal val preparedBranches: List<PatternPredicate> get() = expression.branches.map { it.runtime }

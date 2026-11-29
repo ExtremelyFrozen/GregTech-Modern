@@ -30,8 +30,8 @@ import com.modularmc.gtpm.integration.ae2.slot.ExportOnlyAEItemList;
 import com.modularmc.gtpm.integration.ae2.slot.ExportOnlyAEItemSlot;
 import com.modularmc.gtpm.integration.ae2.slot.ExportOnlyAESlot;
 import com.modularmc.gtpm.utils.FormattingUtil;
-import com.modularmc.mmclutils.utils.MathUtils;
 
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.TransVariants;
