@@ -11,6 +11,7 @@ import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.utils.BreadthFirstBlockSearch;
 import com.modularmc.gtpm.utils.GradientUtil;
 
+import com.modularmc.mmclutils.api.level.BlockSearch;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -284,13 +285,18 @@ public class ColorSprayBehaviour implements IDurabilityBar, IInteractionItem, IA
                 }
             }
         } else if (first instanceof IPipeNode pipe) {
-            var collected = BreadthFirstBlockSearch.conditionalSearch(IPipeNode.class, pipe,
-                    first.getLevel(), IPipeNode::getBlockPos,
+            Level level = first.getLevel();
+            if (level == null) return true;
+            var collected = BlockSearch.conditionalSearch(pipe, neighbor -> neighbor.getBlockPos().asLong(),
+                    pos -> level.getBlockEntity(BlockPos.of(pos)) instanceof IPipeNode neighbor ? neighbor : null,
                     gtPipePredicate, limit, limit * 6);
             paintPaintables(collected, context);
         } else if (first instanceof IPaintable paintable) {
-            var collected = BreadthFirstBlockSearch.conditionalSearch(IPaintable.class, paintable,
-                    first.getLevel(), p -> ((BlockEntity) p).getBlockPos(),
+            Level level = first.getLevel();
+            if (level == null) return true;
+            var collected = BlockSearch.conditionalSearch(paintable,
+                    neighbor -> ((BlockEntity) neighbor).getBlockPos().asLong(),
+                    pos -> level.getBlockEntity(BlockPos.of(pos)) instanceof IPaintable neighbor ? neighbor : null,
                     paintablePredicate, limit, limit * 6);
             paintPaintables(collected, context);
         } else if (first instanceof ShulkerBoxBlockEntity shulkerBox) {
@@ -533,8 +539,10 @@ public class ColorSprayBehaviour implements IDurabilityBar, IInteractionItem, IA
     private static class AE2CallWrapper {
 
         static Set<CableBusBlockEntity> collect(BlockEntity first, int limit) {
-            return BreadthFirstBlockSearch.conditionalBlockEntitySearch(CableBusBlockEntity.class,
-                    (CableBusBlockEntity) first,
+            Level level = first.getLevel();
+            if (level == null) return Set.of();
+            return BlockSearch.conditionalSearch((CableBusBlockEntity) first, cable -> cable.getBlockPos().asLong(),
+                    pos -> level.getBlockEntity(BlockPos.of(pos)) instanceof CableBusBlockEntity cable ? cable : null,
                     AE2CallWrapper::ae2CablePredicate,
                     limit, limit * 6);
         }
