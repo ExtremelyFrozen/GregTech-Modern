@@ -13,12 +13,13 @@ import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.common.util.Lazy
 
 import com.mojang.serialization.MapCodec
+import com.mojang.serialization.codecs.RecordCodecBuilder
 import it.unimi.dsi.fastutil.objects.ObjectImmutableList
 import it.unimi.dsi.fastutil.objects.ObjectList
 
 import java.util.stream.StreamSupport
 
-class BlockTagPredicate(val tag: TagKey<Block>) : StructurePredicate {
+class BlockTagPredicate @JvmOverloads constructor(val tag: TagKey<Block>, val previewStates: ObjectList<BlockState> = ObjectList.of()) : StructurePredicate {
 	override fun hasPositionDependencies(): Boolean = true
 	override fun canReuseObservation(): Boolean = true
 	private val blocks = Lazy.of {
@@ -28,7 +29,8 @@ class BlockTagPredicate(val tag: TagKey<Block>) : StructurePredicate {
 	}
 	override fun type(): StructurePredicateType<*> = TYPE
 	override fun observeCandidate(candidateState: BlockState): PatternObservation = PatternObservation.of(candidateState.`is`(tag))
-	override fun candidates(): ObjectList<MultiblockBlockInfo> = blocks.get().stream().map(::MultiblockBlockInfo).collect(ObjectImmutableList.toList())
+	override fun candidateStates(): ObjectList<BlockState> = if (previewStates.isEmpty()) super.candidateStates() else previewStates
+	override fun candidates(): ObjectList<MultiblockBlockInfo> = candidateStates().stream().map(::MultiblockBlockInfo).collect(ObjectImmutableList.toList())
 	override fun blockCandidates(): ObjectList<Block> = blocks.get()
 	override fun test(multiblockState: MultiblockState, mutateCount: Boolean): Boolean = observeCandidate(multiblockState.blockState).matched
 	override fun hasAir(): Boolean = observeCandidate(Blocks.AIR.defaultBlockState()).matched
@@ -38,6 +40,12 @@ class BlockTagPredicate(val tag: TagKey<Block>) : StructurePredicate {
 
 	companion object {
 		val TYPE: StructurePredicateType<BlockTagPredicate> by lazy { REGISTRATE.structurePredicate("block_tag").codec(CODEC).register() }
-		val CODEC: MapCodec<BlockTagPredicate> = TagKey.codec(Registries.BLOCK).fieldOf("tag").xmap(::BlockTagPredicate, BlockTagPredicate::tag)
+		val CODEC: MapCodec<BlockTagPredicate> = RecordCodecBuilder.mapCodec { instance ->
+			instance.group(
+				TagKey.codec(Registries.BLOCK).fieldOf("tag").forGetter(BlockTagPredicate::tag),
+				BlockState.CODEC.listOf().xmap<ObjectList<BlockState>>({ ObjectImmutableList(it) }, { it })
+					.optionalFieldOf("previewStates", ObjectList.of()).forGetter(BlockTagPredicate::previewStates),
+			).apply(instance, ::BlockTagPredicate)
+		}
 	}
 }

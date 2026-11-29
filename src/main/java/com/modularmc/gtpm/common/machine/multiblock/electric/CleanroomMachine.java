@@ -8,6 +8,7 @@ import com.modularmc.gtpm.api.capability.recipe.EURecipeCapability;
 import com.modularmc.gtpm.api.capability.recipe.IO;
 import com.modularmc.gtpm.api.gui.fancy.ConfiguratorPanel;
 import com.modularmc.gtpm.api.gui.fancy.TooltipsPanel;
+import com.modularmc.gtpm.api.machine.MetaMachine;
 import com.modularmc.gtpm.api.machine.fancyconfigurator.VoidingModeConfigurator;
 import com.modularmc.gtpm.api.machine.fancyconfigurator.WorkingEnabledConfigurator;
 import com.modularmc.gtpm.api.machine.feature.IDataInfoProvider;
@@ -36,11 +37,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
-import com.google.common.collect.ImmutableSet;
-import com.google.common.collect.Sets;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMaps;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import it.unimi.dsi.fastutil.objects.ObjectSets;
 import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 
@@ -129,10 +130,16 @@ public class CleanroomMachine extends WorkableElectricMultiblockMachine
             this.cleanroomReceivers.forEach(CleanroomReceiverTrait::removeCleanroom);
             this.cleanroomReceivers = null;
         }
-        Set<CleanroomReceiverTrait> receivers = getMultiblockState(DEFAULT_STRUCTURE).getFacts().getOrCreate(
-                "cleanroomReceiver",
-                Sets::newHashSet);
-        this.cleanroomReceivers = ImmutableSet.copyOf(receivers);
+        var receivers = new ObjectOpenHashSet<CleanroomReceiverTrait>();
+        var match = getMultiblockState(DEFAULT_STRUCTURE).getMatchCache();
+        if (match != null) {
+            match.forEachMatchedPosition("cleanroom.interior", (pos, block, entity) -> {
+                if (entity instanceof MetaMachine machine) {
+                    machine.getTraitOptional(CleanroomReceiverTrait.TYPE).ifPresent(receivers::add);
+                }
+            });
+        }
+        this.cleanroomReceivers = ObjectSets.unmodifiable(receivers);
         this.cleanroomReceivers.forEach(receiver -> receiver.setCleanroomProvider(cleanroomProviderTrait));
 
         // max progress is based roughly on the dimensions of the structure: ((w * d) ^ .8 * h)

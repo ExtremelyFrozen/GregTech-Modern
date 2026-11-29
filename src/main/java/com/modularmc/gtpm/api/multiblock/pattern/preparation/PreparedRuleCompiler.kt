@@ -153,8 +153,6 @@ internal class PreparedRuleCompiler(private val capturedBlocks: CapturedPatternB
 				val aggregation = when (source) {
 					is PreparedPositionRule -> source.aggregationKeys.toTypedArray()
 					is PowerSubstationBatteryPredicate -> arrayOf("battery")
-					is CharcoalLogOrAirPredicate -> arrayOf("logPos")
-					is CleanroomInnerPredicate -> arrayOf("cleanroomReceiver")
 					else -> emptyArray()
 				}
 				val properties = Object2ObjectMaps.fastIterator(observation.properties)
@@ -320,9 +318,9 @@ internal class PreparedRuleCompiler(private val capturedBlocks: CapturedPatternB
 			is AnyPredicate, is AirPredicate, is BlockPredicate, is BlockStatePredicate, is BlockTagPredicate,
 			is FluidPredicate, is FluidTagPredicate, is SnowPredicate, is FramePredicate,
 			is HeatingCoilPredicate, is CleanroomFilterPredicate, is PowerSubstationBatteryPredicate,
-			is CharcoalLogOrAirPredicate, is CleanroomDoorPredicate, is CleanroomInnerPredicate,
+			is CleanroomInnerPredicate,
 			is RotorHolderPredicate,
-			is ActiveTransformerHatchPredicate, is CentralMonitorComponentPredicate, is CleanroomBasePredicate,
+			is ActiveTransformerHatchPredicate, is CentralMonitorComponentPredicate,
 			-> true
 
 			else -> false

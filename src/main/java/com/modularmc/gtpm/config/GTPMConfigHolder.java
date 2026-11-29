@@ -685,9 +685,10 @@ public class GTPMConfigHolder {
                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "启用研究"))
         public boolean enableResearch = true;
         @Configurable
-        @Configurable.Comment({ "Whether to enable the Maintenance Hatch, required for Multiblocks.", "Default: true" })
-        @Trans(source = "enableMaintenance",
-               translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "启用维护仓"))
+        @Configurable.Comment({ "Enables maintenance problems and their effects on machines.",
+                "Maintenance hatch requirements are set by each structure.", "Default: true" })
+        @Trans(source = "Enable Maintenance Mechanics",
+               translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "启用维护机制"))
         public boolean enableMaintenance = true;
         @Configurable
         @Configurable.Comment({

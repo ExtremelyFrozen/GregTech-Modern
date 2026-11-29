@@ -13,16 +13,13 @@ import com.modularmc.gtpm.common.machine.multiblock.primitive.CokeOvenMachine
 import com.modularmc.gtpm.common.machine.multiblock.primitive.PrimitiveBlastFurnaceMachine
 import com.modularmc.gtpm.common.machine.multiblock.primitive.PrimitivePumpMachine
 import com.modularmc.gtpm.common.machine.trait.CleanroomProviderTrait
-import com.modularmc.gtpm.common.machine.trait.CleanroomReceiverTrait
 import com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE
 
 import net.minecraft.world.level.block.state.BlockState
 
 import com.mojang.serialization.MapCodec
-import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet
-import it.unimi.dsi.fastutil.objects.ObjectSet
 
-/** Interior matching accepts air and records only actual cleanroom receiver traits on the world thread. */
+/** Cleanroom interiors accept blocks and machines that can operate inside the room. */
 enum class CleanroomInnerPredicate : StructurePredicate {
 	INSTANCE,
 	;
@@ -31,31 +28,11 @@ enum class CleanroomInnerPredicate : StructurePredicate {
 
 	override fun type(): StructurePredicateType<*> = TYPE
 	override fun observeCandidate(candidateState: BlockState): PatternObservation = PatternObservation.of(true)
-	private data class Position(val hasMachine: Boolean, val receiver: CleanroomReceiverTrait?) : PatternObservation.PositionMatch
 	override fun observePosition(state: MultiblockState): PatternObservation {
 		val machine = state.blockEntity as? MetaMachine
-		if (machine != null && isMachineBanned(machine)) return PatternObservation.of(false)
-		val receiver = machine?.getTraitOptional(CleanroomReceiverTrait.TYPE)?.orElse(null)
-		return PatternObservation.of(true).withPositionMatch(Position(machine != null, receiver))
+		return PatternObservation.of(machine == null || !isMachineBanned(machine))
 	}
-	override fun acceptPosition(state: MultiblockState, observation: PatternObservation): Boolean {
-		if (!observation.matched) return false
-		val position = observation.positionMatch as Position
-		if (position.hasMachine) {
-			val receivers: ObjectSet<CleanroomReceiverTrait> = state.facts.getOrCreate("cleanroomReceiver") { ObjectOpenHashSet() }
-			position.receiver?.let(receivers::add)
-		}
-		return true
-	}
-	override fun test(multiblockState: MultiblockState, mutateCount: Boolean): Boolean {
-		val machine = multiblockState.blockEntity as? MetaMachine ?: return true
-		if (isMachineBanned(machine)) return false
-		if (mutateCount) {
-			val receivers: ObjectSet<CleanroomReceiverTrait> = multiblockState.facts.getOrCreate("cleanroomReceiver") { ObjectOpenHashSet() }
-			machine.getTraitOptional(CleanroomReceiverTrait.TYPE).ifPresent(receivers::add)
-		}
-		return true
-	}
+	override fun test(multiblockState: MultiblockState, mutateCount: Boolean): Boolean = observePosition(multiblockState).matched
 	override fun isAny(): Boolean = true
 	override fun addCache(): Boolean = true
 

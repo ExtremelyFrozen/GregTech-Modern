@@ -271,24 +271,106 @@
 					}
 				]
 			}
+		},
+		"room": {
+			"parameters": {
+				"D": "token",
+				"F": "token",
+				"I": "token",
+				"K": "token",
+				"~": "token",
+				"passthroughLimit": { "type": "integer", "min": 6, "max": 56 }
+			},
+			"predicates": {
+				"A": {
+					"type": "gtpm:concatenated",
+					"predicates": [
+						{ "type": "gtpm:block", "ids": ["gtpm:plascrete", "gtpm:cleanroom_glass"] },
+						{ "type": "gtpm:part", "abilities": "input_energy", "minCount": 1, "maxCount": 2 },
+						{
+							"type": "gtpm:restricted",
+							"predicate": { "type": "gtpm:block", "ids": ["gtpm:maintenance_hatch", "gtpm:auto_maintenance_hatch"] },
+							"minCount": 1,
+							"maxCount": 1
+						},
+						{ "type": "gtpm:part", "abilities": "passthrough_hatch", "maxCount": "$passthroughLimit" }
+					]
+				},
+				"W": {
+					"type": "gtpm:concatenated",
+					"predicates": [
+						{ "type": "gtpm:block", "ids": ["gtpm:plascrete", "gtpm:cleanroom_glass"] },
+						{ "type": "gtpm:part", "abilities": "input_energy", "minCount": 1, "maxCount": 2 },
+						{
+							"type": "gtpm:restricted",
+							"predicate": { "type": "gtpm:block", "ids": ["gtpm:maintenance_hatch", "gtpm:auto_maintenance_hatch"] },
+							"minCount": 1,
+							"maxCount": 1
+						},
+						{ "type": "gtpm:part", "abilities": "passthrough_hatch", "maxCount": "$passthroughLimit" },
+						{
+							"type": "gtpm:restricted",
+							"predicate": {
+								"type": "gtpm:block_tag",
+								"tag": "gtpm:cleanroom_doors",
+								"previewStates": [
+									{ "Name": "minecraft:iron_door", "Properties": { "half": "lower" } },
+									{ "Name": "minecraft:iron_door", "Properties": { "half": "upper" } }
+								]
+							},
+							"maxCount": 8
+						}
+					]
+				},
+				"E": {
+					"type": "gtpm:concatenated",
+					"predicates": [
+						{ "type": "gtpm:block", "ids": ["gtpm:plascrete", "gtpm:cleanroom_glass"] },
+						{ "type": "gtpm:block_tag", "tag": "gtpm:cleanroom_floors" },
+						{ "type": "gtpm:part", "abilities": "input_energy", "minCount": 1, "maxCount": 2 },
+						{
+							"type": "gtpm:restricted",
+							"predicate": { "type": "gtpm:block", "ids": ["gtpm:maintenance_hatch", "gtpm:auto_maintenance_hatch"] },
+							"minCount": 1,
+							"maxCount": 1
+						},
+						{ "type": "gtpm:part", "abilities": "passthrough_hatch", "maxCount": "$passthroughLimit" }
+					]
+				}
+			},
+			"body": {
+				"type": "sequence",
+				"axis": "height",
+				"children": [
+					{
+						"type": "fragment",
+						"id": "plane",
+						"bindings": { "B": "A", "I": "E", "C": "K" }
+					},
+					{
+						"type": "repeat",
+						"id": "walls",
+						"axis": "height",
+						"direction": "positive",
+						"min": 3,
+						"max": 13,
+						"countExpression": { "type": "subtract", "left": "$down", "right": 1 },
+						"body": {
+							"type": "fragment",
+							"id": "plane",
+							"bindings": { "B": "W", "I": "I", "C": "I" }
+						}
+					},
+					{
+						"type": "fragment",
+						"id": "plane",
+						"bindings": { "B": "D", "I": "F", "C": "~" }
+					}
+				]
+			}
 		}
 	},
 	"predicates": {
-		"A": {
-			"type": "gtpm:cleanroom_base",
-			"allowFloorBlocks": false,
-			"allowDoors": false
-		},
-		"W": {
-			"type": "gtpm:cleanroom_base",
-			"allowFloorBlocks": false,
-			"allowDoors": true
-		},
-		"E": {
-			"type": "gtpm:cleanroom_base",
-			"allowFloorBlocks": true,
-			"allowDoors": false
-		},
 		"D": {
 			"type": "gtpm:block",
 			"ids": "gtpm:plascrete"
@@ -297,7 +379,8 @@
 			"type": "gtpm:filter"
 		},
 		"I": {
-			"type": "gtpm:cleanroom_inner"
+			"type": "gtpm:cleanroom_inner",
+			"facts": ["cleanroom.interior"]
 		},
 		"K": {
 			"type": "gtpm:concatenated",
@@ -314,46 +397,27 @@
 		}
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "height",
-		"children": [
-			{
-				"type": "fragment",
-				"id": "plane",
-				"bindings": {
-					"B": "A",
-					"I": "E",
-					"C": "K"
-				}
-			},
-			{
-				"type": "repeat",
-				"id": "walls",
-				"axis": "height",
-				"direction": "positive",
-				"min": 3,
-				"max": 13,
-				"countExpression": { "type": "subtract", "left": "$down", "right": 1 },
-				"body": {
-					"type": "fragment",
-					"id": "plane",
-					"bindings": {
-						"B": "W",
-						"I": "I",
-						"C": "I"
-					}
-				}
-			},
-			{
-				"type": "fragment",
-				"id": "plane",
-				"bindings": {
-					"B": "D",
-					"I": "F",
-					"C": "~"
+		"type": "fragment",
+		"id": "room",
+		"bindings": {
+			"D": "D",
+			"F": "F",
+			"I": "I",
+			"K": "K",
+			"~": "~",
+			"passthroughLimit": {
+				"type": "integerExpression",
+				"value": {
+					"type": "floorDivide",
+					"left": {
+						"type": "multiply",
+						"left": { "type": "add", "left": { "type": "add", "left": "$left", "right": "$right" }, "right": 1 },
+						"right": { "type": "add", "left": { "type": "add", "left": "$front", "right": "$back" }, "right": 1 }
+					},
+					"right": 4
 				}
 			}
-		]
+		}
 	},
 	"constraints": []
 }

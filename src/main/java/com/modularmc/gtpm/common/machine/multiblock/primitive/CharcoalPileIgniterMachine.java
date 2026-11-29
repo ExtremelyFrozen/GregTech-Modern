@@ -16,6 +16,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Items;
@@ -24,7 +25,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.ItemAbilities;
 
-import it.unimi.dsi.fastutil.longs.Long2BooleanMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 
 import java.util.*;
@@ -43,16 +43,17 @@ public class CharcoalPileIgniterMachine extends WorkableMultiblockMachine implem
     public void formStructure(String structureName) {
         super.formStructure(structureName);
         if (DEFAULT_STRUCTURE.equals(structureName)) {
+            logPos.clear();
             hasAir = false;
-            if (getMultiblockState(structureName).getFacts().containsKey("logPos")) {
-                Long2BooleanMap logPositions = getMultiblockState(structureName).getFacts().get("logPos");
-                for (var entry : logPositions.long2BooleanEntrySet()) {
-                    if (entry.getBooleanValue()) {
-                        logPos.add(BlockPos.of(entry.getLongKey()));
+            var match = getMultiblockState(structureName).getMatchCache();
+            if (match != null) {
+                match.forEachMatchedPosition("charcoal.interior", (pos, block, entity) -> {
+                    if (block.is(BlockTags.LOGS_THAT_BURN)) {
+                        logPos.add(pos);
                     } else {
-                        hasAir = true;
+                        hasAir |= block.isAir();
                     }
-                }
+                });
             }
             this.getRecipeLogic().setDuration(Math.max(1, (int) Math.sqrt(logPos.size() * 240_000)));
         }

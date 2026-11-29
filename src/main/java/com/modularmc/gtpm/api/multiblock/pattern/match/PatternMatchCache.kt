@@ -38,6 +38,19 @@ class PatternMatchCache internal constructor(
 	private val byDependency = Long2IntOpenHashMap().also { it.defaultReturnValue(-1) }
 	private val overlaps = Long2ObjectOpenHashMap<IntArrayList>()
 	private val dependencyScratch = LongOpenHashSet(2)
+
+	/** Visits accepted positions with this fact on the world thread during structure formation. */
+	fun forEachMatchedPosition(fact: String, visitor: MatchedPositionVisitor) {
+		for (position in positions) {
+			if (fact in position.observation.facts) visitor.accept(position.pos, position.block, position.entity)
+		}
+	}
+
+	/** Reads the accepted snapshot without querying the world again. */
+	fun interface MatchedPositionVisitor {
+		/** The captured block entity is absent for positions without one. */
+		fun accept(pos: BlockPos, block: BlockState, entity: BlockEntity?)
+	}
 	var eventDriven = true
 		private set
 

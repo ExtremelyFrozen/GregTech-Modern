@@ -1785,7 +1785,7 @@
     "config.gtpm.option.enableExtractorRecycling": "enableExtractorRecycling",
     "config.gtpm.option.enableFEConverters": "enableFEConverters",
     "config.gtpm.option.enableMaceratorRecycling": "enableMaceratorRecycling",
-    "config.gtpm.option.enableMaintenance": "enableMaintenance",
+    "config.gtpm.option.enableMaintenance": "Enable Maintenance Mechanics",
     "config.gtpm.option.enableResearch": "enableResearch",
     "config.gtpm.option.enableTieredCasings": "enableTieredCasings",
     "config.gtpm.option.enableWorldAccelerators": "enableWorldAccelerators",

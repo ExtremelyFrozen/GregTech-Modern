@@ -188,7 +188,12 @@
 			"tag": "gtpm:charcoal_pile_igniter_walls"
 		},
 		"L": {
-			"type": "gtpm:charcoal_log_or_air"
+			"type": "gtpm:concatenated",
+			"predicates": [
+				{ "type": "gtpm:block_tag", "tag": "minecraft:logs_that_burn" },
+				{ "type": "gtpm:air" }
+			],
+			"facts": ["charcoal.interior"]
 		}
 	},
 	"body": {

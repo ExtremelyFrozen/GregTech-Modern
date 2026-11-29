@@ -40,10 +40,7 @@ data class StructurePredicateType<T : StructurePredicate>(val id: ResourceLocati
 			AbilityPredicate.TYPE
 			ActiveTransformerHatchPredicate.TYPE
 			CentralMonitorComponentPredicate.TYPE
-			CharcoalLogOrAirPredicate.TYPE
-			CleanroomDoorPredicate.TYPE
 			CleanroomInnerPredicate.TYPE
-			CleanroomBasePredicate.TYPE
 			HeatingCoilPredicate.TYPE
 			CleanroomFilterPredicate.TYPE
 			FramePredicate.TYPE

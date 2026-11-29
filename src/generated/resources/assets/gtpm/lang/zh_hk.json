@@ -1785,7 +1785,7 @@
     "config.gtpm.option.enableExtractorRecycling": "啓用提取機回收",
     "config.gtpm.option.enableFEConverters": "啓用FE轉換器",
     "config.gtpm.option.enableMaceratorRecycling": "啓用研磨機回收",
-    "config.gtpm.option.enableMaintenance": "啓用維護倉",
+    "config.gtpm.option.enableMaintenance": "啓用維護機制",
     "config.gtpm.option.enableResearch": "啓用研究",
     "config.gtpm.option.enableTieredCasings": "啓用分級機械方塊",
     "config.gtpm.option.enableWorldAccelerators": "啓用世界加速器",
