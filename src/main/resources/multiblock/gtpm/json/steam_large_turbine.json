@@ -36,11 +36,8 @@
 					"maxCount": 1
 				},
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "output_energy"
-					},
+					"type": "gtpm:part",
+					"abilities": "output_energy",
 					"minCount": 1,
 					"maxCount": 1
 				}

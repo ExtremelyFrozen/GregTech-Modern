@@ -90,6 +90,8 @@ title: 多方块结构文件
 }
 ```
 
+槽位只有一组仓室规则时，可以直接在 `gtpm:part` 中写 `abilities` 和数量。跨槽位声明的相同数量规则共享计数。内置结构中声明的维护仓需恰好安装一个，`enableMaintenance` 控制维护故障及其运行影响。
+
 用 `facts` 标记谓词产生的事实，再用顶层 `constraints` 的 `count` 约束统计这些事实。数量条件填写 `fact`、`min`、`max` 和 `scope`。作用域可覆盖全结构（`all`）、片段（`fragment:<id>`）、节点（`node:<id>`）或重复段（`repeat:<id>`）。终端与 JEI、EMI 的预览规划会使用同一套候选和数量规则。
 
 附属模组可以声明新的谓词类型和材料来源。 [多方块开发接口](../../Development/General-Topics/Multiblock-Structures.md)

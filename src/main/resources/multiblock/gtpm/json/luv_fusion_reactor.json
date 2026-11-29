@@ -36,12 +36,9 @@
 					"ids": "gtpm:fusion_casing"
 				},
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "input_energy",
-						"allowedTiers": [6, 7, 8]
-					},
+					"type": "gtpm:part",
+					"abilities": "input_energy",
+					"allowedTiers": [6, 7, 8],
 					"minCount": 1,
 					"previewCount": 16
 				}
@@ -79,11 +76,8 @@
 					"ids": "gtpm:fusion_casing"
 				},
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "import_fluids"
-					},
+					"type": "gtpm:part",
+					"abilities": "import_fluids",
 					"minCount": 2
 				}
 			]

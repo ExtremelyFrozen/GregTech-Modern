@@ -38,29 +38,12 @@
 					"ids": "gtpm:computer_casing"
 				},
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "input_energy"
-					},
-					"minCount": 1,
-					"maxCount": 2,
-					"previewCount": 1
-				},
-				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "computation_data_reception"
-					},
-					"minCount": 1,
-					"maxCount": 1
-				},
-				{
 					"type": "gtpm:part",
-					"abilities": "maintenance",
-					"minCount": 1,
-					"maxCount": 1
+					"parts": [
+						{ "abilities": "input_energy", "minCount": 1, "maxCount": 2, "previewCount": 1 },
+						{ "abilities": "computation_data_reception", "minCount": 1, "maxCount": 1 },
+						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
+					]
 				}
 			]
 		},

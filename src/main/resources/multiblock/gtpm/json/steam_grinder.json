@@ -27,29 +27,12 @@
 					"minCount": 14
 				},
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "steam_import_items"
-					},
-					"previewCount": 1
-				},
-				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "steam_export_items"
-					},
-					"previewCount": 1
-				},
-				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "steam"
-					},
-					"minCount": 1,
-					"maxCount": 1
+					"type": "gtpm:part",
+					"parts": [
+						{ "abilities": "steam_import_items", "previewCount": 1 },
+						{ "abilities": "steam_export_items", "previewCount": 1 },
+						{ "abilities": "steam", "minCount": 1, "maxCount": 1 }
+					]
 				}
 			]
 		},

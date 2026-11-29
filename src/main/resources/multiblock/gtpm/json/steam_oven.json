@@ -27,20 +27,11 @@
 					"minCount": 6
 				},
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "steam_import_items"
-					},
-					"previewCount": 1
-				},
-				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "steam_export_items"
-					},
-					"previewCount": 1
+					"type": "gtpm:part",
+					"parts": [
+						{ "abilities": "steam_import_items", "previewCount": 1 },
+						{ "abilities": "steam_export_items", "previewCount": 1 }
+					]
 				}
 			]
 		},
@@ -52,11 +43,8 @@
 					"ids": "gtpm:bronze_firebox_casing"
 				},
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "steam"
-					},
+					"type": "gtpm:part",
+					"abilities": "steam",
 					"minCount": 1,
 					"maxCount": 1
 				}

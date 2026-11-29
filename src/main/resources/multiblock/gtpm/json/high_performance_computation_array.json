@@ -39,35 +39,13 @@
 					"minCount": 5
 				},
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "input_energy"
-					},
-					"minCount": 1,
-					"maxCount": 2,
-					"previewCount": 1
-				},
-				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "import_fluids"
-					},
-					"maxCount": 1
-				},
-				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "computation_data_transmission"
-					},
-					"minCount": 1,
-					"maxCount": 1
-				},
-				{
 					"type": "gtpm:part",
-					"abilities": "maintenance"
+					"parts": [
+						{ "abilities": "input_energy", "minCount": 1, "maxCount": 2, "previewCount": 1 },
+						{ "abilities": "import_fluids", "maxCount": 1 },
+						{ "abilities": "computation_data_transmission", "minCount": 1, "maxCount": 1 },
+						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
+					]
 				}
 			]
 		}

@@ -27,40 +27,13 @@
 					"minCount": 3
 				},
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "import_fluids"
-					},
-					"minCount": 1,
-					"previewCount": 1
-				},
-				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "import_items"
-					},
-					"maxCount": 1,
-					"previewCount": 1
-				},
-				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "muffler"
-					},
-					"minCount": 1,
-					"maxCount": 1
-				},
-				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "maintenance"
-					},
-					"minCount": 1,
-					"maxCount": 1
+					"type": "gtpm:part",
+					"parts": [
+						{ "abilities": "import_fluids", "minCount": 1, "previewCount": 1 },
+						{ "abilities": "import_items", "maxCount": 1, "previewCount": 1 },
+						{ "abilities": "muffler", "minCount": 1, "maxCount": 1 },
+						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
+					]
 				}
 			]
 		},
@@ -76,11 +49,8 @@
 					"minCount": 20
 				},
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:part",
-						"abilities": "export_fluids"
-					},
+					"type": "gtpm:part",
+					"abilities": "export_fluids",
 					"minCount": 1,
 					"previewCount": 1
 				}
