@@ -16,7 +16,7 @@ import com.modularmc.gtpm.api.sync_system.SyncFieldData;
 import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
 import com.modularmc.gtpm.api.sync_system.rpc.RPCMethod;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -137,7 +137,7 @@ public class AdvancedEnergyDetectorCover extends EnergyDetectorCover implements 
         if (isBigInt) {
             if (usePercent) {
                 if (energyInfo.capacity().compareTo(BigInteger.ZERO) > 0) {
-                    float ratio = GTMath.ratio(energyInfo.stored(), energyInfo.capacity());
+                    float ratio = MathUtils.ratio(energyInfo.stored(), energyInfo.capacity());
                     setRedstoneSignalOutput(computeLatchedRedstoneBetweenValues(ratio * 100, maxValue,
                             minValue, isInverted(), redstoneSignalOutput));
                 } else {
@@ -320,14 +320,14 @@ public class AdvancedEnergyDetectorCover extends EnergyDetectorCover implements 
         if (energyCapacity <= 0) {
             return 0;
         }
-        return GTMath.clamp((long) (((double) value / energyCapacity) * 100), 0, 100);
+        return MathUtils.clamp((long) (((double) value / energyCapacity) * 100), 0, 100);
     }
 
     private static long percentToEnergy(long value, long energyCapacity) {
         if (energyCapacity <= 0) {
             return 0;
         }
-        return GTMath.clamp((long) Math.ceil((value / 100.0) * energyCapacity), 0, energyCapacity);
+        return MathUtils.clamp((long) Math.ceil((value / 100.0) * energyCapacity), 0, energyCapacity);
     }
 
     @Override

@@ -29,8 +29,8 @@ import com.modularmc.gtpm.common.blockentity.ItemPipeBlockEntity;
 import com.modularmc.gtpm.common.cover.data.DistributionMode;
 import com.modularmc.gtpm.common.cover.data.ManualIOMode;
 import com.modularmc.gtpm.utils.GTTransferUtils;
-import com.modularmc.gtpm.utils.ItemStackHashStrategy;
 
+import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -419,7 +419,7 @@ public class ConveyorCover extends CoverBehavior
     protected Map<ItemStack, TypeItemInfo> countInventoryItemsByType(@NotNull IItemHandler inventory) {
         ItemFilter filter = filterHandler.getFilter();
         Map<ItemStack, TypeItemInfo> result = new Object2ObjectOpenCustomHashMap<>(
-                ItemStackHashStrategy.comparingAllButCount());
+                ItemStackStrategy.comparingAllButCount());
 
         for (int srcIndex = 0; srcIndex < inventory.getSlots(); srcIndex++) {
             ItemStack itemStack = inventory.getStackInSlot(srcIndex);
@@ -440,7 +440,7 @@ public class ConveyorCover extends CoverBehavior
     protected Map<ItemStack, GroupItemInfo> countInventoryItemsByMatchSlot(@NotNull IItemHandler inventory) {
         ItemFilter filter = filterHandler.getFilter();
         Map<ItemStack, GroupItemInfo> result = new Object2ObjectOpenCustomHashMap<>(
-                ItemStackHashStrategy.comparingAllButCount());
+                ItemStackStrategy.comparingAllButCount());
 
         for (int srcIndex = 0; srcIndex < inventory.getSlots(); srcIndex++) {
             ItemStack itemStack = inventory.getStackInSlot(srcIndex);

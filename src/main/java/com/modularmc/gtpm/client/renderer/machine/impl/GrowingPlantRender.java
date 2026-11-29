@@ -14,7 +14,7 @@ import com.modularmc.gtpm.core.mixins.GrowingPlantBlockAccessor;
 import com.modularmc.gtpm.core.mixins.IntegerPropertyAccessor;
 import com.modularmc.gtpm.core.mixins.StemBlockAccessor;
 import com.modularmc.gtpm.data.recipe.CustomTags;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.memoization.GTMemoizer;
 
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -400,7 +400,7 @@ public class GrowingPlantRender extends DynamicRender<IRecipeLogicMachine, Growi
                         int minValue = prop.gtceu$getMin();
                         int maxValue = prop.gtceu$getMax();
 
-                        int stage = GTMath.lerpInt(progress, minValue, maxValue + 1);
+                        int stage = MathUtils.lerpInt(progress, minValue, maxValue + 1);
                         headState = headState.trySetValue(ageProp, Math.min(stage, maxValue));
                     }
 
@@ -433,7 +433,7 @@ public class GrowingPlantRender extends DynamicRender<IRecipeLogicMachine, Growi
 
         RenderFunction.ConfigureOnly STEM = (level, state, progress) -> {
             final StemBlock block = (StemBlock) state.getBlock();
-            final int growthStage = GTMath.lerpInt(progress, 0, StemBlock.MAX_AGE + 2);
+            final int growthStage = MathUtils.lerpInt(progress, 0, StemBlock.MAX_AGE + 2);
             if (growthStage > StemBlock.MAX_AGE)
                 return List.of(new StateWithOffset(((StemBlockAccessor) block).gtceu$getFruit().defaultBlockState()));
             state = state.trySetValue(StemBlock.AGE, growthStage);
@@ -450,7 +450,7 @@ public class GrowingPlantRender extends DynamicRender<IRecipeLogicMachine, Growi
                         final int betterMaxValue = state.getBlock() instanceof CropBlock crop ?
                                 Math.max(presumedMaxValue, crop.getMaxAge()) : presumedMaxValue;
                         final int max = setMax.orElse(betterMaxValue);
-                        int growthStage = GTMath.lerpInt(progress, min, max + 1);
+                        int growthStage = MathUtils.lerpInt(progress, min, max + 1);
                         if (growthStage < presumedMinValue) {
                             return Collections.emptySet();
                         }

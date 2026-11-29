@@ -4,7 +4,7 @@ import com.modularmc.gtpm.api.capability.IPropertyFluidFilter;
 import com.modularmc.gtpm.api.fluids.FluidState;
 import com.modularmc.gtpm.api.fluids.attribute.FluidAttribute;
 import com.modularmc.gtpm.api.fluids.attribute.FluidAttributes;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.ArrayUtils;
 
 import it.unimi.dsi.fastutil.objects.Object2BooleanMap;
 import it.unimi.dsi.fastutil.objects.Object2BooleanOpenHashMap;
@@ -85,7 +85,7 @@ public class FluidPipeProperties implements IMaterialProperty, IPropertyFluidFil
 
     @Override
     public int hashCode() {
-        return GTMath.hashInts(maxFluidTemperature, throughput, Boolean.hashCode(gasProof), channels);
+        return ArrayUtils.hashInts(maxFluidTemperature, throughput, Boolean.hashCode(gasProof), channels);
     }
 
     @Override

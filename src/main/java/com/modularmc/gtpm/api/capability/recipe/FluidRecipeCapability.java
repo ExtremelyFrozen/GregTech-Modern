@@ -26,7 +26,7 @@ import com.modularmc.gtpm.integration.xei.entry.fluid.FluidEntryList;
 import com.modularmc.gtpm.integration.xei.entry.fluid.FluidStackList;
 import com.modularmc.gtpm.integration.xei.entry.fluid.FluidTagList;
 import com.modularmc.gtpm.integration.xei.handlers.fluid.CycleFluidEntryHandler;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
@@ -293,7 +293,7 @@ public class FluidRecipeCapability extends RecipeCapability<SizedFluidIngredient
                     }
                 }
                 // ratio will equal 0 if available < needed
-                int ratio = GTMath.saturatedCast(Math.min(limit, available / needed));
+                int ratio = MathUtils.saturatedCast(Math.min(limit, available / needed));
                 invMultiplier = Math.min(invMultiplier, ratio);
                 // Not enough of this ingredient in this group -> skip inventory
                 if (ratio == 0) break;

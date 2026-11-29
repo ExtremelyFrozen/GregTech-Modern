@@ -1,5 +1,8 @@
 package com.modularmc.gtpm.utils;
 
+import com.modularmc.mmclutils.api.inventory.FluidStackStrategy;
+import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
+
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -87,7 +90,7 @@ public final class GTHashMaps {
 
     @NotNull
     public static Object2IntMap<ItemStack> createItemStackMap(boolean linked) {
-        ItemStackHashStrategy strategy = ItemStackHashStrategy.comparingAllButCount();
+        ItemStackStrategy strategy = ItemStackStrategy.comparingAllButCount();
         return linked ? new Object2IntLinkedOpenCustomHashMap<>(strategy) : new Object2IntOpenCustomHashMap<>(strategy);
     }
 
@@ -100,7 +103,7 @@ public final class GTHashMaps {
      */
     public static Object2IntMap<FluidStack> fromFluidHandler(IFluidHandler fluidInputs) {
         Object2IntLinkedOpenCustomHashMap<FluidStack> map = new Object2IntLinkedOpenCustomHashMap<>(
-                FluidStackHashStrategy.comparingAllButAmount());
+                FluidStackStrategy.comparingAllButAmount());
         // Create a single stack of the combined count for each item
         for (int i = 0; i < fluidInputs.getTanks(); i++) {
             FluidStack fluidStack = fluidInputs.getFluidInTank(i);
@@ -120,7 +123,7 @@ public final class GTHashMaps {
      */
     public static Object2IntMap<FluidStack> fromFluidCollection(Iterable<FluidStack> fluidInputs) {
         Object2IntLinkedOpenCustomHashMap<FluidStack> map = new Object2IntLinkedOpenCustomHashMap<>(
-                FluidStackHashStrategy.comparingAllButAmount());
+                FluidStackStrategy.comparingAllButAmount());
         // Create a single stack of the combined count for each item
         for (FluidStack fluidStack : fluidInputs) {
             if (fluidStack != null && !fluidStack.isEmpty()) {

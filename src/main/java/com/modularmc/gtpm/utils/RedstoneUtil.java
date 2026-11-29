@@ -1,5 +1,7 @@
 package com.modularmc.gtpm.utils;
 
+import com.modularmc.mmclutils.utils.MathUtils;
+
 import java.math.BigInteger;
 
 public class RedstoneUtil {
@@ -32,8 +34,8 @@ public class RedstoneUtil {
         else if (value.compareTo(maxValue) <= 0) return isInverted ? 15 : 0;
 
         float ratio;
-        if (isInverted) ratio = 15 * GTMath.ratio(maxValue.subtract(value), maxValue.subtract(minValue));
-        else ratio = 15 * GTMath.ratio(value.subtract(minValue), maxValue.subtract(minValue));
+        if (isInverted) ratio = 15 * MathUtils.ratio(maxValue.subtract(value), maxValue.subtract(minValue));
+        else ratio = 15 * MathUtils.ratio(value.subtract(minValue), maxValue.subtract(minValue));
 
         return Math.round(ratio);
     }
@@ -79,7 +81,7 @@ public class RedstoneUtil {
     public static int computeRedstoneValue(BigInteger current, BigInteger max,
                                            boolean isInverted) throws ArithmeticException {
         var isNotEmpty = current.compareTo(BigInteger.ZERO) > 0;
-        var output = (int) (14f * GTMath.ratio(current, max)) + (isNotEmpty ? 1 : 0);
+        var output = (int) (14f * MathUtils.ratio(current, max)) + (isNotEmpty ? 1 : 0);
         return isInverted ? 15 - output : output;
     }
 }

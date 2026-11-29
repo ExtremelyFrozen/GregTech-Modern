@@ -2,7 +2,7 @@ package com.modularmc.gtpm.api.data.chemical.material.properties;
 
 import com.modularmc.gtpm.api.GTValues;
 import com.modularmc.gtpm.api.data.chemical.material.Material;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.ArrayUtils;
 
 import static com.modularmc.gtpm.api.data.chemical.material.info.MaterialFlags.GENERATE_FOIL;
 
@@ -158,6 +158,6 @@ public class WireProperties implements IMaterialProperty {
 
     @Override
     public int hashCode() {
-        return GTMath.hashLongs(voltage, amperage, lossPerBlock);
+        return ArrayUtils.hashLongs(voltage, amperage, lossPerBlock);
     }
 }

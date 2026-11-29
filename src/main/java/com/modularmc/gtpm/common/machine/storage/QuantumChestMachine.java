@@ -33,7 +33,7 @@ import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.machine.trait.AutoOutputTrait;
 import com.modularmc.gtpm.utils.ExtendedUseOnContext;
 import com.modularmc.gtpm.utils.FormattingUtil;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.GTTransferUtils;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -515,7 +515,7 @@ public class QuantumChestMachine extends TieredMachine implements IControllable,
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return stored.copyWithCount(GTMath.saturatedCast(storedAmount));
+            return stored.copyWithCount(MathUtils.saturatedCast(storedAmount));
         }
 
         @Override
@@ -548,7 +548,7 @@ public class QuantumChestMachine extends TieredMachine implements IControllable,
 
         @Override
         public int getSlotLimit(int slot) {
-            return GTMath.saturatedCast(maxAmount);
+            return MathUtils.saturatedCast(maxAmount);
         }
 
         @Override

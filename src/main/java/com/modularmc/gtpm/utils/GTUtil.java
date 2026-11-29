@@ -7,6 +7,7 @@ import com.modularmc.gtpm.api.item.tool.GTToolType;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.core.mixins.MapColorAccessor;
 
+import com.modularmc.mmclutils.utils.ColorUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -491,12 +492,12 @@ public class GTUtil {
     }
 
     private static <T> T closestColor(int rgbColor, T[] colors, Function<T, Integer> extractRgbColor) {
-        float[] c = GradientUtil.getRGB(rgbColor);
+        float[] c = ColorUtils.rgb(rgbColor);
 
         double min = Double.MAX_VALUE;
         T minColor = null;
         for (T color : colors) {
-            float[] c2 = GradientUtil.getRGB(extractRgbColor.apply(color));
+            float[] c2 = ColorUtils.rgb(extractRgbColor.apply(color));
 
             double distance = (c[0] - c2[0]) * (c[0] - c2[0]) + (c[1] - c2[1]) * (c[1] - c2[1]) +
                     (c[2] - c2[2]) * (c[2] - c2[2]);

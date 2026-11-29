@@ -32,6 +32,7 @@ import com.modularmc.gtpm.utils.GTMath;
 import com.modularmc.gtpm.utils.GTStringUtils;
 import com.modularmc.gtpm.utils.GTTransferUtils;
 
+import com.modularmc.mmclutils.utils.ComponentUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -802,7 +803,7 @@ public class GTPlaceholders {
             @Override
             public MultiLineComponent apply(PlaceholderContext ctx, List<MultiLineComponent> args) {
                 List<String> stringArgs = new ArrayList<>();
-                args.forEach((components) -> stringArgs.add(GTStringUtils.componentsToString(components)));
+                args.forEach(components -> stringArgs.add(ComponentUtils.plainText(components)));
                 return MultiLineComponent.literal(GTStringUtils.calc(stringArgs));
             }
         });
@@ -817,7 +818,7 @@ public class GTPlaceholders {
                 }
                 if (args.size() == 1) {
                     return MultiLineComponent.literal(countItems(
-                            GTStringUtils.componentsToString(args.getFirst()), itemHandler));
+                            ComponentUtils.plainText(args.getFirst()), itemHandler));
                 }
                 if (GTStringUtils.equals(args.getFirst(), "filter")) {
                     int slot = PlaceholderUtils.toInt(args.get(1));
@@ -843,7 +844,7 @@ public class GTPlaceholders {
                 if (args.isEmpty()) return MultiLineComponent.literal(countFluids(null, fluidHandler));
                 if (args.size() == 1)
                     return MultiLineComponent
-                            .literal(countFluids(GTStringUtils.componentsToString(args.getFirst()), fluidHandler));
+                            .literal(countFluids(ComponentUtils.plainText(args.getFirst()), fluidHandler));
                 PlaceholderUtils.checkArgs(args, 1);
                 return MultiLineComponent.empty(); // unreachable
             }
@@ -871,7 +872,7 @@ public class GTPlaceholders {
             public MultiLineComponent apply(PlaceholderContext ctx,
                                             List<MultiLineComponent> args) throws PlaceholderException {
                 PlaceholderUtils.checkArgs(args, 2);
-                ChatFormatting color = ChatFormatting.getByName(GTStringUtils.componentsToString(args.getFirst()));
+                ChatFormatting color = ChatFormatting.getByName(ComponentUtils.plainText(args.getFirst()));
                 if (color == null) throw new InvalidArgsException();
                 return new MultiLineComponent(args.get(1).stream().map(c -> c.withStyle(color)).toList());
             }
@@ -965,7 +966,7 @@ public class GTPlaceholders {
                                             List<MultiLineComponent> args) throws PlaceholderException {
                 PlaceholderUtils.checkArgs(args, 2, true);
                 if (GTStringUtils.equals(args.getFirst(), "get")) {
-                    Direction direction = Direction.byName(GTStringUtils.componentsToString(args.get(1)));
+                    Direction direction = Direction.byName(ComponentUtils.plainText(args.get(1)));
                     if (direction == null)
                         throw new InvalidArgsException();
                     return MultiLineComponent.literal(ctx.level()
@@ -1070,7 +1071,7 @@ public class GTPlaceholders {
             public MultiLineComponent apply(PlaceholderContext ctx,
                                             List<MultiLineComponent> args) throws PlaceholderException {
                 PlaceholderUtils.checkArgs(args, 1, true);
-                String arg1 = GTStringUtils.componentsToString(args.getFirst());
+                String arg1 = ComponentUtils.plainText(args.getFirst());
                 int cnt = -1;
                 for (List<MutableComponent> arg : args) {
                     if (GTStringUtils.equals(arg, arg1)) cnt++;
@@ -1187,7 +1188,7 @@ public class GTPlaceholders {
                 PlaceholderUtils.checkArgs(args, 1);
                 if (args.getFirst().isEmpty()) return MultiLineComponent.empty();
                 StringBuilder out = new StringBuilder();
-                for (char c : GTStringUtils.componentsToString(args.getFirst()).toCharArray())
+                for (char c : ComponentUtils.plainText(args.getFirst()).toCharArray())
                     out.append(c).append(' ');
                 return MultiLineComponent.literal(out.substring(0, out.length() - 2));
             }

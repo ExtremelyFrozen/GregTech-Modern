@@ -2,7 +2,7 @@ package com.modularmc.gtpm.common.fluid.potion;
 
 import com.modularmc.gtpm.common.data.GTFluids;
 import com.modularmc.gtpm.utils.FormattingUtil;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -166,13 +166,13 @@ public class PotionFluidHelper {
             Component unit;
 
             if (durationMax.getSeconds() <= 60) {
-                time = GTMath.saturatedCast(durationMax.getSeconds());
+                time = MathUtils.saturatedCast(durationMax.getSeconds());
                 unit = Component.translatable("item.gtpm.battery.charge_unit.second");
             } else if (durationMax.toMinutes() <= 60) {
-                time = GTMath.saturatedCast(durationMax.toMinutes());
+                time = MathUtils.saturatedCast(durationMax.toMinutes());
                 unit = Component.translatable("item.gtpm.battery.charge_unit.minute");
             } else {
-                time = GTMath.saturatedCast(durationMax.toHours());
+                time = MathUtils.saturatedCast(durationMax.toHours());
                 unit = Component.translatable("item.gtpm.battery.charge_unit.hour");
             }
 

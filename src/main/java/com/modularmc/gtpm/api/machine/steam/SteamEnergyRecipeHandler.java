@@ -7,7 +7,7 @@ import com.modularmc.gtpm.api.capability.recipe.RecipeCapability;
 import com.modularmc.gtpm.api.machine.trait.NotifiableFluidTank;
 import com.modularmc.gtpm.api.recipe.GTRecipe;
 import com.modularmc.gtpm.common.data.GTMaterials;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
@@ -36,7 +36,7 @@ public class SteamEnergyRecipeHandler implements IRecipeHandler<Long> {
                 continue;
             }
 
-            int totalSteam = GTMath.saturatedCast((long) Math.ceil(totalEU * conversionRate));
+            int totalSteam = MathUtils.saturatedCast((long) Math.ceil(totalEU * conversionRate));
             if (totalSteam > 0) {
                 var steam = io == IO.IN ? SizedFluidIngredient.of(GTMaterials.Steam.getFluidTag(), totalSteam) :
                         SizedFluidIngredient.of(GTMaterials.Steam.getFluid(totalSteam));

@@ -13,6 +13,8 @@ import com.modularmc.gtpm.integration.map.layer.builtin.FluidRenderLayer;
 import com.modularmc.gtpm.integration.map.layer.builtin.OreRenderLayer;
 import com.modularmc.gtpm.utils.GradientUtil;
 
+import com.modularmc.mmclutils.utils.ColorUtils;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
@@ -163,7 +165,7 @@ public class JourneymapRenderer extends GenericMapRenderer {
             return MATERIAL_ICONS.get(material);
         }
 
-        int materialRGBA = GradientUtil.argbToRgba(material.getMaterialARGB());
+        int materialRGBA = ColorUtils.argbToRgba(material.getMaterialARGB());
 
         ResourceLocation layer1 = MaterialIconType.rawOre.getItemTexturePath(material.getMaterialIconSet(), true);
         TextureAtlasSprite baseTexture = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
@@ -185,7 +187,7 @@ public class JourneymapRenderer extends GenericMapRenderer {
             }
         }
         if (material.getMaterialSecondaryARGB() != -1) {
-            int materialSecondaryRGBA = GradientUtil.argbToRgba(material.getMaterialSecondaryARGB());
+            int materialSecondaryRGBA = ColorUtils.argbToRgba(material.getMaterialSecondaryARGB());
             ResourceLocation layer2 = MaterialIconType.rawOre.getItemTexturePath(material.getMaterialIconSet(),
                     "secondary", true);
             if (layer2 == null) {

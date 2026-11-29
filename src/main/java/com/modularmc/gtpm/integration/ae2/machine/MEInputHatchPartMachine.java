@@ -28,7 +28,7 @@ import com.modularmc.gtpm.integration.ae2.slot.ExportOnlyAEFluidList;
 import com.modularmc.gtpm.integration.ae2.slot.ExportOnlyAEFluidSlot;
 import com.modularmc.gtpm.integration.ae2.slot.ExportOnlyAESlot;
 import com.modularmc.gtpm.utils.FormattingUtil;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
@@ -117,8 +117,8 @@ public class MEInputHatchPartMachine extends MEHatchPartMachine
             // Try to clear the wrong fluid
             GenericStack exceedFluid = aeTank.exceedStack();
             if (exceedFluid != null) {
-                int total = GTMath.saturatedCast(exceedFluid.amount());
-                int inserted = GTMath.saturatedCast(networkInv.insert(exceedFluid.what(), exceedFluid.amount(),
+                int total = MathUtils.saturatedCast(exceedFluid.amount());
+                int inserted = MathUtils.saturatedCast(networkInv.insert(exceedFluid.what(), exceedFluid.amount(),
                         Actionable.MODULATE, this.actionSource));
                 if (inserted > 0) {
                     aeTank.drain(inserted, IFluidHandler.FluidAction.EXECUTE);
@@ -405,7 +405,7 @@ public class MEInputHatchPartMachine extends MEHatchPartMachine
             }
 
             private FluidStack displayFluid(GenericStack stack) {
-                return ((AEFluidKey) stack.what()).toStack(GTMath.saturatedCast(stack.amount()));
+                return ((AEFluidKey) stack.what()).toStack(MathUtils.saturatedCast(stack.amount()));
             }
 
             private void sendSetConfig(FluidStack fluid) {

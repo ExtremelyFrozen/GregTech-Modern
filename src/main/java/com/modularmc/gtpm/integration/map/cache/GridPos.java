@@ -1,7 +1,7 @@
 package com.modularmc.gtpm.integration.map.cache;
 
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.ArrayUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
@@ -44,7 +44,7 @@ public class GridPos {
 
     @Override
     public int hashCode() {
-        return GTMath.hashInts(x, z);
+        return ArrayUtils.hashInts(x, z);
     }
 
     @Override

@@ -24,6 +24,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import static com.modularmc.mmclutils.utils.ComponentUtils.plainText;
+
 public class GTStringUtils {
 
     /**
@@ -140,38 +142,20 @@ public class GTStringUtils {
         return "Invalid expression!";
     }
 
-    public static List<MutableComponent> literalLine(String s) {
-        return new ArrayList<>(List.of(Component.literal(s)));
-    }
-
-    public static List<MutableComponent> literalLine(long n) {
-        return literalLine(String.valueOf(n));
-    }
-
     public static boolean equals(List<? extends Component> components, String s) {
-        return Objects.equals(componentsToString(components), s);
+        return Objects.equals(plainText(components), s);
     }
 
     public static double toDouble(List<? extends Component> components) throws NumberFormatException {
         if (components.isEmpty()) return 0;
-        if (components.size() > 1) throw new NumberFormatException(componentsToString(components));
+        if (components.size() > 1) throw new NumberFormatException(plainText(components));
         return Double.parseDouble(components.get(0).getString());
     }
 
     public static int toInt(List<? extends Component> components) throws NumberFormatException {
         if (components.isEmpty()) return 0;
-        if (components.size() > 1) throw new NumberFormatException(componentsToString(components));
+        if (components.size() > 1) throw new NumberFormatException(plainText(components));
         return Integer.parseInt(components.get(0).getString());
-    }
-
-    public static String componentsToString(List<? extends Component> components) {
-        StringBuilder out = new StringBuilder();
-        if (components.isEmpty()) return out.toString();
-        for (Component component : components) {
-            out.append(component.getString());
-            out.append('\n');
-        }
-        return out.substring(0, out.length() - 1);
     }
 
     public static void append(List<MutableComponent> components, @Nullable String s) {
@@ -195,10 +179,6 @@ public class GTStringUtils {
 
     public static List<Component> toImmutable(List<MutableComponent> singleOrMultiLang) {
         return CollectionUtils.immutableList(singleOrMultiLang);
-    }
-
-    public static List<MutableComponent> literalLine(double d) {
-        return literalLine(String.valueOf(d));
     }
 
     public static String replace(String s, String regex, List<String> replacements) {

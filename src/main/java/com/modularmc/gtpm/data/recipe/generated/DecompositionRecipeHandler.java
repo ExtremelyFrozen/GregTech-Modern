@@ -5,7 +5,7 @@ import com.modularmc.gtpm.api.data.chemical.material.Material;
 import com.modularmc.gtpm.api.data.chemical.material.properties.PropertyKey;
 import com.modularmc.gtpm.api.data.chemical.material.stack.MaterialStack;
 import com.modularmc.gtpm.data.recipe.builder.GTRecipeBuilder;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
@@ -102,7 +102,7 @@ public final class DecompositionRecipeHandler {
         if (material.hasFlag(DECOMPOSITION_BY_ELECTROLYZING)) {
             long dura = material.getProtons() * totalInputAmount * 2L;
             builder = ELECTROLYZER_RECIPES.recipeBuilder("decomposition_electrolyzing", material.getName())
-                    .duration(GTMath.saturatedCast(dura))
+                    .duration(MathUtils.saturatedCast(dura))
                     .EUt(material.getMaterialComponents().size() <= 2 ? VA[LV] : 2L * VA[LV]);
         } else {
             builder = CENTRIFUGE_RECIPES.recipeBuilder("decomposition_centrifuging_", material.getName())
@@ -114,7 +114,7 @@ public final class DecompositionRecipeHandler {
 
         // finish builder
         if (hasDust) {
-            builder.inputItems(dust, material, GTMath.saturatedCast(totalInputAmount));
+            builder.inputItems(dust, material, MathUtils.saturatedCast(totalInputAmount));
         } else {
             builder.inputFluids(material.getFluid(1000));
         }

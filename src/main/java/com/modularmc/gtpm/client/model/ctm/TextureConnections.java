@@ -17,7 +17,7 @@
  */
 package com.modularmc.gtpm.client.model.ctm;
 
-import com.modularmc.gtpm.utils.ArrayHelpers;
+import com.modularmc.mmclutils.utils.ArrayUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -110,7 +110,7 @@ public class TextureConnections {
     // spotless:on
 
     protected byte connectionMap;
-    protected Vector2ic[][] submapCache = ArrayHelpers.deepCopy(defaultSubmapCache);
+    protected Vector2ic[][] submapCache = ArrayUtils.deepCopy(defaultSubmapCache);
 
     public static TextureConnections getInstance() {
         return new TextureConnections();

@@ -1,7 +1,7 @@
 package com.modularmc.gtpm.api.capability.compat;
 
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
@@ -21,7 +21,7 @@ public class FeCompat {
      * @return fe
      */
     public static int toFe(long eu, int ratio) {
-        return GTMath.saturatedCast(toFeLong(eu, ratio));
+        return MathUtils.saturatedCast(toFeLong(eu, ratio));
     }
 
     /**

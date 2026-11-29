@@ -31,6 +31,9 @@ import com.modularmc.gtpm.integration.xei.entry.item.ItemTagList;
 import com.modularmc.gtpm.integration.xei.handlers.item.CycleItemEntryHandler;
 import com.modularmc.gtpm.utils.*;
 
+import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
+import com.modularmc.mmclutils.utils.MathUtils;
+
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -311,7 +314,7 @@ public class ItemRecipeCapability extends RecipeCapability<SizedIngredient> {
                     }
                 }
                 // ratio will equal 0 if available < needed
-                int ratio = GTMath.saturatedCast(Math.min(limit, available / needed));
+                int ratio = MathUtils.saturatedCast(Math.min(limit, available / needed));
                 invMultiplier = Math.min(invMultiplier, ratio);
                 // Not enough of this ingredient in this group -> skip inventory
                 if (ratio == 0) break;
@@ -334,7 +337,7 @@ public class ItemRecipeCapability extends RecipeCapability<SizedIngredient> {
             addToRecipeHandlerMap(handler.getGroup(), handler, handlerGroups);
         }
 
-        final var strat = ItemStackHashStrategy.comparingAllButCount();
+        final var strat = ItemStackStrategy.comparingAllButCount();
 
         List<RecipeHandlerList> distinctHandlerLists = handlerGroups.getOrDefault(
                 RecipeHandlerGroupDistinctness.BUS_DISTINCT,
@@ -399,7 +402,7 @@ public class ItemRecipeCapability extends RecipeCapability<SizedIngredient> {
             if (researchData != null) {
                 Collection<GTRecipeDefinition> possibleRecipes = researchData.recipeType()
                         .getClientDataStickEntry(researchData.researchId());
-                Set<ItemStack> cache = new ObjectOpenCustomHashSet<>(ItemStackHashStrategy.comparingItem());
+                Set<ItemStack> cache = new ObjectOpenCustomHashSet<>(ItemStackStrategy.comparingItem());
                 if (possibleRecipes != null) {
                     for (GTRecipeDefinition r : possibleRecipes) {
                         var outputs = r.getOutputContents(this);

@@ -7,8 +7,8 @@ import com.modularmc.gtpm.core.config.GTEarlyConfig;
 import com.modularmc.gtpm.core.mixins.GTMixinPlugin;
 import com.modularmc.gtpm.core.mixins.client.bloom.LevelRendererAccessor;
 import com.modularmc.gtpm.core.mixins.client.bloom.PostChainAccessor;
-import com.modularmc.gtpm.utils.ScopedValue;
-import com.modularmc.gtpm.utils.function.IntObjectConsumer;
+import com.modularmc.mmclutils.api.function.IntObjectConsumer;
+import com.modularmc.mmclutils.api.schedule.ScopedOverride;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -55,8 +55,8 @@ public class BloomRenderer {
     @Accessors(fluent = true)
     @Getter
     @ApiStatus.Internal
-    static final ThreadLocal<ScopedValue.Object<Supplier<VertexConsumer>>> bloomChunkContext = ThreadLocal
-            .withInitial(ScopedValue.Object::new);
+    static final ThreadLocal<ScopedOverride.Object<Supplier<VertexConsumer>>> bloomChunkContext = ThreadLocal
+            .withInitial(ScopedOverride.Object::new);
 
     @ApiStatus.Internal
     static void renderBloom(Camera camera, PoseStack poseStack, Frustum frustum, Matrix4f modelViewMatrix,

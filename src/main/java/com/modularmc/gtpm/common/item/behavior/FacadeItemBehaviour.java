@@ -5,7 +5,8 @@ import com.modularmc.gtpm.api.item.component.ISubItemHandler;
 import com.modularmc.gtpm.api.item.datacomponents.FacadeWrapper;
 import com.modularmc.gtpm.common.data.GTBlocks;
 import com.modularmc.gtpm.common.data.GTDataComponents;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
+
+import com.modularmc.mmclutils.api.function.Memoization;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -31,7 +32,7 @@ public class FacadeItemBehaviour implements ISubItemHandler, ICustomDescriptionI
         return Component.translatable(stack.getDescriptionId(), facadeState.getBlock().getName());
     }
 
-    public static final Supplier<List<BlockState>> DEFAULT_FACADES = GTMemoizer.memoize(() -> {
+    public static final Supplier<List<BlockState>> DEFAULT_FACADES = Memoization.memoize(() -> {
         List<BlockState> states = new ArrayList<>();
         states.add(Blocks.STONE.defaultBlockState());
         states.add(GTBlocks.COIL_CUPRONICKEL.getDefaultState());

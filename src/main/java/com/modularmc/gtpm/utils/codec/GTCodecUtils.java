@@ -1,6 +1,6 @@
 package com.modularmc.gtpm.utils.codec;
 
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
+import com.modularmc.mmclutils.api.function.Memoization;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
@@ -46,7 +46,7 @@ public final class GTCodecUtils {
 
         @Override
         public <T> DataResult<Pair<Supplier<A>, T>> decode(DynamicOps<T> ops, T input) {
-            return DataResult.success(Pair.of(GTMemoizer.memoize(() -> deferredDecode(ops, input)), input));
+            return DataResult.success(Pair.of(Memoization.memoize(() -> deferredDecode(ops, input)), input));
         }
 
         @Override

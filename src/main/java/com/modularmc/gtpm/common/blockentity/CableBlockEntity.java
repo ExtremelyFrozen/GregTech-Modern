@@ -21,7 +21,7 @@ import com.modularmc.gtpm.common.data.item.GTItemAbilities;
 import com.modularmc.gtpm.common.item.behavior.PortableScannerBehavior;
 import com.modularmc.gtpm.common.pipelike.cable.*;
 import com.modularmc.gtpm.utils.FormattingUtil;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.GTUtil;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -217,7 +217,7 @@ public class CableBlockEntity extends PipeBlockEntity<Insulation, WireProperties
         averageVoltageCounter.increment(getLevel(), voltage * amps);
         averageAmperageCounter.increment(getLevel(), amps);
 
-        int dif = GTMath.saturatedCast(averageAmperageCounter.getLast(getLevel()) - getMaxAmperage());
+        int dif = MathUtils.saturatedCast(averageAmperageCounter.getLast(getLevel()) - getMaxAmperage());
         if (dif > 0) {
             applyHeat(dif * 40);
             return true;

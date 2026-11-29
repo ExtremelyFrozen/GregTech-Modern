@@ -15,7 +15,7 @@ import com.modularmc.gtpm.api.sync_system.rpc.RPCMethod;
 import com.modularmc.gtpm.api.transfer.fluid.IFluidHandlerModifiable;
 import com.modularmc.gtpm.common.cover.data.BucketMode;
 import com.modularmc.gtpm.common.cover.data.VoidingMode;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
@@ -88,7 +88,7 @@ public class AdvancedFluidVoidingCover extends FluidVoidingCover {
             if (targetAmount <= 0L || targetAmount > presentAmount) continue;
 
             long diff = presentAmount - targetAmount;
-            for (int op : GTMath.split(diff)) {
+            for (int op : MathUtils.split(diff)) {
                 var toDrain = stack.copyWithAmount(op);
                 fluidHandler.drain(toDrain, IFluidHandler.FluidAction.EXECUTE);
             }

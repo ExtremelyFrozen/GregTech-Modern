@@ -5,7 +5,7 @@ import com.modularmc.gtpm.api.machine.MetaMachine;
 import com.modularmc.gtpm.api.recipe.content.ContentModifier;
 import com.modularmc.gtpm.api.recipe.modifier.ModifierFunction;
 import com.modularmc.gtpm.api.recipe.modifier.ParallelLogic;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.GTUtil;
 
 import com.google.common.math.IntMath;
@@ -88,7 +88,7 @@ public interface OverclockingLogic {
             if (lg > OCs) {
                 maxParallels = 16;
             } else {
-                int p = GTMath.saturatedCast((1L << (2 * (OCs - lg))) + 1);
+                int p = MathUtils.saturatedCast((1L << (2 * (OCs - lg))) + 1);
                 maxParallels = ParallelLogic.getParallelAmount(machine, recipe, p);
             }
         }

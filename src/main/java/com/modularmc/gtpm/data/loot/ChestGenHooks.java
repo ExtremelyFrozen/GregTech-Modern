@@ -3,8 +3,8 @@ package com.modularmc.gtpm.data.loot;
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.core.mixins.LootPoolAccessor;
-import com.modularmc.gtpm.utils.GTMath;
-import com.modularmc.gtpm.utils.ItemStackHashStrategy;
+import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
+import com.modularmc.mmclutils.utils.ArrayUtils;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -98,11 +98,11 @@ public final class ChestGenHooks {
         rollValues.put(lootTable.location(), UniformGenerator.between(minAdd, maxAdd));
     }
 
-    private static final ItemStackHashStrategy HASH_STRATEGY = ItemStackHashStrategy.comparingAllButCount();
+    private static final ItemStackStrategy HASH_STRATEGY = ItemStackStrategy.comparingAllButCount();
 
     private static @NotNull String createEntryName(@NotNull ItemStack stack, @NotNull String modid, int weight,
                                                    @NotNull RandomWeightLootFunction function) {
-        int hashCode = GTMath.hashInts(HASH_STRATEGY.hashCode(stack), modid.hashCode(), weight, function.getMinAmount(),
+        int hashCode = ArrayUtils.hashInts(HASH_STRATEGY.hashCode(stack), modid.hashCode(), weight, function.getMinAmount(),
                 function.getMaxAmount());
         return String.format("#%s:loot_%s", modid, hashCode);
     }

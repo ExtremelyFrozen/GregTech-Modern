@@ -2,8 +2,8 @@ package com.modularmc.gtpm.api.machine.multiblock;
 
 import com.modularmc.gtpm.api.tooltip.TipRole;
 import com.modularmc.gtpm.api.tooltip.TipSpec;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
 
+import com.modularmc.mmclutils.api.function.Memoization;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -183,7 +183,7 @@ public class PartAbility {
      */
     private final Int2ObjectMap<Set<Block>> registry = new Int2ObjectOpenHashMap<>();
 
-    private final Supplier<Collection<Block>> allBlocks = GTMemoizer
+    private final Supplier<Collection<Block>> allBlocks = Memoization
             .memoize(() -> registry.values().stream().flatMap(Collection::stream).toList());
 
     @Getter

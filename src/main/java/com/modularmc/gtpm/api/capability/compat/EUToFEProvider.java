@@ -2,7 +2,7 @@ package com.modularmc.gtpm.api.capability.compat;
 
 import com.modularmc.gtpm.api.GTValues;
 import com.modularmc.gtpm.api.capability.IEnergyContainer;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.GTUtil;
 
 import net.minecraft.core.Direction;
@@ -30,7 +30,7 @@ public class EUToFEProvider implements IEnergyContainer {
         // Try to use the internal buffer before consuming a new packet
         if (feBuffer > 0) {
 
-            receive = energyStorage.receiveEnergy(GTMath.saturatedCast(feBuffer), true);
+            receive = energyStorage.receiveEnergy(MathUtils.saturatedCast(feBuffer), true);
 
             if (receive == 0)
                 return 0;
@@ -42,7 +42,7 @@ public class EUToFEProvider implements IEnergyContainer {
 
                 // Buffer could not provide max value, save the remainder and continue processing
             } else {
-                receive = GTMath.saturatedCast(feBuffer);
+                receive = MathUtils.saturatedCast(feBuffer);
             }
         }
 
@@ -52,7 +52,7 @@ public class EUToFEProvider implements IEnergyContainer {
         // Try to consume our remainder buffer plus a fresh packet
         if (receive != 0) {
 
-            int consumable = energyStorage.receiveEnergy(GTMath.saturatedCast(maximalValue + receive), true);
+            int consumable = energyStorage.receiveEnergy(MathUtils.saturatedCast(maximalValue + receive), true);
 
             // Machine unable to consume any power
             if (consumable == 0)
@@ -75,14 +75,14 @@ public class EUToFEProvider implements IEnergyContainer {
             }
 
             // Able to consume buffered amount plus some amount of power with a packet remainder
-            int ampsToConsume = GTMath.saturatedCast((newPower / maxPacket) + 1);
-            feBuffer = GTMath.saturatedCast((maxPacket * ampsToConsume) - newPower);
+            int ampsToConsume = MathUtils.saturatedCast((newPower / maxPacket) + 1);
+            feBuffer = MathUtils.saturatedCast((maxPacket * ampsToConsume) - newPower);
             return ampsToConsume;
 
             // Else try to draw 1 full packet
         } else {
 
-            int consumable = energyStorage.receiveEnergy(GTMath.saturatedCast(maximalValue), true);
+            int consumable = energyStorage.receiveEnergy(MathUtils.saturatedCast(maximalValue), true);
 
             // Machine unable to consume any power
             if (consumable == 0)
@@ -101,8 +101,8 @@ public class EUToFEProvider implements IEnergyContainer {
             }
 
             // Able to consume power with some amount of power remainder in the packet
-            int ampsToConsume = GTMath.saturatedCast((consumable / maxPacket) + 1);
-            feBuffer = GTMath.saturatedCast((maxPacket * ampsToConsume) - consumable);
+            int ampsToConsume = MathUtils.saturatedCast((consumable / maxPacket) + 1);
+            feBuffer = MathUtils.saturatedCast((maxPacket * ampsToConsume) - consumable);
             return ampsToConsume;
         }
     }

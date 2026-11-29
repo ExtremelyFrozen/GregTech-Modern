@@ -33,9 +33,11 @@ import com.modularmc.gtpm.common.data.machines.GTAEMachines;
 import com.modularmc.gtpm.common.item.behavior.IntCircuitBehaviour;
 import com.modularmc.gtpm.integration.ae2.gui.element.MEPatternBufferPageElement;
 import com.modularmc.gtpm.integration.ae2.machine.trait.InternalSlotRecipeHandler;
-import com.modularmc.gtpm.utils.FluidStackHashStrategy;
 import com.modularmc.gtpm.utils.GTMath;
-import com.modularmc.gtpm.utils.ItemStackHashStrategy;
+
+import com.modularmc.mmclutils.api.inventory.FluidStackStrategy;
+import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -453,7 +455,7 @@ public class MEPatternBufferPartMachine extends MEBusPartMachine
     public record BufferData(Object2LongMap<ItemStack> items, Object2LongMap<FluidStack> fluids) {}
 
     public BufferData mergeInternalSlots() {
-        var items = new Object2LongOpenCustomHashMap<>(ItemStackHashStrategy.comparingAllButCount());
+        var items = new Object2LongOpenCustomHashMap<>(ItemStackStrategy.comparingAllButCount());
         var fluids = new Object2LongOpenHashMap<FluidStack>();
         for (InternalSlot slot : internalInventory) {
             slot.itemInventory.object2LongEntrySet().fastForEach(e -> items.addTo(e.getKey(), e.getLongValue()));
@@ -506,9 +508,9 @@ public class MEPatternBufferPartMachine extends MEBusPartMachine
         private Runnable onContentsChanged = () -> {};
 
         private final Object2LongOpenCustomHashMap<ItemStack> itemInventory = new Object2LongOpenCustomHashMap<>(
-                ItemStackHashStrategy.comparingAllButCount());
+                ItemStackStrategy.comparingAllButCount());
         private final Object2LongOpenCustomHashMap<FluidStack> fluidInventory = new Object2LongOpenCustomHashMap<>(
-                FluidStackHashStrategy.comparingAllButAmount());
+                FluidStackStrategy.comparingAllButAmount());
         private @Nullable List<ItemStack> itemStacks = null;
         private @Nullable List<FluidStack> fluidStacks = null;
 
@@ -645,7 +647,7 @@ public class MEPatternBufferPartMachine extends MEBusPartMachine
                         continue;
                     }
                     if (!ingredient.test(stack)) continue;
-                    int extracted = Math.min(GTMath.saturatedCast(count), amount);
+                    int extracted = Math.min(MathUtils.saturatedCast(count), amount);
                     if (!simulate && extracted > 0) {
                         changed = true;
                         count -= extracted;
@@ -694,7 +696,7 @@ public class MEPatternBufferPartMachine extends MEBusPartMachine
                         continue;
                     }
                     if (!ingredient.test(stack)) continue;
-                    int extracted = Math.min(GTMath.saturatedCast(count), amount);
+                    int extracted = Math.min(MathUtils.saturatedCast(count), amount);
                     if (!simulate && extracted > 0) {
                         changed = true;
                         count -= extracted;

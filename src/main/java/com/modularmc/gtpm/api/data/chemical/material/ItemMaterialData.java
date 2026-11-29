@@ -11,7 +11,7 @@ import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.data.recipe.misc.RecyclingRecipes;
 import com.modularmc.gtpm.data.recipe.misc.StoneMachineRecipes;
 import com.modularmc.gtpm.data.recipe.misc.WoodMachineRecipes;
-import com.modularmc.gtpm.utils.ItemStackHashStrategy;
+import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
 import com.modularmc.gtpm.utils.memoization.MemoizedBlockSupplier;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -64,7 +64,7 @@ public class ItemMaterialData {
     public static final Map<Supplier<BlockState>, TagPrefix> ORES_INVERSE = new Object2ReferenceOpenHashMap<>();
 
     public static final Map<ItemStack, List<ItemStack>> UNRESOLVED_ITEM_MATERIAL_INFO = new Object2ObjectOpenCustomHashMap<>(
-            ItemStackHashStrategy.comparingAllButCount());
+            ItemStackStrategy.comparingAllButCount());
 
     public static void registerMaterialInfo(ItemLike item, ItemMaterialInfo materialInfo) {
         ITEM_MATERIAL_INFO.put(item.asItem(), materialInfo);

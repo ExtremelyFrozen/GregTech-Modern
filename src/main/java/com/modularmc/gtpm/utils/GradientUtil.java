@@ -8,24 +8,6 @@ public class GradientUtil {
 
     private GradientUtil() {}
 
-    public static int argbToAbgr(int argb) {
-        int r = (argb >> 16) & 0xFF;
-        int b = argb & 0xFF;
-        return (argb & 0xFF00FF00) | (b << 16) | r;
-    }
-
-    public static int argbToRgba(int argb) {
-        return argb << 8 | (argb >>> 24);
-    }
-
-    public static float[] getRGB(int color) {
-        float r = ((color >> 16) & 0xFF) / 255f;
-        float g = ((color >> 8) & 0xFF) / 255f;
-        // noinspection PointlessBitwiseExpression
-        float b = ((color >> 0) & 0xFF) / 255f;
-        return new float[] { r, g, b };
-    }
-
     @SuppressWarnings("PointlessBitwiseExpression")
     public static int multiplyBlendRGBA(int c1, int c2) {
         int r1 = ((c1 & 0xff000000) >> 24);

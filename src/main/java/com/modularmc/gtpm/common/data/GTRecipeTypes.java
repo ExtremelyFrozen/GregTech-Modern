@@ -27,7 +27,7 @@ import com.modularmc.gtpm.integration.xei.entry.fluid.FluidHolderSetList;
 import com.modularmc.gtpm.integration.xei.handlers.fluid.CycleFluidEntryHandler;
 import com.modularmc.gtpm.integration.xei.handlers.item.CycleItemEntryHandler;
 import com.modularmc.gtpm.utils.FormattingUtil;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.ResearchManager;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -295,14 +295,14 @@ public class GTRecipeTypes {
                                 .isEmpty()) {
                     recipeBuilder
                             .copy(recipeBuilder.id.withSuffix("_water"))
-                            .inputFluids(GTMaterials.Water.getFluid((int) GTMath.clamp(
+                            .inputFluids(GTMaterials.Water.getFluid((int) MathUtils.clamp(
                                     recipeBuilder.duration * recipeBuilder.EUt() / 320, 4, 1000)))
                             .duration(recipeBuilder.duration * 2)
                             .save(provider);
 
                     recipeBuilder
                             .copy(recipeBuilder.id.withSuffix("_distilled_water"))
-                            .inputFluids(GTMaterials.DistilledWater.getFluid((int) GTMath.clamp(
+                            .inputFluids(GTMaterials.DistilledWater.getFluid((int) MathUtils.clamp(
                                     recipeBuilder.duration * recipeBuilder.EUt() / 426, 3, 750)))
                             .duration((int) (recipeBuilder.duration * 1.5))
                             .save(provider);
@@ -310,7 +310,7 @@ public class GTRecipeTypes {
                     // Don't call buildAndRegister as we are mutating the original recipe and already in the middle of a
                     // buildAndRegister call.
                     // Adding a second call will result in duplicate recipe generation attempts
-                    recipeBuilder.inputFluids(GTMaterials.Lubricant.getFluid((int) GTMath.clamp(
+                    recipeBuilder.inputFluids(GTMaterials.Lubricant.getFluid((int) MathUtils.clamp(
                             recipeBuilder.duration * recipeBuilder.EUt() / 1280, 1, 250)));
                 }
             })

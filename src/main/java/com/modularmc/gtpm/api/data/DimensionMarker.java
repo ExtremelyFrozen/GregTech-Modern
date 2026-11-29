@@ -4,8 +4,9 @@ import com.modularmc.gtpm.api.registry.GTRegistries;
 import com.modularmc.gtpm.api.registry.registrate.GTRegistrate;
 import com.modularmc.gtpm.api.registry.registrate.GTRegistryEntryBuilder;
 import com.modularmc.gtpm.common.recipe.condition.DimensionCondition;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
-import com.modularmc.gtpm.utils.memoization.MemoizedSupplier;
+
+import com.modularmc.mmclutils.api.function.Memoization;
+import com.modularmc.mmclutils.api.function.MemoizedSupplier;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -66,7 +67,7 @@ public class DimensionMarker {
     public DimensionMarker(int tier, Supplier<? extends ItemLike> supplier, @Nullable Component overrideName) {
         this.tier = tier;
         this.overrideName = overrideName;
-        this.iconSupplier = GTMemoizer.memoize(() -> getStack(supplier.get().asItem()));
+        this.iconSupplier = Memoization.memoize(() -> getStack(supplier.get().asItem()));
 
         if (tier < 0 || tier > MAX_TIER) {
             throw new IllegalArgumentException("Tier must be between 0 and " + MAX_TIER);

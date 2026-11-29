@@ -6,7 +6,7 @@ import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.integration.map.ftbchunks.FTBChunksWaypointHandler;
 import com.modularmc.gtpm.integration.map.journeymap.JourneymapWaypointHandler;
 import com.modularmc.gtpm.integration.map.xaeros.XaeroWaypointHandler;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.ArrayUtils;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.ResourceKey;
@@ -104,7 +104,7 @@ public class WaypointManager {
 
         @Override
         public int hashCode() {
-            return GTMath.hashInts(dim.hashCode(), x, y, z);
+            return ArrayUtils.hashInts(dim.hashCode(), x, y, z);
         }
     }
 }

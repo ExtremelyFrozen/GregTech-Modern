@@ -4,7 +4,7 @@ import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.common.machine.storage.CreativeChestMachine;
 import com.modularmc.gtpm.common.machine.storage.QuantumChestMachine;
 import com.modularmc.gtpm.integration.ae2.machine.MEPatternBufferProxyPartMachine;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -53,7 +53,7 @@ public enum GTItemStorageProvider implements IServerExtensionProvider<ItemStack>
                 amount = (long) Math.ceil(1d * ccm.getItemsPerCycle() / ccm.getTicksPerCycle());
             }
             List<ItemStack> list = new ArrayList<>();
-            for (int stack : GTMath.split(amount)) {
+            for (int stack : MathUtils.split(amount)) {
                 list.add(stored.copyWithCount(stack));
             }
             return list.isEmpty() ? Collections.emptyList() : List.of(new ViewGroup<>(list));

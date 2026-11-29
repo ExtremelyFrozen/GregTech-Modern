@@ -3,7 +3,7 @@ package com.modularmc.gtpm.api.gui.element;
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.GTUtil;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -148,7 +148,7 @@ public class GTLongInputElement extends UIElement {
     }
 
     private long clamp(long value) {
-        return GTMath.clamp(value, min, max);
+        return MathUtils.clamp(value, min, max);
     }
 
     private void refreshText(boolean notify) {

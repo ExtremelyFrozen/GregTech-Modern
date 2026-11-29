@@ -14,7 +14,7 @@ import com.modularmc.gtpm.api.transfer.fluid.IFluidHandlerModifiable;
 import com.modularmc.gtpm.common.cover.PumpCover;
 import com.modularmc.gtpm.common.data.item.GTItemAbilities;
 import com.modularmc.gtpm.utils.ExtendedUseOnContext;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
@@ -85,7 +85,7 @@ public class FluidVoidingCover extends PumpCover {
             var stack = entry.getKey();
             if (!filterHandler.test(stack)) continue;
 
-            for (int op : GTMath.split(entry.getLongValue())) {
+            for (int op : MathUtils.split(entry.getLongValue())) {
                 var toDrain = stack.copyWithAmount(op);
                 fluidHandler.drain(toDrain, IFluidHandler.FluidAction.EXECUTE);
             }

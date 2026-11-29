@@ -9,7 +9,7 @@ import com.modularmc.gtpm.api.recipe.content.Content;
 import com.modularmc.gtpm.api.sync_system.FieldCodecs;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
-import com.modularmc.gtpm.utils.ItemStackHashStrategy;
+import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
@@ -167,7 +167,7 @@ public class SmartItemFilter implements ItemFilter {
         private final String name;
         private final GTRecipeType recipeType;
         private final Object2IntOpenCustomHashMap<ItemStack> cache = new Object2IntOpenCustomHashMap<>(
-                ItemStackHashStrategy.comparingAllButCount());
+                ItemStackStrategy.comparingAllButCount());
 
         SmartFilteringMode(String name, GTRecipeType type) {
             this.name = name;

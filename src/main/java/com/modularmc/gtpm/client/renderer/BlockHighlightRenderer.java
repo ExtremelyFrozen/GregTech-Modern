@@ -42,7 +42,7 @@ import org.joml.Vector3fc;
 import java.util.Set;
 import java.util.function.Function;
 
-import static com.modularmc.gtpm.utils.GTMatrixUtils.*;
+import static com.modularmc.mmclutils.utils.MatrixUtils.*;
 
 @OnlyIn(Dist.CLIENT)
 public class BlockHighlightRenderer {

@@ -2,7 +2,7 @@ package com.modularmc.gtpm.integration.ae2.slot;
 
 import com.modularmc.gtpm.api.transfer.fluid.IFluidHandlerModifiable;
 import com.modularmc.gtpm.integration.ae2.utils.AEUtil;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.IFluidTank;
@@ -72,7 +72,7 @@ public class ExportOnlyAEFluidSlot extends ExportOnlyAESlot implements IFluidHan
 
     @Override
     public int getFluidAmount() {
-        return this.stock != null ? GTMath.saturatedCast(this.stock.amount()) : 0;
+        return this.stock != null ? MathUtils.saturatedCast(this.stock.amount()) : 0;
     }
 
     @Override

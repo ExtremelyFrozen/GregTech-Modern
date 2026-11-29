@@ -6,7 +6,8 @@ import com.modularmc.gtpm.api.item.datacomponents.SimpleEnergyContent;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.data.GTRecipeSerializers;
 import com.modularmc.gtpm.core.mixins.ShapedRecipeAccessor;
-import com.modularmc.gtpm.utils.codec.StreamCodecUtils;
+
+import com.modularmc.mmclutils.api.data.StreamCodecs;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -101,7 +102,7 @@ public class ShapedEnergyTransferRecipe extends ShapedRecipe {
                         Codec.BOOL.optionalFieldOf("show_notification", true)
                                 .forGetter(val -> ((ShapedRecipeAccessor) val).getShowNotification()))
                         .apply(instance, ShapedEnergyTransferRecipe::new));
-        public static final StreamCodec<RegistryFriendlyByteBuf, ShapedEnergyTransferRecipe> STREAM_CODEC = StreamCodecUtils
+        public static final StreamCodec<RegistryFriendlyByteBuf, ShapedEnergyTransferRecipe> STREAM_CODEC = StreamCodecs
                 .composite(
                         ByteBufCodecs.STRING_UTF8, ShapedRecipe::getGroup,
                         CraftingBookCategory.STREAM_CODEC, ShapedRecipe::category,

@@ -5,7 +5,8 @@ import com.modularmc.gtpm.api.data.chemical.ChemicalHelper;
 import com.modularmc.gtpm.api.data.chemical.material.Material;
 import com.modularmc.gtpm.api.data.tag.TagPrefix;
 import com.modularmc.gtpm.api.registry.registrate.GTRegistrate;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
+
+import com.modularmc.mmclutils.api.function.Memoization;
 
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
@@ -98,7 +99,7 @@ public class ArmorProperty implements IMaterialProperty {
         if (this.repairIngredient == null && noRepair) {
             this.repairIngredient = () -> null;
         } else if (this.repairIngredient == null) {
-            this.repairIngredient = GTMemoizer
+            this.repairIngredient = Memoization
                     .memoize(() -> Ingredient.of(ChemicalHelper.getTag(TagPrefix.plate, material)));
         }
 
@@ -180,7 +181,7 @@ public class ArmorProperty implements IMaterialProperty {
                 armorProperty.repairIngredient = () -> null;
                 armorProperty.noRepair = true;
             } else {
-                armorProperty.repairIngredient = GTMemoizer.memoize(repairIngredient);
+                armorProperty.repairIngredient = Memoization.memoize(repairIngredient);
             }
             return this;
         }

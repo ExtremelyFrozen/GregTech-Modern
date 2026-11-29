@@ -2,7 +2,7 @@
 
 // import com.modularmc.gtpm.api.recipe.ingredient.NBTPredicateIngredient;
 // import com.modularmc.gtpm.api.recipe.lookup.ingredient.AbstractMapIngredient;
-// import com.modularmc.gtpm.utils.ItemStackHashStrategy;
+// import com.modularmc.mmclutils.api.inventory.ItemStackStrategy;
 
 // import net.minecraft.world.item.ItemStack;
 
@@ -41,7 +41,7 @@
 
 // @Override
 // protected int hash() {
-// return ItemStackHashStrategy.comparingItem().hashCode(stack) * 31;
+// return ItemStackStrategy.comparingItem().hashCode(stack) * 31;
 // }
 
 // @Override

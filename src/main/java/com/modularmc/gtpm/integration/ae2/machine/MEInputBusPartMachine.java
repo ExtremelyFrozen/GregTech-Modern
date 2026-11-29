@@ -30,7 +30,7 @@ import com.modularmc.gtpm.integration.ae2.slot.ExportOnlyAEItemList;
 import com.modularmc.gtpm.integration.ae2.slot.ExportOnlyAEItemSlot;
 import com.modularmc.gtpm.integration.ae2.slot.ExportOnlyAESlot;
 import com.modularmc.gtpm.utils.FormattingUtil;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
@@ -153,10 +153,10 @@ public class MEInputBusPartMachine extends MEBusPartMachine
                 long inserted = networkInv.insert(exceedItem.what(), exceedItem.amount(), Actionable.MODULATE,
                         this.actionSource);
                 if (inserted > 0) {
-                    aeSlot.extractItem(0, GTMath.saturatedCast(inserted), false);
+                    aeSlot.extractItem(0, MathUtils.saturatedCast(inserted), false);
                     continue;
                 } else {
-                    aeSlot.extractItem(0, GTMath.saturatedCast(total), false);
+                    aeSlot.extractItem(0, MathUtils.saturatedCast(total), false);
                 }
             }
             // Fill it
@@ -326,7 +326,7 @@ public class MEInputBusPartMachine extends MEBusPartMachine
                 stock == null || !stock.what().equals(AEItemKey.of(expectedItem)))
             return;
         var key = (AEItemKey) stock.what();
-        ItemStack pickedUp = key.toStack(GTMath.saturatedCast(stock.amount()));
+        ItemStack pickedUp = key.toStack(MathUtils.saturatedCast(stock.amount()));
         player.containerMenu.setCarried(pickedUp);
         long remaining = stock.amount() - pickedUp.getCount();
         configSlot.setStock(remaining > 0 ? new GenericStack(key, remaining) : null);

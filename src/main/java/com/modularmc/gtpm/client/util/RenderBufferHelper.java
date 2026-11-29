@@ -1,6 +1,6 @@
 package com.modularmc.gtpm.client.util;
 
-import com.modularmc.gtpm.utils.GTMatrixUtils;
+import com.modularmc.mmclutils.utils.MatrixUtils;
 
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -234,7 +234,7 @@ public class RenderBufferHelper {
                                       float x2, float y2, float z2, float u2, float v2,
                                       float x3, float y3, float z3, float u3, float v3,
                                       float x4, float y4, float z4, float u4, float v4) {
-        Vector3fc normal = GTMatrixUtils.getDirectionAxis(normalDir);
+        Vector3fc normal = MatrixUtils.getDirectionAxis(normalDir);
 
         Vector3f pos = new Vector3f(x1, y1, z1);
         RenderUtil.vertex(pose, buffer, pos, normal, u1, v1, color, OverlayTexture.NO_OVERLAY, combinedLight);

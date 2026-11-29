@@ -18,7 +18,7 @@ import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
 import com.modularmc.gtpm.api.transfer.fluid.CustomFluidTank;
 import com.modularmc.gtpm.integration.ae2.utils.KeyStorage;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.data.Horizontal;
@@ -268,7 +268,7 @@ public class MEOutputHatchPartMachine extends MEHatchPartMachine {
         public int fill(FluidStack resource, FluidAction action) {
             var key = AEFluidKey.of(resource);
             int amount = resource.getAmount();
-            int oldValue = GTMath.saturatedCast(internalBuffer.storage.getOrDefault(key, 0));
+            int oldValue = MathUtils.saturatedCast(internalBuffer.storage.getOrDefault(key, 0));
             int changeValue = Math.min(Integer.MAX_VALUE - oldValue, amount);
             if (changeValue > 0 && action.execute()) {
                 internalBuffer.put(key, (long) oldValue + changeValue);

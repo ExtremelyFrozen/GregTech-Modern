@@ -2,7 +2,7 @@ package com.modularmc.gtpm.api.misc.forge;
 
 import com.modularmc.gtpm.api.item.datacomponents.LargeFluidContent;
 import com.modularmc.gtpm.common.data.GTDataComponents;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -25,7 +25,7 @@ public class QuantumFluidHandlerItemStack implements IFluidHandlerItem {
 
     // Retrieve the capacity clamped to an int.
     protected int getClampedCapacity() {
-        return GTMath.saturatedCast(this.capacity);
+        return MathUtils.saturatedCast(this.capacity);
     }
 
     // For Fluid IO, clamping to int is fine.
@@ -36,7 +36,7 @@ public class QuantumFluidHandlerItemStack implements IFluidHandlerItem {
         if (content.amount() <= 0L || content.stored().isEmpty()) {
             return FluidStack.EMPTY;
         }
-        return content.stored().copyWithAmount(GTMath.saturatedCast(content.amount()));
+        return content.stored().copyWithAmount(MathUtils.saturatedCast(content.amount()));
     }
 
     public long getFluidAmount() {
@@ -44,7 +44,7 @@ public class QuantumFluidHandlerItemStack implements IFluidHandlerItem {
     }
 
     private void setFluid(FluidStack fluid, long amount) {
-        fluid.setAmount(GTMath.saturatedCast(amount));
+        fluid.setAmount(MathUtils.saturatedCast(amount));
         this.container.set(GTDataComponents.LARGE_FLUID_CONTENT, new LargeFluidContent(fluid.copy(), amount));
     }
 
@@ -84,7 +84,7 @@ public class QuantumFluidHandlerItemStack implements IFluidHandlerItem {
 
             return fillAmount;
         } else if (FluidStack.isSameFluidSameComponents(contained, resource)) {
-            int fillAmount = Math.min(GTMath.saturatedCast(this.capacity - amount), resource.getAmount());
+            int fillAmount = Math.min(MathUtils.saturatedCast(this.capacity - amount), resource.getAmount());
             if (doFill.execute() && fillAmount > 0) {
                 long fluidAmountAfterFill = amount + (long) fillAmount;
                 this.setFluid(contained, fluidAmountAfterFill);
@@ -119,12 +119,12 @@ public class QuantumFluidHandlerItemStack implements IFluidHandlerItem {
         }
 
         // Can drain at most Integer.MAX_VALUE
-        int drainAmount = GTMath.saturatedCast(Math.min(fluidAmount, maxDrain));
+        int drainAmount = MathUtils.saturatedCast(Math.min(fluidAmount, maxDrain));
         FluidStack drained = contained.copy();
         drained.setAmount(drainAmount);
         if (action.execute()) {
             long fluidAfterDrain = fluidAmount - (long) drainAmount;
-            contained.setAmount(GTMath.saturatedCast(fluidAfterDrain));
+            contained.setAmount(MathUtils.saturatedCast(fluidAfterDrain));
             if (contained.isEmpty()) {
                 this.setContainerToEmpty();
             } else {

@@ -1,6 +1,6 @@
 package com.modularmc.gtpm.api.data.chemical.material.properties;
 
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.ArrayUtils;
 
 public class ItemPipeProperties implements IMaterialProperty {
 
@@ -83,7 +83,7 @@ public class ItemPipeProperties implements IMaterialProperty {
 
     @Override
     public int hashCode() {
-        return GTMath.hashInts(priority, Float.hashCode(transferRate));
+        return ArrayUtils.hashInts(priority, Float.hashCode(transferRate));
     }
 
     @Override

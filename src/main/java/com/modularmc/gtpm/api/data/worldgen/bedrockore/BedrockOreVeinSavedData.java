@@ -4,7 +4,7 @@ import com.modularmc.gtpm.api.GTValues;
 import com.modularmc.gtpm.api.data.worldgen.WorldGeneratorUtils;
 import com.modularmc.gtpm.api.registry.GTRegistries;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.ArrayUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -105,7 +105,7 @@ public class BedrockOreVeinSavedData extends SavedData {
 
             Holder<BedrockOreDefinition> definition = null;
             int query = RandomSource
-                    .create(GTMath.hashLongs(serverLevel.getSeed(), getVeinCoord(chunkX), getVeinCoord(chunkZ)))
+                    .create(ArrayUtils.hashLongs(serverLevel.getSeed(), getVeinCoord(chunkX), getVeinCoord(chunkZ)))
                     .nextInt();
             var biome = serverLevel.getBiome(new BlockPos(chunkX << 4, 64, chunkZ << 4));
             int totalWeight = getTotalWeight(biome);

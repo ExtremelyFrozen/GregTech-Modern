@@ -1,7 +1,7 @@
 package com.modularmc.gtpm.api.block;
 
 import com.modularmc.gtpm.api.data.chemical.material.Material;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
+import com.modularmc.mmclutils.api.function.Memoization;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
@@ -37,7 +37,7 @@ public class SimpleCoilType implements ICoilType, StringRepresentable {
         this.level = level;
         this.energyDiscount = energyDiscount;
         this.tier = tier;
-        this.material = GTMemoizer.memoize(material);
+        this.material = Memoization.memoize(material);
         this.texture = texture;
     }
 

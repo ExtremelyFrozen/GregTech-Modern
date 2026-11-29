@@ -20,7 +20,7 @@ import com.modularmc.gtpm.api.sync_system.FieldCodecs;
 import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.data.GTMedicalConditions;
 import com.modularmc.gtpm.utils.FormattingUtil;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.TagUtil;
 
 import com.modularmc.registrate.localization.LocalizationDeclaration;
@@ -2012,7 +2012,7 @@ public class Material {
                         colorTemp += stack.material().getMaterialARGB() * stack.amount();
                         divisor += stack.amount();
                     }
-                    colors.set(0, GTMath.saturatedCast(colorTemp / divisor));
+                    colors.set(0, MathUtils.saturatedCast(colorTemp / divisor));
                 }
             }
         }

@@ -6,8 +6,9 @@ import com.modularmc.gtpm.api.recipe.GTRecipe;
 import com.modularmc.gtpm.api.recipe.content.Content;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.core.mixins.client.GuiGraphicsAccessor;
-import com.modularmc.gtpm.utils.GTMatrixUtils;
 import com.modularmc.gtpm.utils.ResearchManager;
+
+import com.modularmc.mmclutils.utils.MatrixUtils;
 
 import com.lowdragmc.lowdraglib2.client.shader.LDLibRenderTypes;
 
@@ -397,7 +398,7 @@ public class RenderUtil {
         if (spin.getAxis() == Direction.Axis.Z && face == Direction.DOWN) {
             spin = spin.getOpposite();
         }
-        return GTMatrixUtils.upwardFacingAngle(spin);
+        return MatrixUtils.upwardFacingAngle(spin);
     }
 
     public static boolean renderResearchItemContent(GuiGraphics graphics, Operation<Void> originalMethod,

@@ -1,7 +1,7 @@
 package com.modularmc.gtpm.core.mixins.emi;
 
 import com.modularmc.gtpm.client.TooltipsHandler;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
@@ -44,7 +44,7 @@ public abstract class FluidEmiStackMixin extends EmiStack {
                                        @Local(name = "list") List<ClientTooltipComponent> list) {
         TooltipsHandler.appendFluidTooltips(new FluidStack(
                 BuiltInRegistries.FLUID.wrapAsHolder(this.fluid),
-                Math.max(GTMath.saturatedCast(this.getAmount()), 1),
+                Math.max(MathUtils.saturatedCast(this.getAmount()), 1),
                 this.getComponentChanges()),
                 text -> list.add(EmiTooltipComponents.of(text)),
                 TooltipFlag.NORMAL,

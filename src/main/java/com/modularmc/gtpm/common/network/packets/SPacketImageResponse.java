@@ -4,7 +4,7 @@ import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.misc.ImageRequestLimits;
 import com.modularmc.gtpm.api.misc.ImageRequestResult;
 import com.modularmc.gtpm.client.util.ClientImageCache;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -86,7 +86,7 @@ public class SPacketImageResponse implements CustomPacketPayload {
                     url, requestId, ImageRequestResult.Status.SUCCESS, imageBytes, 0, 1));
         }
 
-        int packetCount = GTMath.ceilDiv(imageBytes.length, ImageRequestLimits.MAX_BYTES_PER_PART);
+        int packetCount = MathUtils.ceilDiv(imageBytes.length, ImageRequestLimits.MAX_BYTES_PER_PART);
         List<SPacketImageResponse> responses = new ArrayList<>(packetCount);
         for (int index = 0; index < packetCount; index++) {
             int from = index * ImageRequestLimits.MAX_BYTES_PER_PART;

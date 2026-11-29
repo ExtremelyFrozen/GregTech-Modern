@@ -33,8 +33,8 @@ import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.data.recipe.CustomTags;
 import com.modularmc.gtpm.utils.GTUtil;
 import com.modularmc.gtpm.utils.TagUtil;
-import com.modularmc.gtpm.utils.memoization.GTMemoizer;
 
+import com.modularmc.mmclutils.api.function.Memoization;
 import com.modularmc.registrate.builders.ItemBuilder;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
@@ -4457,7 +4457,7 @@ public class GTItems {
                                                                                   @NotNull Material mat) {
         return builder -> {
             builder.onRegister(item -> {
-                Supplier<ItemLike> supplier = GTMemoizer.memoize(() -> item);
+                Supplier<ItemLike> supplier = Memoization.memoize(() -> item);
                 MaterialEntry entry = new MaterialEntry(tagPrefix, mat);
                 GTMaterialItems.toUnify.put(entry, supplier);
                 ItemMaterialData.registerMaterialEntry(supplier, entry);

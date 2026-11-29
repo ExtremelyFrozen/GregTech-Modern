@@ -2,7 +2,7 @@ package com.modularmc.gtpm.core.mixins.client.bloom;
 
 import com.modularmc.gtpm.client.bloom.BloomRenderer;
 import com.modularmc.gtpm.client.bloom.BloomShaderManager;
-import com.modularmc.gtpm.utils.ScopedValue;
+import com.modularmc.mmclutils.api.schedule.ScopedOverride;
 
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.ModelBlockRenderer;
@@ -26,8 +26,8 @@ import org.spongepowered.asm.mixin.injection.At;
 public class ModelBlockRendererMixin {
 
     @Unique
-    private static final ThreadLocal<ScopedValue.Object<RenderType>> gtceu$currentRenderType = ThreadLocal
-            .withInitial(ScopedValue.Object::new);
+    private static final ThreadLocal<ScopedOverride.Object<RenderType>> gtceu$currentRenderType = ThreadLocal
+            .withInitial(ScopedOverride.Object::new);
 
     @WrapMethod(method = {
             "tesselateWithAO(Lnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/client/resources/model/BakedModel;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZLnet/minecraft/util/RandomSource;JILnet/neoforged/neoforge/client/model/data/ModelData;Lnet/minecraft/client/renderer/RenderType;)V",

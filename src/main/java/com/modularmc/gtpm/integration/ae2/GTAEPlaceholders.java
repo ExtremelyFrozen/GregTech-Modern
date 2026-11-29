@@ -5,6 +5,7 @@ import com.modularmc.gtpm.api.placeholder.*;
 import com.modularmc.gtpm.api.placeholder.exceptions.*;
 import com.modularmc.gtpm.utils.GTStringUtils;
 
+import com.modularmc.mmclutils.utils.ComponentUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -252,7 +253,7 @@ public class GTAEPlaceholders {
                 if (args.isEmpty()) return MultiLineComponent.literal(countItems((ItemFilter) null, grid));
                 if (args.size() == 1)
                     return MultiLineComponent
-                            .literal(countItems(GTStringUtils.componentsToString(args.getFirst()), grid));
+                            .literal(countItems(ComponentUtils.plainText(args.getFirst()), grid));
                 if (GTStringUtils.equals(args.getFirst(), "filter")) {
                     int slot = PlaceholderUtils.toInt(args.get(1));
                     try {
@@ -276,7 +277,7 @@ public class GTAEPlaceholders {
                 if (args.isEmpty()) return MultiLineComponent.literal(countFluids(null, grid));
                 if (args.size() == 1)
                     return MultiLineComponent
-                            .literal(countFluids(GTStringUtils.componentsToString(args.getFirst()), grid));
+                            .literal(countFluids(ComponentUtils.plainText(args.getFirst()), grid));
                 throw new WrongNumberOfArgsException(1, args.size());
             }
         });

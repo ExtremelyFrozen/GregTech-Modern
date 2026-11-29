@@ -2,7 +2,8 @@ package com.modularmc.gtpm.api.item.datacomponents;
 
 import com.modularmc.gtpm.api.item.armor.ArmorUtils;
 import com.modularmc.gtpm.api.sync_system.FieldCodecs;
-import com.modularmc.gtpm.utils.codec.StreamCodecUtils;
+
+import com.modularmc.mmclutils.api.data.StreamCodecs;
 
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -46,7 +47,7 @@ public record GTArmor(
             Codec.BYTE.orElse((byte) 0).fieldOf("boosted_jump_timer").forGetter(GTArmor::boostedJumpTimer),
             Codec.BYTE.orElse((byte) 0).fieldOf("consumer_ticks").forGetter(GTArmor::consumerTicks)).apply(instance, GTArmor::new));
     // spotless:on
-    public static final StreamCodec<ByteBuf, GTArmor> STREAM_CODEC = StreamCodecUtils.composite(
+    public static final StreamCodec<ByteBuf, GTArmor> STREAM_CODEC = StreamCodecs.composite(
             ByteBufCodecs.BOOL, GTArmor::enabled,
             ByteBufCodecs.BOOL, GTArmor::hover,
             ByteBufCodecs.BOOL, GTArmor::canShare,

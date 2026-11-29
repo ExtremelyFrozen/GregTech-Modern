@@ -3,6 +3,8 @@ package com.modularmc.gtpm.utils.memoization;
 import com.modularmc.gtpm.api.data.chemical.material.ItemMaterialData;
 import com.modularmc.gtpm.api.data.chemical.material.stack.MaterialEntry;
 
+import com.modularmc.mmclutils.api.function.MemoizedSupplier;
+
 import net.minecraft.world.level.block.Block;
 
 import java.util.function.Supplier;

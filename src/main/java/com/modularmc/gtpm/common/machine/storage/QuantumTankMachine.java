@@ -30,7 +30,7 @@ import com.modularmc.gtpm.api.transfer.fluid.IFluidHandlerModifiable;
 import com.modularmc.gtpm.common.machine.trait.AutoOutputTrait;
 import com.modularmc.gtpm.utils.ExtendedUseOnContext;
 import com.modularmc.gtpm.utils.FormattingUtil;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 import com.modularmc.gtpm.utils.GTTransferUtils;
 import com.modularmc.gtpm.utils.GTUtil;
 
@@ -450,7 +450,7 @@ public class QuantumTankMachine extends TieredMachine implements IControllable,
 
         @Override
         public FluidStack getFluidInTank(int tank) {
-            return stored.copyWithAmount(GTMath.saturatedCast(storedAmount));
+            return stored.copyWithAmount(MathUtils.saturatedCast(storedAmount));
         }
 
         @Override
@@ -489,7 +489,7 @@ public class QuantumTankMachine extends TieredMachine implements IControllable,
 
         @Override
         public int getTankCapacity(int tank) {
-            return GTMath.saturatedCast(maxAmount);
+            return MathUtils.saturatedCast(maxAmount);
         }
 
         @Override

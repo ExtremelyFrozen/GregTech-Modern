@@ -1,6 +1,6 @@
 package com.modularmc.gtpm.integration.ae2.utils;
 
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -27,7 +27,7 @@ public class AEUtil {
     }
 
     public static FluidStack toFluidStack(AEFluidKey key, long amount) {
-        return key.toStack(GTMath.saturatedCast(amount));
+        return key.toStack(MathUtils.saturatedCast(amount));
     }
 
     public static ItemStack toItemStack(GenericStack stack) {
@@ -39,7 +39,7 @@ public class AEUtil {
     }
 
     public static ItemStack toItemStack(AEItemKey key, long amount) {
-        return key.toStack(GTMath.saturatedCast(amount));
+        return key.toStack(MathUtils.saturatedCast(amount));
     }
 
     public static boolean matches(AEFluidKey key, FluidStack stack) {

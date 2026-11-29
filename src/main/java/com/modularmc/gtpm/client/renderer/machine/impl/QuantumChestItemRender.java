@@ -30,7 +30,7 @@ import com.mojang.serialization.MapCodec;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
 
-import static com.modularmc.gtpm.utils.GTMatrixUtils.*;
+import static com.modularmc.mmclutils.utils.MatrixUtils.*;
 
 public class QuantumChestItemRender extends DynamicRender<QuantumChestMachine, QuantumChestItemRender> {
 

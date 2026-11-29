@@ -8,7 +8,7 @@ import com.modularmc.gtpm.api.recipe.content.Content;
 import com.modularmc.gtpm.api.recipe.content.ContentModifier;
 import com.modularmc.gtpm.api.recipe.content.SerializerLong;
 import com.modularmc.gtpm.api.recipe.modifier.ParallelLogic;
-import com.modularmc.gtpm.utils.GTMath;
+import com.modularmc.mmclutils.utils.MathUtils;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
@@ -54,7 +54,7 @@ public class EURecipeCapability extends RecipeCapability<Long> {
                 maxVoltage = tieredMachine.getTierVoltage();
             }
 
-            return Math.min(multiplier, Math.abs(GTMath.saturatedCast(maxVoltage / recipeEUt)));
+            return Math.min(multiplier, Math.abs(MathUtils.saturatedCast(maxVoltage / recipeEUt)));
         } else {
             var outputs = recipe.getOutputContents(this);
             if (outputs.isEmpty()) return multiplier;
@@ -69,7 +69,7 @@ public class EURecipeCapability extends RecipeCapability<Long> {
             long totalEU = 0L;
             for (var content : outputs) totalEU += of(content.content);
             if (totalEU != 0 && multiplier > Long.MAX_VALUE / totalEU) {
-                maxMultiplier = multiplier = GTMath.saturatedCast(Long.MAX_VALUE / totalEU);
+                maxMultiplier = multiplier = MathUtils.saturatedCast(Long.MAX_VALUE / totalEU);
             }
 
             while (minMultiplier != maxMultiplier) {
@@ -101,7 +101,7 @@ public class EURecipeCapability extends RecipeCapability<Long> {
 
             long recipeEUt = recipe.getInputEUt();
             if (recipeEUt == 0) return limit;
-            return Math.min(limit, Math.abs(GTMath.saturatedCast(maxVoltage / recipeEUt)));
+            return Math.min(limit, Math.abs(MathUtils.saturatedCast(maxVoltage / recipeEUt)));
         } else {
             if (!holder.hasCapabilityProxies()) return 0;
             var inputs = recipe.getInputContents(this);
@@ -127,7 +127,7 @@ public class EURecipeCapability extends RecipeCapability<Long> {
             if (sum < nonConsumable) return 0;
             sum -= nonConsumable;
             if (consumable == 0) return limit;
-            return Math.min(GTMath.saturatedCast(sum / consumable), limit);
+            return Math.min(MathUtils.saturatedCast(sum / consumable), limit);
         }
     }
 
