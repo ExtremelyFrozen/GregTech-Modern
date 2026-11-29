@@ -6,18 +6,13 @@ import com.modularmc.mmclutils.api.data.TriState;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.metadata.MetadataSectionSerializer;
-import net.minecraft.server.packs.resources.Resource;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import lombok.SneakyThrows;
 import org.jetbrains.annotations.Nullable;
-
-import java.io.IOException;
-import java.util.Optional;
 
 public record GTTextureMetadata(@Nullable ResourceLocation connectionTexture, TriState bloom) {
 
@@ -25,14 +20,6 @@ public record GTTextureMetadata(@Nullable ResourceLocation connectionTexture, Tr
     public static final MetadataSectionSerializer<GTTextureMetadata> SERIALIZER = new Serializer();
 
     public static final GTTextureMetadata EMPTY = new GTTextureMetadata(null, TriState.DEFAULT);
-
-    /**
-     * @apiNote This method throws {@link IOException} even though it isn't specified in the method definition.
-     */
-    @SneakyThrows(IOException.class)
-    public static Optional<GTTextureMetadata> getForResourceUnsafe(Resource resource) {
-        return resource.metadata().getSection(SERIALIZER);
-    }
 
     public GTTextureMetadata {
         // Optional codec fields can't have null as the default value, so we do this instead.

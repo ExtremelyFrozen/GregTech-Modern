@@ -1,5 +1,6 @@
 package com.modularmc.gtpm.client.util;
 
+import com.modularmc.mmclutils.client.render.geometry.VertexWriters;
 import com.modularmc.mmclutils.utils.MatrixUtils;
 
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -237,15 +238,15 @@ public class RenderBufferHelper {
         Vector3fc normal = MatrixUtils.getDirectionAxis(normalDir);
 
         Vector3f pos = new Vector3f(x1, y1, z1);
-        RenderUtil.vertex(pose, buffer, pos, normal, u1, v1, color, OverlayTexture.NO_OVERLAY, combinedLight);
+        VertexWriters.vertex(buffer, pose, pos, color, u1, v1, OverlayTexture.NO_OVERLAY, combinedLight, normal);
 
         pos.set(x2, y2, z2);
-        RenderUtil.vertex(pose, buffer, pos, normal, u2, v2, color, OverlayTexture.NO_OVERLAY, combinedLight);
+        VertexWriters.vertex(buffer, pose, pos, color, u2, v2, OverlayTexture.NO_OVERLAY, combinedLight, normal);
 
         pos.set(x3, y3, z3);
-        RenderUtil.vertex(pose, buffer, pos, normal, u3, v3, color, OverlayTexture.NO_OVERLAY, combinedLight);
+        VertexWriters.vertex(buffer, pose, pos, color, u3, v3, OverlayTexture.NO_OVERLAY, combinedLight, normal);
 
         pos.set(x4, y4, z4);
-        RenderUtil.vertex(pose, buffer, pos, normal, u4, v4, color, OverlayTexture.NO_OVERLAY, combinedLight);
+        VertexWriters.vertex(buffer, pose, pos, color, u4, v4, OverlayTexture.NO_OVERLAY, combinedLight, normal);
     }
 }

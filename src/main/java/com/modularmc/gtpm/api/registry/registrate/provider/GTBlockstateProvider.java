@@ -3,8 +3,8 @@ package com.modularmc.gtpm.api.registry.registrate.provider;
 import com.modularmc.gtpm.api.block.property.GTBlockStateProperties;
 import com.modularmc.gtpm.api.data.RotationState;
 import com.modularmc.gtpm.api.machine.MachineDefinition;
-import com.modularmc.gtpm.client.util.ExtendedBlockModelRotation;
 
+import com.modularmc.mmclutils.client.model.BlockModelRotation;
 import com.modularmc.registrate.AbstractRegistrate;
 import com.modularmc.registrate.providers.generators.RegistrateModelProvider;
 
@@ -96,21 +96,21 @@ public class GTBlockstateProvider extends RegistrateModelProvider {
             var disp = PropertyDispatch.property(rotationState.property);
 
             dispatch = disp.generate((front) -> {
-                var orientation = ExtendedBlockModelRotation.get(front, Direction.NORTH);
+                var orientation = BlockModelRotation.get(front, Direction.NORTH);
                 return applyOrientation(Variant.variant(), orientation);
             });
         } else {
             var disp = PropertyDispatch.properties(rotationState.property, GTBlockStateProperties.UPWARDS_FACING);
 
             dispatch = disp.generate((front, up) -> {
-                var orientation = ExtendedBlockModelRotation.get(front, up);
+                var orientation = BlockModelRotation.get(front, up);
                 return applyOrientation(Variant.variant(), orientation);
             });
         }
         return dispatch;
     }
 
-    public static Variant applyOrientation(Variant variant, ExtendedBlockModelRotation orientation) {
+    public static Variant applyOrientation(Variant variant, BlockModelRotation orientation) {
         return applyRotation(variant, orientation.getAngleX(), orientation.getAngleY(), orientation.getAngleZ());
     }
 

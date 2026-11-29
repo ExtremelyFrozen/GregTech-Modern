@@ -8,10 +8,11 @@ import com.modularmc.gtpm.client.model.BaseBakedModel;
 import com.modularmc.gtpm.client.model.GTModelProperties;
 import com.modularmc.gtpm.client.model.IBlockEntityRendererBakedModel;
 import com.modularmc.gtpm.client.renderer.cover.ICoverableRenderer;
-import com.modularmc.gtpm.client.util.RenderUtil;
 import com.modularmc.gtpm.client.util.quad.transformers.GTQuadTransformers;
 import com.modularmc.gtpm.common.data.GTMaterialBlocks;
 import com.modularmc.gtpm.utils.GTUtil;
+
+import com.modularmc.mmclutils.client.model.ModelUtils;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColors;
@@ -105,7 +106,7 @@ public class BakedPipeModel extends BaseBakedModel implements ICoverableRenderer
             return quads;
         }
         BlockState frameState = frameBlockEntry.getDefaultState();
-        BakedModel frameModel = RenderUtil.getModelForState(frameState);
+        BakedModel frameModel = ModelUtils.block(frameState);
 
         modelData = frameModel.getModelData(level, pos, frameState, modelData);
 

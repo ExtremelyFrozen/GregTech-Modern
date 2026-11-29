@@ -42,7 +42,6 @@ import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.api.transfer.fluid.IFluidHandlerModifiable;
 import com.modularmc.gtpm.client.model.IBlockEntityRendererBakedModel;
 import com.modularmc.gtpm.client.model.machine.MachineRenderState;
-import com.modularmc.gtpm.client.util.RenderUtil;
 import com.modularmc.gtpm.common.cover.FluidFilterCover;
 import com.modularmc.gtpm.common.cover.ItemFilterCover;
 import com.modularmc.gtpm.common.cover.data.ManualIOMode;
@@ -59,6 +58,7 @@ import com.modularmc.gtpm.utils.GTStringUtils;
 import com.modularmc.gtpm.utils.GTUtil;
 import com.modularmc.gtpm.utils.data.TagCompatibilityFixer;
 
+import com.modularmc.mmclutils.client.model.ModelUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -1087,7 +1087,7 @@ public class MetaMachine extends ManagedSyncBlockEntity implements IGregtechBloc
     @SuppressWarnings("unchecked")
     @OnlyIn(Dist.CLIENT)
     public AABB getRenderBoundingBox() {
-        BakedModel model = RenderUtil.getModelForState(this.getBlockState());
+        BakedModel model = ModelUtils.block(this.getBlockState());
 
         if (model instanceof IBlockEntityRendererBakedModel<?> modelWithBER) {
             if (modelWithBER.getBlockEntityType() == this.getType()) {

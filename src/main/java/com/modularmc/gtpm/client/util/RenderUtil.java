@@ -37,7 +37,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.client.RenderTypeHelper;
@@ -99,22 +98,14 @@ public class RenderUtil {
         }
     }
 
-    public static Vec3 vec3(double x, double y, double z) {
-        return new Vec3(x, y, z);
-    }
-
-    public static Vector3f vec3f(float x, float y, float z) {
-        return new Vector3f(x, y, z);
-    }
-
     // spotless:off
     private static final Map<Direction, Vector3fc[]> DIRECTION_POSITION_MAP = Util.make(new EnumMap<>(Direction.class), map -> {
-        map.put(Direction.UP, new Vector3fc[] { vec3f(0, 1, 1), vec3f(1, 1, 1), vec3f(1, 1, 0), vec3f(0, 1, 0) });
-        map.put(Direction.DOWN, new Vector3fc[] { vec3f(1, 0, 1), vec3f(0, 0, 1), vec3f(0, 0, 0), vec3f(1, 0, 0) });
-        map.put(Direction.SOUTH, new Vector3fc[] { vec3f(1, 1, 0), vec3f(1, 0, 0), vec3f(0, 0, 0), vec3f(0, 1, 0) });
-        map.put(Direction.NORTH, new Vector3fc[] { vec3f(0, 1, 1), vec3f(0, 0, 1), vec3f(1, 0, 1), vec3f(1, 1, 1) });
-        map.put(Direction.EAST, new Vector3fc[] { vec3f(0, 1, 0), vec3f(0, 0, 0), vec3f(0, 0, 1), vec3f(0, 1, 1) });
-        map.put(Direction.WEST, new Vector3fc[] { vec3f(1, 1, 1), vec3f(1, 0, 1), vec3f(1, 0, 0), vec3f(1, 1, 0) });
+        map.put(Direction.UP, new Vector3fc[] { new Vector3f(0, 1, 1), new Vector3f(1, 1, 1), new Vector3f(1, 1, 0), new Vector3f(0, 1, 0) });
+        map.put(Direction.DOWN, new Vector3fc[] { new Vector3f(1, 0, 1), new Vector3f(0, 0, 1), new Vector3f(0, 0, 0), new Vector3f(1, 0, 0) });
+        map.put(Direction.SOUTH, new Vector3fc[] { new Vector3f(1, 1, 0), new Vector3f(1, 0, 0), new Vector3f(0, 0, 0), new Vector3f(0, 1, 0) });
+        map.put(Direction.NORTH, new Vector3fc[] { new Vector3f(0, 1, 1), new Vector3f(0, 0, 1), new Vector3f(1, 0, 1), new Vector3f(1, 1, 1) });
+        map.put(Direction.EAST, new Vector3fc[] { new Vector3f(0, 1, 0), new Vector3f(0, 0, 0), new Vector3f(0, 0, 1), new Vector3f(0, 1, 1) });
+        map.put(Direction.WEST, new Vector3fc[] { new Vector3f(1, 1, 1), new Vector3f(1, 0, 1), new Vector3f(1, 0, 0), new Vector3f(1, 1, 0) });
     });
     // spotless:on
 
@@ -124,12 +115,12 @@ public class RenderUtil {
 
     // spotless:off
     private static final Map<Direction, Vector3fc> DIRECTION_NORMAL_MAP = Util.make(new EnumMap<>(Direction.class), map -> {
-        map.put(Direction.UP, vec3f(0, 1, 0));
-        map.put(Direction.DOWN, vec3f(0, 1, 0));
-        map.put(Direction.SOUTH, vec3f(0, 0, 1));
-        map.put(Direction.NORTH, vec3f(0, 0, 1));
-        map.put(Direction.EAST, vec3f(1, 0, 0));
-        map.put(Direction.WEST, vec3f(1, 0, 0));
+        map.put(Direction.UP, new Vector3f(0, 1, 0));
+        map.put(Direction.DOWN, new Vector3f(0, 1, 0));
+        map.put(Direction.SOUTH, new Vector3f(0, 0, 1));
+        map.put(Direction.NORTH, new Vector3f(0, 0, 1));
+        map.put(Direction.EAST, new Vector3f(1, 0, 0));
+        map.put(Direction.WEST, new Vector3f(1, 0, 0));
     });
     // spotless:on
 
@@ -142,18 +133,6 @@ public class RenderUtil {
         if (level == null) return 0;
 
         return LevelRenderer.getLightColor(level, fluid.defaultFluidState().createLegacyBlock(), pos);
-    }
-
-    public static void vertex(PoseStack.Pose pose, VertexConsumer vertexConsumer,
-                              Vector3fc pos, Vector3fc normal, float u, float v,
-                              int argb, int packedOverlay, int packedLight) {
-        vertexConsumer
-                .addVertex(pose, pos.x(), pos.y(), pos.z())
-                .setColor(argb)
-                .setUv(u, v)
-                .setOverlay(packedOverlay)
-                .setLight(packedLight)
-                .setNormal(pose, normal.x(), normal.y(), normal.z());
     }
 
     public static void vertex(Matrix4f pose, VertexConsumer vertexConsumer,
@@ -290,20 +269,6 @@ public class RenderUtil {
         buffer.addVertex(matrix, xCoord, yCoord + maskTop, zLevel).setUv(uMin, vMin).setColor(fluidColor);
     }
 
-    /**
-     * Converts an (A)RGB integer color into an array of floats, for use in GL calls
-     *
-     * @return float[]{R, G, B, A}
-     */
-    public static float[] floats(int argb) {
-        return new float[] {
-                (float) (argb >> 16 & 255) / 255.0F,
-                (float) (argb >> 8 & 255) / 255.0F,
-                (float) (argb & 255) / 255.0F,
-                (float) (argb >> 24 & 255) / 255.0F
-        };
-    }
-
     public static int interpolateColor(int color1, int color2, float blend) {
         int a1 = color1 >> 24 & 255;
         int r1 = color1 >> 16 & 255;
@@ -330,10 +295,6 @@ public class RenderUtil {
         poseStack.translate(Math.fma(face.getStepX(), 0.5f, x),
                 Math.fma(face.getStepY(), 0.5f, y),
                 Math.fma(face.getStepZ(), 0.5f, z));
-    }
-
-    public static BakedModel getModelForState(BlockState state) {
-        return Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
     }
 
     public static void drawBlock(BlockAndTintGetter level, BlockPos pos, BlockState state,

@@ -6,6 +6,7 @@ import com.modularmc.gtpm.client.util.quad.transformers.GTQuadTransformers;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 
 import com.modularmc.mmclutils.api.data.TriState;
+import com.modularmc.mmclutils.client.texture.TextureMetadata;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -16,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 
 import lombok.experimental.UtilityClass;
 
+import java.io.IOException;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -28,12 +30,10 @@ public class TextureMetadataHelper {
     public static Optional<GTTextureMetadata> getMetadata(ResourceLocation res) {
         return metadataCache.computeIfAbsent(res, loc -> {
             try {
-                return Minecraft.getInstance().getResourceManager().getResource(res)
-                        .flatMap(GTTextureMetadata::getForResourceUnsafe);
-            } catch (Exception e) {
-                // the real exception that's caught should always be an IOException,
-                // but @SneakyThrows hides that from us so we catch all exceptions instead.
-                GTPM.LOGGER.error("Error loading metadata for location {}", res, e);
+                return TextureMetadata.read(Minecraft.getInstance().getResourceManager(), loc,
+                        GTTextureMetadata.SERIALIZER);
+            } catch (IOException | RuntimeException e) {
+                GTPM.LOGGER.error("Error loading metadata for location {}", loc, e);
 
                 return Optional.empty();
             }

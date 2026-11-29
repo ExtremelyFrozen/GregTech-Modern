@@ -3,6 +3,8 @@ package com.modularmc.gtpm.client.renderer.block;
 import com.modularmc.gtpm.client.util.RenderUtil;
 import com.modularmc.gtpm.utils.GTUtil;
 
+import com.modularmc.mmclutils.client.render.geometry.VertexWriters;
+
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -146,10 +148,10 @@ public class FluidBlockRenderer {
                          int argb, int combinedOverlay, int combinedLight) {
         if (properties.isOverwriteLight()) combinedLight = properties.getLight();
 
-        RenderUtil.vertex(pose, consumer, vertices[0], normal, u0, v1, argb, combinedOverlay, combinedLight);
-        RenderUtil.vertex(pose, consumer, vertices[1], normal, u0, v0, argb, combinedOverlay, combinedLight);
-        RenderUtil.vertex(pose, consumer, vertices[2], normal, u1, v0, argb, combinedOverlay, combinedLight);
-        RenderUtil.vertex(pose, consumer, vertices[3], normal, u1, v1, argb, combinedOverlay, combinedLight);
+        VertexWriters.vertex(consumer, pose, vertices[0], argb, u0, v1, combinedOverlay, combinedLight, normal);
+        VertexWriters.vertex(consumer, pose, vertices[1], argb, u0, v0, combinedOverlay, combinedLight, normal);
+        VertexWriters.vertex(consumer, pose, vertices[2], argb, u1, v0, combinedOverlay, combinedLight, normal);
+        VertexWriters.vertex(consumer, pose, vertices[3], argb, u1, v1, combinedOverlay, combinedLight, normal);
     }
 
     @Data

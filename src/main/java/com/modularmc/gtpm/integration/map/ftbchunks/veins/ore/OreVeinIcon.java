@@ -4,11 +4,11 @@ import com.modularmc.gtpm.api.data.chemical.material.Material;
 import com.modularmc.gtpm.api.data.chemical.material.info.MaterialIconSet;
 import com.modularmc.gtpm.api.data.chemical.material.info.MaterialIconType;
 import com.modularmc.gtpm.api.data.worldgen.ores.GeneratedVeinMetadata;
-import com.modularmc.gtpm.client.util.RenderUtil;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 import com.modularmc.gtpm.integration.map.ftbchunks.FTBChunksOptions;
 import com.modularmc.gtpm.integration.map.layer.builtin.OreRenderLayer;
 
+import com.modularmc.mmclutils.utils.ColorUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -171,7 +171,7 @@ public class OreVeinIcon implements MapIcon {
         var iconSize = GTPMConfigHolder.INSTANCE.compat.minimap.oreIconSize;
         var material = getMaterial();
         var color = material.isNull() ? 0xFFFFFFFF : material.getMaterialARGB();
-        var colors = RenderUtil.floats(color);
+        var colors = ColorUtils.rgb(color);
         RenderSystem.setShaderColor(1, 1, 1, 1);
 
         var iconSet = material.isNull() ? MaterialIconSet.METALLIC : material.getMaterialIconSet();
@@ -186,7 +186,7 @@ public class OreVeinIcon implements MapIcon {
         oreTexture = MaterialIconType.rawOre.getItemTexturePath(iconSet, "secondary", true);
         if (oreTexture != null) {
             var materialSecondaryARGB = material.isNull() ? 0xFFFFFFFF : material.getMaterialSecondaryARGB();
-            colors = RenderUtil.floats(materialSecondaryARGB);
+            colors = ColorUtils.rgb(materialSecondaryARGB);
             var oreSprite = Minecraft.getInstance()
                     .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
                     .apply(oreTexture);

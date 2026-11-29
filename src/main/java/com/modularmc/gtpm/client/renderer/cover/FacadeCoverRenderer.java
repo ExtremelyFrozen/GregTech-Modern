@@ -4,11 +4,12 @@ import com.modularmc.gtpm.api.cover.CoverBehavior;
 import com.modularmc.gtpm.client.model.BaseBakedModel;
 import com.modularmc.gtpm.client.model.GTModelProperties;
 import com.modularmc.gtpm.client.model.quad.StaticFaceBakery;
-import com.modularmc.gtpm.client.util.RenderUtil;
 import com.modularmc.gtpm.client.util.quad.transformers.GTQuadTransformers;
 import com.modularmc.gtpm.common.cover.FacadeCover;
 import com.modularmc.gtpm.common.item.behavior.FacadeItemBehaviour;
 import com.modularmc.gtpm.utils.GTUtil;
+
+import com.modularmc.mmclutils.client.model.ModelUtils;
 
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -131,7 +132,7 @@ public class FacadeCoverRenderer extends BaseBakedModel implements ICoverRendere
             return;
         }
 
-        BakedModel facadeModel = RenderUtil.getModelForState(facadeState);
+        BakedModel facadeModel = ModelUtils.block(facadeState);
         if (facadeModel.isCustomRenderer()) {
             return;
         }
@@ -178,7 +179,7 @@ public class FacadeCoverRenderer extends BaseBakedModel implements ICoverRendere
             return ModelData.EMPTY;
         }
 
-        BakedModel facadeModel = RenderUtil.getModelForState(facadeState);
+        BakedModel facadeModel = ModelUtils.block(facadeState);
         return facadeModel.getModelData(level, pos, facadeState, holderModelData);
     }
 
@@ -193,7 +194,7 @@ public class FacadeCoverRenderer extends BaseBakedModel implements ICoverRendere
             return ChunkRenderTypeSet.none();
         }
 
-        BakedModel facadeModel = RenderUtil.getModelForState(facadeState);
+        BakedModel facadeModel = ModelUtils.block(facadeState);
         return facadeModel.getRenderTypes(facadeState, rand, modelData);
     }
 
@@ -274,7 +275,7 @@ public class FacadeCoverRenderer extends BaseBakedModel implements ICoverRendere
             if (facadeState.getRenderShape() != RenderShape.MODEL) {
                 return quads;
             }
-            BakedModel facadeModel = RenderUtil.getModelForState(facadeState);
+            BakedModel facadeModel = ModelUtils.block(facadeState);
             if (facadeModel.isCustomRenderer()) {
                 return quads;
             }
@@ -320,7 +321,7 @@ public class FacadeCoverRenderer extends BaseBakedModel implements ICoverRendere
         public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData modelData) {
             return super.getModelData(level, pos, state, modelData).derive()
                     .with(GTModelProperties.CHILD_MODEL_DATA,
-                            RenderUtil.getModelForState(facadeState).getModelData(level, pos, state, modelData))
+                            ModelUtils.block(facadeState).getModelData(level, pos, state, modelData))
                     .build();
         }
 
@@ -328,7 +329,7 @@ public class FacadeCoverRenderer extends BaseBakedModel implements ICoverRendere
         public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) {
             List<RenderType> renderTypes = new ArrayList<>();
 
-            BakedModel facadeModel = RenderUtil.getModelForState(this.facadeState);
+            BakedModel facadeModel = ModelUtils.block(this.facadeState);
             for (var model : facadeModel.getRenderPasses(stack, fabulous)) {
                 renderTypes.addAll(model.getRenderTypes(this.facadeStack, fabulous));
             }

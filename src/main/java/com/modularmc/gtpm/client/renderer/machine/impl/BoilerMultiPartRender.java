@@ -8,9 +8,10 @@ import com.modularmc.gtpm.api.multiblock.util.RelativeDirection;
 import com.modularmc.gtpm.client.model.machine.IControllerModelRenderer;
 import com.modularmc.gtpm.client.renderer.machine.DynamicRender;
 import com.modularmc.gtpm.client.renderer.machine.DynamicRenderType;
-import com.modularmc.gtpm.client.util.RenderUtil;
 import com.modularmc.gtpm.common.block.BoilerFireboxType;
 import com.modularmc.gtpm.common.data.GTBlocks;
+
+import com.modularmc.mmclutils.client.model.ModelUtils;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -96,13 +97,13 @@ public class BoilerMultiPartRender extends DynamicRender<MultiblockControllerMac
                                 Direction frontFacing, @Nullable Direction side, RandomSource rand,
                                 @NotNull ModelData modelData, @Nullable RenderType renderType) {
         if (this.fireboxIdleModel == null) {
-            this.fireboxIdleModel = RenderUtil.getModelForState(fireboxIdle);
+            this.fireboxIdleModel = ModelUtils.block(fireboxIdle);
         }
         if (this.fireboxActiveModel == null) {
-            this.fireboxActiveModel = RenderUtil.getModelForState(fireboxActive);
+            this.fireboxActiveModel = ModelUtils.block(fireboxActive);
         }
         if (this.casingModel == null) {
-            this.casingModel = RenderUtil.getModelForState(casing);
+            this.casingModel = ModelUtils.block(casing);
         }
 
         BlockPos partPos = part.self().getBlockPos();

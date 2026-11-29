@@ -15,10 +15,11 @@ import com.modularmc.gtpm.client.model.quad.StaticFaceBakery;
 import com.modularmc.gtpm.client.renderer.cover.ICoverableRenderer;
 import com.modularmc.gtpm.client.renderer.machine.DynamicRender;
 import com.modularmc.gtpm.client.util.FacadeBlockAndTintGetter;
-import com.modularmc.gtpm.client.util.RenderUtil;
 import com.modularmc.gtpm.common.data.models.GTModels;
 import com.modularmc.gtpm.common.machine.trait.AutoOutputTrait;
 import com.modularmc.gtpm.core.mixins.neoforge.BakedModelWrapperAccessor;
+
+import com.modularmc.mmclutils.client.model.ModelUtils;
 
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -342,7 +343,7 @@ public final class MachineModel extends BaseBakedModel implements ICoverableRend
         var controllers = part.getControllers();
         for (MultiblockControllerMachine controller : controllers) {
             var state = controller.getBlockState();
-            BakedModel model = RenderUtil.getModelForState(state);
+            BakedModel model = ModelUtils.block(state);
             List<BakedQuad> newQuads = null;
 
             // spotless:off
@@ -451,7 +452,7 @@ public final class MachineModel extends BaseBakedModel implements ICoverableRend
     private List<BakedQuad> getAppearanceQuads(BlockState appearance, BlockAndTintGetter level, BlockPos pos,
                                                @Nullable Direction side, RandomSource rand, ModelData modelData,
                                                @Nullable RenderType renderType) {
-        BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(appearance);
+        BakedModel model = ModelUtils.block(appearance);
         model = unwrapWrappedModel(model);
 
         BlockAndTintGetter appearanceLevel = new FacadeBlockAndTintGetter(level, pos, appearance,
