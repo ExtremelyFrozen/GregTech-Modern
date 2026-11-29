@@ -212,6 +212,7 @@ open class PatternPredicate {
 	open fun getPreviewCandidates(definition: MultiblockMachineDefinition): ObjectList<PatternPreviewCandidate> {
 		val result = ObjectArrayList<PatternPreviewCandidate>()
 		for (rule in limited.asSequence() + common.asSequence()) {
+			if (rule.maxCount == 0 || rule.maxLayerCount == 0) continue
 			val source = rule.source
 			if (source == null) {
 				for (state in rule.candidateStates()) {

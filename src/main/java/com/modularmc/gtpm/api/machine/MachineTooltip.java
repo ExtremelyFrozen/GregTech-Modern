@@ -4,23 +4,28 @@ import com.modularmc.gtpm.api.machine.multiblock.MultiblockControllerMachine;
 import com.modularmc.gtpm.api.machine.multiblock.PartAbility;
 import com.modularmc.gtpm.api.multiblock.pattern.match.MultiBlockPattern;
 import com.modularmc.gtpm.api.multiblock.structurepredicate.PatternPredicate;
+import com.modularmc.gtpm.api.recipe.GTRecipeType;
 import com.modularmc.gtpm.api.recipe.modifier.RecipeModifier;
 import com.modularmc.gtpm.api.recipe.modifier.RecipeModifierList;
 import com.modularmc.gtpm.api.tooltip.TipRole;
 import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.common.data.GTRecipeModifiers;
+import com.modularmc.gtpm.common.data.machines.tooltip.MachineTooltips;
 import com.modularmc.gtpm.data.pattern.StructurePatternRegistry;
 
 import com.modularmc.mmclutils.utils.ComponentUtils;
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
+import com.modularmc.registrate.localization.annotation.TransVariants;
 import com.modularmc.registrate.localization.annotation.Translation;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectLinkedOpenHashSet;
+import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import org.jspecify.annotations.NullMarked;
@@ -29,36 +34,34 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public final class MachineTooltip {
 
+    private static final String TRANSLATION_PREFIX = "gtpm.tooltip.machine";
     private static final Component LIST_SEPARATOR = Component.literal(", ");
 
-    @Trans(source = "Compatible hatches: %s",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "可安装的仓室：%s"))
-    private static final String HATCHES = "gtpm.tooltip.machine.compatible_hatches";
-
-    @Trans(source = "Available recipe types: %s",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "可用配方类型：%s"))
-    private static final String RECIPES = "gtpm.tooltip.machine.recipe_types";
-
-    @Trans(source = "Parallel recipes selected: %s",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "当前设定的并行数：%s"))
-    private static final String PARALLEL_SELECTED = "gtpm.tooltip.machine.parallel_selected";
+    private static final int PARALLEL_HATCH = 1;
+    private static final int LASER_INPUT = 1 << 1;
+    private static final int LASER_OUTPUT = 1 << 2;
 
     private static final Reference2ObjectOpenHashMap<MultiblockMachineDefinition, TipSpec> STRUCTURES = new Reference2ObjectOpenHashMap<>();
-    private static final Reference2ObjectOpenHashMap<Block, ObjectLinkedOpenHashSet<PartAbility>> HATCH_ABILITIES = new Reference2ObjectOpenHashMap<>();
+    private static final Reference2IntOpenHashMap<Block> HATCH_ABILITIES = new Reference2IntOpenHashMap<>();
     private static long structureGeneration = Long.MIN_VALUE;
 
     private MachineTooltip() {}
 
     public static TipSpec forDefinition(MachineDefinition definition) {
         TipSpec.Builder tips = TipSpec.builder();
-        if (definition.getRecipeTypes().length != 0) {
-            var names = new ObjectLinkedOpenHashSet<Component>();
-            for (var type : definition.getRecipeTypes()) names.add(type.getName());
-            tips.line(TipRole.STAT, Component.translatable(RECIPES,
-                    ComponentUtils.join(names, LIST_SEPARATOR)));
-        }
         if (definition instanceof MultiblockMachineDefinition multiblock) {
             tips.deferred(context -> structureTips(multiblock));
+        }
+        GTRecipeType[] recipeTypes = definition.getRecipeTypes();
+        if (recipeTypes.length != 0) {
+            var types = new ObjectLinkedOpenHashSet<GTRecipeType>();
+            var names = new ObjectArrayList<Component>(recipeTypes.length);
+            for (var type : recipeTypes) {
+                if (types.add(type)) names.add(type.getName());
+            }
+            var namesText = ComponentUtils.join(names, LIST_SEPARATOR).copy().withStyle(ChatFormatting.WHITE);
+            tips.line(TipRole.STAT, Component.translatable(TRANSLATION_PREFIX + '.' + Text.RECIPES, namesText)
+                    .withStyle(ChatFormatting.YELLOW));
         }
         return tips.build();
     }
@@ -68,57 +71,65 @@ public final class MachineTooltip {
         if (structureGeneration != generation) {
             STRUCTURES.clear();
             HATCH_ABILITIES.clear();
-            for (PartAbility ability : PartAbility.values()) {
-                for (Block block : ability.getAllBlocks()) {
-                    HATCH_ABILITIES.computeIfAbsent(block, ignored -> new ObjectLinkedOpenHashSet<>()).add(ability);
-                }
-            }
+            indexHatches(PartAbility.PARALLEL_HATCH, PARALLEL_HATCH);
+            indexHatches(PartAbility.INPUT_LASER, LASER_INPUT);
+            indexHatches(PartAbility.OUTPUT_LASER, LASER_OUTPUT);
             structureGeneration = generation;
         }
         return STRUCTURES.computeIfAbsent(definition, MachineTooltip::describeStructure);
     }
 
-    private static TipSpec describeStructure(MultiblockMachineDefinition definition) {
-        var abilities = new ObjectLinkedOpenHashSet<PartAbility>();
-        var visited = new ReferenceOpenHashSet<PatternPredicate>();
-        var details = TipSpec.builder();
-        for (String name : definition.getStructureOrder()) {
-            MultiBlockPattern pattern = definition.getPattern(name);
-            if (name.equals(MultiblockControllerMachine.DEFAULT_STRUCTURE)) {
-                details.line(TipRole.STAT, Component.translatable("gtpm.multiblock.dimension",
-                        pattern.getFingerLength(), pattern.getThumbLength(), pattern.getPalmLength()));
-            }
-            for (PatternPredicate predicate : pattern.getAllPredicates()) {
-                if (!visited.add(predicate)) continue;
-                for (var candidate : predicate.getPreviewCandidates(definition)) {
-                    var candidates = HATCH_ABILITIES.get(candidate.blockInfo().getBlockState().getBlock());
-                    if (candidates != null) abilities.addAll(candidates);
-                }
-            }
+    private static void indexHatches(PartAbility ability, int flag) {
+        for (Block block : ability.getAllBlocks()) {
+            HATCH_ABILITIES.put(block, HATCH_ABILITIES.getInt(block) | flag);
         }
+    }
 
-        if (!abilities.isEmpty()) {
-            var names = new ObjectArrayList<Component>(abilities.size());
-            for (PartAbility ability : abilities) {
-                names.add(Component.translatableWithFallback("gtpm.multiblock.ability." + ability.getName(),
-                        ability.getName()));
-            }
-            details.line(TipRole.FEATURE, Component.translatable(HATCHES,
-                    ComponentUtils.join(names, LIST_SEPARATOR)));
-        }
+    private static TipSpec describeStructure(MultiblockMachineDefinition definition) {
         var tips = TipSpec.builder();
-        if (abilities.contains(PartAbility.PARALLEL_HATCH) && hasParallelModifier(definition.getRecipeModifier())) {
-            tips.line(TipRole.SUPPORTED, Component.translatable("gtpm.multiblock.parallelizable.tooltip"))
+        int abilities = collectHatchAbilities(definition);
+        if ((abilities & PARALLEL_HATCH) != 0 && hasParallelModifier(definition.getRecipeModifier())) {
+            tips.line(TipRole.SUPPORTED, Component.translatable(TRANSLATION_PREFIX + '.' + Text.PARALLEL_SUPPORTED))
+                    .line(TipRole.DETAIL, MachineTooltips.parallelizable())
                     .dynamicLine(TipRole.STAT, context -> {
-                        if (context.machine() instanceof MultiblockControllerMachine controller && controller.isFormed()) {
+                        if (context.machine() instanceof MultiblockControllerMachine controller &&
+                                controller.isFormed()) {
                             return controller.getParallelHatch()
-                                    .map(hatch -> Component.translatable(PARALLEL_SELECTED, hatch.getCurrentParallel()))
+                                    .map(hatch -> Component.translatable(TRANSLATION_PREFIX + '.' + Text.PARALLEL_SELECTED,
+                                            hatch.getCurrentParallel()))
                                     .orElse(null);
                         }
                         return null;
                     });
         }
-        return tips.details(details.build()).build();
+        if ((abilities & LASER_INPUT) != 0) {
+            tips.line(TipRole.SUPPORTED, Component.translatable(TRANSLATION_PREFIX + '.' + Text.LASER_INPUT_SUPPORTED));
+        }
+        if ((abilities & LASER_OUTPUT) != 0) {
+            tips.line(TipRole.SUPPORTED, Component.translatable(TRANSLATION_PREFIX + '.' + Text.LASER_OUTPUT_SUPPORTED));
+        }
+        String main = MultiblockControllerMachine.DEFAULT_STRUCTURE;
+        if (definition.getStructureNames().contains(main)) {
+            MultiBlockPattern pattern = definition.getPattern(main);
+            var dimensions = Component.translatable("gtpm.multiblock.dimension",
+                    pattern.getFingerLength(), pattern.getThumbLength(), pattern.getPalmLength());
+            tips.dynamicLine(TipRole.STAT, context -> context.expanded() ? dimensions : null);
+        }
+        return tips.build();
+    }
+
+    private static int collectHatchAbilities(MultiblockMachineDefinition definition) {
+        var visited = new ReferenceOpenHashSet<PatternPredicate>();
+        int abilities = 0;
+        for (String name : definition.getStructureOrder()) {
+            for (PatternPredicate predicate : definition.getPattern(name).getAllPredicates()) {
+                if (!visited.add(predicate)) continue;
+                for (var candidate : predicate.getPreviewCandidates(definition)) {
+                    abilities |= HATCH_ABILITIES.getInt(candidate.blockInfo().getBlockState().getBlock());
+                }
+            }
+        }
+        return abilities;
     }
 
     private static boolean hasParallelModifier(RecipeModifier modifier) {
@@ -129,5 +140,31 @@ public final class MachineTooltip {
             }
         }
         return false;
+    }
+
+    @TransVariants(keyPrefix = TRANSLATION_PREFIX, useFieldValues = true)
+    private static final class Text {
+
+        @Trans(source = "Recipe Type: %s",
+               translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "配方类型：%s"))
+        private static final String RECIPES = "recipe_types";
+
+        @Trans(source = "Supports Parallel Control Hatches",
+               translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "支持并行控制仓"))
+        private static final String PARALLEL_SUPPORTED = "parallel_supported";
+
+        @Trans(source = "Parallel recipes selected: %s",
+               translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "当前设定的并行数：%s"))
+        private static final String PARALLEL_SELECTED = "parallel_selected";
+
+        @Trans(source = "Supports laser input",
+               translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "支持激光输入"))
+        private static final String LASER_INPUT_SUPPORTED = "laser_input_supported";
+
+        @Trans(source = "Supports laser output",
+               translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "支持激光输出"))
+        private static final String LASER_OUTPUT_SUPPORTED = "laser_output_supported";
+
+        private Text() {}
     }
 }
