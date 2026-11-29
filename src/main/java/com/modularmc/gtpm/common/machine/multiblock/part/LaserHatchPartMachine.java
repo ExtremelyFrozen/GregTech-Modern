@@ -26,15 +26,20 @@ public class LaserHatchPartMachine extends TieredIOPartMachine
 
     public LaserHatchPartMachine(BlockEntityCreationInfo info, IO io, int tier, int amperage) {
         super(info, tier, io);
+        long capacity = getHatchEnergyCapacity(tier, amperage);
         if (io == IO.OUT) {
-            this.buffer = attachTrait(NotifiableLaserContainer.emitterContainer(GTValues.V[tier] * 64L * amperage,
+            this.buffer = attachTrait(NotifiableLaserContainer.emitterContainer(capacity,
                     GTValues.V[tier], amperage));
             this.buffer.setSideOutputCondition(s -> s == getFrontFacing());
         } else {
-            this.buffer = attachTrait(NotifiableLaserContainer.receiverContainer(GTValues.V[tier] * 64L * amperage,
+            this.buffer = attachTrait(NotifiableLaserContainer.receiverContainer(capacity,
                     GTValues.V[tier], amperage));
             this.buffer.setSideInputCondition(s -> s == getFrontFacing());
         }
+    }
+
+    public static long getHatchEnergyCapacity(int tier, int amperage) {
+        return GTValues.V[tier] * 64L * amperage;
     }
 
     @Override

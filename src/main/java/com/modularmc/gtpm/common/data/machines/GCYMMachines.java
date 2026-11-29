@@ -18,6 +18,7 @@ import com.modularmc.gtpm.common.data.GTRecipeModifiers;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
 import com.modularmc.gtpm.common.data.machines.tooltip.MachineTooltips;
 import com.modularmc.gtpm.common.data.machines.tooltip.MultiblockTooltips;
+import com.modularmc.gtpm.common.data.machines.tooltip.PartTooltips;
 import com.modularmc.gtpm.common.machine.multiblock.electric.DistillationTowerMachine;
 import com.modularmc.gtpm.common.machine.multiblock.electric.gcym.*;
 import com.modularmc.gtpm.common.machine.multiblock.part.ParallelHatchPartMachine;
@@ -89,7 +90,7 @@ public class GCYMMachines {
                             .andThen((ctx, prov, model) -> {
                                 model.addReplaceableTextures("bottom", "top", "side");
                             }))
-                    .tips(MachineTooltips.PARALLEL_HATCH)
+                    .tips(PartTooltips.parallelHatch(tier))
                     .register(),
             IV, LuV, ZPM, UV);
 

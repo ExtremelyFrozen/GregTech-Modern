@@ -21,7 +21,9 @@ import com.modularmc.gtpm.client.model.machine.MachineRenderState;
 import com.modularmc.gtpm.client.renderer.machine.DynamicRenderHelper;
 import com.modularmc.gtpm.client.util.TooltipHelper;
 import com.modularmc.gtpm.common.data.machines.*;
+import com.modularmc.gtpm.common.data.machines.tooltip.EnergyHatchTooltips;
 import com.modularmc.gtpm.common.data.machines.tooltip.MachineTooltips;
+import com.modularmc.gtpm.common.data.machines.tooltip.MaintenanceTooltips;
 import com.modularmc.gtpm.common.data.machines.tooltip.PartTooltips;
 import com.modularmc.gtpm.common.data.models.GTModels;
 import com.modularmc.gtpm.common.machine.electric.*;
@@ -107,18 +109,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                                 source = "Starts as §f1A§7, use Soft Mallet to change",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN,
                                                             text = "默认允许§f1A§r电流通行，使用软锤切换。")),
-                       @Variant(id = "machine.energy_hatch.input_hi_amp.tooltip",
-                                source = "Multiple Ampere Energy Input for Multiblocks",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输入更多电流")),
-                       @Variant(id = "machine.energy_hatch.input.tooltip",
-                                source = "Energy Input for Multiblocks",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输入能量")),
-                       @Variant(id = "machine.energy_hatch.output_hi_amp.tooltip",
-                                source = "Multiple Ampere Energy Output for Multiblocks",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输出更多电流")),
-                       @Variant(id = "machine.energy_hatch.output.tooltip",
-                                source = "Energy Output for Multiblocks",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输出能量")),
                        @Variant(id = "machine.fisher.requirement",
                                 source = "Requires a %dx%d centered square of water directly below.",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN,
@@ -139,13 +129,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                        @Variant(id = "machine.item_collector.tooltip",
                                 source = "Collects Items around itself",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "吸取它周围的掉落物")),
-                       @Variant(id = "machine.maintenance_hatch_cleanroom_auto.tooltip.0",
-                                source = "For automatically maintaining Multiblocks with Cleaning!",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "可以自动维护多方块结构，附带清洁功能！")),
-                       @Variant(id = "machine.maintenance_hatch_cleanroom_auto.tooltip.1",
-                                source = "Cleans as:",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "清洁方式：")),
                        @Variant(id = "machine.miner.per_block",
                                 source = "§7takes §f%ds §7per Block",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7每个方块需要§f%d§7秒。")),
@@ -156,12 +139,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                        @Variant(id = "machine.pump.tooltip",
                                 source = "§7The best way to empty Oceans!",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7抽干大海的最佳手段！")),
-                       @Variant(id = "machine.substation_hatch.input.tooltip",
-                                source = "Energy Input for the Power Substation",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为蓄能变电站输入能量")),
-                       @Variant(id = "machine.substation_hatch.output.tooltip",
-                                source = "Energy Output for the Power Substation",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为蓄能变电站输出能量")),
                        @Variant(id = "machine.world_accelerator.description",
                                 source = "Tick accelerates nearby blocks in one of 2 modes: §fTile Entity§7 or §fRandom Tick§7. Use Screwdriver to change mode.",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN,
@@ -175,16 +152,10 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                        @Variant(id = "machine.world_accelerator.working_area_tile",
                                 source = "  Block Entity Mode:§f Adjacent Blocks",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "  方块实体模式：§f相邻方块")),
-                       @Variant(id = "muffler.recovery_tooltip",
-                                source = "§bRecovery Chance: §f%d%%",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§b回收概率：§f%d%%")),
                        @Variant(id = "universal.tooltip.amperage_in_out_till",
                                 source = "§eAmperage IN/OUT up to: §f%dA",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN,
                                                             text = "§e输入/输出电流上限：§f%dA")),
-                       @Variant(id = "universal.tooltip.amperage_out",
-                                source = "§eAmperage OUT: §f%dA",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§e输出电流：§f%dA")),
                        @Variant(id = "universal.tooltip.uses_per_tick",
                                 source = "Uses §f%d EU/t §7while working",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "工作时消耗§f%d EU/t§7")),
@@ -195,12 +166,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                        @Variant(id = "universal.tooltip.working_area_max",
                                 source = "§bMax Working Area: §f%dx%d",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§b最大工作范围：§f%dx%d")),
-                       @Variant(id = "machine.maintenance_hatch_configurable.tooltip.0",
-                                source = "For finer control over Multiblocks",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "更精细的维护多方块结构")),
-                       @Variant(id = "machine.maintenance_hatch_configurable.tooltip.1",
-                                source = "Starts with no Maintenance problems!",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "起手无需维护！")),
                        @Variant(id = "machine.machine_hatch.locked",
                                 source = "Machine Interface Locked",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "机器接口已锁定")),
@@ -1112,13 +1077,7 @@ public class GTMachines {
                     .rotationState(RotationState.ALL)
                     .abilities(PartAbility.INPUT_ENERGY)
                     .modelProperty(IS_FORMED, false)
-                    .tooltips(Component.translatable("gtpm.universal.tooltip.voltage_in",
-                            FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                            Component.translatable("gtpm.universal.tooltip.amperage_in", 2),
-                            Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil
-                                            .formatNumbers(EnergyHatchPartMachine.getHatchEnergyCapacity(tier, 2))),
-                            Component.translatable("gtpm.machine.energy_hatch.input.tooltip"))
+                    .tips(EnergyHatchTooltips.energyHatch(tier, IN, 2))
                     .overlayTieredHullModel("energy_input_hatch")
                     .register(),
             ALL_TIERS);
@@ -1132,13 +1091,7 @@ public class GTMachines {
                     .rotationState(RotationState.ALL)
                     .abilities(PartAbility.OUTPUT_ENERGY)
                     .modelProperty(IS_FORMED, false)
-                    .tooltips(Component.translatable("gtpm.universal.tooltip.voltage_out",
-                            FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                            Component.translatable("gtpm.universal.tooltip.amperage_out", 2),
-                            Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil
-                                            .formatNumbers(EnergyHatchPartMachine.getHatchEnergyCapacity(tier, 2))),
-                            Component.translatable("gtpm.machine.energy_hatch.output.tooltip"))
+                    .tips(EnergyHatchTooltips.energyHatch(tier, OUT, 2))
                     .overlayTieredHullModel("energy_output_hatch")
                     .register(),
             ALL_TIERS);
@@ -1152,13 +1105,7 @@ public class GTMachines {
                     .rotationState(RotationState.ALL)
                     .abilities(PartAbility.INPUT_ENERGY)
                     .modelProperty(IS_FORMED, false)
-                    .tooltips(Component.translatable("gtpm.universal.tooltip.voltage_in",
-                            FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                            Component.translatable("gtpm.universal.tooltip.amperage_in", 4),
-                            Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil
-                                            .formatNumbers(EnergyHatchPartMachine.getHatchEnergyCapacity(tier, 4))),
-                            Component.translatable("gtpm.machine.energy_hatch.input_hi_amp.tooltip"))
+                    .tips(EnergyHatchTooltips.energyHatch(tier, IN, 4))
                     .overlayTieredHullModel("energy_input_hatch_4a")
                     .register(),
             GTValues.tiersBetween(EV, GTCEuAPI.isHighTier() ? MAX : UHV));
@@ -1172,13 +1119,7 @@ public class GTMachines {
                     .rotationState(RotationState.ALL)
                     .abilities(PartAbility.OUTPUT_ENERGY)
                     .modelProperty(IS_FORMED, false)
-                    .tooltips(Component.translatable("gtpm.universal.tooltip.voltage_out",
-                            FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                            Component.translatable("gtpm.universal.tooltip.amperage_out", 4),
-                            Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil
-                                            .formatNumbers(EnergyHatchPartMachine.getHatchEnergyCapacity(tier, 4))),
-                            Component.translatable("gtpm.machine.energy_hatch.output_hi_amp.tooltip"))
+                    .tips(EnergyHatchTooltips.energyHatch(tier, OUT, 4))
                     .overlayTieredHullModel("energy_output_hatch_4a")
                     .register(),
             GTValues.tiersBetween(EV, GTCEuAPI.isHighTier() ? MAX : UHV));
@@ -1192,13 +1133,7 @@ public class GTMachines {
                     .rotationState(RotationState.ALL)
                     .abilities(PartAbility.INPUT_ENERGY)
                     .modelProperty(IS_FORMED, false)
-                    .tooltips(Component.translatable("gtpm.universal.tooltip.voltage_in",
-                            FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                            Component.translatable("gtpm.universal.tooltip.amperage_in", 16),
-                            Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil
-                                            .formatNumbers(EnergyHatchPartMachine.getHatchEnergyCapacity(tier, 16))),
-                            Component.translatable("gtpm.machine.energy_hatch.input_hi_amp.tooltip"))
+                    .tips(EnergyHatchTooltips.energyHatch(tier, IN, 16))
                     .overlayTieredHullModel("energy_input_hatch_16a")
                     .register(),
             GTValues.tiersBetween(EV, GTCEuAPI.isHighTier() ? MAX : UHV));
@@ -1212,13 +1147,7 @@ public class GTMachines {
                     .rotationState(RotationState.ALL)
                     .abilities(PartAbility.OUTPUT_ENERGY)
                     .modelProperty(IS_FORMED, false)
-                    .tooltips(Component.translatable("gtpm.universal.tooltip.voltage_out",
-                            FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                            Component.translatable("gtpm.universal.tooltip.amperage_out", 16),
-                            Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil
-                                            .formatNumbers(EnergyHatchPartMachine.getHatchEnergyCapacity(tier, 16))),
-                            Component.translatable("gtpm.machine.energy_hatch.output_hi_amp.tooltip"))
+                    .tips(EnergyHatchTooltips.energyHatch(tier, OUT, 16))
                     .overlayTieredHullModel("energy_output_hatch_16a")
                     .register(),
             GTValues.tiersBetween(EV, GTCEuAPI.isHighTier() ? MAX : UHV));
@@ -1233,13 +1162,7 @@ public class GTMachines {
                     .rotationState(RotationState.ALL)
                     .abilities(PartAbility.SUBSTATION_INPUT_ENERGY)
                     .modelProperty(IS_FORMED, false)
-                    .tooltips(Component.translatable("gtpm.universal.tooltip.voltage_in",
-                            FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                            Component.translatable("gtpm.universal.tooltip.amperage_in", 64),
-                            Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil
-                                            .formatNumbers(EnergyHatchPartMachine.getHatchEnergyCapacity(tier, 64))),
-                            Component.translatable("gtpm.machine.substation_hatch.input.tooltip"))
+                    .tips(EnergyHatchTooltips.substationHatch(tier, IN, 64))
                     .overlayTieredHullModel("energy_input_hatch_64a")
                     .register(),
             GTValues.tiersBetween(EV, GTCEuAPI.isHighTier() ? MAX : UHV));
@@ -1254,13 +1177,7 @@ public class GTMachines {
                     .rotationState(RotationState.ALL)
                     .abilities(PartAbility.SUBSTATION_OUTPUT_ENERGY)
                     .modelProperty(IS_FORMED, false)
-                    .tooltips(Component.translatable("gtpm.universal.tooltip.voltage_out",
-                            FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                            Component.translatable("gtpm.universal.tooltip.amperage_out", 64),
-                            Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                    FormattingUtil
-                                            .formatNumbers(EnergyHatchPartMachine.getHatchEnergyCapacity(tier, 64))),
-                            Component.translatable("gtpm.machine.substation_hatch.output.tooltip"))
+                    .tips(EnergyHatchTooltips.substationHatch(tier, OUT, 64))
                     .overlayTieredHullModel("energy_output_hatch_64a")
                     .register(),
             GTValues.tiersBetween(EV, GTCEuAPI.isHighTier() ? MAX : UHV));
@@ -1275,7 +1192,7 @@ public class GTMachines {
                     .abilities(PartAbility.MUFFLER)
                     .modelProperty(IS_FORMED, false)
                     .overlayTieredHullModel("muffler_hatch")
-                    .tips(MachineTooltips.MUFFLER_HATCH)
+                    .tips(PartTooltips.muffler(tier))
                     .register(),
             ELECTRIC_TIERS);
 
@@ -1348,7 +1265,7 @@ public class GTMachines {
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.MAINTENANCE)
             .modelProperty(IS_FORMED, false)
-            .tooltips(Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(MaintenanceTooltips.MANUAL)
             .modelProperty(GTMachineModelProperties.IS_TAPED, false)
             .model(createMaintenanceModel(GTPM.id("block/machine/part/maintenance_hatch")))
             .tier(LV)
@@ -1362,7 +1279,7 @@ public class GTMachines {
                     .translation(MinecraftLocale.ZH_CN, "可配置维护仓"))
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.MAINTENANCE)
-            .tooltips(Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(MaintenanceHatchPartMachine.configurableTips())
             .modelProperty(IS_FORMED, false)
             .modelProperty(GTMachineModelProperties.IS_TAPED, false)
             .model(createMaintenanceModel(GTPM.id("block/machine/part/configurable_maintenance_hatch")))
@@ -1378,13 +1295,7 @@ public class GTMachines {
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.MAINTENANCE)
             .modelProperty(IS_FORMED, false)
-            .tooltips(Component.translatable("gtpm.part_sharing.disabled"),
-                    Component.translatable("gtpm.machine.maintenance_hatch_cleanroom_auto.tooltip.0"),
-                    Component.translatable("gtpm.machine.maintenance_hatch_cleanroom_auto.tooltip.1"))
-            .tooltipBuilder((stack, tooltips) -> {
-                tooltips.add(Component.literal("  ").append(Component
-                        .translatable(CleanroomType.CLEANROOM.translationKey()).withStyle(ChatFormatting.GREEN)));
-            })
+            .tips(MaintenanceTooltips.cleaning(CleanroomType.CLEANROOM))
             .overlayTieredHullModel(GTPM.id("block/machine/part/cleaning_maintenance_hatch"))
             .tier(HV)
             .register();
@@ -1397,7 +1308,7 @@ public class GTMachines {
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.MAINTENANCE)
             .modelProperty(IS_FORMED, false)
-            .tooltips(Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(MaintenanceTooltips.AUTOMATIC)
             .overlayTieredHullModel(GTPM.id("block/machine/part/auto_maintenance_hatch"))
             .tier(HV)
             .register();
@@ -1508,7 +1419,7 @@ public class GTMachines {
                     .modelProperty(IS_ROTOR_SPINNING, false)
                     .modelProperty(IS_EMISSIVE_ROTOR, false)
                     .model(createRotorHolderModel())
-                    .tips(MachineTooltips.ROTOR_HOLDER)
+                    .tips(PartTooltips.ROTOR_HOLDER)
                     .register(),
             GTValues.tiersBetween(HV, GTCEuAPI.isHighTier() ? OpV : UV));
 

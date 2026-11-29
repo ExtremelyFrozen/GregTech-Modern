@@ -35,15 +35,14 @@ public class EnergyHatchPartMachine extends TieredIOPartMachine {
     //////////////////////////////////////
 
     protected NotifiableEnergyContainer createEnergyContainer() {
+        long capacity = getHatchEnergyCapacity(tier, io, amperage);
         NotifiableEnergyContainer container;
         if (io == IO.OUT) {
-            container = NotifiableEnergyContainer.emitterContainer(GTValues.V[tier] * 64L * amperage,
-                    GTValues.V[tier], amperage);
+            container = NotifiableEnergyContainer.emitterContainer(capacity, GTValues.V[tier], amperage);
             container.setSideOutputCondition(s -> s == getFrontFacing() && isWorkingEnabled());
             container.setCapabilityValidator(s -> s == null || s == getFrontFacing());
         } else {
-            container = NotifiableEnergyContainer.receiverContainer(GTValues.V[tier] * 16L * amperage,
-                    GTValues.V[tier], amperage);
+            container = NotifiableEnergyContainer.receiverContainer(capacity, GTValues.V[tier], amperage);
             container.setSideInputCondition(s -> s == getFrontFacing() && isWorkingEnabled());
             container.setCapabilityValidator(s -> s == null || s == getFrontFacing());
         }
@@ -67,7 +66,7 @@ public class EnergyHatchPartMachine extends TieredIOPartMachine {
         return super.tintColor(index);
     }
 
-    public static long getHatchEnergyCapacity(int tier, int amperage) {
-        return GTValues.V[tier] * 64L * amperage;
+    public static long getHatchEnergyCapacity(int tier, IO io, int amperage) {
+        return GTValues.V[tier] * (io == IO.OUT ? 64L : 16L) * amperage;
     }
 }

@@ -6,6 +6,8 @@ import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.common.machine.multiblock.part.DualHatchPartMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.ItemBusPartMachine;
+import com.modularmc.gtpm.common.machine.multiblock.part.MufflerPartMachine;
+import com.modularmc.gtpm.common.machine.multiblock.part.ParallelHatchPartMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.ReservoirHatchPartMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.SteamHatchPartMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.SteamItemBusPartMachine;
@@ -32,6 +34,11 @@ public final class PartTooltips {
     private static final TipSpec.Template MULTIPLE_TANKS = REGISTRATE.tipText("part.multiple_tanks",
             lang -> lang.source("Fluid Capacity: §f%s§7 tanks, §f%s mB§7 each")
                     .translation(MinecraftLocale.ZH_CN, "流体容量：共 §f%s§7 个流体槽，每个 §f%s mB"));
+    private static final TipSpec.Template PARALLEL_CAPACITY = REGISTRATE.tipText("parallel_hatch",
+            lang -> lang.source("Allows up to %s recipes to run in parallel.")
+                    .translation(MinecraftLocale.ZH_CN, "允许同时处理至多 %s 个配方。"));
+    private static final TipSpec.Template RECOVERY_CHANCE = REGISTRATE.tipText("muffler_hatch.recovery",
+            lang -> lang.source("Recovery Chance: §f%s").translation(MinecraftLocale.ZH_CN, "回收概率：§f%s"));
 
     public static final TipSpec ITEM_INPUT = REGISTRATE.tips("item_bus.input", (tips, text) -> tips
             .line(TipRole.SUMMARY, text.line(lang -> lang.source("Item Input for Multiblocks")
@@ -86,6 +93,18 @@ public final class PartTooltips {
             .line(TipRole.FEATURE, text.line(lang -> lang.source("Automatically outputs when facing down")
                     .translation(MinecraftLocale.ZH_CN, "正面向下时自动输出")))
             .include(EXCLUSIVE));
+    private static final TipSpec MUFFLER = REGISTRATE.tips("muffler_hatch", (tips, text) -> tips
+            .line(TipRole.FEATURE, text.line(lang -> lang.source("Recovers waste from machines")
+                    .translation(MinecraftLocale.ZH_CN, "从机器中回收废料")))
+            .line(TipRole.WARNING, text.line(lang -> lang.source("DO NOT OBSTRUCT THE OUTPUT!")
+                    .translation(MinecraftLocale.ZH_CN, "§l切 勿 阻 隔 输 出 口！")))
+            .include(SHARED));
+    public static final TipSpec ROTOR_HOLDER = REGISTRATE.tips("rotor_holder", (tips, text) -> tips
+            .line(TipRole.SUMMARY, text.line(lang -> lang.source("Rotor Holder for Multiblocks")
+                    .translation(MinecraftLocale.ZH_CN, "为多方块结构固定转子，")))
+            .line(TipRole.FEATURE, text.line(lang -> lang.source("Holds Rotor in place so it will not fly away")
+                    .translation(MinecraftLocale.ZH_CN, "使其不能飞走")))
+            .include(EXCLUSIVE));
 
     private PartTooltips() {}
 
@@ -124,6 +143,18 @@ public final class PartTooltips {
                 .include(fluidStorage(tanks,
                         DualHatchPartMachine.getTankCapacity(DualHatchPartMachine.INITIAL_TANK_CAPACITY, tier)))
                 .include(SHARED).build();
+    }
+
+    public static TipSpec parallelHatch(int tier) {
+        return TipSpec.builder()
+                .line(TipRole.STAT, PARALLEL_CAPACITY.component(ParallelHatchPartMachine.parallelCapacity(tier)))
+                .include(EXCLUSIVE).build();
+    }
+
+    public static TipSpec muffler(int tier) {
+        return TipSpec.builder().include(MUFFLER)
+                .line(TipRole.STAT, RECOVERY_CHANCE.component(MufflerPartMachine.recoveryPercent(tier) + "%"))
+                .build();
     }
 
     public static TipSpec itemStorage(int slots) {

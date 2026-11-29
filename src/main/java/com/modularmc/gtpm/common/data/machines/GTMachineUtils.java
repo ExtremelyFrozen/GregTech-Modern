@@ -36,6 +36,7 @@ import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.data.GTMedicalConditions;
 import com.modularmc.gtpm.common.data.GTRecipeModifiers;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
+import com.modularmc.gtpm.common.data.machines.tooltip.EnergyHatchTooltips;
 import com.modularmc.gtpm.common.data.machines.tooltip.PartTooltips;
 import com.modularmc.gtpm.common.data.machines.tooltip.StorageTooltips;
 import com.modularmc.gtpm.common.data.models.GTMachineModels;
@@ -119,10 +120,6 @@ import static com.modularmc.gtpm.utils.FormattingUtil.toEnglishName;
                                 source = "Supply §f20 mB/s§7 of Oxygen to produce up to §f%s EU/t§7 at §f2x§7 fuel consumption.",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN,
                                                             text = "提供§f20 mB/s§7的氧气，并消耗§f双倍§7燃料以产生高达§f%s§7EU/t的功率。")),
-                       @Variant(id = "machine.laser_hatch.both.tooltip",
-                                source = "§cLaser Cables must be in a straight line!§7",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "§c激光传导线缆必须直线摆放！§7")),
                        @Variant(id = "machine.multiblock.tank.tooltip",
                                 source = "Fill and drain through the controller or tank valves.",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "通过控制器或储罐阀门进行吞吐。")),
@@ -675,16 +672,7 @@ public class GTMachineUtils {
                                 .translation(MinecraftLocale.ZH_CN, "%d§e安§r%s§r激光%s仓".formatted(amperage, VNF[tier],
                                         io == IN ? "靶" : "源")))
                         .rotationState(RotationState.ALL)
-                        .tooltips(Component.translatable("gtpm.machine.laser_hatch." + name + ".tooltip"),
-                                Component.translatable("gtpm.machine.laser_hatch.both.tooltip"),
-                                Component.translatable("gtpm.universal.tooltip.voltage_" + (io == IN ? "in" : "out"),
-                                        FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                                Component.translatable("gtpm.universal.tooltip.amperage_in", amperage),
-                                Component.translatable("gtpm.universal.tooltip.energy_storage_capacity",
-                                        FormattingUtil
-                                                .formatNumbers(
-                                                        EnergyHatchPartMachine.getHatchEnergyCapacity(tier, amperage))),
-                                Component.translatable("gtpm.part_sharing.disabled"))
+                        .tips(EnergyHatchTooltips.laserHatch(tier, io, amperage))
                         .abilities(ability)
                         .modelProperty(IS_FORMED, false)
                         .overlayTieredHullModel("laser_" + name + "_hatch")

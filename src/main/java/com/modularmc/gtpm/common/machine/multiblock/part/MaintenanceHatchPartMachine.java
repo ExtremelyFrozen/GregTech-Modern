@@ -21,8 +21,11 @@ import com.modularmc.gtpm.api.machine.trait.NotifiableItemStackHandler;
 import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
 import com.modularmc.gtpm.api.sync_system.rpc.RPCMethod;
+import com.modularmc.gtpm.api.tooltip.TipRole;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.client.model.machine.MachineRenderState;
 import com.modularmc.gtpm.common.data.GTItems;
+import com.modularmc.gtpm.common.data.machines.tooltip.MaintenanceTooltips;
 import com.modularmc.gtpm.utils.ExtendedUseOnContext;
 import com.modularmc.gtpm.utils.FormattingUtil;
 
@@ -57,6 +60,8 @@ import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.DoubleSupplier;
+
+import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
 
 @TransVariants(keyPrefix = "gtpm",
                value = {
@@ -340,14 +345,47 @@ public class MaintenanceHatchPartMachine extends TieredPartMachine
 
     @Override
     public float getTimeMultiplier() {
-        var result = 1f;
-        if (durationMultiplier < 1.0)
-            result = -20 * durationMultiplier + 21;
-        else
-            result = -8 * durationMultiplier + 9;
+        return timeMultiplierOf(durationMultiplier);
+    }
+
+    private static float timeMultiplierOf(float durationMultiplier) {
+        float result = durationMultiplier < 1.0f ? -20 * durationMultiplier + 21 : -8 * durationMultiplier + 9;
         return BigDecimal.valueOf(result)
                 .setScale(2, RoundingMode.HALF_UP)
                 .floatValue();
+    }
+
+    public static TipSpec configurableTips() {
+        return MaintenanceTooltips.maintenance(REGISTRATE.tips("configurable_maintenance_hatch", (tips, text) -> {
+            var example = text.template(lang -> lang.source("Duration ×%s, maintenance check rate ×%s")
+                    .translation(MinecraftLocale.ZH_CN, "配方耗时 ×%s，维护检查频率 ×%s"));
+            var current = text.template(lang -> lang.source("Current setting: §f%s×§7 duration, §f%s×§7 check rate")
+                    .translation(MinecraftLocale.ZH_CN, "当前设定：耗时 §f%s×§7，检查频率 §f%s×"));
+            String min = FormattingUtil.formatNumber2Places(MIN_DURATION_MULTIPLIER);
+            String max = FormattingUtil.formatNumber2Places(MAX_DURATION_MULTIPLIER);
+            tips.line(TipRole.SUMMARY,
+                    text.line(lang -> lang.source("Adjusts recipe duration and maintenance check rate")
+                            .translation(MinecraftLocale.ZH_CN, "调节配方耗时与维护检查频率")))
+                    .line(TipRole.STAT, text.line(lang -> lang.source("Recipe Duration Multiplier: §f%s× to %s×")
+                            .translation(MinecraftLocale.ZH_CN, "配方耗时倍率：§f%s× 至 %s×"), min, max))
+                    .dynamicLine(TipRole.STAT, context -> {
+                        if (context.machine() instanceof MaintenanceHatchPartMachine hatch) {
+                            return current.component(FormattingUtil.formatNumber2Places(hatch.getDurationMultiplier()),
+                                    FormattingUtil.formatNumber2Places(hatch.getTimeMultiplier()));
+                        }
+                        return null;
+                    })
+                    .details(TipSpec.builder()
+                            .line(TipRole.DETAIL, example.component(min,
+                                    FormattingUtil.formatNumber2Places(timeMultiplierOf(MIN_DURATION_MULTIPLIER))))
+                            .line(TipRole.DETAIL, example.component(max,
+                                    FormattingUtil.formatNumber2Places(timeMultiplierOf(MAX_DURATION_MULTIPLIER))))
+                            .line(TipRole.DETAIL,
+                                    text.line(lang -> lang
+                                            .source("Shorter recipes increase the rate of maintenance checks")
+                                            .translation(MinecraftLocale.ZH_CN, "缩短配方耗时时，维护检查会更加频繁")))
+                            .build());
+        }));
     }
 
     //////////////////////////////////////

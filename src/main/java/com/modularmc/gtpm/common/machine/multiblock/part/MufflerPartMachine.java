@@ -59,7 +59,7 @@ public class MufflerPartMachine extends TieredPartMachine {
 
     public MufflerPartMachine(BlockEntityCreationInfo info, int tier) {
         super(info, tier);
-        this.recoveryChance = Math.max(1, tier * 10);
+        this.recoveryChance = recoveryThreshold(tier);
         this.inventory = new CustomItemStackHandler((int) Math.pow(tier + 1, 2));
         this.hazardEmitter = attachTrait(
                 new EnvironmentalHazardEmitterTrait(GTMedicalConditions.CARBON_MONOXIDE_POISONING,
@@ -81,6 +81,15 @@ public class MufflerPartMachine extends TieredPartMachine {
 
     private boolean calculateChance() {
         return recoveryChance >= 100 || recoveryChance >= GTValues.RNG.nextInt(100);
+    }
+
+    public static int recoveryPercent(int tier) {
+        // The recovery roll includes zero and the threshold.
+        return Math.min(100, recoveryThreshold(tier) + 1);
+    }
+
+    private static int recoveryThreshold(int tier) {
+        return Math.max(1, tier * 10);
     }
 
     @Override

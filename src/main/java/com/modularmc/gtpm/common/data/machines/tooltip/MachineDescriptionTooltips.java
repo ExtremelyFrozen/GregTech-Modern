@@ -532,14 +532,6 @@ final class MachineDescriptionTooltips {
                                        text = "数据库是一个用于在多个装配线间分享研究数据的多方块结构。此外，它也能让装配线读取数据模块里更复杂的研究数据。"))
     static final String DATA_BANK_DESCRIPTION = "gtpm.multiblock.data_bank.description";
 
-    @Trans(source = "§7Transmitting power at distance",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7远距离发射能量"))
-    static final String LASER_HATCH_SOURCE = "gtpm.machine.laser_hatch.source.tooltip";
-
-    @Trans(source = "§7Receiving power from distance",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7远距离接收能量"))
-    static final String LASER_HATCH_TARGET = "gtpm.machine.laser_hatch.target.tooltip";
-
     @Trans(source = "The Research Station is a multiblock structure used for researching much more complex Assembly Line Research Data. Any Research requiring a Data Orb or Data Module must be scanned in the Research Station. Requires Compute Work Units (CWU/t) to research recipes, which is supplied by High Performance Computing Arrays (HPCAs).",
            translations = @Translation(locale = MinecraftLocale.ZH_CN,
                                        text = "研究站是个多方块结构，用于研究更复杂的装配线研究数据。任何需要数据球或数据模块的研究必须使用研究站而非扫描仪来扫描。研究站需要计算工作单位（CWU/t）来进行工作，这由高性能计算阵列（HPCA）提供。"))
@@ -554,30 +546,6 @@ final class MachineDescriptionTooltips {
            translations = @Translation(locale = MinecraftLocale.ZH_CN,
                                        text = "高性能计算阵列（HPCA）是个多方块结构，用于为更复杂的装配线研究数据提供计算工作单元（CWU/t）。该结构中有3×3的区域可以以任意方式填充HPCA组件，不同的组件提供不同数量的算力，冷却与能源成本，并且影响热量的产出与冷却液的消耗。当存在桥接组件时，HPCA可以连接入网络交换机，让不同来源的算力整合并输出到一个或多个目的地。"))
     static final String HPCA_DESCRIPTION = "gtpm.multiblock.hpca.description";
-
-    @Trans(source = "Transmitting power at distance",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "远距离发射能量"))
-    static final String LASER_SOURCE_HATCH_0 = "gtpm.machine.laser_source_hatch.tooltip.0";
-
-    @Trans(source = "§cLaser cables must be in a straight line!§7",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§c激光传导线缆必须直线摆放！§7"))
-    static final String LASER_SOURCE_HATCH_1 = "gtpm.machine.laser_source_hatch.tooltip.1";
-
-    @Trans(source = "Receiving power from distance",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "远距离接收能量"))
-    static final String LASER_TARGET_HATCH_0 = "gtpm.machine.laser_target_hatch.tooltip.0";
-
-    @Trans(source = "§cLaser cables must be in a straight line!§7",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§c激光传导线缆必须直线摆放！§7"))
-    static final String LASER_TARGET_HATCH_1 = "gtpm.machine.laser_target_hatch.tooltip.1";
-
-    @Trans(source = "For maintaining Multiblocks",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "用于维护多方块结构"))
-    static final String MAINTENANCE_HATCH = "gtpm.machine.maintenance_hatch.tooltip";
-
-    @Trans(source = "For automatically maintaining Multiblocks",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "可以自动维护多方块结构"))
-    static final String MAINTENANCE_HATCH_FULL_AUTO = "gtpm.machine.maintenance_hatch_full_auto.tooltip";
 
     @Trans(source = "Specialized Access Bus that only holds valid items",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "仅可容纳有效物品的特型访问总线"))

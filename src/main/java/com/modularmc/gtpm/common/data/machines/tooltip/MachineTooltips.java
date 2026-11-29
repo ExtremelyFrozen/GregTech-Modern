@@ -1,9 +1,7 @@
 package com.modularmc.gtpm.common.data.machines.tooltip;
 
-import com.modularmc.gtpm.api.item.MetaMachineItem;
 import com.modularmc.gtpm.api.tooltip.TipRole;
 import com.modularmc.gtpm.api.tooltip.TipSpec;
-import com.modularmc.gtpm.common.machine.multiblock.part.ParallelHatchPartMachine;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -138,17 +136,6 @@ public final class MachineTooltips {
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输出物品"))
     private static final String ITEM_BUS_EXPORT = "gtpm.machine.item_bus.export.tooltip";
 
-    public static final TipSpec PARALLEL_HATCH = REGISTRATE.tips("parallel_hatch", (tips, text) -> {
-        var capacity = text.template(lang -> lang.source("Allows up to %s recipes to run in parallel.")
-                .translation(MinecraftLocale.ZH_CN, "允许同时处理至多 %s 个配方。"));
-        tips.dynamicLine(TipRole.STAT, context -> {
-            if (context.stack().getItem() instanceof MetaMachineItem item) {
-                return capacity.component(ParallelHatchPartMachine.parallelCapacity(item.getDefinition().getTier()));
-            }
-            return null;
-        }).line(TipRole.UNSUPPORTED, Component.translatable("gtpm.part_sharing.disabled"));
-    });
-
     private static final TipSpec PIPELINE = REGISTRATE.tips("long_distance_pipeline", (tips, text) -> tips
             .line(TipRole.FEATURE,
                     text.line(lang -> lang.source("Connect with §fLong Distance Pipe§7 blocks to create a pipeline.")
@@ -163,27 +150,6 @@ public final class MachineTooltips {
             () -> GTPMConfigHolder.INSTANCE.machines.ldItemPipeMinDistance);
     public static final TipSpec FLUID_PIPELINE = pipeline("fluid_pipeline",
             () -> GTPMConfigHolder.INSTANCE.machines.ldFluidPipeMinDistance);
-
-    public static final TipSpec MUFFLER_HATCH = REGISTRATE.tips("muffler_hatch", (tips, text) -> tips
-            .line(TipRole.FEATURE, text.line(lang -> lang.source("Recovers waste from machines")
-                    .translation(MinecraftLocale.ZH_CN, "从机器中回收废料")))
-            .dynamicLine(TipRole.STAT, context -> {
-                if (context.stack().getItem() instanceof MetaMachineItem item) {
-                    return Component.translatable("gtpm.muffler.recovery_tooltip",
-                            Math.max(1, item.getDefinition().getTier() * 10));
-                }
-                return null;
-            })
-            .line(TipRole.SUPPORTED, Component.translatable("gtpm.part_sharing.enabled"))
-            .line(TipRole.WARNING, text.line(lang -> lang.source("DO NOT OBSTRUCT THE OUTPUT!")
-                    .translation(MinecraftLocale.ZH_CN, "§l切 勿 阻 隔 输 出 口！"))));
-
-    public static final TipSpec ROTOR_HOLDER = REGISTRATE.tips("rotor_holder", (tips, text) -> tips
-            .line(TipRole.SUMMARY, text.line(lang -> lang.source("Rotor Holder for Multiblocks")
-                    .translation(MinecraftLocale.ZH_CN, "为多方块结构固定转子，")))
-            .line(TipRole.FEATURE, text.line(lang -> lang.source("Holds Rotor in place so it will not fly away")
-                    .translation(MinecraftLocale.ZH_CN, "使其不能飞走")))
-            .line(TipRole.UNSUPPORTED, Component.translatable("gtpm.part_sharing.disabled")));
 
     public static final TipSpec SINGLE_ENERGY_HATCH = TipSpec.builder()
             .line(TipRole.REQUIREMENT, Component.translatable(EXACTLY_ONE_ENERGY_HATCH)).build();
