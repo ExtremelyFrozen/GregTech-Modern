@@ -9,7 +9,11 @@ import com.modularmc.gtpm.common.machine.trait.hpca.HPCAComponentTrait;
 public class HPCABridgePartMachine extends HPCAComponentPartMachine {
 
     public HPCABridgePartMachine(BlockEntityCreationInfo info) {
-        super(info, new HPCAComponentTrait(GTValues.VA[GTValues.IV], GTValues.VA[GTValues.IV], false, true));
+        super(info, createHPCATrait());
+    }
+
+    public static HPCAComponentTrait createHPCATrait() {
+        return new HPCAComponentTrait(GTValues.VA[GTValues.IV], GTValues.VA[GTValues.IV], false, true);
     }
 
     @Override

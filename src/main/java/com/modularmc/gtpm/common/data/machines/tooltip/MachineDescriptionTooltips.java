@@ -551,26 +551,6 @@ final class MachineDescriptionTooltips {
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "仅可容纳有效物品的特型访问总线"))
     static final String MACHINE_HATCH = "gtpm.machine.machine_hatch.tooltip";
 
-    @Trans(source = "Research Data Input for Multiblocks",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输入研究数据"))
-    static final String DATA_RECEIVER_HATCH = "gtpm.machine.data_receiver_hatch.tooltip";
-
-    @Trans(source = "Research Data Output for Multiblocks",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "从多方块结构输出研究数据"))
-    static final String DATA_TRANSMITTER_HATCH = "gtpm.machine.data_transmitter_hatch.tooltip";
-
-    @Trans(source = "Computation Data Output for Multiblocks",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "从多方块结构输出算力数据"))
-    static final String COMPUTATION_TRANSMITTER_HATCH = "gtpm.machine.computation_transmitter_hatch.tooltip";
-
-    @Trans(source = "Computation Data Input for Multiblocks",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输入算力数据"))
-    static final String COMPUTATION_RECEIVER_HATCH = "gtpm.machine.computation_receiver_hatch.tooltip";
-
-    @Trans(source = "Advanced Holding Mechanism for Research Station",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "研究站的先进支撑机构"))
-    static final String OBJECT_HOLDER = "gtpm.machine.object_holder.tooltip";
-
     @Trans(source = "§7Produces §f%d L §7of Steam with §f1 Coal",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7每块§1煤炭§7可以生产§f%dL§7的蒸汽"))
     static final String LARGE_BOILER_RATE_TOOLTIP = "gtpm.multiblock.large_boiler.rate_tooltip";

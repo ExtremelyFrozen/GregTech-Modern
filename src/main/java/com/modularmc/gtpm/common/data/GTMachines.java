@@ -77,12 +77,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
 
 @TransVariants(keyPrefix = "gtpm",
                value = {
-                       @Variant(id = "part_sharing.disabled",
-                                source = "Multiblock Sharing §4Disabled",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "多方块结构共享：§4禁止")),
-                       @Variant(id = "part_sharing.enabled",
-                                source = "Multiblock Sharing §aEnabled",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "多方块结构共享：§a允许")),
                        @Variant(id = "creative_tooltip.1",
                                 source = "§7You just need",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7你需要")),
@@ -101,14 +95,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                        @Variant(id = "machine.buffer.tooltip",
                                 source = "A Small Buffer to store Items and Fluids",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "存储物品和流体的小小缓冲器")),
-                       @Variant(id = "machine.diode.tooltip_general",
-                                source = "Allows Energy Flow in one direction and limits Amperage",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "将只允许能量向一个方向流动，并限制电流。")),
-                       @Variant(id = "machine.diode.tooltip_starts_at",
-                                source = "Starts as §f1A§7, use Soft Mallet to change",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "默认允许§f1A§r电流通行，使用软锤切换。")),
                        @Variant(id = "machine.fisher.requirement",
                                 source = "Requires a %dx%d centered square of water directly below.",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN,
@@ -152,10 +138,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                        @Variant(id = "machine.world_accelerator.working_area_tile",
                                 source = "  Block Entity Mode:§f Adjacent Blocks",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "  方块实体模式：§f相邻方块")),
-                       @Variant(id = "universal.tooltip.amperage_in_out_till",
-                                source = "§eAmperage IN/OUT up to: §f%dA",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "§e输入/输出电流上限：§f%dA")),
                        @Variant(id = "universal.tooltip.uses_per_tick",
                                 source = "Uses §f%d EU/t §7while working",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "工作时消耗§f%d EU/t§7")),
@@ -1396,13 +1378,7 @@ public class GTMachines {
                     .modelProperty(IS_FORMED, false)
                     .modelProperty(GTMachineModelProperties.DIODE_AMP_MODE, DiodePartMachine.AmpMode.MODE_1A)
                     .model(createDiodeModel())
-                    .tooltips(Component.translatable("gtpm.machine.diode.tooltip_general"),
-                            Component.translatable("gtpm.machine.diode.tooltip_starts_at"),
-                            Component.translatable("gtpm.universal.tooltip.voltage_in_out",
-                                    FormattingUtil.formatNumbers(GTValues.V[tier]),
-                                    GTValues.VNF[tier]),
-                            Component.translatable("gtpm.universal.tooltip.amperage_in_out_till",
-                                    DiodePartMachine.MAX_AMPS))
+                    .tips(EnergyHatchTooltips.diode(tier))
                     .register(),
             ELECTRIC_TIERS);
 

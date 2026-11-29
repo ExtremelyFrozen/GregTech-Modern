@@ -19,7 +19,7 @@ import java.util.EnumSet;
 
 public abstract class MEHatchPartMachine extends FluidHatchPartMachine implements IGridConnectedMachine {
 
-    protected final static int CONFIG_SIZE = 16;
+    public static final int CONFIG_SIZE = 16;
 
     @SaveField
     protected final GridNodeHolder nodeHolder;

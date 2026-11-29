@@ -115,7 +115,11 @@ public class DataAccessHatchMachine extends TieredPartMachine
     }
 
     protected int getInventorySize() {
-        return switch (getTier()) {
+        return dataSlots(getTier());
+    }
+
+    public static int dataSlots(int tier) {
+        return switch (tier) {
             case GTValues.LuV -> 16;
             case GTValues.EV -> 9;
             case GTValues.HV -> 4;

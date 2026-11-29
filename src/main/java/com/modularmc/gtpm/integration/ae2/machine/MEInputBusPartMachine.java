@@ -104,7 +104,7 @@ import java.util.List;
 public class MEInputBusPartMachine extends MEBusPartMachine
                                    implements IDataStickInteractable {
 
-    protected final static int CONFIG_SIZE = 16;
+    public static final int CONFIG_SIZE = 16;
 
     protected ExportOnlyAEItemList aeItemHandler;
 

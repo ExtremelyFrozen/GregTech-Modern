@@ -126,16 +126,6 @@ public final class MachineTooltips {
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§f只允许有且仅有§6一个§f能源仓。"))
     private static final String EXACTLY_ONE_ENERGY_HATCH = "gtpm.multiblock.exact_hatch_1.tooltip";
 
-    @Trans(key = MachineTooltips.ITEM_BUS_IMPORT,
-           source = "Item Input for Multiblocks",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输入物品"))
-    private static final String ITEM_BUS_IMPORT = "gtpm.machine.item_bus.import.tooltip";
-
-    @Trans(key = MachineTooltips.ITEM_BUS_EXPORT,
-           source = "Item Output for Multiblocks",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输出物品"))
-    private static final String ITEM_BUS_EXPORT = "gtpm.machine.item_bus.export.tooltip";
-
     private static final TipSpec PIPELINE = REGISTRATE.tips("long_distance_pipeline", (tips, text) -> tips
             .line(TipRole.FEATURE,
                     text.line(lang -> lang.source("Connect with §fLong Distance Pipe§7 blocks to create a pipeline.")
@@ -165,14 +155,6 @@ public final class MachineTooltips {
                 return minimum > 0 ? distance.component(minimum) : null;
             });
         });
-    }
-
-    public static Component itemInput() {
-        return Component.translatable(ITEM_BUS_IMPORT);
-    }
-
-    public static Component itemOutput() {
-        return Component.translatable(ITEM_BUS_EXPORT);
     }
 
     public static Component singleEnergyHatch() {

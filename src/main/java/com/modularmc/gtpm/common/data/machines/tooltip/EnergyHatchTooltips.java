@@ -8,6 +8,7 @@ import com.modularmc.gtpm.api.tooltip.TipLine;
 import com.modularmc.gtpm.api.tooltip.TipMeter;
 import com.modularmc.gtpm.api.tooltip.TipRole;
 import com.modularmc.gtpm.api.tooltip.TipSpec;
+import com.modularmc.gtpm.common.machine.multiblock.part.DiodePartMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.EnergyHatchPartMachine;
 import com.modularmc.gtpm.common.machine.multiblock.part.LaserHatchPartMachine;
 import com.modularmc.gtpm.utils.FormattingUtil;
@@ -39,6 +40,11 @@ public final class EnergyHatchTooltips {
     private static final TipSpec LASER_CABLES = REGISTRATE.tips("laser_hatch.cables", (tips, text) -> tips
             .line(TipRole.REQUIREMENT, text.line(lang -> lang.source("Laser cables must run in a straight line")
                     .translation(MinecraftLocale.ZH_CN, "激光线缆必须呈直线铺设"))));
+    private static final TipSpec DIODE = REGISTRATE.tips("diode", (tips, text) -> tips
+            .line(TipRole.SUMMARY, text.line(lang -> lang.source("Routes energy in one direction and limits amperage")
+                    .translation(MinecraftLocale.ZH_CN, "限制电流并允许能量单向流通")))
+            .line(TipRole.RIGHT_CLICK, text.line(lang -> lang.source("Use a Soft Mallet to change the amperage limit")
+                    .translation(MinecraftLocale.ZH_CN, "用软锤右击以切换电流上限"))));
 
     private static final TipSpec.Template VOLTAGE_IN = REGISTRATE.tipText("energy_hatch.voltage_in",
             lang -> lang.source("Input Voltage: §f%s EU/t (%s§f)")
@@ -46,6 +52,12 @@ public final class EnergyHatchTooltips {
     private static final TipSpec.Template VOLTAGE_OUT = REGISTRATE.tipText("energy_hatch.voltage_out",
             lang -> lang.source("Output Voltage: §f%s EU/t (%s§f)")
                     .translation(MinecraftLocale.ZH_CN, "输出电压：§f%s EU/t（%s§f）"));
+    private static final TipSpec.Template VOLTAGE_BOTH = REGISTRATE.tipText("diode.voltage",
+            lang -> lang.source("Input / Output Voltage: §f%s EU/t (%s§f)")
+                    .translation(MinecraftLocale.ZH_CN, "输入/输出电压：§f%s EU/t（%s§f）"));
+    private static final TipSpec.Template DIODE_AMPS = REGISTRATE.tipText("diode.amperage",
+            lang -> lang.source("Amperage Limit: §f%s–%s A")
+                    .translation(MinecraftLocale.ZH_CN, "电流上限：§f%s–%s A"));
     private static final TipSpec.Template AMPERAGE_IN = REGISTRATE.tipText("energy_hatch.amperage_in",
             lang -> lang.source("Input Amperage: §f%s A")
                     .translation(MinecraftLocale.ZH_CN, "输入电流：§f%s A"));
@@ -73,6 +85,15 @@ public final class EnergyHatchTooltips {
         return stats(tier, io, amperage, LaserHatchPartMachine.getHatchEnergyCapacity(tier, amperage))
                 .include(io == IO.OUT ? LASER_OUTPUT : LASER_INPUT)
                 .include(LASER_CABLES).include(PartTooltips.EXCLUSIVE).build();
+    }
+
+    public static TipSpec diode(int tier) {
+        return TipSpec.builder().include(DIODE)
+                .line(TipRole.STAT,
+                        VOLTAGE_BOTH.component(FormattingUtil.formatNumbers(GTValues.V[tier]), GTValues.VNF[tier]))
+                .line(TipRole.STAT, DIODE_AMPS.component(DiodePartMachine.AmpMode.MODE_1A.getAmpValue(),
+                        DiodePartMachine.MAX_AMPS))
+                .include(PartTooltips.SHARED).build();
     }
 
     private static TipSpec.Builder stats(int tier, IO io, int amperage, long capacity) {

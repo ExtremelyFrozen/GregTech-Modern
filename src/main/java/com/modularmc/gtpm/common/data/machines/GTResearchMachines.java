@@ -1,7 +1,6 @@
 package com.modularmc.gtpm.common.data.machines;
 
 import com.modularmc.gtpm.GTPM;
-import com.modularmc.gtpm.api.GTValues;
 import com.modularmc.gtpm.api.blockentity.BlockEntityCreationInfo;
 import com.modularmc.gtpm.api.data.RotationState;
 import com.modularmc.gtpm.api.machine.MachineDefinition;
@@ -13,10 +12,11 @@ import com.modularmc.gtpm.api.machine.property.GTMachineModelProperties;
 import com.modularmc.gtpm.api.machine.trait.WorkLogic;
 import com.modularmc.gtpm.api.multiblock.pattern.dsl.PatternBuilder;
 import com.modularmc.gtpm.api.registry.registrate.MachineBuilder;
-import com.modularmc.gtpm.client.util.TooltipHelper;
-import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
+import com.modularmc.gtpm.common.data.machines.tooltip.HPCAComponentTooltips;
 import com.modularmc.gtpm.common.data.machines.tooltip.MultiblockTooltips;
+import com.modularmc.gtpm.common.data.machines.tooltip.PartTooltips;
+import com.modularmc.gtpm.common.data.machines.tooltip.ResearchPartTooltips;
 import com.modularmc.gtpm.common.machine.multiblock.electric.research.DataBankMachine;
 import com.modularmc.gtpm.common.machine.multiblock.electric.research.HPCAMachine;
 import com.modularmc.gtpm.common.machine.multiblock.electric.research.NetworkSwitchMachine;
@@ -35,12 +35,9 @@ import com.modularmc.registrate.localization.annotation.Variant;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
-import java.util.function.BiConsumer;
 import java.util.function.Function;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -48,19 +45,11 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import static com.modularmc.gtpm.api.GTValues.*;
 import static com.modularmc.gtpm.api.machine.property.GTMachineModelProperties.IS_FORMED;
 import static com.modularmc.gtpm.common.data.GTBlocks.*;
-import static com.modularmc.gtpm.common.data.GTMachines.CREATIVE_TOOLTIPS;
 import static com.modularmc.gtpm.common.data.models.GTMachineModels.*;
 import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
 
 @TransVariants(keyPrefix = "gtpm.machine",
                value = {
-                       @Variant(id = "data_access_hatch.tooltip.0",
-                                source = "Data Access for Multiblocks",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "令多方块结构得以访问数据")),
-                       @Variant(id = "data_access_hatch.tooltip.1",
-                                source = "Adds §a%s§7 slots for Data Items",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "添加了§a%s§7个数据容器（闪存等）插槽")),
                        @Variant(id = "data_bank.tooltip.0",
                                 source = "Your Personal NAS",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "你的个人网络存储器")),
@@ -78,38 +67,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                                 source = "Uses §f%s EU/t§7 per Data/Optical Hatch when chained.",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN,
                                                             text = "安装了靶仓时，每个数据/光学仓耗能为§f%s EU/t§7。")),
-                       @Variant(id = "hpca.component_general.max_eut",
-                                source = "§6Max Energy: §f%d EU/t",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§6最大能量：§f%d EU/t")),
-                       @Variant(id = "hpca.component_general.upkeep_eut",
-                                source = "§eUpkeep Energy: §f%d EU/t",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§e维持耗能：§f%d EU/t")),
-                       @Variant(id = "hpca.component_type.bridge",
-                                source = "Allows §fHPCA§7 to connect to §fNetwork Switches§7",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "允许§fHPCA§7与§f网络交换机§7连接")),
-                       @Variant(id = "hpca.component_type.computation_cooling",
-                                source = "§cRequires up to: §f%d Cooling",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§c最多需要：§f%d 冷却")),
-                       @Variant(id = "hpca.component_type.computation_cwut",
-                                source = "§9Computation: §f%d CWU/t",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§9算力：§f%d CWU/t")),
-                       @Variant(id = "hpca.component_type.cooler_active",
-                                source = "§bCooler Type: §fActive",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§b冷却类型：§f主动")),
-                       @Variant(id = "hpca.component_type.cooler_active_coolant",
-                                source = "§cRequires up to: §f%d mB/t %s",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "§c最多需要：§f%d mB/t %s")),
-                       @Variant(id = "hpca.component_type.cooler_cooling",
-                                source = "§aProvides: §f%d Cooling",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§a提供：§f%d 冷却")),
-                       @Variant(id = "hpca.component_type.cooler_passive",
-                                source = "§bCooler Type: §fPassive",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§b冷却类型：§f被动")),
-                       @Variant(id = "hpca.component_type.damaged",
-                                source = "Can be damaged by HPCA overheating!",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "HPCA过热可能会损坏！")),
                        @Variant(id = "network_switch.tooltip.0",
                                 source = "Ethernet Hub",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "以太网集线器")),
@@ -154,6 +111,7 @@ public class GTResearchMachines {
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.OBJECT_HOLDER)
             .modelProperty(IS_FORMED, false)
+            .tips(ResearchPartTooltips.OBJECT_HOLDER)
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, WorkLogic.Status.IDLE)
             .model(createWorkableTieredHullMachineModel(GTPM.id("block/machines/object_holder"))
                     .andThen((ctx, prov, model) -> {
@@ -230,7 +188,7 @@ public class GTResearchMachines {
             "computation_data_hatch", PartAbility.COMPUTATION_DATA_TRANSMISSION)
             .localization(text -> text.source("Computation Data Transmission Hatch")
                     .translation(MinecraftLocale.ZH_CN, "算力数据源仓"))
-            .tooltips(Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(ResearchPartTooltips.COMPUTATION_OUTPUT)
             .register();
 
     public static final MachineDefinition COMPUTATION_HATCH_RECEIVER = registerDataHatch(
@@ -239,7 +197,7 @@ public class GTResearchMachines {
             "computation_data_hatch", PartAbility.COMPUTATION_DATA_RECEPTION)
             .localization(text -> text.source("Computation Data Reception Hatch")
                     .translation(MinecraftLocale.ZH_CN, "算力数据靶仓"))
-            .tooltips(Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(ResearchPartTooltips.COMPUTATION_INPUT)
             .register();
 
     public static final MachineDefinition DATA_HATCH_TRANSMITTER = registerDataHatch(
@@ -248,7 +206,7 @@ public class GTResearchMachines {
             "optical_data_hatch", PartAbility.OPTICAL_DATA_TRANSMISSION)
             .localization(text -> text.source("Optical Data Transmission Hatch")
                     .translation(MinecraftLocale.ZH_CN, "光学数据源仓"))
-            .tooltips(Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(ResearchPartTooltips.DATA_OUTPUT)
             .register();
 
     public static final MachineDefinition DATA_HATCH_RECEIVER = registerDataHatch(
@@ -257,7 +215,7 @@ public class GTResearchMachines {
             "optical_data_hatch", PartAbility.OPTICAL_DATA_RECEPTION)
             .localization(text -> text.source("Optical Data Reception Hatch")
                     .translation(MinecraftLocale.ZH_CN, "光学数据靶仓"))
-            .tooltips(Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(ResearchPartTooltips.DATA_INPUT)
             .register();
 
     public static final MachineDefinition BASIC_DATA_ACCESS_HATCH = REGISTRATE
@@ -268,9 +226,7 @@ public class GTResearchMachines {
             .tier(HV)
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.DATA_ACCESS)
-            .tooltips(Component.translatable("gtpm.machine.data_access_hatch.tooltip.0"),
-                    Component.translatable("gtpm.machine.data_access_hatch.tooltip.1", 4),
-                    Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(ResearchPartTooltips.dataAccessHatch(HV))
             .overlayTieredHullModel("data_access_hatch")
             .register();
 
@@ -282,9 +238,7 @@ public class GTResearchMachines {
             .tier(EV)
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.DATA_ACCESS)
-            .tooltips(Component.translatable("gtpm.machine.data_access_hatch.tooltip.0"),
-                    Component.translatable("gtpm.machine.data_access_hatch.tooltip.1", 9),
-                    Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(ResearchPartTooltips.dataAccessHatch(EV))
             .overlayTieredHullModel("data_access_hatch")
             .register();
 
@@ -296,9 +250,7 @@ public class GTResearchMachines {
             .tier(LuV)
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.DATA_ACCESS)
-            .tooltips(Component.translatable("gtpm.machine.data_access_hatch.tooltip.0"),
-                    Component.translatable("gtpm.machine.data_access_hatch.tooltip.1", 16),
-                    Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(ResearchPartTooltips.dataAccessHatch(LuV))
             .overlayTieredHullModel("data_access_hatch")
             .register();
 
@@ -311,11 +263,7 @@ public class GTResearchMachines {
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.DATA_ACCESS)
             .modelProperty(IS_FORMED, false)
-            .tooltipBuilder((s, list) -> {
-                list.add(Component.translatable("gtpm.machine.data_access_hatch.tooltip.0"));
-                CREATIVE_TOOLTIPS.accept(s, list);
-                list.add(Component.translatable("gtpm.part_sharing.enabled"));
-            })
+            .tips(ResearchPartTooltips.CREATIVE_DATA_ACCESS)
             .overlayTieredHullModel("data_access_hatch_creative")
             .register();
 
@@ -323,70 +271,45 @@ public class GTResearchMachines {
     // *********** HPCA ***********//
     //////////////////////////////////////
 
-    public static final BiConsumer<ItemStack, List<Component>> OVERHEAT_TOOLTIPS = (stack, components) -> components
-            .add(Component.translatable("gtpm.machine.hpca.component_type.damaged")
-                    .withStyle(style -> style.withColor(TooltipHelper.BLINKING_ORANGE.getCurrent())));
-
     public static final MachineDefinition HPCA_EMPTY_COMPONENT = registerHPCAPart(
             "hpca_empty_component", HPCAEmptyPartMachine::new, "empty", false)
             .localization(text -> text.source("Empty HPCA Component")
                     .translation(MinecraftLocale.ZH_CN, "空HPCA组件"))
-            .tooltips(Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(PartTooltips.EXCLUSIVE)
             .register();
     public static final MachineDefinition HPCA_COMPUTATION_COMPONENT = registerHPCAPart(
             "hpca_computation_component",
             holder -> new HPCAComputationPartMachine(holder, false), "computation", false)
             .localization(text -> text.source("HPCA Computation Component")
                     .translation(MinecraftLocale.ZH_CN, "HPCA计算组件"))
-            .tooltips(
-                    Component.translatable("gtpm.machine.hpca.component_general.upkeep_eut", GTValues.VA[GTValues.EV]),
-                    Component.translatable("gtpm.machine.hpca.component_general.max_eut", GTValues.VA[GTValues.LuV]),
-                    Component.translatable("gtpm.machine.hpca.component_type.computation_cwut", 4),
-                    Component.translatable("gtpm.machine.hpca.component_type.computation_cooling", 2),
-                    Component.translatable("gtpm.part_sharing.disabled"))
-            .tooltipBuilder(OVERHEAT_TOOLTIPS)
+            .tips(HPCAComponentTooltips.component(HPCAComputationPartMachine.createHPCATrait(false)))
             .register();
     public static final MachineDefinition HPCA_ADVANCED_COMPUTATION_COMPONENT = registerHPCAPart(
             "hpca_advanced_computation_component",
             holder -> new HPCAComputationPartMachine(holder, true), "advanced_computation", true)
             .localization(text -> text.source("HPCA Advanced Computation Component")
                     .translation(MinecraftLocale.ZH_CN, "HPCA高级计算组件"))
-            .tooltips(
-                    Component.translatable("gtpm.machine.hpca.component_general.upkeep_eut", GTValues.VA[GTValues.IV]),
-                    Component.translatable("gtpm.machine.hpca.component_general.max_eut", GTValues.VA[GTValues.ZPM]),
-                    Component.translatable("gtpm.machine.hpca.component_type.computation_cwut", 16),
-                    Component.translatable("gtpm.machine.hpca.component_type.computation_cooling", 4),
-                    Component.translatable("gtpm.part_sharing.disabled"))
-            .tooltipBuilder(OVERHEAT_TOOLTIPS)
+            .tips(HPCAComponentTooltips.component(HPCAComputationPartMachine.createHPCATrait(true)))
             .register();
     public static final MachineDefinition HPCA_HEAT_SINK_COMPONENT = registerHPCAPart(
             "hpca_heat_sink_component",
             holder -> new HPCACoolerPartMachine(holder, false), "heat_sink", false)
             .localization(text -> text.source("HPCA Heat Sink Component")
                     .translation(MinecraftLocale.ZH_CN, "HPCA散热组件"))
-            .tooltips(Component.translatable("gtpm.machine.hpca.component_type.cooler_passive"),
-                    Component.translatable("gtpm.machine.hpca.component_type.cooler_cooling", 1),
-                    Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(HPCAComponentTooltips.component(HPCACoolerPartMachine.createHPCATrait(false)))
             .register();
     public static final MachineDefinition HPCA_ACTIVE_COOLER_COMPONENT = registerHPCAPart(
             "hpca_active_cooler_component",
             holder -> new HPCACoolerPartMachine(holder, true), "active_cooler", true)
             .localization(text -> text.source("HPCA Active Cooling Component")
                     .translation(MinecraftLocale.ZH_CN, "HPCA主动冷却组件"))
-            .tooltips(Component.translatable("gtpm.machine.hpca.component_general.max_eut", GTValues.VA[GTValues.IV]),
-                    Component.translatable("gtpm.machine.hpca.component_type.cooler_active"),
-                    Component.translatable("gtpm.machine.hpca.component_type.cooler_active_coolant",
-                            8, GTMaterials.PCBCoolant.getLocalizedName()),
-                    Component.translatable("gtpm.machine.hpca.component_type.cooler_cooling", 2),
-                    Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(HPCAComponentTooltips.component(HPCACoolerPartMachine.createHPCATrait(true)))
             .register();
     public static final MachineDefinition HPCA_BRIDGE_COMPONENT = registerHPCAPart(
             "hpca_bridge_component", HPCABridgePartMachine::new, "bridge", false)
             .localization(text -> text.source("HPCA Bridge Component")
                     .translation(MinecraftLocale.ZH_CN, "HPCA桥接组件"))
-            .tooltips(Component.translatable("gtpm.machine.hpca.component_type.bridge"),
-                    Component.translatable("gtpm.machine.hpca.component_general.max_eut", GTValues.VA[GTValues.IV]),
-                    Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(HPCAComponentTooltips.component(HPCABridgePartMachine.createHPCATrait()))
             .register();
 
     @NotNull

@@ -55,8 +55,6 @@ import java.util.function.Predicate;
                })
 public class MEStockingHatchPartMachine extends MEInputHatchPartMachine implements IMEStockingPart {
 
-    private static final int CONFIG_SIZE = 16;
-
     @SyncBoth
     @SaveField
     @Getter
