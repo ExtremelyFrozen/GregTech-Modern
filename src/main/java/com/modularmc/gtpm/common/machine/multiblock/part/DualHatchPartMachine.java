@@ -58,7 +58,7 @@ public class DualHatchPartMachine extends ItemBusPartMachine {
 
     public DualHatchPartMachine(BlockEntityCreationInfo info, int tier, IO io) {
         super(info, tier, io);
-        this.tank = attachTrait(new NotifiableFluidTank((int) Math.sqrt(getInventorySize()),
+        this.tank = attachTrait(new NotifiableFluidTank(tankSlotsForInventory(getInventorySize()),
                 getTankCapacity(INITIAL_TANK_CAPACITY, getTier()), io));
     }
 
@@ -72,7 +72,16 @@ public class DualHatchPartMachine extends ItemBusPartMachine {
 
     @Override
     public int getInventorySize() {
-        return (int) Math.pow((getTier() - 4), 2);
+        return itemSlots(getTier());
+    }
+
+    public static int itemSlots(int tier) {
+        int side = tier - 4;
+        return side * side;
+    }
+
+    public static int tankSlotsForInventory(int itemSlots) {
+        return (int) Math.sqrt(itemSlots);
     }
 
     @Override
@@ -173,13 +182,13 @@ public class DualHatchPartMachine extends ItemBusPartMachine {
 
     @Override
     int getInventoryPageWidth() {
-        int tanks = (int) Math.sqrt(getInventorySize());
+        int tanks = tankSlotsForInventory(getInventorySize());
         return 18 * (tanks + 1) + 16;
     }
 
     @Override
     int getInventoryPageHeight() {
-        int tanks = (int) Math.sqrt(getInventorySize());
+        int tanks = tankSlotsForInventory(getInventorySize());
         return 18 * tanks + 16;
     }
 
@@ -187,7 +196,7 @@ public class DualHatchPartMachine extends ItemBusPartMachine {
     public UIElement createUIWidget(FancyMachineUIWidget widget) {
         Player player = widget.getOpeningPlayer();
 
-        int tanks = (int) Math.sqrt(getInventorySize());
+        int tanks = tankSlotsForInventory(getInventorySize());
         UIElement root = UITemplate.setBounds(new UIElement(), 0, 0,
                 getInventoryPageWidth(), getInventoryPageHeight());
         UIElement container = UITemplate.setBounds(new UIElement(), 4, 4,

@@ -71,6 +71,12 @@ public final class TipSpec {
         return builder.build();
     }
 
+    /** Declares a standalone line shared by tooltip factories that supply different arguments. */
+    public static Template localizedText(GTRegistrate owner, String name,
+                                         Consumer<LocalizationDeclaration.Builder> configure) {
+        return new Text(owner, name).template(configure);
+    }
+
     public void append(ItemStack stack, List<Component> lines) {
         append(new Context(stack, null, GTUtil.isShiftDown()), lines);
     }

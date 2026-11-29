@@ -111,7 +111,11 @@ public class ItemBusPartMachine extends TieredIOPartMachine
     //////////////////////////////////////
 
     protected int getInventorySize() {
-        int sizeRoot = 1 + Math.min(9, getTier());
+        return itemSlots(getTier());
+    }
+
+    public static int itemSlots(int tier) {
+        int sizeRoot = 1 + Math.min(9, tier);
         return sizeRoot * sizeRoot;
     }
 

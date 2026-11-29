@@ -350,6 +350,11 @@ public class GTRegistrate extends AbstractRegistrate<GTRegistrate> {
         return TipSpec.localized(this, name, define);
     }
 
+    /** Declares a tooltip line once for reuse with different values at machine registration. */
+    public TipSpec.Template tipText(String name, Consumer<LocalizationDeclaration.Builder> configure) {
+        return TipSpec.localizedText(this, name, configure);
+    }
+
     @Override
     public GTRegistrate defaultCreativeTab(@Nullable ResourceKey<CreativeModeTab> key) {
         defaultItemTab = key;

@@ -28,6 +28,7 @@ import com.modularmc.gtpm.api.recipe.GTRecipeType;
 import com.modularmc.gtpm.api.registry.registrate.GTRegistrate;
 import com.modularmc.gtpm.api.registry.registrate.MachineBuilder;
 import com.modularmc.gtpm.api.registry.registrate.MultiblockMachineBuilder;
+import com.modularmc.gtpm.api.tooltip.TipSpec;
 import com.modularmc.gtpm.client.renderer.machine.*;
 import com.modularmc.gtpm.common.block.BoilerFireboxType;
 import com.modularmc.gtpm.common.data.GTMaterialItems;
@@ -35,6 +36,7 @@ import com.modularmc.gtpm.common.data.GTMaterials;
 import com.modularmc.gtpm.common.data.GTMedicalConditions;
 import com.modularmc.gtpm.common.data.GTRecipeModifiers;
 import com.modularmc.gtpm.common.data.GTRecipeTypes;
+import com.modularmc.gtpm.common.data.machines.tooltip.PartTooltips;
 import com.modularmc.gtpm.common.data.machines.tooltip.StorageTooltips;
 import com.modularmc.gtpm.common.data.models.GTMachineModels;
 import com.modularmc.gtpm.common.item.DrumMachineItem;
@@ -130,10 +132,6 @@ import static com.modularmc.gtpm.utils.FormattingUtil.toEnglishName;
                        @Variant(id = "machine.quantum_tank.tooltip",
                                 source = "§7Compact place to store all your fluids",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7小小身体，大大肚量")),
-                       @Variant(id = "machine.tank_valve.tooltip",
-                                source = "Use to fill and drain multiblock tanks. Auto outputs when facing down.",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN,
-                                                            text = "用于吞吐多方块储罐中的流体。正面向下时可自动输出。")),
                        @Variant(id = "machine.transformer.description",
                                 source = "§7Transforms Energy between voltage tiers",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7转换能量的电压等级")),
@@ -402,15 +400,15 @@ public class GTMachineUtils {
         return Pair.of(lowTier, highTier);
     }
 
-    public static MachineDefinition[] registerFluidHatches(String name, String displayName, String tooltip,
+    public static MachineDefinition[] registerFluidHatches(String name, String displayName, TipSpec description,
                                                            IO io, int initialCapacity, int slots,
                                                            int[] tiers, PartAbility... abilities) {
-        return registerFluidHatches(REGISTRATE, name, displayName, tooltip, io, initialCapacity, slots, tiers,
+        return registerFluidHatches(REGISTRATE, name, displayName, description, io, initialCapacity, slots, tiers,
                 abilities);
     }
 
     public static MachineDefinition[] registerFluidHatches(GTRegistrate registrate, String name, String displayName,
-                                                           String tooltip,
+                                                           TipSpec description,
                                                            IO io, int initialCapacity, int slots,
                                                            int[] tiers, PartAbility... abilities) {
         final String pipeOverlay;
@@ -425,38 +423,27 @@ public class GTMachineUtils {
         final String emissiveOverlay = io == OUT ? "overlay_pipe_out_emissive" : "overlay_pipe_in_emissive";
         return registerTieredMachines(registrate, name,
                 (holder, tier) -> new FluidHatchPartMachine(holder, tier, io, initialCapacity, slots),
-                (tier, builder) -> {
-                    builder.localization(text -> {
-                        text.source(VNF[tier] + ' ' + displayName);
-                        String chinese = switch (displayName) {
-                            case "Input Hatch" -> "输入仓";
-                            case "Quadruple Input Hatch" -> "四重输入仓";
-                            case "Nonuple Input Hatch" -> "九重输入仓";
-                            case "Output Hatch" -> "输出仓";
-                            case "Quadruple Output Hatch" -> "四重输出仓";
-                            case "Nonuple Output Hatch" -> "九重输出仓";
-                            default -> null;
-                        };
-                        if (chinese != null) text.translation(MinecraftLocale.ZH_CN, VNF[tier] + "§r" + chinese);
-                    })
-                            .rotationState(RotationState.ALL)
-                            .colorOverlayTieredHullModel(ioOverlay, pipeOverlay, emissiveOverlay)
-                            .abilities(abilities)
-                            .modelProperty(IS_FORMED, false)
-                            .tooltips(Component.translatable("gtpm.machine." + tooltip + ".tooltip"))
-                            .allowCoverOnFront(true);
-
-                    if (slots == 1) {
-                        builder.tooltips(Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity",
-                                FormattingUtil
-                                        .formatNumbers(FluidHatchPartMachine.getTankCapacity(initialCapacity, tier))));
-                    } else {
-                        builder.tooltips(Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity_mult",
-                                slots, FormattingUtil
-                                        .formatNumbers(FluidHatchPartMachine.getTankCapacity(initialCapacity, tier))));
-                    }
-                    return builder.register();
-                },
+                (tier, builder) -> builder
+                        .localization(text -> {
+                            text.source(VNF[tier] + ' ' + displayName);
+                            String chinese = switch (displayName) {
+                                case "Input Hatch" -> "输入仓";
+                                case "Quadruple Input Hatch" -> "四重输入仓";
+                                case "Nonuple Input Hatch" -> "九重输入仓";
+                                case "Output Hatch" -> "输出仓";
+                                case "Quadruple Output Hatch" -> "四重输出仓";
+                                case "Nonuple Output Hatch" -> "九重输出仓";
+                                default -> null;
+                            };
+                            if (chinese != null) text.translation(MinecraftLocale.ZH_CN, VNF[tier] + "§r" + chinese);
+                        })
+                        .rotationState(RotationState.ALL)
+                        .colorOverlayTieredHullModel(ioOverlay, pipeOverlay, emissiveOverlay)
+                        .abilities(abilities)
+                        .modelProperty(IS_FORMED, false)
+                        .tips(PartTooltips.fluidHatch(description, tier, initialCapacity, slots))
+                        .allowCoverOnFront(true)
+                        .register(),
                 tiers);
     }
 
@@ -896,8 +883,7 @@ public class GTMachineUtils {
     static MachineBuilder<MachineDefinition, ?> tankValve(GTRegistrate registrate, String name, boolean isMetal) {
         return registrate
                 .machine(name, holder -> new TankValvePartMachine(holder, isMetal))
-                .tooltips(Component.translatable("gtpm.machine.tank_valve.tooltip"),
-                        Component.translatable("gtpm.part_sharing.disabled"))
+                .tips(PartTooltips.TANK_VALVE)
                 .rotationState(RotationState.ALL);
     }
 

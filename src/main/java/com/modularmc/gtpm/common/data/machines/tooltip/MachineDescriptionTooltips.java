@@ -183,10 +183,6 @@ final class MachineDescriptionTooltips {
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "只花了一只胳膊和一条腿"))
     static final String HPCA_ADVANCED_COMPUTATION_COMPONENT_DAMAGED = "gtpm.machine.hpca.advanced_computation_component.damaged.tooltip";
 
-    @Trans(source = "§7Allows automation access for the Coke Oven.",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7允许自动化焦炉的物品吞吐。"))
-    static final String COKE_OVEN_HATCH = "gtpm.machine.coke_oven_hatch.tooltip";
-
     @Trans(source = "Converts logs into Brittle Charcoal in a 9x4x9 area beneath it.",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "将下方最大9x4x9区域内的原木烧制成脆木炭块。"))
     static final String CHARCOAL_PILE_DESCRIPTION_0 = "gtpm.multiblock.charcoal_pile.description.0";
@@ -583,21 +579,9 @@ final class MachineDescriptionTooltips {
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "可以自动维护多方块结构"))
     static final String MAINTENANCE_HATCH_FULL_AUTO = "gtpm.machine.maintenance_hatch_full_auto.tooltip";
 
-    @Trans(source = "Primitive Fluid Output for Water Pump",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "原始水泵专用流体输出口"))
-    static final String PUMP_HATCH = "gtpm.machine.pump_hatch.tooltip";
-
     @Trans(source = "Specialized Access Bus that only holds valid items",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "仅可容纳有效物品的特型访问总线"))
     static final String MACHINE_HATCH = "gtpm.machine.machine_hatch.tooltip";
-
-    @Trans(source = "Sends Items from one Side to the other",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "将物品从一侧发送到另一侧"))
-    static final String PASSTHROUGH_HATCH_ITEM = "gtpm.machine.passthrough_hatch_item.tooltip";
-
-    @Trans(source = "Sends Fluids from one Side to the other",
-           translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "将流体从一侧输送到另一侧"))
-    static final String PASSTHROUGH_HATCH_FLUID = "gtpm.machine.passthrough_hatch_fluid.tooltip";
 
     @Trans(source = "Research Data Input for Multiblocks",
            translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输入研究数据"))

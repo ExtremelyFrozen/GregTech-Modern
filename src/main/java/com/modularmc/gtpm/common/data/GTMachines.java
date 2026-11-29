@@ -22,6 +22,7 @@ import com.modularmc.gtpm.client.renderer.machine.DynamicRenderHelper;
 import com.modularmc.gtpm.client.util.TooltipHelper;
 import com.modularmc.gtpm.common.data.machines.*;
 import com.modularmc.gtpm.common.data.machines.tooltip.MachineTooltips;
+import com.modularmc.gtpm.common.data.machines.tooltip.PartTooltips;
 import com.modularmc.gtpm.common.data.models.GTModels;
 import com.modularmc.gtpm.common.machine.electric.*;
 import com.modularmc.gtpm.common.machine.multiblock.part.*;
@@ -106,12 +107,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                                 source = "Starts as §f1A§7, use Soft Mallet to change",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN,
                                                             text = "默认允许§f1A§r电流通行，使用软锤切换。")),
-                       @Variant(id = "machine.dual_hatch.export.tooltip",
-                                source = "Item and Fluid Output for Multiblocks",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输出物品和流体")),
-                       @Variant(id = "machine.dual_hatch.import.tooltip",
-                                source = "Item and Fluid Input for Multiblocks",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输入物品和流体")),
                        @Variant(id = "machine.energy_hatch.input_hi_amp.tooltip",
                                 source = "Multiple Ampere Energy Input for Multiblocks",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为多方块结构输入更多电流")),
@@ -161,12 +156,6 @@ import static com.modularmc.gtpm.common.registry.GTRegistration.REGISTRATE;
                        @Variant(id = "machine.pump.tooltip",
                                 source = "§7The best way to empty Oceans!",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§7抽干大海的最佳手段！")),
-                       @Variant(id = "machine.steam_bus.tooltip",
-                                source = "Does not work with non-steam multiblocks",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "无法作用于非蒸汽驱动的多方块结构")),
-                       @Variant(id = "machine.steam.steam_hatch.tooltip",
-                                source = "§eAccepted Fluid: §fSteam",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "§e接受流体：§f蒸汽")),
                        @Variant(id = "machine.substation_hatch.input.tooltip",
                                 source = "Energy Input for the Power Substation",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "为蓄能变电站输入能量")),
@@ -1058,9 +1047,7 @@ public class GTMachines {
                     .abilities(PartAbility.IMPORT_ITEMS)
                     .modelProperty(IS_FORMED, false)
                     .colorOverlayTieredHullModel(OVERLAY_ITEM_HATCH_INPUT, "overlay_pipe", "overlay_pipe_in_emissive")
-                    .tooltips(MachineTooltips.itemInput(),
-                            Component.translatable("gtpm.universal.tooltip.item_storage_capacity",
-                                    (1 + Math.min(9, tier)) * (1 + Math.min(9, tier))))
+                    .tips(PartTooltips.itemBus(tier, IN))
                     .allowCoverOnFront(true)
                     .register(),
             ALL_TIERS);
@@ -1075,45 +1062,43 @@ public class GTMachines {
                     .abilities(PartAbility.EXPORT_ITEMS)
                     .modelProperty(IS_FORMED, false)
                     .colorOverlayTieredHullModel(OVERLAY_ITEM_HATCH_OUTPUT, "overlay_pipe", "overlay_pipe_out_emissive")
-                    .tooltips(MachineTooltips.itemOutput(),
-                            Component.translatable("gtpm.universal.tooltip.item_storage_capacity",
-                                    (1 + Math.min(9, tier)) * (1 + Math.min(9, tier))))
+                    .tips(PartTooltips.itemBus(tier, OUT))
                     .allowCoverOnFront(true)
                     .register(),
             ALL_TIERS);
 
     public final static MachineDefinition[] FLUID_IMPORT_HATCH = registerFluidHatches(
-            "input_hatch", "Input Hatch", "fluid_hatch.import",
+            "input_hatch", "Input Hatch", PartTooltips.FLUID_INPUT,
             IN, FluidHatchPartMachine.INITIAL_TANK_CAPACITY_1X, 1,
             ALL_TIERS, PartAbility.IMPORT_FLUIDS,
             PartAbility.IMPORT_FLUIDS_1X);
 
     public final static MachineDefinition[] FLUID_IMPORT_HATCH_4X = registerFluidHatches(
-            "input_hatch_4x", "Quadruple Input Hatch", "fluid_hatch.import",
+            "input_hatch_4x", "Quadruple Input Hatch", PartTooltips.FLUID_INPUT,
             IN, FluidHatchPartMachine.INITIAL_TANK_CAPACITY_4X, 4,
             MULTI_HATCH_TIERS, PartAbility.IMPORT_FLUIDS,
             PartAbility.IMPORT_FLUIDS_4X);
 
     public final static MachineDefinition[] FLUID_IMPORT_HATCH_9X = registerFluidHatches(
-            "input_hatch_9x", "Nonuple Input Hatch", "fluid_hatch.import",
+            "input_hatch_9x", "Nonuple Input Hatch", PartTooltips.FLUID_INPUT,
             IN, FluidHatchPartMachine.INITIAL_TANK_CAPACITY_9X, 9,
             MULTI_HATCH_TIERS, PartAbility.IMPORT_FLUIDS,
             PartAbility.IMPORT_FLUIDS_9X);
 
     public final static MachineDefinition[] FLUID_EXPORT_HATCH = registerFluidHatches(
-            "output_hatch", "Output Hatch", "fluid_hatch.export",
+            "output_hatch", "Output Hatch", PartTooltips.FLUID_OUTPUT,
             OUT, FluidHatchPartMachine.INITIAL_TANK_CAPACITY_1X, 1,
             ALL_TIERS, PartAbility.EXPORT_FLUIDS,
             PartAbility.EXPORT_FLUIDS_1X);
 
     public final static MachineDefinition[] FLUID_EXPORT_HATCH_4X = registerFluidHatches(
-            "output_hatch_4x", "Quadruple Output Hatch", "fluid_hatch.export",
+            "output_hatch_4x", "Quadruple Output Hatch", PartTooltips.FLUID_OUTPUT,
             OUT, FluidHatchPartMachine.INITIAL_TANK_CAPACITY_4X, 4,
             MULTI_HATCH_TIERS, PartAbility.EXPORT_FLUIDS,
             PartAbility.EXPORT_FLUIDS_4X);
 
     public final static MachineDefinition[] FLUID_EXPORT_HATCH_9X = registerFluidHatches(
-            "output_hatch_9x", "Nonuple Output Hatch", "fluid_hatch.export",
+            "output_hatch_9x", "Nonuple Output Hatch", PartTooltips.FLUID_OUTPUT,
             OUT, FluidHatchPartMachine.INITIAL_TANK_CAPACITY_9X, 9,
             MULTI_HATCH_TIERS, PartAbility.EXPORT_FLUIDS,
             PartAbility.EXPORT_FLUIDS_9X);
@@ -1303,9 +1288,7 @@ public class GTMachines {
             .localization(text -> text
                     .source("Steam Input Bus")
                     .translation(MinecraftLocale.ZH_CN, "蒸汽输入总线"))
-            .tooltips(MachineTooltips.itemInput(),
-                    Component.translatable("gtpm.machine.steam_bus.tooltip"),
-                    Component.translatable("gtpm.universal.tooltip.item_storage_capacity", 4))
+            .tips(PartTooltips.steamBus(IN))
             .allowCoverOnFront(true)
             .register();
 
@@ -1318,9 +1301,7 @@ public class GTMachines {
             .localization(text -> text
                     .source("Steam Output Bus")
                     .translation(MinecraftLocale.ZH_CN, "蒸汽输出总线"))
-            .tooltips(MachineTooltips.itemOutput(),
-                    Component.translatable("gtpm.machine.steam_bus.tooltip"),
-                    Component.translatable("gtpm.universal.tooltip.item_storage_capacity", 4))
+            .tips(PartTooltips.steamBus(OUT))
             .allowCoverOnFront(true)
             .register();
 
@@ -1333,9 +1314,7 @@ public class GTMachines {
             .abilities(PartAbility.STEAM)
             .modelProperty(IS_FORMED, false)
             .overlaySteamHullModel("steam_hatch")
-            .tooltips(Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity",
-                    SteamHatchPartMachine.INITIAL_TANK_CAPACITY),
-                    Component.translatable("gtpm.machine.steam.steam_hatch.tooltip"))
+            .tips(PartTooltips.STEAM_HATCH)
             .allowCoverOnFront(true)
             .register();
 
@@ -1346,7 +1325,7 @@ public class GTMachines {
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.COKE_OVEN_HATCH)
             .modelProperty(IS_FORMED, false)
-            .tooltips(Component.translatable("gtpm.part_sharing.disabled"))
+            .tips(PartTooltips.COKE_OVEN)
             .simpleModel(GTPM.id("block/machine/part/coke_oven_hatch"))
             .register();
 
@@ -1357,6 +1336,7 @@ public class GTMachines {
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.PUMP_FLUID_HATCH)
             .modelProperty(IS_FORMED, false)
+            .tips(PartTooltips.PUMP)
             .model(createBasicReplaceableTextureMachineModel(GTPM.id("block/machine/part/pump_hatch")))
             .register();
 
@@ -1432,10 +1412,7 @@ public class GTMachines {
                     .abilities(PartAbility.PASSTHROUGH_HATCH)
                     .modelProperty(IS_FORMED, false)
                     .overlayTieredHullModel("item_passthrough_hatch")
-                    .tooltips(
-                            Component.translatable("gtpm.universal.tooltip.item_storage_capacity",
-                                    (1 + Math.min(9, tier)) * (1 + Math.min(9, tier))),
-                            Component.translatable("gtpm.part_sharing.enabled"))
+                    .tips(PartTooltips.itemPassthrough(tier))
                     .register(),
             ELECTRIC_TIERS);
 
@@ -1450,10 +1427,7 @@ public class GTMachines {
                     .abilities(PartAbility.PASSTHROUGH_HATCH)
                     .modelProperty(IS_FORMED, false)
                     .overlayTieredHullModel("fluid_passthrough_hatch")
-                    .tooltips(
-                            Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity_mult", tier + 1,
-                                    16 * FluidType.BUCKET_VOLUME),
-                            Component.translatable("gtpm.part_sharing.enabled"))
+                    .tips(PartTooltips.fluidPassthrough(tier))
                     .register(),
             ELECTRIC_TIERS);
 
@@ -1466,10 +1440,7 @@ public class GTMachines {
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.IMPORT_FLUIDS)
             .modelProperty(IS_FORMED, false)
-            .tooltips(
-                    Component.translatable("gtpm.universal.tooltip.fluid_storage_capacity",
-                            FormattingUtil.formatNumbers(ReservoirHatchPartMachine.FLUID_AMOUNT)),
-                    Component.translatable("gtpm.part_sharing.enabled"))
+            .tips(PartTooltips.RESERVOIR)
             .overlayTieredHullModel("reservoir_hatch")
             .register();
 
@@ -1484,17 +1455,7 @@ public class GTMachines {
                     .abilities(DUAL_INPUT_HATCH_ABILITIES)
                     .modelProperty(IS_FORMED, false)
                     .overlayTieredHullModel("dual_input_hatch")
-                    .tooltips(
-                            Component.translatable("gtpm.machine.dual_hatch.import.tooltip"),
-                            Component.translatable(
-                                    "gtpm.universal.tooltip.item_storage_capacity",
-                                    (int) Math.pow((tier - 4), 2)),
-                            Component.translatable(
-                                    "gtpm.universal.tooltip.fluid_storage_capacity_mult",
-                                    (tier - 4),
-                                    DualHatchPartMachine.getTankCapacity(DualHatchPartMachine.INITIAL_TANK_CAPACITY,
-                                            tier)),
-                            Component.translatable("gtpm.part_sharing.enabled"))
+                    .tips(PartTooltips.dualHatch(tier, IN))
                     .register(),
             DUAL_HATCH_TIERS);
 
@@ -1509,17 +1470,7 @@ public class GTMachines {
                     .abilities(DUAL_OUTPUT_HATCH_ABILITIES)
                     .modelProperty(IS_FORMED, false)
                     .overlayTieredHullModel("dual_output_hatch")
-                    .tooltips(
-                            Component.translatable("gtpm.machine.dual_hatch.export.tooltip"),
-                            Component.translatable(
-                                    "gtpm.universal.tooltip.item_storage_capacity",
-                                    (int) Math.pow((tier - 4), 2)),
-                            Component.translatable(
-                                    "gtpm.universal.tooltip.fluid_storage_capacity_mult",
-                                    (tier - 4),
-                                    DualHatchPartMachine.getTankCapacity(
-                                            DualHatchPartMachine.INITIAL_TANK_CAPACITY, tier)),
-                            Component.translatable("gtpm.part_sharing.enabled"))
+                    .tips(PartTooltips.dualHatch(tier, OUT))
                     .register(),
             DUAL_HATCH_TIERS);
 
