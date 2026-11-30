@@ -17,9 +17,9 @@ package com.modularmc.gtpm.client.model.quad;
 
 import com.modularmc.gtpm.client.util.quad.GeometryHelper;
 
-import net.minecraft.client.Minecraft;
+import com.modularmc.mmclutils.client.texture.SpriteLookup;
+
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.neoforged.neoforge.client.model.QuadTransformers;
@@ -389,10 +389,13 @@ public class QuadView {
         return new BakedQuad(vertexData, tintIndex(), lightFace(), sprite, shade());
     }
 
-    @SuppressWarnings("deprecation")
     public BakedQuad toBlockBakedQuad() {
-        var finder = SpriteFinder.get(Minecraft.getInstance().getModelManager()
-                .getAtlas(TextureAtlas.LOCATION_BLOCKS));
-        return toBakedQuad(finder.find(this));
+        return toBlockBakedQuad(AtlasSpriteLookup.blockAtlas());
+    }
+
+    BakedQuad toBlockBakedQuad(SpriteLookup lookup) {
+        float centerU = (u(0) + u(1) + u(2) + u(3)) * 0.25f;
+        float centerV = (v(0) + v(1) + v(2) + v(3)) * 0.25f;
+        return toBakedQuad(lookup.find(centerU, centerV));
     }
 }

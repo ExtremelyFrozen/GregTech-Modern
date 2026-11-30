@@ -15,42 +15,38 @@
  */
 package com.modularmc.gtpm.core.mixins.client;
 
-import com.modularmc.gtpm.client.model.quad.SpriteFinder;
+import com.modularmc.gtpm.client.model.quad.AtlasSpriteLookup;
+
+import com.modularmc.mmclutils.client.texture.SpriteLookup;
 
 import net.minecraft.client.renderer.texture.SpriteLoader;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.Map;
-
 @Mixin(TextureAtlas.class)
-public class TextureAtlasMixin implements SpriteFinder.SpriteFinderAccess {
-
-    @Shadow
-    private Map<ResourceLocation, TextureAtlasSprite> texturesByName;
+public class TextureAtlasMixin implements AtlasSpriteLookup {
 
     @Unique
-    private SpriteFinder gtceu$spriteFinder = null;
+    private @Nullable SpriteLookup gtpm$spriteLookup;
 
     @Inject(at = @At("TAIL"), method = "upload")
     private void uploadHook(SpriteLoader.Preparations preparations, CallbackInfo info) {
-        gtceu$spriteFinder = null;
+        gtpm$spriteLookup = null;
     }
 
     @Override
-    public @NotNull SpriteFinder gtceu$spriteFinder() {
-        if (this.gtceu$spriteFinder == null) {
-            this.gtceu$spriteFinder = new SpriteFinder(texturesByName, (TextureAtlas) (Object) this);
+    public SpriteLookup gtpm$spriteLookup() {
+        SpriteLookup lookup = gtpm$spriteLookup;
+        if (lookup == null) {
+            lookup = new SpriteLookup((TextureAtlas) (Object) this);
+            gtpm$spriteLookup = lookup;
         }
-        return this.gtceu$spriteFinder;
+        return lookup;
     }
 }

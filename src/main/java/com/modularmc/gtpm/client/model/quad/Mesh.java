@@ -1,10 +1,11 @@
 package com.modularmc.gtpm.client.model.quad;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.texture.TextureAtlas;
+import com.modularmc.mmclutils.client.texture.SpriteLookup;
 
-import java.util.ArrayList;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -54,13 +55,10 @@ public class Mesh {
         }
     }
 
-    @SuppressWarnings("deprecation")
     public List<BakedQuad> toBlockBakedQuads() {
-        SpriteFinder finder = SpriteFinder.get(Minecraft.getInstance().getModelManager()
-                .getAtlas(TextureAtlas.LOCATION_BLOCKS));
-
-        List<BakedQuad> result = new ArrayList<>();
-        forEach(qv -> result.add(qv.toBakedQuad(finder.find(qv))));
+        SpriteLookup lookup = AtlasSpriteLookup.blockAtlas();
+        var result = new ObjectArrayList<BakedQuad>(data.length / EncodingFormat.QUAD_STRIDE);
+        forEach(quad -> result.add(quad.toBlockBakedQuad(lookup)));
         return result;
     }
 }
