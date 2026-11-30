@@ -5,15 +5,18 @@ import com.modularmc.gtpm.api.capability.ICoverable;
 import com.modularmc.gtpm.api.cover.CoverBehavior;
 import com.modularmc.gtpm.api.machine.MetaMachine;
 import com.modularmc.gtpm.client.model.GTModelProperties;
-import com.modularmc.gtpm.client.model.quad.StaticFaceBakery;
 import com.modularmc.gtpm.client.util.RenderUtil;
 import com.modularmc.gtpm.utils.GTUtil;
+
+import com.modularmc.mmclutils.client.model.QuadUtils;
+import com.modularmc.mmclutils.client.model.QuadView.MaterialInfo;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -86,10 +89,11 @@ public interface ICoverableRenderer {
                             normal.getY() >= 0 ? 1.0 - LESS_THIN_OFFSET : min,
                             normal.getZ() >= 0 ? 1.0 - LESS_THIN_OFFSET : min);
                     if (coverRenderer.shouldRenderBackPlateForSide(cover, pos, level, side)) {
-                        if (side == null) { // render back
-                            quads.add(StaticFaceBakery.bakeFace(cube, face.getOpposite(), COVER_BACK_PLATE[0]));
-                        } else if (side != face.getOpposite()) { // render sides
-                            quads.add(StaticFaceBakery.bakeFace(cube, side, COVER_BACK_PLATE[0]));
+                        Direction back = face.getOpposite();
+                        if (side != back) {
+                            quads.add(QuadUtils.boxFace(cube, side == null ? back : side,
+                                    new MaterialInfo(COVER_BACK_PLATE[0], -1, true, true),
+                                    BlockModelRotation.X0_Y0, 0, true).quad());
                         }
                     }
                 }

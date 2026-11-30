@@ -1,12 +1,15 @@
 package com.modularmc.gtpm.client.renderer.cover;
 
 import com.modularmc.gtpm.api.cover.CoverBehavior;
-import com.modularmc.gtpm.client.model.quad.StaticFaceBakery;
 import com.modularmc.gtpm.client.util.ModelEventHelper;
+
+import com.modularmc.mmclutils.client.model.QuadUtils;
+import com.modularmc.mmclutils.client.model.QuadView.MaterialInfo;
 
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -54,10 +57,11 @@ public class SimpleCoverRenderer implements ICoverRenderer {
                             @NotNull CoverBehavior coverBehavior, BlockPos pos, BlockAndTintGetter level,
                             @NotNull ModelData modelData, @Nullable RenderType renderType) {
         if (side == null || side == coverBehavior.attachedSide) {
-            quads.add(StaticFaceBakery.bakeFace(StaticFaceBakery.COVER_OVERLAY, coverBehavior.attachedSide, sprite));
+            quads.add(QuadUtils.boxFace(COVER_OVERLAY_BOUNDS, coverBehavior.attachedSide,
+                    new MaterialInfo(sprite, -1, true, true), BlockModelRotation.X0_Y0, 0, true).quad());
             if (emissiveSprite != null) {
-                quads.add(StaticFaceBakery.bakeFace(StaticFaceBakery.COVER_OVERLAY, coverBehavior.attachedSide,
-                        emissiveSprite));
+                quads.add(QuadUtils.boxFace(COVER_OVERLAY_BOUNDS, coverBehavior.attachedSide,
+                        new MaterialInfo(emissiveSprite, -1, true, true), BlockModelRotation.X0_Y0, 0, true).quad());
             }
         }
     }

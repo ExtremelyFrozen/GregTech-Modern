@@ -3,7 +3,6 @@ package com.modularmc.gtpm.client.renderer.cover;
 import com.modularmc.gtpm.api.cover.CoverBehavior;
 import com.modularmc.gtpm.client.model.BaseBakedModel;
 import com.modularmc.gtpm.client.model.GTModelProperties;
-import com.modularmc.gtpm.client.model.quad.StaticFaceBakery;
 import com.modularmc.gtpm.client.util.quad.transformers.GTQuadTransformers;
 import com.modularmc.gtpm.common.cover.FacadeCover;
 import com.modularmc.gtpm.common.item.behavior.FacadeItemBehaviour;
@@ -50,7 +49,7 @@ public class FacadeCoverRenderer extends BaseBakedModel implements ICoverRendere
 
     private static final double FACADE_PLANE_BACK = 1.0 / 16;
 
-    private static final AABB FACADE_PLANE = StaticFaceBakery.BLOCK.deflate(ICoverableRenderer.THIN_OFFSET);
+    private static final AABB FACADE_PLANE = new AABB(0, 0, 0, 1, 1, 1).deflate(ICoverableRenderer.THIN_OFFSET);
 
     // spotless:off
     private static final Map<Direction, IQuadTransformer> FACADE_PLANE_TRANSFORMERS = Util.make(new EnumMap<>(Direction.class), map -> {

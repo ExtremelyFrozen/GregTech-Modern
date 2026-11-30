@@ -11,7 +11,6 @@ import com.modularmc.gtpm.client.model.IBlockEntityRendererBakedModel;
 import com.modularmc.gtpm.client.model.TextureOverrideModel;
 import com.modularmc.gtpm.client.model.ctm.CTMMeshBuilder;
 import com.modularmc.gtpm.client.model.machine.multipart.MultiPartBakedModel;
-import com.modularmc.gtpm.client.model.quad.StaticFaceBakery;
 import com.modularmc.gtpm.client.renderer.cover.ICoverableRenderer;
 import com.modularmc.gtpm.client.renderer.machine.DynamicRender;
 import com.modularmc.gtpm.client.util.FacadeBlockAndTintGetter;
@@ -20,6 +19,8 @@ import com.modularmc.gtpm.common.machine.trait.AutoOutputTrait;
 import com.modularmc.gtpm.core.mixins.neoforge.BakedModelWrapperAccessor;
 
 import com.modularmc.mmclutils.client.model.ModelUtils;
+import com.modularmc.mmclutils.client.model.QuadUtils;
+import com.modularmc.mmclutils.client.model.QuadView.MaterialInfo;
 
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -66,6 +67,9 @@ public final class MachineModel extends BaseBakedModel implements ICoverableRend
     public static final ResourceLocation PIPE_OVERLAY = GTPM.id("block/overlay/machine/overlay_pipe");
     public static final ResourceLocation FLUID_OUTPUT_OVERLAY = GTPM.id("block/overlay/machine/overlay_fluid_output");
     public static final ResourceLocation ITEM_OUTPUT_OVERLAY = GTPM.id("block/overlay/machine/overlay_item_output");
+
+    private static final AABB OUTPUT_OVERLAY_BOUNDS = new AABB(0, 0, 0, 1, 1, 1).inflate(0.006f);
+    private static final AABB AUTO_OUTPUT_OVERLAY_BOUNDS = new AABB(0, 0, 0, 1, 1, 1).inflate(0.008f);
 
     private static @Nullable TextureAtlasSprite pipeOverlaySprite;
     private static @Nullable TextureAtlasSprite fluidOutputOverlaySprite;
@@ -264,20 +268,24 @@ public final class MachineModel extends BaseBakedModel implements ICoverableRend
         if (outputTrait != null && outputTrait.supportsAutoOutputItems()) {
             var itemFace = outputTrait.getItemOutputDirection();
             if (itemFace != null && side == itemFace) {
-                quads.add(StaticFaceBakery.bakeFace(StaticFaceBakery.OUTPUT_OVERLAY, side, pipeOverlaySprite));
+                quads.add(QuadUtils.boxFace(OUTPUT_OVERLAY_BOUNDS, side,
+                        new MaterialInfo(pipeOverlaySprite, -1, true, true), BlockModelRotation.X0_Y0, 0, true).quad());
                 if (outputTrait.isAutoOutputItems()) {
-                    quads.add(StaticFaceBakery.bakeFace(StaticFaceBakery.AUTO_OUTPUT_OVERLAY, side,
-                            itemOutputOverlaySprite, BlockModelRotation.X0_Y0, -101, 15, true, true));
+                    quads.add(QuadUtils.boxFace(AUTO_OUTPUT_OVERLAY_BOUNDS, side,
+                            new MaterialInfo(itemOutputOverlaySprite, -101, true, true),
+                            BlockModelRotation.X0_Y0, 15, true).quad());
                 }
             }
         }
         if (outputTrait != null && outputTrait.supportsAutoOutputFluids()) {
             var fluidFace = outputTrait.getFluidOutputDirection();
             if (fluidFace != null && side == fluidFace) {
-                quads.add(StaticFaceBakery.bakeFace(StaticFaceBakery.OUTPUT_OVERLAY, side, pipeOverlaySprite));
+                quads.add(QuadUtils.boxFace(OUTPUT_OVERLAY_BOUNDS, side,
+                        new MaterialInfo(pipeOverlaySprite, -1, true, true), BlockModelRotation.X0_Y0, 0, true).quad());
                 if (outputTrait.isAutoOutputFluids()) {
-                    quads.add(StaticFaceBakery.bakeFace(StaticFaceBakery.AUTO_OUTPUT_OVERLAY, side,
-                            fluidOutputOverlaySprite, BlockModelRotation.X0_Y0, -101, 15, true, true));
+                    quads.add(QuadUtils.boxFace(AUTO_OUTPUT_OVERLAY_BOUNDS, side,
+                            new MaterialInfo(fluidOutputOverlaySprite, -101, true, true),
+                            BlockModelRotation.X0_Y0, 15, true).quad());
                 }
             }
         }
