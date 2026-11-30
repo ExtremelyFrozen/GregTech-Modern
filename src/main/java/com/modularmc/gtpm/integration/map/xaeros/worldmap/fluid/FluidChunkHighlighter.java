@@ -7,6 +7,8 @@ import com.modularmc.gtpm.integration.map.GroupingMapRenderer;
 import com.modularmc.gtpm.integration.map.layer.builtin.FluidRenderLayer;
 import com.modularmc.gtpm.integration.map.xaeros.XaerosRenderer;
 
+import com.modularmc.mmclutils.utils.ColorUtils;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -55,7 +57,7 @@ public class FluidChunkHighlighter extends ChunkHighlighter {
         if (!material.isNull()) {
             color = material.getMaterialARGB();
         }
-        color = (color & 0xFF) << 24 | (color >> 8 & 0xFF) << 16 | (color >> 16 & 0xFF) << 8;
+        color = ColorUtils.argbToRgba(ColorUtils.swapRedBlue(color)) & 0xFFFFFF00;
 
         int centerColor = color | 255 * FILL_OPACITY / 100;
         int sideColor = color | 255 * BORDER_OPACITY / 100;

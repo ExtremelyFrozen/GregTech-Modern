@@ -6,6 +6,8 @@ import com.modularmc.gtpm.api.gui.misc.ProspectorMode;
 import com.modularmc.gtpm.integration.map.GroupingMapRenderer;
 import com.modularmc.gtpm.integration.map.xaeros.XaerosRenderer;
 
+import com.modularmc.mmclutils.utils.ColorUtils;
+
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -47,7 +49,7 @@ public class FluidChunkHighlighter extends ChunkHighlighter {
         if (!material.isNull()) {
             color = material.getMaterialARGB();
         }
-        color = (color & 0xFF) << 24 | (color >> 8 & 0xFF) << 16 | (color >> 16 & 0xFF) << 8;
+        color = ColorUtils.argbToRgba(ColorUtils.swapRedBlue(color)) & 0xFFFFFF00;
 
         int fillOpacity = 25;
         int borderOpacity = 50;
