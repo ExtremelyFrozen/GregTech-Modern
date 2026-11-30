@@ -4492,7 +4492,7 @@
 <h1 id="_1">文档之外</h1>
 <h2 id="gregtech-post-modern-1211">GregTech Post Modern 1.21.1</h2>
 <ul>
-<li>在 Java 附属模组中，使用 <code>Material.Builder</code> 定义材料，使用 <code>GTRegistrate</code> 注册，使用 <code>GTRecipeBuilder</code> 生成配方。<a href="https://github.com/ModularMCLib/GregTech-Post-Modern/blob/1.21/src/main/java/com/modularmclib/gtpm/api/data/chemical/material/Material.java">Material</a> · <a href="https://github.com/ModularMCLib/GregTech-Post-Modern/blob/1.21/src/main/java/com/modularmclib/gtpm/api/registry/registrate/GTRegistrate.java">GTRegistrate</a> · <a href="https://github.com/ModularMCLib/GregTech-Post-Modern/blob/1.21/src/main/java/com/modularmclib/gtpm/data/recipe/builder/GTRecipeBuilder.java">GTRecipeBuilder</a></li>
+<li>在 Java 附属模组中，通过自己的 <code>GTRegistrate</code> 声明和注册材料，使用 <code>GTRecipeBuilder</code> 生成配方。 <a href="../Materials-and-Elements/01-Material-Creation/">材料注册</a> · <a href="https://github.com/ModularMCLib/GregTech-Post-Modern/blob/1.21/src/main/java/com/modularmclib/gtpm/data/recipe/builder/GTRecipeBuilder.java">GTRecipeBuilder</a></li>
 <li>附属模组通过机器注册器加入命名结构，并从 <code>multiblock/&lt;命名空间&gt;/</code> 加载结构资源。 <a href="../Other-Topics/Multiblock-Structures/">多方块结构文件</a> · <a href="https://github.com/ModularMCLib/GregTech-Post-Modern/blob/1.21/src/main/resources/multiblock/gtpm/json/primitive_blast_furnace.json">原始高炉结构 JSON</a></li>
 <li>数据包可以使用 <code>gtpm</code> 配方序列化器、世界生成特征和标签。参考内置的世界生成 JSON 或配方数据模型。<a href="https://github.com/ModularMCLib/GregTech-Post-Modern/tree/1.21/src/generated/resources/data/gtpm/worldgen">世界生成资源</a> · <a href="https://github.com/ModularMCLib/GregTech-Post-Modern/blob/1.21/src/main/java/com/modularmclib/gtpm/api/recipe/GTRecipeDefinition.java">GTRecipeDefinition</a></li>
 </ul>

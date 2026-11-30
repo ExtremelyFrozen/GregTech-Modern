@@ -4624,7 +4624,7 @@
 </tr>
 <tr>
 <td><code>gtpm:part</code></td>
-<td><code>abilities</code> 指定舱室能力，例如 <code>input_energy</code> 或 <code>import_fluids</code>。</td>
+<td><code>abilities</code> 指定同用一组数量限制的能力。<code>parts</code> 按顺序声明多项，各项可分别填写全局和分层限额及预览数量。</td>
 </tr>
 <tr>
 <td><code>gtpm:concatenated</code></td>
@@ -4636,6 +4636,17 @@
 </tr>
 </tbody>
 </table>
+<p>在槽位按顺序填写允许的能力、数量和预览数量。下例允许一到两个普通能源仓、物品输入总线和一个维护仓。修改配方 IO 时需要在结构文件中同步调整仓室。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gtpm:part"</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">"parts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"abilities"</span><span class="p">:</span><span class="w"> </span><span class="s2">"input_energy"</span><span class="p">,</span><span class="w"> </span><span class="nt">"minCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"maxCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"previewCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"abilities"</span><span class="p">:</span><span class="w"> </span><span class="s2">"import_items"</span><span class="p">,</span><span class="w"> </span><span class="nt">"previewCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"abilities"</span><span class="p">:</span><span class="w"> </span><span class="s2">"maintenance"</span><span class="p">,</span><span class="w"> </span><span class="nt">"minCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"maxCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="p">]</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">}</span>
+</code></pre></div>
+<p>槽位只有一组仓室规则时，可以直接在 <code>gtpm:part</code> 中写 <code>abilities</code> 和数量。跨槽位声明的相同数量规则共享计数。内置结构中声明的维护仓需恰好安装一个，<code>enableMaintenance</code> 控制维护故障及其运行影响。</p>
 <p>用 <code>facts</code> 标记谓词产生的事实，再用顶层 <code>constraints</code> 的 <code>count</code> 约束统计这些事实。数量条件填写 <code>fact</code>、<code>min</code>、<code>max</code> 和 <code>scope</code>。作用域可覆盖全结构（<code>all</code>）、片段（<code>fragment:&lt;id&gt;</code>）、节点（<code>node:&lt;id&gt;</code>）或重复段（<code>repeat:&lt;id&gt;</code>）。终端与 JEI、EMI 的预览规划会使用同一套候选和数量规则。</p>
 <p>附属模组可以声明新的谓词类型和材料来源。 <a href="../../../Development/General-Topics/Multiblock-Structures/">多方块开发接口</a></p>
 
