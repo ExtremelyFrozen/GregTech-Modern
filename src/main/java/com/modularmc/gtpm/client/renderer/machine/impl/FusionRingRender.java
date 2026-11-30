@@ -5,8 +5,9 @@ import com.modularmc.gtpm.client.bloom.*;
 import com.modularmc.gtpm.client.renderer.GTRenderTypes;
 import com.modularmc.gtpm.client.renderer.machine.DynamicRender;
 import com.modularmc.gtpm.client.renderer.machine.DynamicRenderType;
-import com.modularmc.gtpm.client.util.RenderBufferHelper;
 import com.modularmc.gtpm.common.machine.multiblock.electric.FusionReactorMachine;
+
+import com.modularmc.mmclutils.client.render.geometry.MeshPrimitives;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
@@ -22,7 +23,9 @@ import net.neoforged.api.distmarker.OnlyIn;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.serialization.MapCodec;
+import it.unimi.dsi.fastutil.floats.FloatArrayList;
 import lombok.RequiredArgsConstructor;
+import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 
 import static net.minecraft.util.FastColor.ARGB32.*;
@@ -35,6 +38,12 @@ public class FusionRingRender extends DynamicRender<FusionReactorMachine, Fusion
     // spotless:on
 
     public static final float FADEOUT = 60;
+
+    private static final int RING_SEGMENTS = 20;
+    private static final int TUBE_SIDES = 10;
+    private static final float TUBE_RADIUS = 0.2f;
+    private static final float RING_RADIUS = 6;
+    private static final float[] RING_VERTICES = buildRingVertices();
 
     public FusionRingRender() {}
 
@@ -97,16 +106,54 @@ public class FusionRingRender extends DynamicRender<FusionReactorMachine, Fusion
         float g = Mth.lerp(lerpFactor, green(machine.lastColor), 255) / 255f;
         float b = Mth.lerp(lerpFactor, blue(machine.lastColor), 255) / 255f;
 
-        RenderBufferHelper.renderRing(stack, buffer,
-                back.getStepX() * 7 + 0.5F,
-                back.getStepY() * 7 + 0.5F,
-                back.getStepZ() * 7 + 0.5F,
-                6, 0.2F, 10, 20,
-                r, g, b, alpha, axis);
+        float centerX = back.getStepX() * 7 + 0.5f;
+        float centerY = back.getStepY() * 7 + 0.5f;
+        float centerZ = back.getStepZ() * 7 + 0.5f;
+        Matrix4f pose = stack.last().pose();
+        for (int i = 0; i < RING_VERTICES.length; i += 3) {
+            float x = RING_VERTICES[i];
+            float y = RING_VERTICES[i + 1];
+            float z = RING_VERTICES[i + 2];
+            switch (axis) {
+                case X -> buffer.addVertex(pose, centerX + y, centerY + x, centerZ + z).setColor(r, g, b, alpha);
+                case Y -> buffer.addVertex(pose, centerX + x, centerY + y, centerZ + z).setColor(r, g, b, alpha);
+                case Z -> buffer.addVertex(pose, centerX + z, centerY + x, centerZ + y).setColor(r, g, b, alpha);
+            }
+        }
 
         RenderSystem.enableCull();
         RenderSystem.enableDepthTest();
         RenderSystem.depthFunc(GL11.GL_LEQUAL);
+    }
+
+    private static float[] buildRingVertices() {
+        var ring = sampleCircle(1, RING_SEGMENTS);
+        var tube = sampleCircle(TUBE_RADIUS, TUBE_SIDES);
+        var vertices = new float[RING_SEGMENTS * (TUBE_SIDES + 1) * 6];
+        int vertex = 0;
+        for (int edge = 0; edge < ring.size(); edge += 4) {
+            // Use each tube edge's endpoint and repeat the first one to close the strip.
+            for (int side = 0; side <= TUBE_SIDES; side++) {
+                int tubeEnd = side % TUBE_SIDES * 4 + 2;
+                float radius = RING_RADIUS + tube.getFloat(tubeEnd);
+                float height = tube.getFloat(tubeEnd + 1);
+                for (int point = edge; point < edge + 4; point += 2) {
+                    vertices[vertex++] = ring.getFloat(point + 1) * radius;
+                    vertices[vertex++] = height;
+                    vertices[vertex++] = ring.getFloat(point) * radius;
+                }
+            }
+        }
+        return vertices;
+    }
+
+    private static FloatArrayList sampleCircle(float radius, int segments) {
+        var points = new FloatArrayList(segments * 4);
+        MeshPrimitives.circle(Direction.Axis.Z, radius, segments, (x, y, z) -> {
+            points.add(x);
+            points.add(y);
+        });
+        return points;
     }
 
     @Override
