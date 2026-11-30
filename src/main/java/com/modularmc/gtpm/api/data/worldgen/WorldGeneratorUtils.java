@@ -28,8 +28,6 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 
 import java.util.*;
 import java.util.Map.Entry;
-import java.util.function.Consumer;
-import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
@@ -101,16 +99,6 @@ public class WorldGeneratorUtils {
                 Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (a, b) -> a, Object2ObjectOpenHashMap::new)));
     }
 
-    public static <T> Map<ChunkPos, List<BlockPos>> groupByChunks(Collection<BlockPos> positions) {
-        return positions.stream().collect(Collectors.groupingBy(ChunkPos::new));
-    }
-
-    public static Collection<ChunkPos> getChunks(Collection<BlockPos> positions) {
-        return positions.stream()
-                .collect(Collectors.groupingBy(ChunkPos::new))
-                .keySet();
-    }
-
     public static void generateChunks(WorldGenLevel level, ChunkStatus requiredStatus, Collection<ChunkPos> chunks) {
         List<ChunkPos> previouslyUnloadedChunks = new ObjectArrayList<>();
         var chunkSource = level.getChunkSource();
@@ -128,20 +116,6 @@ public class WorldGeneratorUtils {
         if (level instanceof ServerLevel serverLevel) {
             previouslyUnloadedChunks.forEach(chunk -> serverLevel.unload(serverLevel.getChunk(chunk.x, chunk.z)));
         }
-    }
-
-    public static Optional<BlockPos> findBlockPos(BlockPos initialPos, Predicate<BlockPos> predicate,
-                                                  Consumer<BlockPos.MutableBlockPos> step, int maxSteps) {
-        var currentPos = initialPos.mutable();
-
-        while (maxSteps-- >= 0) {
-            step.accept(currentPos);
-
-            if (predicate.test(currentPos))
-                return Optional.of(currentPos.immutable());
-        }
-
-        return Optional.empty();
     }
 
     public static void invalidateOreVeinCache() {

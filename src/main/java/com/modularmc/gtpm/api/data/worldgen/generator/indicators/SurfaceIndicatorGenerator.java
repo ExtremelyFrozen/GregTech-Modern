@@ -1,13 +1,15 @@
 package com.modularmc.gtpm.api.data.worldgen.generator.indicators;
 
 import com.modularmc.gtpm.api.data.chemical.material.Material;
-import com.modularmc.gtpm.api.data.worldgen.WorldGeneratorUtils;
 import com.modularmc.gtpm.api.data.worldgen.generator.IndicatorGenerator;
 import com.modularmc.gtpm.api.data.worldgen.ores.GeneratedVeinMetadata;
 import com.modularmc.gtpm.api.data.worldgen.ores.OreIndicatorPlacer;
 import com.modularmc.gtpm.api.registry.GTRegistries;
 import com.modularmc.gtpm.api.sync_system.FieldCodecs;
 import com.modularmc.gtpm.common.data.GTMaterialBlocks;
+
+import com.modularmc.mmclutils.api.level.BlockSearch;
+import com.modularmc.mmclutils.utils.BlockPosUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,6 +32,9 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMaps;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.function.TriFunction;
@@ -40,7 +45,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @NoArgsConstructor
@@ -131,11 +135,13 @@ public class SurfaceIndicatorGenerator extends IndicatorGenerator {
         var positions = positionStream
                 .filter(pos -> pos.equals(center) || random.nextFloat() <= density)
                 .filter(pos -> Math.sqrt(pos.distSqr(center)) <= radius)
-                .toList();
+                .collect(ObjectArrayList.toList());
 
-        return WorldGeneratorUtils.groupByChunks(positions).entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey,
-                        entry -> createPlacer(level, entry.getValue(), blockState)));
+        var chunks = BlockPosUtils.groupByChunks(positions);
+        var placers = new Object2ObjectOpenHashMap<ChunkPos, OreIndicatorPlacer>(chunks.size());
+        Long2ObjectMaps.fastForEach(chunks, entry -> placers.put(new ChunkPos(entry.getLongKey()),
+                createPlacer(level, entry.getValue(), blockState)));
+        return placers;
     }
 
     private OreIndicatorPlacer createPlacer(WorldGenLevel level, List<BlockPos> positionsWithoutY,
@@ -191,7 +197,7 @@ public class SurfaceIndicatorGenerator extends IndicatorGenerator {
                 block -> getBlockState(block, Direction.DOWN)),
 
         ABOVE(
-                (level, access, initialPos) -> WorldGeneratorUtils.findBlockPos(
+                (level, access, initialPos) -> BlockSearch.findBlockPos(
                         initialPos,
                         pos -> access.getBlockState(pos).isAir() &&
                                 access.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP),
@@ -200,7 +206,7 @@ public class SurfaceIndicatorGenerator extends IndicatorGenerator {
                 block -> getBlockState(block, Direction.DOWN)),
 
         BELOW(
-                (level, access, initialPos) -> WorldGeneratorUtils.findBlockPos(
+                (level, access, initialPos) -> BlockSearch.findBlockPos(
                         initialPos,
                         pos -> access.getBlockState(pos).isAir() &&
                                 access.getBlockState(pos.above()).isFaceSturdy(level, pos.above(), Direction.DOWN),
