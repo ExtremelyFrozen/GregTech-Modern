@@ -21,7 +21,6 @@
 		"client.MultiPlayerGameModeMixin",
 		"client.PlayerSkinAccessor",
 		"client.RenderStateShardAccessor",
-		"client.TextureAtlasMixin",
 		"client.VariantDeserializerMixin",
 		"client.VertexConsumerMixin",
 		"client.bloom.LevelRendererAccessor",

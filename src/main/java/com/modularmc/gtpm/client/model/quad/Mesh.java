@@ -1,10 +1,9 @@
 package com.modularmc.gtpm.client.model.quad;
 
+import com.modularmc.mmclutils.client.model.QuadUtils;
 import com.modularmc.mmclutils.client.texture.SpriteLookup;
 
 import net.minecraft.client.renderer.block.model.BakedQuad;
-
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -56,9 +55,7 @@ public class Mesh {
     }
 
     public List<BakedQuad> toBlockBakedQuads() {
-        SpriteLookup lookup = AtlasSpriteLookup.blockAtlas();
-        var result = new ObjectArrayList<BakedQuad>(data.length / EncodingFormat.QUAD_STRIDE);
-        forEach(quad -> result.add(quad.toBlockBakedQuad(lookup)));
-        return result;
+        return QuadUtils.bakeQuads(SpriteLookup.blockAtlas(), data.length / EncodingFormat.QUAD_STRIDE,
+                this::forEach, QuadView::toBakedQuad);
     }
 }

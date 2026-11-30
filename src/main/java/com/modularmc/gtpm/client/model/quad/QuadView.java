@@ -17,7 +17,7 @@ package com.modularmc.gtpm.client.model.quad;
 
 import com.modularmc.gtpm.client.util.quad.GeometryHelper;
 
-import com.modularmc.mmclutils.client.texture.SpriteLookup;
+import com.modularmc.mmclutils.client.model.QuadUvView;
 
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -43,7 +43,7 @@ import static com.modularmc.gtpm.client.model.quad.EncodingFormat.*;
  * @implNote Base class for all quads / quad makers. Handles the ugly bits of maintaining and encoding the quad state.
  */
 @Accessors(fluent = true, chain = true)
-public class QuadView {
+public class QuadView implements QuadUvView {
 
     /**
      * See {@link MutableQuadView#nominalFace(Direction)}.
@@ -345,6 +345,7 @@ public class QuadView {
     /**
      * Retrieve horizontal texture coordinates.
      */
+    @Override
     public float u(int vertexIndex) {
         return Float.intBitsToFloat(data[baseIndex + vertexIndex * VERTEX_STRIDE + VERTEX_U]);
     }
@@ -352,6 +353,7 @@ public class QuadView {
     /**
      * Retrieve vertical texture coordinates.
      */
+    @Override
     public float v(int vertexIndex) {
         return Float.intBitsToFloat(data[baseIndex + vertexIndex * VERTEX_STRIDE + VERTEX_V]);
     }
@@ -387,15 +389,5 @@ public class QuadView {
         int[] vertexData = new int[QUAD_STRIDE];
         toVanilla(vertexData, 0);
         return new BakedQuad(vertexData, tintIndex(), lightFace(), sprite, shade());
-    }
-
-    public BakedQuad toBlockBakedQuad() {
-        return toBlockBakedQuad(AtlasSpriteLookup.blockAtlas());
-    }
-
-    BakedQuad toBlockBakedQuad(SpriteLookup lookup) {
-        float centerU = (u(0) + u(1) + u(2) + u(3)) * 0.25f;
-        float centerV = (v(0) + v(1) + v(2) + v(3)) * 0.25f;
-        return toBakedQuad(lookup.find(centerU, centerV));
     }
 }
