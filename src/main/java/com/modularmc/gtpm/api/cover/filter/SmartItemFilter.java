@@ -78,7 +78,8 @@ public class SmartItemFilter implements ItemFilter {
         };
     }
 
-    private void setFilterMode(SmartFilteringMode filterMode) {
+    /** Changes the matching recipe type and persists the selection to the filter item. */
+    public void setFilterMode(SmartFilteringMode filterMode) {
         this.filterMode = filterMode;
         onUpdated.accept(this);
     }

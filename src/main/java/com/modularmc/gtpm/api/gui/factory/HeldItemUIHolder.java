@@ -36,6 +36,11 @@ public interface HeldItemUIHolder {
      */
     ItemStack getOpenedStack();
 
+    /** Checks whether the stack in the opening hand still belongs to this editor. */
+    default boolean isHoldingOpenedStack() {
+        return ItemStack.matches(getHeld(), getOpenedStack());
+    }
+
     /** Returns stack-owned annotated state for this opening, or null for items without a sync provider. */
     @Nullable
     ItemSyncHolder getSyncHolder();

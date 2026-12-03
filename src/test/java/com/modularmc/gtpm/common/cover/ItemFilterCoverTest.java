@@ -23,6 +23,8 @@ import net.neoforged.testframework.annotation.ForEachTest;
 import net.neoforged.testframework.annotation.TestHolder;
 import net.neoforged.testframework.gametest.EmptyTemplate;
 
+import java.util.List;
+
 @PrefixGameTestTemplate(false)
 @GameTestHolder(GTPM.MOD_ID)
 @ForEachTest(groups = "coverTests")
@@ -30,8 +32,7 @@ public class ItemFilterCoverTest {
 
     private static ItemStack makeDiamondFilter() {
         ItemStack stack = GTItems.ITEM_FILTER.asStack();
-        SimpleItemFilter filter = SimpleItemFilter.loadFilter(stack);
-        filter.getMatches()[0] = Items.DIAMOND.getDefaultInstance();
+        SimpleItemFilter filter = new SimpleItemFilter(false, false, List.of(Items.DIAMOND.getDefaultInstance()));
         stack.set(GTDataComponents.SIMPLE_ITEM_FILTER, filter);
         return stack;
     }
