@@ -56,6 +56,10 @@ public class GTRecipes {
             }
         };
 
+        ItemMaterialData.withRecipeMaterialInfo(() -> generateRecipes(consumer));
+    }
+
+    private static void generateRecipes(RecipeOutput consumer) {
         // Decomposition info loading
         ItemMaterialData.reinitializeMaterialData();
         MaterialInfoLoader.init();
@@ -108,8 +112,8 @@ public class GTRecipes {
         AddonFinder.getAddonList().forEach(addon -> addon.addRecipes(consumer));
 
         // Must run recycling recipes very last
+        ItemMaterialData.resolveItemMaterialInfos();
         RecyclingRecipes.init(consumer);
-        ItemMaterialData.resolveItemMaterialInfos(consumer);
     }
 
     /*
