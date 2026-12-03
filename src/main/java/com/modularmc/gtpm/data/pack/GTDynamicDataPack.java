@@ -4,8 +4,6 @@ import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.addon.AddonFinder;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 
-import com.lowdragmc.lowdraglib2.Platform;
-
 import net.minecraft.SharedConstants;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
@@ -122,18 +120,14 @@ public class GTDynamicDataPack implements PackResources {
 
     public static <T, R> void addDataMap(DataMapType<R, T> type, DataMapProvider.Builder<T, R> builder,
                                          HolderLookup.Provider provider) {
-        ResourceLocation dataMapId = type.id()
-                .withPrefix(DataMapLoader.getFolderLocation(type.registryKey().location()) + "/");
+        ResourceLocation dataMapId = FileToIdConverter
+                .json(DataMapLoader.PATH + "/" + DataMapLoader.getFolderLocation(type.registryKey().location()))
+                .idToFile(type.id());
 
         JsonElement dataMapJson = DataMapFile.codec(type.registryKey(), type)
                 .encodeStart(provider.createSerializationContext(JsonOps.INSTANCE), builder.build().carrier())
                 .getOrThrow();
-        byte[] dataMapBytes = dataMapJson.toString().getBytes(StandardCharsets.UTF_8);
-        Path parent = Platform.getGamePath().resolve(GTPM.MOD_ID + "/dumped/data");
-        if (GTPMConfigHolder.INSTANCE.dev.dumpRecipes) {
-            writeJson(dataMapId, parent, dataMapBytes);
-        }
-        addResource(dataMapId, dataMapBytes);
+        addResource(dataMapId, dataMapJson);
     }
 
     /**
