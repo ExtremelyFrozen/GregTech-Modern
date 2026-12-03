@@ -4,7 +4,10 @@ import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.element.GTPhantomItemSlotElement;
 import com.modularmc.gtpm.api.gui.element.GTToggleButtonElement;
 import com.modularmc.gtpm.api.gui.texture.IGuiTexture;
+import com.modularmc.gtpm.api.item.datacomponents.LargeItemContent;
 import com.modularmc.gtpm.api.sync_system.FieldCodecs;
+import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
+import com.modularmc.gtpm.api.sync_system.managed.ISyncAnnotated;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -12,7 +15,6 @@ import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import net.minecraft.world.item.ItemStack;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -23,48 +25,80 @@ import java.util.function.Consumer;
 
 import static com.modularmc.gtpm.api.gui.UITemplate.setBounds;
 
-public class SimpleItemFilter implements ItemFilter {
+public class SimpleItemFilter implements ItemFilter, ISyncAnnotated {
 
-    public static final Codec<SimpleItemFilter> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.BOOL.fieldOf("is_blacklist").forGetter(val -> val.isBlackList),
-            Codec.BOOL.fieldOf("ignore_components").forGetter(val -> val.ignoreNbt),
-            ItemStack.OPTIONAL_CODEC.listOf().fieldOf("matches").forGetter(val -> Arrays.stream(val.matches).toList()))
-            .apply(instance, SimpleItemFilter::new));
+    public static final Codec<SimpleItemFilter> CODEC = FieldCodecs.createCodec(SimpleItemFilter::new);
 
     static {
         FieldCodecs.register(SimpleItemFilter.class, CODEC);
     }
 
     @Getter
+    @SaveField
     protected boolean isBlackList;
     @Getter
+    @SaveField
     protected boolean ignoreNbt;
-    @Getter
-    protected ItemStack[] matches = new ItemStack[9];
+    @SaveField
+    private LargeItemContent[] storedMatches = new LargeItemContent[9];
 
     protected Consumer<SimpleItemFilter> itemWriter = filter -> {};
     protected Consumer<SimpleItemFilter> onUpdated = filter -> itemWriter.accept(filter);
 
     @Getter
-    protected int maxStackSize;
+    protected int maxStackSize = 1;
 
     private final List<GTPhantomItemSlotElement> matchSlots = new ArrayList<>();
 
     protected SimpleItemFilter() {
-        Arrays.fill(matches, ItemStack.EMPTY);
-        maxStackSize = 1;
+        Arrays.fill(storedMatches, LargeItemContent.EMPTY);
     }
 
     public SimpleItemFilter(boolean isBlackList, boolean ignoreNbt, List<ItemStack> matches) {
         this.isBlackList = isBlackList;
         this.ignoreNbt = ignoreNbt;
-        this.matches = matches.toArray(ItemStack[]::new);
+        Arrays.setAll(storedMatches, i -> i < matches.size() ? storeMatch(matches.get(i)) : LargeItemContent.EMPTY);
     }
 
     public static SimpleItemFilter loadFilter(ItemStack itemStack) {
-        SimpleItemFilter handler = itemStack.getOrDefault(GTDataComponents.SIMPLE_ITEM_FILTER, new SimpleItemFilter());
-        handler.itemWriter = filter -> itemStack.set(GTDataComponents.SIMPLE_ITEM_FILTER, filter);
+        var saved = itemStack.get(GTDataComponents.SIMPLE_ITEM_FILTER);
+        var handler = saved == null ? new SimpleItemFilter() : saved.copyConfiguration();
+        handler.itemWriter = filter -> itemStack.set(GTDataComponents.SIMPLE_ITEM_FILTER, filter.copyConfiguration());
         return handler;
+    }
+
+    private SimpleItemFilter copyConfiguration() {
+        return new SimpleItemFilter(isBlackList, ignoreNbt, Arrays.asList(getMatches()));
+    }
+
+    /** Returns a copy of the configured matches, including their saved quantities. */
+    public ItemStack[] getMatches() {
+        var matches = new ItemStack[9];
+        Arrays.setAll(matches, this::matchStack);
+        return matches;
+    }
+
+    private ItemStack matchStack(int index) {
+        if (index >= storedMatches.length) return ItemStack.EMPTY;
+        var match = storedMatches[index];
+        return match.stored().copyWithCount((int) Math.min(match.amount(), Integer.MAX_VALUE));
+    }
+
+    private static LargeItemContent storeMatch(ItemStack stack) {
+        return stack.isEmpty() ? LargeItemContent.EMPTY : new LargeItemContent(stack.copyWithCount(1), stack.getCount());
+    }
+
+    /** Applies settings from the editor using this filter's current per-slot limit. */
+    public void applyConfiguration(SimpleItemFilter configuration) {
+        isBlackList = configuration.isBlackList;
+        ignoreNbt = configuration.ignoreNbt;
+        for (int i = 0; i < storedMatches.length; i++) {
+            var stack = configuration.matchStack(i);
+            if (!ItemStack.matches(matchStack(i), stack)) {
+                storedMatches[i] = storeMatch(stack.copyWithCount(Math.min(stack.getCount(), maxStackSize)));
+            }
+        }
+        onUpdated.accept(this);
     }
 
     @Override
@@ -77,7 +111,7 @@ public class SimpleItemFilter implements ItemFilter {
 
     @Override
     public boolean isBlank() {
-        return !isBlackList && !ignoreNbt && Arrays.stream(matches).allMatch(ItemStack::isEmpty);
+        return !isBlackList && !ignoreNbt && Arrays.stream(storedMatches).allMatch(match -> match.amount() == 0);
     }
 
     public void setBlackList(boolean blackList) {
@@ -110,16 +144,16 @@ public class SimpleItemFilter implements ItemFilter {
 
     private GTPhantomItemSlotElement createMatchSlot(int index, int x, int y) {
         GTPhantomItemSlotElement slot = new GTPhantomItemSlotElement(
-                () -> matches[index],
+                () -> matchStack(index),
                 stack -> syncMatchSlot(index, stack),
-                () -> maxStackSize);
+                () -> maxStackSize).enableCursorInput();
         matchSlots.add(slot);
         setBounds(slot, x, y, 18, 18);
         return slot;
     }
 
     private void syncMatchSlot(int index, ItemStack stack) {
-        matches[index] = stack;
+        storedMatches[index] = storeMatch(stack);
         onUpdated.accept(this);
     }
 
@@ -146,30 +180,17 @@ public class SimpleItemFilter implements ItemFilter {
     }
 
     public int getTotalConfiguredItemCount(ItemStack itemStack) {
-        int totalCount = 0;
-
-        for (var candidate : matches) {
-            if (ignoreNbt) {
-                if (ItemStack.isSameItem(candidate, itemStack)) totalCount += candidate.getCount();
-            } else {
-                if (ItemStack.isSameItemSameComponents(candidate, itemStack)) totalCount += candidate.getCount();
-            }
+        long totalCount = 0;
+        for (var candidate : storedMatches) {
+            boolean matching = ignoreNbt ? ItemStack.isSameItem(candidate.stored(), itemStack) :
+                    ItemStack.isSameItemSameComponents(candidate.stored(), itemStack);
+            if (matching) totalCount += Math.min(candidate.amount(), maxStackSize);
         }
-
-        return totalCount;
+        return (int) Math.min(totalCount, Integer.MAX_VALUE);
     }
 
     public void setMaxStackSize(int maxStackSize) {
         this.maxStackSize = maxStackSize;
-
-        for (int i = 0; i < matches.length; i++) {
-            ItemStack match = matches[i];
-            if (match.isEmpty() || maxStackSize <= 0) {
-                matches[i] = ItemStack.EMPTY;
-            } else {
-                match.setCount(Math.min(match.getCount(), maxStackSize));
-            }
-        }
 
         for (GTPhantomItemSlotElement slot : matchSlots) {
             slot.refreshFromSupplier();
@@ -181,16 +202,14 @@ public class SimpleItemFilter implements ItemFilter {
         if (this == o) return true;
         if (!(o instanceof SimpleItemFilter that)) return false;
 
-        return isBlackList == that.isBlackList && ignoreNbt == that.ignoreNbt && maxStackSize == that.maxStackSize &&
-                Arrays.equals(matches, that.matches);
+        return isBlackList == that.isBlackList && ignoreNbt == that.ignoreNbt &&
+                Arrays.equals(storedMatches, that.storedMatches);
     }
 
     @Override
     public int hashCode() {
         int result = Boolean.hashCode(isBlackList);
         result = 31 * result + Boolean.hashCode(ignoreNbt);
-        result = 31 * result + Arrays.hashCode(matches);
-        result = 31 * result + maxStackSize;
-        return result;
+        return 31 * result + Arrays.hashCode(storedMatches);
     }
 }

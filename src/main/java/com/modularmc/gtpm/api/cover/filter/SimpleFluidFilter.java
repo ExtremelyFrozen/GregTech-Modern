@@ -5,6 +5,8 @@ import com.modularmc.gtpm.api.gui.element.GTPhantomFluidSlotElement;
 import com.modularmc.gtpm.api.gui.element.GTToggleButtonElement;
 import com.modularmc.gtpm.api.gui.texture.IGuiTexture;
 import com.modularmc.gtpm.api.sync_system.FieldCodecs;
+import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
+import com.modularmc.gtpm.api.sync_system.managed.ISyncAnnotated;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -13,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -24,22 +25,21 @@ import java.util.function.Consumer;
 
 import static com.modularmc.gtpm.api.gui.UITemplate.setBounds;
 
-public class SimpleFluidFilter implements FluidFilter {
+public class SimpleFluidFilter implements FluidFilter, ISyncAnnotated {
 
-    public static final Codec<SimpleFluidFilter> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.BOOL.fieldOf("is_blacklist").forGetter(val -> val.isBlackList),
-            Codec.BOOL.fieldOf("ignore_components").forGetter(val -> val.ignoreNbt),
-            FluidStack.OPTIONAL_CODEC.listOf().fieldOf("matches").forGetter(val -> Arrays.stream(val.matches).toList()))
-            .apply(instance, SimpleFluidFilter::new));
+    public static final Codec<SimpleFluidFilter> CODEC = FieldCodecs.createCodec(SimpleFluidFilter::new);
 
     static {
         FieldCodecs.register(SimpleFluidFilter.class, CODEC);
     }
     @Getter
+    @SaveField
     protected boolean isBlackList;
     @Getter
+    @SaveField
     protected boolean ignoreNbt;
     @Getter
+    @SaveField(nbtKey = "storedMatches")
     protected FluidStack[] matches = new FluidStack[9];
 
     protected Consumer<SimpleFluidFilter> itemWriter = filter -> {};
@@ -57,13 +57,31 @@ public class SimpleFluidFilter implements FluidFilter {
     protected SimpleFluidFilter(boolean isBlackList, boolean ignoreNbt, List<FluidStack> matches) {
         this.isBlackList = isBlackList;
         this.ignoreNbt = ignoreNbt;
-        this.matches = matches.toArray(FluidStack[]::new);
+        Arrays.setAll(this.matches, i -> i < matches.size() ? matches.get(i).copy() : FluidStack.EMPTY);
     }
 
     public static SimpleFluidFilter loadFilter(ItemStack itemStack) {
-        var handler = itemStack.getOrDefault(GTDataComponents.SIMPLE_FLUID_FILTER, new SimpleFluidFilter());
-        handler.itemWriter = filter -> itemStack.set(GTDataComponents.SIMPLE_FLUID_FILTER, filter);
+        var saved = itemStack.get(GTDataComponents.SIMPLE_FLUID_FILTER);
+        var handler = saved == null ? new SimpleFluidFilter() : saved.copyConfiguration();
+        handler.itemWriter = filter -> itemStack.set(GTDataComponents.SIMPLE_FLUID_FILTER, filter.copyConfiguration());
         return handler;
+    }
+
+    private SimpleFluidFilter copyConfiguration() {
+        return new SimpleFluidFilter(isBlackList, ignoreNbt, Arrays.asList(matches));
+    }
+
+    /** Applies settings from the editor using this filter's current per-slot limit. */
+    public void applyConfiguration(SimpleFluidFilter configuration) {
+        isBlackList = configuration.isBlackList;
+        ignoreNbt = configuration.ignoreNbt;
+        for (int i = 0; i < matches.length; i++) {
+            var stack = i < configuration.matches.length ? configuration.matches[i] : FluidStack.EMPTY;
+            if (!FluidStack.matches(matches[i], stack)) {
+                matches[i] = stack.copyWithAmount(Math.min(stack.getAmount(), maxStackSize));
+            }
+        }
+        onUpdated.accept(this);
     }
 
     @Override
@@ -111,7 +129,7 @@ public class SimpleFluidFilter implements FluidFilter {
         GTPhantomFluidSlotElement slot = new GTPhantomFluidSlotElement(
                 () -> matches[index],
                 fluidStack -> syncMatchSlot(index, fluidStack),
-                () -> maxStackSize);
+                () -> maxStackSize).enableCursorInput();
         fluidSlots.add(slot);
         setBounds(slot, x, y, 18, 18);
         return slot;
@@ -145,26 +163,19 @@ public class SimpleFluidFilter implements FluidFilter {
     }
 
     public int getTotalConfiguredFluidAmount(FluidStack fluidStack) {
-        int totalAmount = 0;
+        long totalAmount = 0;
 
         for (var candidate : matches) {
-            if (ignoreNbt) {
-                if (FluidStack.isSameFluid(candidate, fluidStack)) totalAmount += candidate.getAmount();
-            } else {
-                if (FluidStack.isSameFluidSameComponents(candidate, fluidStack)) totalAmount += candidate.getAmount();
-            }
+            boolean matching = ignoreNbt ? FluidStack.isSameFluid(candidate, fluidStack) :
+                    FluidStack.isSameFluidSameComponents(candidate, fluidStack);
+            if (matching) totalAmount += Math.min(candidate.getAmount(), maxStackSize);
         }
 
-        return totalAmount;
+        return (int) Math.min(totalAmount, Integer.MAX_VALUE);
     }
 
     public void setMaxStackSize(int maxStackSize) {
         this.maxStackSize = maxStackSize;
-
-        for (FluidStack match : matches) {
-            if (!match.isEmpty())
-                match.setAmount(Math.min(match.getAmount(), maxStackSize));
-        }
 
         for (GTPhantomFluidSlotElement slot : fluidSlots) {
             slot.refreshFromSupplier();
@@ -176,14 +187,22 @@ public class SimpleFluidFilter implements FluidFilter {
         if (this == o) return true;
         if (!(o instanceof SimpleFluidFilter that)) return false;
 
-        return isBlackList == that.isBlackList && ignoreNbt == that.ignoreNbt && Arrays.equals(matches, that.matches);
+        if (isBlackList != that.isBlackList || ignoreNbt != that.ignoreNbt || matches.length != that.matches.length)
+            return false;
+        for (int i = 0; i < matches.length; i++) {
+            if (!FluidStack.matches(matches[i], that.matches[i])) return false;
+        }
+        return true;
     }
 
     @Override
     public int hashCode() {
         int result = Boolean.hashCode(isBlackList);
         result = 31 * result + Boolean.hashCode(ignoreNbt);
-        result = 31 * result + Arrays.hashCode(matches);
+        for (FluidStack match : matches) {
+            result = 31 * result + FluidStack.hashFluidAndComponents(match);
+            result = 31 * result + match.getAmount();
+        }
         return result;
     }
 }

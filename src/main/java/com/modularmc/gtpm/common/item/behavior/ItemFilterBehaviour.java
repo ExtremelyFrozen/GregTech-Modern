@@ -1,5 +1,6 @@
 package com.modularmc.gtpm.common.item.behavior;
 
+import com.modularmc.gtpm.api.cover.filter.FilterHandler;
 import com.modularmc.gtpm.api.cover.filter.ItemFilter;
 import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
@@ -30,22 +31,22 @@ public record ItemFilterBehaviour(Function<ItemStack, ItemFilter> filterCreator)
 
     @Override
     public boolean canCreateUI(HeldItemUIHolder holder, Player entityPlayer) {
-        return ItemStack.isSameItem(holder.getHeld(), holder.getOpenedStack());
+        return entityPlayer.level().isClientSide() || holder.isHoldingOpenedStack();
     }
 
     @Override
     public boolean isUIStillValid(HeldItemUIHolder holder, Player entityPlayer) {
-        return ItemStack.isSameItem(holder.getHeld(), holder.getOpenedStack());
+        return holder.isHoldingOpenedStack();
     }
 
     @Override
     public UI createUI(HeldItemUIHolder holder, Player entityPlayer) {
-        var held = holder.getHeld();
+        var held = holder.getOpenedStack();
         UIElement root = new UIElement();
         setBounds(root, 0, 0, 176, 157);
         root.style(style -> style.backgroundTexture(GuiTextures.BACKGROUND));
         root.addChild(createLabel(held.getDescriptionId()));
-        root.addChild(ItemFilter.loadFilter(held).openConfigurator((176 - 80) / 2, (60 - 55) / 2 + 15));
+        root.addChild(FilterHandler.openHeldConfigurator(holder, filterCreator, (176 - 80) / 2, (60 - 55) / 2 + 15));
         root.addChild(UITemplate.bindPlayerInventory(entityPlayer.getInventory(), GuiTextures.SLOT, 7, 75, true));
         return UI.of(root);
     }
