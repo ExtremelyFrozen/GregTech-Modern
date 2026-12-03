@@ -25,7 +25,7 @@ public class VirtualRedstone extends VirtualEntry {
     }
 
     public void addMember(UUID uuid) {
-        members.put(uuid, (short) 0);
+        members.putIfAbsent(uuid, (short) 0);
     }
 
     public void setSignal(UUID uuid, int signal) {

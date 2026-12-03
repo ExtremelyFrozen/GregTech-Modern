@@ -17,45 +17,50 @@ public abstract class ItemHandlerDelegate implements IItemHandlerModifiable {
         this.delegate = delegate;
     }
 
+    /** Returns the current target for a single inventory operation. */
+    protected IItemHandlerModifiable getDelegate() {
+        return delegate;
+    }
+
     //////////////////////////////////////
     // ****** OVERRIDE THESE ******//
     //////////////////////////////////////
 
     @Override
     public int getSlots() {
-        return delegate.getSlots();
+        return getDelegate().getSlots();
     }
 
     @Override
     @NotNull
     public ItemStack getStackInSlot(int slot) {
-        return delegate.getStackInSlot(slot);
+        return getDelegate().getStackInSlot(slot);
     }
 
     @Override
     public void setStackInSlot(int slot, @NotNull ItemStack stack) {
-        delegate.setStackInSlot(slot, stack);
+        getDelegate().setStackInSlot(slot, stack);
     }
 
     @Override
     @NotNull
     public ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
-        return delegate.insertItem(slot, stack, simulate);
+        return getDelegate().insertItem(slot, stack, simulate);
     }
 
     @Override
     @NotNull
     public ItemStack extractItem(int slot, int amount, boolean simulate) {
-        return delegate.extractItem(slot, amount, simulate);
+        return getDelegate().extractItem(slot, amount, simulate);
     }
 
     @Override
     public int getSlotLimit(int slot) {
-        return delegate.getSlotLimit(slot);
+        return getDelegate().getSlotLimit(slot);
     }
 
     @Override
     public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-        return delegate.isItemValid(slot, stack);
+        return getDelegate().isItemValid(slot, stack);
     }
 }

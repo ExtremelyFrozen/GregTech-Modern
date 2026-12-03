@@ -10,13 +10,13 @@ import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.element.GTItemSlotElement;
 import com.modularmc.gtpm.api.misc.virtualregistry.EntryTypes;
-import com.modularmc.gtpm.api.misc.virtualregistry.VirtualEnderRegistry;
 import com.modularmc.gtpm.api.misc.virtualregistry.VirtualEntry;
 import com.modularmc.gtpm.api.misc.virtualregistry.entries.VirtualItemStorage;
 import com.modularmc.gtpm.api.sync_system.SyncDataHolder;
 import com.modularmc.gtpm.api.sync_system.SyncFieldData;
 import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
+import com.modularmc.gtpm.api.transfer.item.ItemHandlerDelegate;
 import com.modularmc.gtpm.utils.GTTransferUtils;
 
 import com.modularmc.registrate.localization.MinecraftLocale;
@@ -32,6 +32,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
@@ -61,7 +62,7 @@ public class EnderItemLinkCover extends AbstractEnderLinkCover<VirtualItemStorag
 
     @SaveField
     @SyncToClient
-    protected VirtualItemStorage storage;
+    protected VirtualItemStorage storage = new VirtualItemStorage();
     protected int itemsLeftToTransferLastSecond;
     @Getter
     @SaveField
@@ -72,9 +73,6 @@ public class EnderItemLinkCover extends AbstractEnderLinkCover<VirtualItemStorag
         super(definition, coverHolder, attachedSide);
         itemsLeftToTransferLastSecond = TRANSFER_RATE * 20;
         filterHandler = FilterHandlers.item(this);
-        if (!coverHolder.isRemote())
-            setEntry(VirtualEnderRegistry.getInstance().getOrCreateEntry(getOwner(), EntryTypes.ENDER_ITEM,
-                    getChannelName()));
     }
 
     @Override
@@ -95,7 +93,6 @@ public class EnderItemLinkCover extends AbstractEnderLinkCover<VirtualItemStorag
     @Override
     protected void setEntry(VirtualEntry entry) {
         storage = (VirtualItemStorage) entry;
-        syncDataHolder.markClientSyncFieldDirty("storage");
     }
 
     @Override
@@ -154,11 +151,20 @@ public class EnderItemLinkCover extends AbstractEnderLinkCover<VirtualItemStorag
     protected UIElement addVirtualEntryElement(VirtualEntry entry, int x, int y, int width, int height,
                                                boolean canClick) {
         UIElement group = UITemplate.setBounds(new UIElement(), x, y, width, height);
-        for (int i = 0; i < ((VirtualItemStorage) entry).getHandler().getSlots(); i++) {
-            GTItemSlotElement slot = new GTItemSlotElement(((VirtualItemStorage) entry).getHandler(), i)
+        var initialHandler = ((VirtualItemStorage) entry).getHandler();
+        var channelHandler = new ItemHandlerDelegate(initialHandler) {
+
+            @Override
+            protected IItemHandlerModifiable getDelegate() {
+                return getEntry().getHandler();
+            }
+        };
+        for (int i = 0; i < initialHandler.getSlots(); i++) {
+            GTItemSlotElement slot = (canClick ? new GTItemSlotElement(channelHandler, i) : new GTItemSlotElement())
                     .setCanPutItems(canClick)
                     .setCanTakeItems(canClick)
                     .setBackgroundTexture(GuiTextures.SLOT);
+            if (!canClick) slot.setItem(initialHandler.getStackInSlot(i), false);
             group.addChild(UITemplate.setBounds(slot, 8 * i, 0, 18, 18));
         }
         return group;

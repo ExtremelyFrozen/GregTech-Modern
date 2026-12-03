@@ -10,7 +10,6 @@ import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.element.GTFluidSlotElement;
 import com.modularmc.gtpm.api.misc.virtualregistry.EntryTypes;
-import com.modularmc.gtpm.api.misc.virtualregistry.VirtualEnderRegistry;
 import com.modularmc.gtpm.api.misc.virtualregistry.VirtualEntry;
 import com.modularmc.gtpm.api.misc.virtualregistry.entries.VirtualTank;
 import com.modularmc.gtpm.api.sync_system.SyncFieldData;
@@ -71,7 +70,7 @@ public class EnderFluidLinkCover extends AbstractEnderLinkCover<VirtualTank> {
 
     @SaveField
     @SyncToClient
-    protected VirtualTank visualTank;
+    protected VirtualTank visualTank = new VirtualTank();
 
     @Getter
     @SaveField
@@ -83,8 +82,6 @@ public class EnderFluidLinkCover extends AbstractEnderLinkCover<VirtualTank> {
         super(definition, coverHolder, attachedSide);
         this.mBLeftToTransferLastSecond = TRANSFER_RATE * 20;
         filterHandler = FilterHandlers.fluid(this);
-        if (!coverHolder.isRemote()) setEntry(VirtualEnderRegistry.getInstance()
-                .getOrCreateEntry(getOwner(), EntryTypes.ENDER_FLUID, getChannelName()));
     }
 
     @Override
@@ -95,7 +92,6 @@ public class EnderFluidLinkCover extends AbstractEnderLinkCover<VirtualTank> {
     @Override
     protected void setEntry(VirtualEntry entry) {
         visualTank = (VirtualTank) entry;
-        syncDataHolder.markClientSyncFieldDirty("visualTank");
     }
 
     @Override
@@ -175,8 +171,21 @@ public class EnderFluidLinkCover extends AbstractEnderLinkCover<VirtualTank> {
     @Override
     protected UIElement addVirtualEntryElement(VirtualEntry entry, int x, int y, int width, int height,
                                                boolean canClick) {
-        GTFluidSlotElement tank = new GTFluidSlotElement()
-                .setFluidTank(((VirtualTank) entry).getFluidTank(), 0)
+        var initial = (VirtualTank) entry;
+        GTFluidSlotElement tank = new GTFluidSlotElement() {
+
+            private VirtualTank displayed = initial;
+
+            @Override
+            public void screenTick() {
+                if (canClick && displayed != getEntry()) {
+                    displayed = getEntry();
+                    setFluidTank(displayed.getFluidTank(), 0);
+                }
+                super.screenTick();
+            }
+        };
+        tank.setFluidTank(initial.getFluidTank(), 0)
                 .setAllowClickFilled(false)
                 .setAllowClickDrained(false)
                 .setBackgroundTexture(GuiTextures.FLUID_SLOT);
