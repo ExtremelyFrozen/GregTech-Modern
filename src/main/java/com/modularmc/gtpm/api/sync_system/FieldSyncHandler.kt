@@ -9,6 +9,8 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.Dynamic
 import org.jetbrains.annotations.ApiStatus
 
+import java.lang.invoke.VarHandle
+
 @ApiStatus.Internal
 object FieldSyncHandler {
 	@JvmStatic
@@ -49,6 +51,14 @@ object FieldSyncHandler {
 	fun applyValue(holder: Any, field: FieldSyncData, value: Any?) {
 		val current = field.handle.get(holder)
 		if (value === current) return
+		if (current is Array<*> && value is Array<*> && !field.handle.isAccessModeSupported(VarHandle.AccessMode.SET)) {
+			require(current.size == value.size) {
+				"Sync: expected ${current.size} elements for ${field.fieldName}, got ${value.size}"
+			}
+			// Tanks and slots may keep a reference to the array created with the machine.
+			System.arraycopy(value, 0, current, 0, current.size)
+			return
+		}
 		if (current != null && value != null && CollectionCodecs.update(current, value)) return
 		field.handle.set(holder, value)
 	}
