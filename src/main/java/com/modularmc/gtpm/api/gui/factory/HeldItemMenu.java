@@ -15,12 +15,19 @@ import org.jspecify.annotations.Nullable;
 /** Owns automatic item field synchronization and the final save when a held-item menu closes. */
 public final class HeldItemMenu extends ModularUIContainerMenu implements SyncMenu {
 
+    private final HeldItemUIHolderContext itemHolder;
     private final @Nullable ItemSyncHolder syncHolder;
 
     public HeldItemMenu(int containerId, Inventory inventory, HeldItemUIHolderContext holder) {
         super(UIRegistry.MENU.get(), containerId, inventory, holder);
+        itemHolder = holder;
         syncHolder = holder.getSyncHolder();
         if (syncHolder != null) syncHolder.setMenuId(containerId);
+    }
+
+    /** Returns the holder of this menu opening. */
+    public HeldItemUIHolder getItemHolder() {
+        return itemHolder;
     }
 
     @Override

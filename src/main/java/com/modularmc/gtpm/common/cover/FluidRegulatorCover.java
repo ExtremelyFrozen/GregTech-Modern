@@ -9,6 +9,7 @@ import com.modularmc.gtpm.api.gui.element.GTEnumSelectorElement;
 import com.modularmc.gtpm.api.gui.element.GTIntInputElement;
 import com.modularmc.gtpm.api.gui.factory.UICoverHolder;
 import com.modularmc.gtpm.api.sync_system.SyncFieldData;
+import com.modularmc.gtpm.api.sync_system.annotations.ClientFieldChangeListener;
 import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
 import com.modularmc.gtpm.api.sync_system.rpc.RPCMethod;
@@ -207,15 +208,12 @@ public class FluidRegulatorCover extends PumpCover {
         }
         this.transferMode = transferMode;
 
-        configureTransferSizeInput();
-
-        if (!coverHolder.isRemote()) {
-            syncDataHolder.markClientSyncFieldDirty("transferMode");
-            configureFilter();
-        }
+        if (!coverHolder.isRemote()) markAsChanged();
+        configureFilter();
     }
 
     @Override
+    @ClientFieldChangeListener(fieldName = "transferMode")
     protected void configureFilter() {
         if (filterHandler.getFilter() instanceof SimpleFluidFilter filter) {
             filter.setMaxStackSize(transferMode == TransferMode.TRANSFER_ANY ? 1 : MAX_STACK_SIZE);

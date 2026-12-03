@@ -27,6 +27,7 @@ public final class HeldItemUIHolderContext implements HeldItemUIHolder, MenuProv
     private final Player player;
     private final InteractionHand hand;
     private final ItemStack openedStack;
+    private final ItemStack openingStack;
     @Getter
     private final @Nullable ItemSyncHolder syncHolder;
 
@@ -37,6 +38,7 @@ public final class HeldItemUIHolderContext implements HeldItemUIHolder, MenuProv
     public HeldItemUIHolderContext(Player player, InteractionHand hand, ItemStack openedStack) {
         this.player = player;
         this.hand = hand;
+        this.openingStack = openedStack;
         this.openedStack = openedStack.copy();
         this.syncHolder = ItemSyncHolder.create(openedStack, player.registryAccess());
     }
@@ -66,6 +68,11 @@ public final class HeldItemUIHolderContext implements HeldItemUIHolder, MenuProv
     @Override
     public ItemStack getOpenedStack() {
         return openedStack;
+    }
+
+    @Override
+    public boolean isHoldingOpenedStack() {
+        return player.level().isClientSide() ? ItemStack.isSameItem(getHeld(), openedStack) : getHeld() == openingStack;
     }
 
     @Override
