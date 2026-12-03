@@ -57,6 +57,7 @@ public final class ChestGenHooks {
 
     @SubscribeEvent
     public static void onWorldLoad(@NotNull LootTableLoadEvent event) {
+        DungeonLootLoader.addPools(event.getName(), event.getTable());
         LootPool mainPool = event.getTable().getPool("main");
         if (mainPool == null) return;
 
