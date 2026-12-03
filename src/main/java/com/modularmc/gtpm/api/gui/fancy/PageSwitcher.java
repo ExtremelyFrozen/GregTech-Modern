@@ -54,7 +54,7 @@ public class PageSwitcher implements IFancyUIProvider {
     public PageSwitcher(Consumer<IFancyUIProvider> onPageSwitched) {
         this.onPageSwitched = onPageSwitched;
         this.container = UITemplate.setBounds(new UIElement(), 0, 0, WIDTH, HEIGHT);
-        this.scrollableGroup = new GTScrollerViewElement(10, 10, 156, 146);
+        this.scrollableGroup = new GTScrollerViewElement(8, 8, WIDTH - 16, HEIGHT - 16);
         container.addChild(scrollableGroup);
     }
 
@@ -70,7 +70,7 @@ public class PageSwitcher implements IFancyUIProvider {
     }
 
     private void rebuildPageButtons() {
-        scrollableGroup.clearAllChildren();
+        scrollableGroup.clearAllScrollViewChildren();
         var groupedPages = pages.stream().collect(Collectors.groupingBy(page -> {
             PageGroupingData groupingData = page.getPageGroupingData();
             return groupingData == null ? new PageGroupingData(null, -1) : groupingData;
@@ -87,7 +87,7 @@ public class PageSwitcher implements IFancyUIProvider {
                         .textShadow(false)
                         .textAlignHorizontal(Horizontal.LEFT)
                         .textAlignVertical(Vertical.CENTER));
-                scrollableGroup.addChild(label);
+                scrollableGroup.addScrollViewChild(label);
                 currentY += 12;
             }
 
@@ -96,7 +96,7 @@ public class PageSwitcher implements IFancyUIProvider {
                 IFancyUIProvider page = groupPages.get(index);
                 int x = index % MAX_COLUMNS * COLUMN_WIDTH;
                 int y = currentY + index / MAX_COLUMNS * ROW_HEIGHT;
-                scrollableGroup.addChild(createPageButton(page, x, y));
+                scrollableGroup.addScrollViewChild(createPageButton(page, x, y));
             }
             if (!groupPages.isEmpty()) {
                 currentY += ((groupPages.size() - 1) / MAX_COLUMNS + 1) * ROW_HEIGHT;
