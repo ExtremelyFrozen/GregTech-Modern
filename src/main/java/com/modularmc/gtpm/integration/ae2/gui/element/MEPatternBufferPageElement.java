@@ -24,7 +24,9 @@ import java.util.List;
 public final class MEPatternBufferPageElement extends UIElement {
 
     public static final int WIDTH = 178;
-    public static final int HEIGHT = 70;
+    public static final int HEIGHT = 86;
+    private static final int INSET = 8;
+    private static final int GRID_TOP = 24;
 
     @Getter
     private final List<AEPatternViewSlotElement> patternSlots;
@@ -46,28 +48,39 @@ public final class MEPatternBufferPageElement extends UIElement {
             int patternIndex = index;
             AEPatternViewSlotElement slot = new AEPatternViewSlotElement(
                     machine.getPatternInventory(), patternIndex, level, () -> machine.onPatternChange(patternIndex));
-            UITemplate.setBounds(slot, 8 + index % 9 * 18, 14 + index / 9 * 18, 18, 18);
+            UITemplate.setBounds(slot, INSET + index % 9 * 18, GRID_TOP + index / 9 * 18, 18, 18);
             slots.add(slot);
             addChild(slot);
         }
         patternSlots = List.copyOf(slots);
 
-        networkStatusLabel = new GTLabelElement(8, 2, 90, 10,
+        int headerWidth = WIDTH - 2 * INSET;
+        int headingHeight = MEPatternBufferNameEditorElement.HEIGHT;
+        networkStatusLabel = new GTLabelElement(INSET, INSET, headerWidth - headingHeight - 4, headingHeight,
                 networkStatus(machine)) {
 
             @Override
             public void screenTick() {
-                setValue(networkStatus(machine));
+                Component status = networkStatus(machine);
+                setValue(status);
+                getStyle().tooltips(status);
                 super.screenTick();
             }
         };
         networkStatusLabel.setId("me_network_status");
         networkStatusLabel.setTextAlignHorizontal(Horizontal.LEFT)
                 .setTextAlignVertical(Vertical.CENTER);
+        networkStatusLabel.getStyle().overflowVisible(false);
         addChild(networkStatusLabel);
 
-        nameEditor = new MEPatternBufferNameEditorElement(100, 2, machine);
+        nameEditor = new MEPatternBufferNameEditorElement(INSET, INSET, headerWidth, machine);
         addChild(nameEditor);
+    }
+
+    @Override
+    public void screenTick() {
+        networkStatusLabel.setVisible(!nameEditor.isEditing());
+        super.screenTick();
     }
 
     private static Component networkStatus(MEPatternBufferPartMachine machine) {
