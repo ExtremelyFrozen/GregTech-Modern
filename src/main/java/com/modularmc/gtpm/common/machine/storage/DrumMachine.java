@@ -113,18 +113,15 @@ public class DrumMachine extends MetaMachine {
 
     @Override
     public InteractionResult onUseWithItem(ExtendedUseOnContext context) {
-        if (!isRemote()) {
-            if (FluidUtil.interactWithFluidHandler(context.getPlayer(), context.getHand(), cache)) {
-                return InteractionResult.SUCCESS;
-            }
-            return InteractionResult.PASS;
-        }
-        return super.onUseWithItem(context);
+        if (FluidUtil.getFluidHandler(context.getItemInHand()).isEmpty()) return super.onUseWithItem(context);
+        if (isRemote()) return InteractionResult.SUCCESS;
+        return FluidUtil.interactWithFluidHandler(context.getPlayer(), context.getHand(), cache) ?
+                InteractionResult.CONSUME : InteractionResult.PASS;
     }
 
     @Override
     protected InteractionResult onScrewdriverClick(ExtendedUseOnContext context) {
-        autoOutput.setAllowAutoOutputItems(!autoOutput.isAutoOutputItems());
+        autoOutput.setAllowAutoOutputFluids(!autoOutput.isAutoOutputFluids());
         return InteractionResult.SUCCESS;
     }
 }

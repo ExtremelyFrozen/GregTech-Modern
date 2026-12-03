@@ -1,6 +1,7 @@
 package com.modularmc.gtpm.core.mixins;
 
 import com.modularmc.gtpm.common.data.GTRecipes;
+import com.modularmc.gtpm.data.pack.GTDynamicDataPack;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -22,6 +23,7 @@ public abstract class RecipeManagerEarlyMixin {
             at = @At("HEAD"))
     private void gtceu$removeRecipes(Map<ResourceLocation, JsonElement> map, ResourceManager pResourceManager,
                                      ProfilerFiller pProfiler, CallbackInfo ci) {
-        GTRecipes.recipeRemoval(map::remove);
+        map.keySet().removeAll(GTDynamicDataPack.find(pResourceManager)
+                .map(GTDynamicDataPack::getRecipeRemovals).orElseGet(GTRecipes::collectRecipeRemovals));
     }
 }

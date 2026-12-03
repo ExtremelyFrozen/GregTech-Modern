@@ -150,6 +150,11 @@ public abstract class TagFilter<T, S extends Filter<T, S>> implements Filter<T, 
         setFilterExpr(normalized);
     }
 
+    /** Normalizes and applies an expression submitted by the editor. */
+    public void applyExpressionEdit(String input) {
+        setFilterExpr(normalizeInput(input));
+    }
+
     private static String normalizeInput(String input) {
         if (input.length() > MAX_FILTER_LENGTH) {
             input = input.substring(0, MAX_FILTER_LENGTH);
@@ -184,7 +189,7 @@ public abstract class TagFilter<T, S extends Filter<T, S>> implements Filter<T, 
                     builder.insert(insertionIndex, ")");
                     continue;
                 }
-                if (i > 0 && builder.charAt(builder.length() - 1) == ' ') {
+                if (!builder.isEmpty() && builder.charAt(builder.length() - 1) == ' ') {
                     builder.deleteCharAt(builder.length() - 1);
                 }
             } else if ((c == '&' || c == '|' || c == '^') && last == '(') {

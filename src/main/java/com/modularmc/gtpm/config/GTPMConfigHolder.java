@@ -512,8 +512,8 @@ public class GTPMConfigHolder {
 
         @Configurable
         @Configurable.Comment({
-                "Whether to increase number of rolls for dungeon chests. Increases dungeon loot drastically.",
-                "Default: true", "WARNING: Currently unimplemented." })
+                "Whether to roll an additional GregTech loot pool in supported chests when addLoot is enabled.",
+                "Default: true" })
         @Trans(source = "increaseDungeonLoot",
                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "更多的地牢战利品"))
         public boolean increaseDungeonLoot = true;

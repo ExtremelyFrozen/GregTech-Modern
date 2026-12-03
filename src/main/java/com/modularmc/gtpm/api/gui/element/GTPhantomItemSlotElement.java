@@ -3,6 +3,7 @@ package com.modularmc.gtpm.api.gui.element;
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.gui.GuiTextures;
 
+import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvent;
 import com.lowdragmc.lowdraglib2.registry.annotation.LDLRegister;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -27,6 +28,7 @@ public class GTPhantomItemSlotElement extends GTItemSlotElement {
     private Supplier<ItemStack> itemSupplier;
     private Consumer<ItemStack> itemConsumer;
     private IntSupplier maxStackSizeSupplier;
+    private boolean copyCarriedOnClick;
 
     public GTPhantomItemSlotElement() {
         this(() -> ItemStack.EMPTY, stack -> {}, () -> 64);
@@ -62,6 +64,25 @@ public class GTPhantomItemSlotElement extends GTItemSlotElement {
     public GTPhantomItemSlotElement refreshFromSupplier() {
         setItem(itemSupplier.get(), false);
         return this;
+    }
+
+    /** Enables editing the phantom stack directly from the menu cursor. */
+    public GTPhantomItemSlotElement enableCursorInput() {
+        copyCarriedOnClick = true;
+        return this;
+    }
+
+    @Override
+    protected void onMouseDown(UIEvent event) {
+        var ui = getModularUI();
+        var menu = ui == null ? null : ui.getMenu();
+        if (copyCarriedOnClick && isActiveInHierarchy() && menu != null && (event.button == 0 || event.button == 1)) {
+            setItem(menu.getCarried());
+            event.stopPropagation();
+            event.hasHandler = true;
+            return;
+        }
+        super.onMouseDown(event);
     }
 
     @Override

@@ -1,5 +1,8 @@
 package com.modularmc.gtpm.api.gui.factory;
 
+import com.modularmc.gtpm.api.sync_system.managed.ISyncManaged;
+import com.modularmc.gtpm.api.sync_system.managed.SyncMenu;
+
 import com.modularmc.registrate.localization.MinecraftLocale;
 import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;
@@ -25,7 +28,7 @@ import java.util.UUID;
 @Trans(key = "gtpm.gui.cover_setting.title",
        source = "Cover Settings",
        translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "覆盖板设置"))
-public final class GTCoverUIContainerMenu extends ModularUIContainerMenu {
+public final class GTCoverUIContainerMenu extends ModularUIContainerMenu implements SyncMenu {
 
     private final CoverUIHolder holder;
 
@@ -33,6 +36,17 @@ public final class GTCoverUIContainerMenu extends ModularUIContainerMenu {
                                   Inventory inventory, CoverUIHolder holder) {
         super(menuType, containerId, inventory, holder);
         this.holder = holder;
+    }
+
+    @Override
+    public @Nullable ISyncManaged getSyncManaged() {
+        return getModularUI().ui.rootElement instanceof ISyncManaged managed ? managed : null;
+    }
+
+    @Override
+    public void broadcastChanges() {
+        super.broadcastChanges();
+        if (inventory.player instanceof ServerPlayer player) syncToPlayer(player, containerId);
     }
 
     /**

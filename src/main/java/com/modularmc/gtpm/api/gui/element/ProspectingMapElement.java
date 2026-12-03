@@ -386,15 +386,14 @@ public class ProspectingMapElement extends UIElement implements SearchComponent.
         int x = getMapX();
         int y = getMapY();
         texture.draw(guiContext.graphics, x, y);
-        int cX = (guiContext.mouseX - x) / 16;
-        int cZ = (guiContext.mouseY - y) / 16;
-        if (isInsideMap(cX, cZ)) {
-            DrawerHelper.drawSolidRect(guiContext.graphics, cX * 16 + x, cZ * 16 + y, 16, 16, 0x4B6C6C6C);
-        }
-
-        if (!isInsideMap(cX, cZ)) {
+        int relativeX = guiContext.mouseX - x;
+        int relativeZ = guiContext.mouseY - y;
+        if (!isInsideMap(relativeX, relativeZ)) {
             return;
         }
+        int cX = relativeX / 16;
+        int cZ = relativeZ / 16;
+        DrawerHelper.drawSolidRect(guiContext.graphics, cX * 16 + x, cZ * 16 + y, 16, 16, 0x4B6C6C6C);
         List<Component> tooltips = new ArrayList<>();
         tooltips.add(Component.translatable(mode.unlocalizedName));
         List<Object[]> tooltipItems = new ArrayList<>();
@@ -410,16 +409,16 @@ public class ProspectingMapElement extends UIElement implements SearchComponent.
         guiContext.modularUI.setHoverTooltip(tooltips, ItemStack.EMPTY, null, null);
     }
 
-    private boolean isInsideMap(int cX, int cZ) {
-        return cX >= 0 && cZ >= 0 && cX < chunkRadius * 2 - 1 && cZ < chunkRadius * 2 - 1;
+    private boolean isInsideMap(double relativeX, double relativeZ) {
+        return relativeX >= 0 && relativeZ >= 0 && relativeX < imageHeight && relativeZ < imageHeight;
     }
 
     private int getMapX() {
-        return Math.round(getPositionX()) + 3;
+        return Math.round(getPositionX()) + 4;
     }
 
     private int getMapY() {
-        return Math.round(getPositionY() + (getSizeHeight() - imageHeight) / 2 - 1);
+        return Math.round(getPositionY() + (getSizeHeight() - imageHeight) / 2);
     }
 
     private void onMapMouseDown(UIEvent event) {
@@ -448,16 +447,15 @@ public class ProspectingMapElement extends UIElement implements SearchComponent.
 
     @Nullable
     private WaypointItem getClickedVein(double mouseX, double mouseY) {
-        int x = getMapX();
-        int y = getMapY();
-
-        int cX = (int) (mouseX - x) / 16;
-        int cZ = (int) (mouseY - y) / 16;
-        if (!isInsideMap(cX, cZ)) {
+        double relativeX = mouseX - getMapX();
+        double relativeZ = mouseY - getMapY();
+        if (!isInsideMap(relativeX, relativeZ)) {
             return null;
         }
-        int offsetX = Math.abs((int) (mouseX - x) % 16);
-        int offsetZ = Math.abs((int) (mouseY - y) % 16);
+        int cX = (int) relativeX / 16;
+        int cZ = (int) relativeZ / 16;
+        int offsetX = (int) relativeX % 16;
+        int offsetZ = (int) relativeZ % 16;
         int xDiff = cX - (chunkRadius - 1);
         int zDiff = cZ - (chunkRadius - 1);
 
