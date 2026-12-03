@@ -85,7 +85,8 @@ public class SimpleItemFilter implements ItemFilter, ISyncAnnotated {
     }
 
     private static LargeItemContent storeMatch(ItemStack stack) {
-        return stack.isEmpty() ? LargeItemContent.EMPTY : new LargeItemContent(stack.copyWithCount(1), stack.getCount());
+        return stack.isEmpty() ? LargeItemContent.EMPTY :
+                new LargeItemContent(stack.copyWithCount(1), stack.getCount());
     }
 
     /** Applies settings from the editor using this filter's current per-slot limit. */

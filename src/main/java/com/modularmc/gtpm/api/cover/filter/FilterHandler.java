@@ -86,7 +86,8 @@ public abstract class FilterHandler<T, F extends Filter<T, F>> implements ISyncM
                 super.screenTick();
                 var ui = getModularUI();
                 if (ui == null || !(ui.getMenu() instanceof GTCoverUIContainerMenu menu) ||
-                        !(menu.uiHolder instanceof CoverUIHolder holder)) return;
+                        !(menu.uiHolder instanceof CoverUIHolder holder))
+                    return;
                 int revision = filterRevision;
                 if (displayedRevision == revision && displayedFilter instanceof TagFilter<?, ?> && isChildFocused()) {
                     return;
@@ -207,7 +208,8 @@ public abstract class FilterHandler<T, F extends Filter<T, F>> implements ISyncM
         if (player == null || !(container instanceof CoverBehavior cover) ||
                 !(player.containerMenu instanceof GTCoverUIContainerMenu menu) ||
                 !menu.matchesActionSession(player, cover.coverHolder.getBlockPos(), cover.attachedSide,
-                        cover.coverDefinition.getId(), session)) return;
+                        cover.coverDefinition.getId(), session))
+            return;
         if (revision == filterRevision && ItemStack.isSameItem(filterItem, configured) && !filterItem.isEmpty()) {
             applyConfiguration(getFilter(), configured);
         }
@@ -215,8 +217,8 @@ public abstract class FilterHandler<T, F extends Filter<T, F>> implements ISyncM
 
     /** Binds a built-in filter item's local editor to its open held-item menu. */
     public static <F extends Filter<?, F>> UIElement openHeldConfigurator(HeldItemUIHolder holder,
-                                                                           Function<ItemStack, F> loader,
-                                                                           int x, int y) {
+                                                                          Function<ItemStack, F> loader,
+                                                                          int x, int y) {
         ItemStack configured = holder.getOpenedStack().copyWithCount(1);
         F editor = loader.apply(configured);
         var player = holder.getPlayer();
@@ -234,7 +236,8 @@ public abstract class FilterHandler<T, F extends Filter<T, F>> implements ISyncM
     private static void editHeldFilter(RPCSender sender, int menuId, ItemStack configured) {
         var player = sender.asPlayer();
         if (player == null || !(player.containerMenu instanceof HeldItemMenu menu) || menu.containerId != menuId ||
-                !menu.stillValid(player)) return;
+                !menu.stillValid(player))
+            return;
         var holder = menu.getItemHolder();
         ItemStack held = holder.getHeld();
         if (!holder.isHoldingOpenedStack() || held.isEmpty() || !ItemStack.isSameItem(held, configured)) return;
