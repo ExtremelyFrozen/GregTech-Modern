@@ -18,17 +18,18 @@ import com.modularmc.gtpm.api.gui.element.GTTextFieldElement;
 import com.modularmc.gtpm.api.gui.element.GTToggleButtonElement;
 import com.modularmc.gtpm.api.gui.factory.CoverUIProvider;
 import com.modularmc.gtpm.api.gui.factory.UICoverHolder;
-import com.modularmc.gtpm.api.gui.sync.StreamAccessor;
 import com.modularmc.gtpm.api.gui.texture.IGuiTexture;
 import com.modularmc.gtpm.api.machine.ConditionalSubscriptionHandler;
 import com.modularmc.gtpm.api.machine.MachineCoverContainer;
 import com.modularmc.gtpm.api.misc.virtualregistry.EntryTypes;
 import com.modularmc.gtpm.api.misc.virtualregistry.VirtualEnderRegistry;
 import com.modularmc.gtpm.api.misc.virtualregistry.VirtualEntry;
+import com.modularmc.gtpm.api.sync_system.SyncDataHolder;
 import com.modularmc.gtpm.api.sync_system.SyncFieldData;
 import com.modularmc.gtpm.api.sync_system.annotations.RerenderOnChanged;
 import com.modularmc.gtpm.api.sync_system.annotations.SaveField;
 import com.modularmc.gtpm.api.sync_system.annotations.SyncToClient;
+import com.modularmc.gtpm.api.sync_system.managed.ISyncManaged;
 import com.modularmc.gtpm.api.sync_system.rpc.RPCMethod;
 import com.modularmc.gtpm.api.sync_system.rpc.RPCSender;
 import com.modularmc.gtpm.common.cover.data.ManualIOMode;
@@ -39,7 +40,6 @@ import com.modularmc.registrate.localization.annotation.Translation;
 import com.modularmc.registrate.localization.annotation.Variant;
 
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
-import com.lowdragmc.lowdraglib2.gui.sync.SyncValue;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.data.Horizontal;
@@ -47,7 +47,6 @@ import com.lowdragmc.lowdraglib2.gui.ui.data.Vertical;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
 import com.lowdragmc.lowdraglib2.gui.ui.rendering.GUIContext;
 import com.lowdragmc.lowdraglib2.gui.util.DrawerHelper;
-import com.lowdragmc.lowdraglib2.syncdata.AccessorRegistries;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -68,6 +67,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
@@ -111,10 +111,6 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
     private static final int TOTAL_WIDTH = 156;
     private static final int BUTTON_SIZE = 16;
 
-    static {
-        AccessorRegistries.registerAccessor(new StreamAccessor<>(VirtualEntry.class, VirtualEntry.STREAM_CODEC));
-    }
-
     protected final ConditionalSubscriptionHandler subscriptionHandler;
 
     @SaveField
@@ -136,8 +132,6 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
     @SyncToClient
     @RerenderOnChanged
     protected IO io = IO.OUT;
-    @SyncToClient
-    boolean isAnyChanged = false;
 
     public AbstractEnderLinkCover(CoverDefinition definition, ICoverable coverHolder, Direction attachedSide) {
         super(definition, coverHolder, attachedSide);
@@ -147,6 +141,7 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
     @Override
     public void onLoad() {
         super.onLoad();
+        if (!coverHolder.isRemote()) setVirtualEntry();
         subscriptionHandler.initialize(coverHolder.getLevel());
     }
 
@@ -227,12 +222,7 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
     }
 
     public void setChannelName(@NotNull String name) {
-        if (coverHolder.isRemote()) return;
-        VirtualEnderRegistry.getInstance().deleteEntryIf(getOwner(), getEntryType(), getChannelName(),
-                VirtualEntry::canRemove);
-        this.colorStr = normalizeColorInput(name);
-        syncDataHolder.markClientSyncFieldDirty("colorStr");
-        setVirtualEntry();
+        setChannel(name, permission);
     }
 
     protected final String getChannelName(VirtualEntry entry) {
@@ -240,20 +230,31 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
     }
 
     public void setPermission(@NotNull Permissions permission) {
-        if (coverHolder.isRemote()) return;
-        VirtualEnderRegistry.getInstance().deleteEntryIf(getOwner(), getEntryType(), getChannelName(),
-                VirtualEntry::canRemove);
-        this.permission = permission;
-        syncDataHolder.markClientSyncFieldDirty("permission");
+        setChannel(colorStr, permission);
+    }
 
+    private void setChannel(String name, Permissions permission) {
+        if (coverHolder.isRemote()) return;
+        String normalized = normalizeColorInput(name);
+        if (colorStr.equals(normalized) && this.permission == permission) return;
+        UUID previousOwner = getOwner();
+        String previousChannel = getChannelName();
+        this.colorStr = normalized;
+        this.permission = permission;
         setVirtualEntry();
+        var currentOwner = getOwner();
+        if (!previousChannel.equals(getChannelName()) || !Objects.equals(previousOwner, currentOwner)) {
+            VirtualEnderRegistry.getInstance().deleteEntryIf(previousOwner, getEntryType(), previousChannel,
+                    VirtualEntry::canRemove);
+        }
+        markAsChanged();
+        subscriptionHandler.updateSubscription();
     }
 
     protected void setVirtualEntry() {
-        setEntry(VirtualEnderRegistry.getInstance().getOrCreateEntry(getOwner(), getEntryType(), getChannelName()));
-        getEntry().setColor(this.colorStr);
-        markEnderLinkUIChanged();
-        subscriptionHandler.updateSubscription();
+        var entry = VirtualEnderRegistry.getInstance().getOrCreateEntry(getOwner(), getEntryType(), getChannelName());
+        if (!entry.getColorStr().equals(colorStr)) entry.setColor(colorStr);
+        if (getEntry() != entry) setEntry(entry);
     }
 
     protected abstract EntryTypes<T> getEntryType();
@@ -263,19 +264,8 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
         if (timer % 5 != 0) return;
 
         if (isWorkingEnabled() && !coverHolder.isRemote()) {
-            var entry = VirtualEnderRegistry.getInstance().getOrCreateEntry(getOwner(), getEntryType(),
-                    getChannelName());
-            if (!entry.getColorStr().equals(this.colorStr)) {
-                entry.setColor(this.colorStr);
-            }
-            if (!getEntry().equals(entry)) {
-                setEntry(entry);
-            }
+            setVirtualEntry();
             transfer();
-        }
-
-        if (isAnyChanged) {
-            isAnyChanged = false;
         }
         subscriptionHandler.updateSubscription();
     }
@@ -327,12 +317,10 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
     @RPCMethod
     public void configureAbstractEnderLink(String channelColor, Permissions permission, IO io,
                                            ManualIOMode manualIOMode, boolean workingEnabled) {
-        setChannelName(normalizeColorInput(channelColor));
-        setPermission(permission);
+        setChannel(channelColor, permission);
         setIo(io);
         setManualIOMode(manualIOMode);
         setWorkingEnabled(workingEnabled);
-        markEnderLinkUIChanged();
     }
 
     @RPCMethod
@@ -342,7 +330,6 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
             throw new IllegalStateException("Ender link channel is missing: " + channelName);
         }
         setEnderLinkActionChannelDescription(entry, description);
-        markEnderLinkUIChanged();
     }
 
     @RPCMethod
@@ -361,6 +348,8 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
     }
 
     private void sendChannelList(RPCSender sender) {
+        ServerPlayer player = sender.asPlayer();
+        if (player == null) return;
         BlockPos pos = coverHolder.getBlockPos();
         Direction side = attachedSide;
         List<VirtualEntry> entries = getEnderLinkActionChannelNames().stream()
@@ -373,7 +362,7 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
                 })
                 .sorted(Comparator.comparing(this::getEnderLinkActionChannelColor))
                 .toList();
-        sendEnderLinkActionChannelList(sender.asPlayer(), pos, side, entries);
+        sendEnderLinkActionChannelList(player, pos, side, entries);
     }
 
     private void setChannelColor(Player player, UICoverHolder holder, String channelColor) {
@@ -434,8 +423,6 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
         }
         if (player.level().isClientSide()) {
             holder.getCover().rpcToServer("setChannelDescription", getChannelName(), description);
-        } else {
-            markEnderLinkUIChanged();
         }
     }
 
@@ -451,11 +438,6 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
             holder.getCover().rpcToServer("clearChannelDescription", getChannelName(entry));
             requestChannels(player, holder);
         }
-    }
-
-    public void markEnderLinkUIChanged() {
-        syncDataHolder.markClientSyncFieldDirty("isAnyChanged");
-        this.isAnyChanged = true;
     }
 
     public @NotNull List<String> getEnderLinkActionChannelNames() {
@@ -521,7 +503,8 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
         }
     }
 
-    private static final class EnderLinkRootElement extends UIElement implements EnderLinkChannelListReceiver {
+    private static final class EnderLinkRootElement extends UIElement
+                                                    implements EnderLinkChannelListReceiver, ISyncManaged {
 
         private final Player player;
         private final UICoverHolder holder;
@@ -529,8 +512,11 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
         private final UIElement mainGroup;
         private final UIElement mainChannelGroup;
         private final GTScrollerViewElement channelsGroup;
-        // Each server menu owns this value; its native UI transport publishes only to that opening's player.
-        private final SyncValue<VirtualEntry[]> channelEntries;
+        @Getter
+        private final SyncDataHolder syncDataHolder = new SyncDataHolder(this);
+        @SyncToClient
+        private VirtualEntry[] channelEntries = new VirtualEntry[0];
+        private VirtualEntry[] displayedChannels = channelEntries;
         private boolean showChannels;
 
         EnderLinkRootElement(Player player, UICoverHolder holder, AbstractEnderLinkCover<?> cover) {
@@ -544,11 +530,11 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
             UITemplate.setBounds(this, 0, 0, GROUP_WIDTH, 137 + 82);
             style(style -> style.backgroundTexture(GuiTextures.BACKGROUND));
             initWidgets();
-            channelEntries = new SyncValue<>("ender_link_channels", VirtualEntry[].class, new VirtualEntry[0]);
-            channelEntries.setToSync(!player.level().isClientSide());
-            channelEntries.setAcceptSync(player.level().isClientSide());
-            channelEntries.addListener(entries -> addChannelWidgets(Arrays.asList(entries)));
-            addSyncValue(channelEntries);
+        }
+
+        @Override
+        public @Nullable ISyncManaged getParentSyncObject() {
+            return null;
         }
 
         @Override
@@ -560,8 +546,7 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
 
         @Override
         public void receiveEnderLinkChannelList(List<VirtualEntry> entries, HolderLookup.Provider registries) {
-            channelEntries.setValue(entries.toArray(VirtualEntry[]::new));
-            channelEntries.markAsChanged();
+            channelEntries = entries.toArray(VirtualEntry[]::new);
         }
 
         private void initWidgets() {
@@ -605,6 +590,10 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
 
         @Override
         public void screenTick() {
+            if (channelEntries != displayedChannels) {
+                displayedChannels = channelEntries;
+                addChannelWidgets(Arrays.asList(channelEntries));
+            }
             updateVisibility();
             super.screenTick();
         }
