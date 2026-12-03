@@ -1563,20 +1563,14 @@ public class GTRecipeBuilder {
     }
 
     private void gatherMaterialInfoFromStack(ItemStack input) {
+        if (chance != maxChance || chance == 0) return;
         var matInfo = ItemMaterialData.getMaterialInfo(input.getItem());
-        var unresolvedMatInfo = ItemMaterialData.UNRESOLVED_ITEM_MATERIAL_INFO.get(input);
-        if (chance == maxChance && chance != 0) {
-            if (unresolvedMatInfo != null) {
-                tempItemStacks.add(input);
+        if (matInfo == null || ItemMaterialData.UNRESOLVED_ITEM_MATERIAL_INFO.containsKey(input)) {
+            tempItemStacks.add(input);
+        } else {
+            for (var matStack : matInfo.getMaterials()) {
+                tempItemMaterialStacks.add(matStack.multiply(input.getCount()));
             }
-            if (matInfo != null) {
-                for (var matStack : matInfo.getMaterials()) {
-                    tempItemMaterialStacks.add(matStack.multiply(input.getCount()));
-                }
-            } else if (unresolvedMatInfo == null) {
-                tempItemStacks.add(input);
-            }
-
         }
     }
 

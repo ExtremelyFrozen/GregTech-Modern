@@ -4,8 +4,6 @@ import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.addon.AddonFinder;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 
-import com.lowdragmc.lowdraglib2.Platform;
-
 import net.minecraft.SharedConstants;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
@@ -19,6 +17,7 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.metadata.MetadataSectionSerializer;
 import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
 import net.minecraft.server.packs.resources.IoSupplier;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.common.data.DataMapProvider;
@@ -52,6 +51,8 @@ public class GTDynamicDataPack implements PackResources {
     private static final FileToIdConverter ADVANCEMENT_ID_CONVERTER = FileToIdConverter.json("advancement");
 
     private final PackLocationInfo info;
+    private final GTDynamicPackContents generated = new GTDynamicPackContents();
+    private Set<ResourceLocation> recipeRemovals = Set.of();
 
     static {
         SERVER_DOMAINS.addAll(Sets.newHashSet(GTPM.MOD_ID, "minecraft", "neoforge", "c"));
@@ -74,16 +75,43 @@ public class GTDynamicDataPack implements PackResources {
         CONTENTS.clearData();
     }
 
+    @ApiStatus.Internal
+    public static Optional<GTDynamicDataPack> find(ResourceManager resourceManager) {
+        return resourceManager.listPacks().filter(GTDynamicDataPack.class::isInstance)
+                .map(GTDynamicDataPack.class::cast).findFirst();
+    }
+
+    /** Sets the removal rules for this reload before any recipe generation or parsing. */
+    @ApiStatus.Internal
+    public void beginGeneration(Set<ResourceLocation> removals) {
+        generated.clearData();
+        recipeRemovals = Set.copyOf(removals);
+    }
+
+    @ApiStatus.Internal
+    public Set<ResourceLocation> getRecipeRemovals() {
+        return recipeRemovals;
+    }
+
     public static void addResource(ResourceLocation location, JsonElement obj) {
         addResource(location, obj.toString().getBytes(StandardCharsets.UTF_8));
     }
 
     public static void addResource(ResourceLocation location, byte[] data) {
+        addResource(CONTENTS, location, data);
+    }
+
+    @ApiStatus.Internal
+    public void addGeneratedResource(ResourceLocation location, JsonElement resource) {
+        addResource(generated, location, resource.toString().getBytes(StandardCharsets.UTF_8));
+    }
+
+    private static void addResource(GTDynamicPackContents contents, ResourceLocation location, byte[] data) {
         if (GTPMConfigHolder.INSTANCE.dev.dumpRecipes) {
             Path parent = GTPM.GTCEU_FOLDER.resolve("dumped/data");
             writeJson(location, parent, data);
         }
-        CONTENTS.addToData(location, data);
+        contents.addToData(location, data);
     }
 
     public static void addRecipe(ResourceLocation recipeId, Recipe<?> recipe, @Nullable AdvancementHolder advancement,
@@ -110,30 +138,36 @@ public class GTDynamicDataPack implements PackResources {
     }
 
     public static void addLootTable(ResourceLocation lootTableId, LootTable table, HolderLookup.Provider registries) {
+        addLootTable(CONTENTS, lootTableId, table, registries);
+    }
+
+    @ApiStatus.Internal
+    public void addGeneratedLootTable(ResourceLocation lootTableId, LootTable table, HolderLookup.Provider registries) {
+        addLootTable(generated, lootTableId, table, registries);
+    }
+
+    private static void addLootTable(GTDynamicPackContents contents, ResourceLocation lootTableId, LootTable table,
+                                     HolderLookup.Provider registries) {
         JsonElement lootTableJson = LootTable.DIRECT_CODEC
                 .encodeStart(registries.createSerializationContext(JsonOps.INSTANCE), table).getOrThrow();
 
         ResourceLocation fileName = LOOT_TABLE_ID_CONVERTER.idToFile(lootTableId);
-        if (CONTENTS.getResource(fileName) != null) {
+        if (contents.getResource(fileName) != null) {
             GTPM.LOGGER.error("duplicate loot table: {}", lootTableId);
         }
-        addResource(fileName, lootTableJson);
+        addResource(contents, fileName, lootTableJson.toString().getBytes(StandardCharsets.UTF_8));
     }
 
     public static <T, R> void addDataMap(DataMapType<R, T> type, DataMapProvider.Builder<T, R> builder,
                                          HolderLookup.Provider provider) {
-        ResourceLocation dataMapId = type.id()
-                .withPrefix(DataMapLoader.getFolderLocation(type.registryKey().location()) + "/");
+        ResourceLocation dataMapId = FileToIdConverter
+                .json(DataMapLoader.PATH + "/" + DataMapLoader.getFolderLocation(type.registryKey().location()))
+                .idToFile(type.id());
 
         JsonElement dataMapJson = DataMapFile.codec(type.registryKey(), type)
                 .encodeStart(provider.createSerializationContext(JsonOps.INSTANCE), builder.build().carrier())
                 .getOrThrow();
-        byte[] dataMapBytes = dataMapJson.toString().getBytes(StandardCharsets.UTF_8);
-        Path parent = Platform.getGamePath().resolve(GTPM.MOD_ID + "/dumped/data");
-        if (GTPMConfigHolder.INSTANCE.dev.dumpRecipes) {
-            writeJson(dataMapId, parent, dataMapBytes);
-        }
-        addResource(dataMapId, dataMapBytes);
+        addResource(dataMapId, dataMapJson);
     }
 
     /**
@@ -168,18 +202,18 @@ public class GTDynamicDataPack implements PackResources {
 
     @Override
     public @Nullable IoSupplier<InputStream> getResource(PackType type, ResourceLocation location) {
-        if (type == PackType.SERVER_DATA) {
-            return CONTENTS.getResource(location);
-        } else {
-            return null;
-        }
+        if (type != PackType.SERVER_DATA) return null;
+        var resource = generated.getResource(location);
+        return resource == null ? CONTENTS.getResource(location) : resource;
     }
 
     @Override
     public void listResources(PackType packType, String namespace, String path, ResourceOutput resourceOutput) {
-        if (packType == PackType.SERVER_DATA) {
-            CONTENTS.listResources(namespace, path, resourceOutput);
-        }
+        if (packType != PackType.SERVER_DATA) return;
+        generated.listResources(namespace, path, resourceOutput);
+        CONTENTS.listResources(namespace, path, (id, resource) -> {
+            if (generated.getResource(id) == null) resourceOutput.accept(id, resource);
+        });
     }
 
     @Override

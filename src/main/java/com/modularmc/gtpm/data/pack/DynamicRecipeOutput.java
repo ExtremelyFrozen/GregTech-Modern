@@ -17,6 +17,8 @@ import lombok.Getter;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+import java.util.function.BiConsumer;
+
 /** Encodes one dynamic recipe generation with a shared, reload-scoped registry serialization context. */
 @NullMarked
 public final class DynamicRecipeOutput implements RecipeOutput {
@@ -27,11 +29,17 @@ public final class DynamicRecipeOutput implements RecipeOutput {
             .build(RecipeBuilder.ROOT_RECIPE_ADVANCEMENT);
 
     private final RegistryOps<JsonElement> ops;
+    private final BiConsumer<ResourceLocation, JsonElement> resources;
     @Getter
     private int recipeCount;
 
     public DynamicRecipeOutput(HolderLookup.Provider registries) {
+        this(registries, GTDynamicDataPack::addResource);
+    }
+
+    public DynamicRecipeOutput(HolderLookup.Provider registries, BiConsumer<ResourceLocation, JsonElement> resources) {
         ops = registries.createSerializationContext(JsonOps.INSTANCE);
+        this.resources = resources;
     }
 
     @Override
@@ -42,9 +50,9 @@ public final class DynamicRecipeOutput implements RecipeOutput {
     @Override
     public void accept(ResourceLocation id, Recipe<?> recipe, @Nullable AdvancementHolder advancement,
                        ICondition... conditions) {
-        GTDynamicDataPack.addResource(RECIPES.idToFile(id), Recipe.CODEC.encodeStart(ops, recipe).getOrThrow());
+        resources.accept(RECIPES.idToFile(id), Recipe.CODEC.encodeStart(ops, recipe).getOrThrow());
         if (advancement != null) {
-            GTDynamicDataPack.addResource(ADVANCEMENTS.idToFile(advancement.id()),
+            resources.accept(ADVANCEMENTS.idToFile(advancement.id()),
                     Advancement.CODEC.encodeStart(ops, advancement.value()).getOrThrow());
         }
         recipeCount++;
