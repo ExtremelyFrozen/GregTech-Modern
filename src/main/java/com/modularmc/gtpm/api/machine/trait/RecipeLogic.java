@@ -370,7 +370,7 @@ public class RecipeLogic extends WorkLogic {
     public ActionResult handleTickRecipe(GTRecipe recipe) {
         if (!recipe.hasTick()) return ActionResult.SUCCESS;
 
-        var result = RecipeHelper.matchTickRecipe(getRLMachine(), recipe);
+        var result = matchTickRecipe(recipe);
         if (!result.isSuccess()) return result;
 
         result = handleTickRecipeIO(recipe, IO.IN);
@@ -378,6 +378,10 @@ public class RecipeLogic extends WorkLogic {
 
         result = handleTickRecipeIO(recipe, IO.OUT);
         return result;
+    }
+
+    protected ActionResult matchTickRecipe(GTRecipe recipe) {
+        return RecipeHelper.matchTickRecipe(getRLMachine(), recipe);
     }
 
     public void setupRecipe(GTRecipe recipe) {

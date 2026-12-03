@@ -3,12 +3,10 @@ package com.modularmc.gtpm.api.data.chemical.material;
 import com.modularmc.gtpm.api.data.chemical.material.MarkerMaterials.Color;
 import com.modularmc.gtpm.api.data.chemical.material.stack.ItemMaterialInfo;
 import com.modularmc.gtpm.api.data.chemical.material.stack.MaterialEntry;
-import com.modularmc.gtpm.api.data.chemical.material.stack.MaterialStack;
 import com.modularmc.gtpm.api.data.tag.TagPrefix;
 import com.modularmc.gtpm.api.registry.GTRegistries;
 import com.modularmc.gtpm.common.data.GTMaterialItems;
 import com.modularmc.gtpm.common.data.GTMaterials;
-import com.modularmc.gtpm.data.recipe.misc.RecyclingRecipes;
 import com.modularmc.gtpm.data.recipe.misc.StoneMachineRecipes;
 import com.modularmc.gtpm.data.recipe.misc.WoodMachineRecipes;
 import com.modularmc.gtpm.utils.memoization.MemoizedBlockSupplier;
@@ -19,7 +17,6 @@ import com.modularmc.registrate.localization.annotation.Trans;
 import com.modularmc.registrate.localization.annotation.Translation;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -36,13 +33,15 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectOpenCustomHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ReferenceOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import it.unimi.dsi.fastutil.objects.Reference2LongOpenHashMap;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.function.Supplier;
 
+@NullMarked
 @Trans(key = "tag.item.c.ingots.clay",
        source = "Clay Ingot",
        translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "黏土锭"))
@@ -50,6 +49,9 @@ public class ItemMaterialData {
 
     /** Used for custom material data for items that do not fall into the normal "prefix, material" pair */
     public static final Map<Item, ItemMaterialInfo> ITEM_MATERIAL_INFO = new Object2ObjectOpenHashMap<>();
+    private static final Map<Item, ItemMaterialInfo> REGISTERED_MATERIAL_INFO = new Object2ObjectOpenHashMap<>();
+    private static boolean generatingRecipes;
+
     /** Mapping of an item to a "prefix, material" pair */
     public static final List<Pair<Supplier<? extends Item>, MaterialEntry>> ITEM_MATERIAL_ENTRY = new ArrayList<>();
     public static final Map<Item, MaterialEntry> ITEM_MATERIAL_ENTRY_COLLECTED = new Object2ObjectOpenHashMap<>();
@@ -67,15 +69,19 @@ public class ItemMaterialData {
             ItemStackStrategy.comparingAllButCount());
 
     public static void registerMaterialInfo(ItemLike item, ItemMaterialInfo materialInfo) {
-        ITEM_MATERIAL_INFO.put(item.asItem(), materialInfo);
+        Item key = item.asItem();
+        if (!generatingRecipes) REGISTERED_MATERIAL_INFO.put(key, materialInfo);
+        ITEM_MATERIAL_INFO.put(key, materialInfo);
     }
 
-    public static ItemMaterialInfo getMaterialInfo(ItemLike item) {
+    public static @Nullable ItemMaterialInfo getMaterialInfo(ItemLike item) {
         return ITEM_MATERIAL_INFO.get(item.asItem());
     }
 
     public static void clearMaterialInfo(ItemLike item) {
-        ITEM_MATERIAL_INFO.remove(item.asItem());
+        Item key = item.asItem();
+        if (!generatingRecipes) REGISTERED_MATERIAL_INFO.remove(key);
+        ITEM_MATERIAL_INFO.remove(key);
     }
 
     /**
@@ -84,8 +90,7 @@ public class ItemMaterialData {
      * @param supplier      a supplier to the item
      * @param materialEntry the entry to register
      */
-    public static void registerMaterialEntry(@NotNull Supplier<? extends ItemLike> supplier,
-                                             @NotNull MaterialEntry materialEntry) {
+    public static void registerMaterialEntry(Supplier<? extends ItemLike> supplier, MaterialEntry materialEntry) {
         registerItemEntry(supplier, materialEntry);
         ITEM_MATERIAL_ENTRY.add(Pair.of(() -> supplier.get().asItem(), materialEntry));
         var blockSupplier = convertToBlock(supplier);
@@ -97,8 +102,8 @@ public class ItemMaterialData {
     /**
      * @see #registerMaterialEntry(Supplier, MaterialEntry)
      */
-    public static void registerMaterialEntries(@NotNull Collection<Supplier<? extends ItemLike>> items,
-                                               @NotNull TagPrefix tagPrefix, @NotNull Material material) {
+    public static void registerMaterialEntries(Collection<Supplier<? extends ItemLike>> items,
+                                               TagPrefix tagPrefix, Material material) {
         if (!items.isEmpty()) {
             MaterialEntry entry = new MaterialEntry(tagPrefix, material);
             for (var supplier : items) {
@@ -110,21 +115,19 @@ public class ItemMaterialData {
     /**
      * @see #registerMaterialEntry(Supplier, MaterialEntry)
      */
-    public static void registerMaterialEntry(@NotNull Supplier<? extends ItemLike> item,
-                                             @NotNull TagPrefix tagPrefix, @NotNull Material material) {
+    public static void registerMaterialEntry(Supplier<? extends ItemLike> item, TagPrefix tagPrefix,
+                                             Material material) {
         registerMaterialEntry(item, new MaterialEntry(tagPrefix, material));
     }
 
     /**
      * @see #registerMaterialEntry(Supplier, MaterialEntry)
      */
-    public static void registerMaterialEntry(@NotNull ItemLike item,
-                                             @NotNull TagPrefix tagPrefix, @NotNull Material material) {
+    public static void registerMaterialEntry(ItemLike item, TagPrefix tagPrefix, Material material) {
         registerMaterialEntry(() -> item, new MaterialEntry(tagPrefix, material));
     }
 
-    private static void registerItemEntry(@NotNull Supplier<? extends ItemLike> supplier,
-                                          @NotNull MaterialEntry materialEntry) {
+    private static void registerItemEntry(Supplier<? extends ItemLike> supplier, MaterialEntry materialEntry) {
         var items = MATERIAL_ENTRY_ITEM_MAP.computeIfAbsent(materialEntry, k -> new ObjectArrayList<>());
         boolean first = items.isEmpty();
         items.add(() -> supplier.get().asItem());
@@ -140,14 +143,13 @@ public class ItemMaterialData {
         }
     }
 
-    private static void registerBlockEntry(@NotNull Supplier<? extends Block> supplier,
-                                           @NotNull MaterialEntry materialEntry) {
+    private static void registerBlockEntry(Supplier<? extends Block> supplier, MaterialEntry materialEntry) {
         MATERIAL_ENTRY_BLOCK_MAP.computeIfAbsent(materialEntry, k -> new ArrayList<>())
                 .add(supplier);
     }
 
     @SuppressWarnings("unchecked")
-    public static @Nullable Supplier<? extends Block> convertToBlock(@NotNull Supplier<? extends ItemLike> supplier) {
+    public static @Nullable Supplier<? extends Block> convertToBlock(Supplier<? extends ItemLike> supplier) {
         if (supplier instanceof DeferredHolder<?, ?> registryObject) {
             var key = registryObject.getKey();
             if (key.isFor(Registries.BLOCK)) {
@@ -195,44 +197,58 @@ public class ItemMaterialData {
         StoneMachineRecipes.registerMaterialInfo();
     }
 
+    /** Rebuilds the effective material data for a recipe generation pass. */
     @ApiStatus.Internal
-    public static void resolveItemMaterialInfos(RecipeOutput provider) {
-        for (var iter = UNRESOLVED_ITEM_MATERIAL_INFO.entrySet().iterator(); iter.hasNext();) {
-            var entry = iter.next();
-            var stack = entry.getKey();
-            var existingMaterialInfo = recurseFindMaterialInfo(ITEM_MATERIAL_INFO.get(stack.getItem()), stack);
-            if (existingMaterialInfo != null) {
-                RecyclingRecipes.registerRecyclingRecipes(provider, stack.copyWithCount(1),
-                        existingMaterialInfo.getMaterials(), false, null);
-            }
-            iter.remove();
+    public static void withRecipeMaterialInfo(Runnable generate) {
+        var previous = new Object2ObjectOpenHashMap<>(ITEM_MATERIAL_INFO);
+        generatingRecipes = true;
+        ITEM_MATERIAL_INFO.clear();
+        ITEM_MATERIAL_INFO.putAll(REGISTERED_MATERIAL_INFO);
+        UNRESOLVED_ITEM_MATERIAL_INFO.clear();
+        try {
+            generate.run();
+        } catch (RuntimeException | Error failure) {
+            ITEM_MATERIAL_INFO.clear();
+            ITEM_MATERIAL_INFO.putAll(previous);
+            throw failure;
+        } finally {
+            UNRESOLVED_ITEM_MATERIAL_INFO.clear();
+            generatingRecipes = false;
         }
     }
 
-    private static ItemMaterialInfo recurseFindMaterialInfo(ItemMaterialInfo info, ItemStack stack) {
-        // grab material info from each input
-        for (var input : UNRESOLVED_ITEM_MATERIAL_INFO.get(stack)) {
-            // recurse if its nested inputs, not yet resolved
-            if (UNRESOLVED_ITEM_MATERIAL_INFO.containsKey(input)) {
-                info = recurseFindMaterialInfo(info, input);
-            } else {
-                // add the info from an item that is resolved (or not in the map to begin with)
-                var singularMatInfo = getMaterialInfo(input.getItem());
-                int inputCount = input.getCount();
-                int outputCount = stack.getCount();
-                if (singularMatInfo != null) { // if that material info exists
-                    List<MaterialStack> stackList = new ArrayList<>();
-                    for (var matStack : singularMatInfo.getMaterials()) {
-                        stackList.add(matStack.multiply(inputCount).divide(outputCount));
-                    }
-                    if (info == null) { // if the info isn't set initialize it
-                        info = new ItemMaterialInfo(stackList);
-                        ITEM_MATERIAL_INFO.put(stack.getItem(), info);
-                    } else { // otherwise, add to it
-                        info.addMaterialStacks(stackList);
-                    }
-                }
+    @ApiStatus.Internal
+    public static void resolveItemMaterialInfos() {
+        var pending = UNRESOLVED_ITEM_MATERIAL_INFO.keySet().toArray(ItemStack[]::new);
+        // Preserve the actual output count when looking up a recipe by an input stack.
+        var outputs = new Object2ObjectOpenCustomHashMap<ItemStack, ItemStack>(pending.length,
+                ItemStackStrategy.comparingAllButCount());
+        for (var output : pending) outputs.put(output, output);
+        for (var output : pending) resolveMaterialInfo(output, outputs);
+    }
+
+    private static @Nullable ItemMaterialInfo resolveMaterialInfo(ItemStack stack, Map<ItemStack, ItemStack> outputs) {
+        var inputs = UNRESOLVED_ITEM_MATERIAL_INFO.get(stack);
+        if (inputs == null) return getMaterialInfo(stack.getItem());
+        var output = outputs.remove(stack);
+        if (output == null) return null; // Skip an input that would close a recipe cycle.
+
+        var materials = new Reference2LongOpenHashMap<Material>();
+        for (var input : inputs) {
+            var info = resolveMaterialInfo(input, outputs);
+            if (info == null) continue;
+            for (var material : info.getMaterials()) {
+                materials.addTo(material.material(), material.amount() * input.getCount() / output.getCount());
             }
+        }
+        UNRESOLVED_ITEM_MATERIAL_INFO.remove(output);
+        var info = getMaterialInfo(output.getItem());
+        if (!materials.isEmpty()) {
+            if (info != null) {
+                for (var material : info.getMaterials()) materials.addTo(material.material(), material.amount());
+            }
+            info = new ItemMaterialInfo(materials);
+            ITEM_MATERIAL_INFO.put(output.getItem(), info);
         }
         return info;
     }
