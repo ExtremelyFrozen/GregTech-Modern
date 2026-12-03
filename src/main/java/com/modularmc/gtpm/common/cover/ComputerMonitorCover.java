@@ -313,7 +313,7 @@ public class ComputerMonitorCover extends CoverBehavior
 
         root.addChild(createLabel(0, 0, 110, 15, placeholderReferenceTitle()));
 
-        GTScrollerViewElement placeholderReference = new GTScrollerViewElement(0, 15, 100, CONTENT_HEIGHT - 15);
+        GTScrollerViewElement placeholderReference = new GTScrollerViewElement(0, 15, 110, CONTENT_HEIGHT - 15);
         int y = 2;
         List<String> placeholders = new ArrayList<>(PlaceholderHandler.getAllPlaceholderNames());
         placeholders.removeIf(placeholder -> placeholder == null || !placeholder.contains(filter));
@@ -321,7 +321,7 @@ public class ComputerMonitorCover extends CoverBehavior
         for (String placeholder : placeholders) {
             GTLabelElement placeholderName = createLabel(0, y, 100, 15, Component.literal(placeholder));
             placeholderName.style(style -> style.tooltips(placeholderTooltips(placeholder)));
-            placeholderReference.addChild(placeholderName);
+            placeholderReference.addScrollViewChild(placeholderName);
             y += 15;
         }
         root.addChild(placeholderReference);
