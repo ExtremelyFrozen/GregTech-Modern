@@ -40,6 +40,10 @@ public class GTRecipes {
      * to respond to a config option in GTPMConfigHolder.
      */
     public static void recipeAddition(RecipeOutput originalConsumer) {
+        recipeAddition(originalConsumer, RECIPE_FILTERS);
+    }
+
+    public static void recipeAddition(RecipeOutput originalConsumer, Set<ResourceLocation> removals) {
         RecipeOutput consumer = new RecipeOutput() {
 
             @Override
@@ -50,12 +54,16 @@ public class GTRecipes {
             @Override
             public void accept(@NotNull ResourceLocation id, @NotNull Recipe<?> recipe,
                                @Nullable AdvancementHolder advancement, ICondition @NotNull... conditions) {
-                if (!RECIPE_FILTERS.contains(id)) {
+                if (!removals.contains(id)) {
                     originalConsumer.accept(id, recipe, advancement, conditions);
                 }
             }
         };
 
+        ItemMaterialData.withRecipeMaterialInfo(() -> generateRecipes(consumer));
+    }
+
+    private static void generateRecipes(RecipeOutput consumer) {
         // Decomposition info loading
         ItemMaterialData.reinitializeMaterialData();
         MaterialInfoLoader.init();
@@ -108,8 +116,8 @@ public class GTRecipes {
         AddonFinder.getAddonList().forEach(addon -> addon.addRecipes(consumer));
 
         // Must run recycling recipes very last
+        ItemMaterialData.resolveItemMaterialInfos();
         RecyclingRecipes.init(consumer);
-        ItemMaterialData.resolveItemMaterialInfos(consumer);
     }
 
     /*
@@ -118,10 +126,17 @@ public class GTRecipes {
      * This is also where any recipe removals should happen.
      */
     public static void recipeRemoval(Consumer<ResourceLocation> registry) {
-        final Consumer<ResourceLocation> actualConsumer = registry.andThen(RECIPE_FILTERS::add);
+        Set<ResourceLocation> removals = collectRecipeRemovals();
         RECIPE_FILTERS.clear();
+        RECIPE_FILTERS.addAll(removals);
+        removals.forEach(registry);
+    }
 
-        RecipeRemoval.init(actualConsumer);
-        AddonFinder.getAddonList().forEach(addon -> addon.removeRecipes(actualConsumer));
+    /** Collects the built-in and addon removal rules for one reload. */
+    public static Set<ResourceLocation> collectRecipeRemovals() {
+        Set<ResourceLocation> removals = new ObjectOpenHashSet<>();
+        RecipeRemoval.init(removals::add);
+        AddonFinder.getAddonList().forEach(addon -> addon.removeRecipes(removals::add));
+        return removals;
     }
 }

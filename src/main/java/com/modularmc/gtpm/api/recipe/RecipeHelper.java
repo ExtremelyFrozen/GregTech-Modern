@@ -219,6 +219,17 @@ public class RecipeHelper {
         return recipe.hasTick() ? matchRecipe(holder, recipe, true) : ActionResult.SUCCESS;
     }
 
+    /** Simulates the per-tick inputs and outputs of a recipe using its selected input group. */
+    public static ActionResult matchTickRecipe(IRecipeCapabilityHolder holder, GTRecipe recipe,
+                                               RecipeHandlerGroup group) {
+        if (!recipe.hasTick()) return ActionResult.SUCCESS;
+        if (!holder.hasCapabilityProxies()) return ActionResult.FAIL_NO_CAPABILITIES;
+        var input = handleRecipeWithGroup(holder, recipe, IO.IN, recipe.tickInputs,
+                Collections.emptyMap(), true, true, group);
+        if (!input.result().isSuccess()) return input.result();
+        return handleRecipe(holder, recipe, IO.OUT, recipe.tickOutputs, Collections.emptyMap(), true, true);
+    }
+
     private static ActionResult matchRecipe(IRecipeCapabilityHolder holder, GTRecipe recipe, boolean tick) {
         if (!holder.hasCapabilityProxies()) return ActionResult.FAIL_NO_CAPABILITIES;
 
@@ -324,12 +335,9 @@ public class RecipeHelper {
     public static RecipeHandleResult matchContentsWithGroup(IRecipeCapabilityHolder holder, GTRecipe recipe,
                                                             @Nullable RecipeHandlerGroup group) {
         var match = matchRecipeWithGroup(holder, recipe, false, group);
-        if (!match.result().isSuccess()) return match;
+        if (!match.result().isSuccess() || !recipe.hasTick()) return match;
 
-        var tickMatch = recipe.hasTick() ? matchRecipeWithGroup(holder, recipe, true, match.selectedGroup()) :
-                new RecipeHandleResult(ActionResult.SUCCESS, match.selectedGroup());
-        if (tickMatch.selectedGroup() == null) return match;
-        return tickMatch;
+        return matchRecipeWithGroup(holder, recipe, true, match.selectedGroup());
     }
 
     public record RecipeHandleResult(ActionResult result, @Nullable RecipeHandlerGroup selectedGroup) {}

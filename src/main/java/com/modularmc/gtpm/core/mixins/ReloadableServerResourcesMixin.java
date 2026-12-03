@@ -42,14 +42,15 @@ public abstract class ReloadableServerResourcesMixin {
         // Register recipes & unification data again
         long startTime = System.currentTimeMillis();
         GTCraftingComponents.init();
-        DynamicRecipeOutput recipes = new DynamicRecipeOutput(frozen);
-        GTRecipes.recipeAddition(recipes);
-        GTPM.LOGGER.info("GregTech generated {} recipes in {}ms", recipes.getRecipeCount(),
-                System.currentTimeMillis() - startTime);
-        MixinHelpers.generateGTDynamicLoot(GTDynamicDataPack::addLootTable, frozen);
+        GTDynamicDataPack.find(resourceManager).ifPresent(pack -> {
+            pack.beginGeneration(GTRecipes.collectRecipeRemovals());
+            DynamicRecipeOutput recipes = new DynamicRecipeOutput(frozen, pack::addGeneratedResource);
+            GTRecipes.recipeAddition(recipes, pack.getRecipeRemovals());
+            MixinHelpers.generateGTDynamicLoot(pack::addGeneratedLootTable, frozen);
+            GTPM.LOGGER.info("GregTech generated {} recipes and dynamic loot in {}ms", recipes.getRecipeCount(),
+                    System.currentTimeMillis() - startTime);
+        });
         // Initialize dungeon loot additions
         DungeonLootLoader.init();
-
-        GTPM.LOGGER.info("GregTech Data loading took {}ms", System.currentTimeMillis() - startTime);
     }
 }
