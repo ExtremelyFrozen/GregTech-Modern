@@ -31,6 +31,7 @@ import com.modularmc.gtpm.api.transfer.item.CustomItemStackHandler;
 import com.modularmc.gtpm.common.data.GTDataComponents;
 import com.modularmc.gtpm.common.data.machines.GTAEMachines;
 import com.modularmc.gtpm.common.item.behavior.IntCircuitBehaviour;
+import com.modularmc.gtpm.integration.ae2.gui.element.MEPatternBufferNameEditorElement;
 import com.modularmc.gtpm.integration.ae2.gui.element.MEPatternBufferPageElement;
 import com.modularmc.gtpm.integration.ae2.machine.trait.InternalSlotRecipeHandler;
 
@@ -763,5 +764,6 @@ public class MEPatternBufferPartMachine extends MEBusPartMachine
                 .setTooltips(List.of(
                         Component.translatable("gui.gtpm.share_tank.desc.0"),
                         Component.translatable("gui.gtpm.share_inventory.desc.1"))));
+        configuratorPanel.attachConfigurators(MEPatternBufferNameEditorElement.createConfigurator(this));
     }
 }
