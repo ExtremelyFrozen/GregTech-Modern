@@ -24,9 +24,10 @@ import java.util.List;
 public final class MEPatternBufferPageElement extends UIElement {
 
     public static final int WIDTH = 178;
-    public static final int HEIGHT = 86;
+    public static final int HEIGHT = 70;
     private static final int INSET = 8;
-    private static final int GRID_TOP = 24;
+    private static final int HEADER_TOP = 2;
+    private static final int GRID_TOP = 14;
 
     @Getter
     private final List<AEPatternViewSlotElement> patternSlots;
@@ -56,7 +57,7 @@ public final class MEPatternBufferPageElement extends UIElement {
 
         int headerWidth = WIDTH - 2 * INSET;
         int headingHeight = MEPatternBufferNameEditorElement.HEIGHT;
-        networkStatusLabel = new GTLabelElement(INSET, INSET, headerWidth - headingHeight - 4, headingHeight,
+        networkStatusLabel = new GTLabelElement(INSET, HEADER_TOP, headerWidth - headingHeight - 4, headingHeight,
                 networkStatus(machine)) {
 
             @Override
@@ -73,7 +74,7 @@ public final class MEPatternBufferPageElement extends UIElement {
         networkStatusLabel.getStyle().overflowVisible(false);
         addChild(networkStatusLabel);
 
-        nameEditor = new MEPatternBufferNameEditorElement(INSET, INSET, headerWidth, machine);
+        nameEditor = new MEPatternBufferNameEditorElement(INSET, HEADER_TOP, headerWidth, machine);
         addChild(nameEditor);
     }
 
