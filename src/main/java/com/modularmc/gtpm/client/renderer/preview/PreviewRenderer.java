@@ -109,6 +109,17 @@ public final class PreviewRenderer extends ImmediateWorldSceneRenderer {
         return hit;
     }
 
+    /** Picks against the viewport and camera from the last rendered frame. */
+    public @Nullable BlockHitResult pick(float horizontal, float vertical) {
+        if (viewport[2] <= 0 || viewport[3] <= 0 || horizontal < 0 || horizontal >= 1 || vertical < 0 ||
+                vertical >= 1) {
+            return null;
+        }
+        int x = viewport[0] + (int) (horizontal * viewport[2]);
+        int y = viewport[1] + viewport[3] - 1 - (int) (vertical * viewport[3]);
+        return rayTrace(unProject(x, y, false));
+    }
+
     @Override
     protected void drawWorld() {
         if (mesh != null) {
