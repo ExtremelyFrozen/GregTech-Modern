@@ -3,9 +3,11 @@ package com.modularmc.gtpm.client;
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.GTValues;
 import com.modularmc.gtpm.api.cosmetics.event.RegisterGTCapesEvent;
+import com.modularmc.gtpm.api.gui.factory.GTMachineUIContainerMenu;
 import com.modularmc.gtpm.api.gui.factory.UIRegistry;
 import com.modularmc.gtpm.api.item.IComponentItem;
 import com.modularmc.gtpm.api.item.IGTTool;
+import com.modularmc.gtpm.client.gui.GTMachineContainerScreen;
 import com.modularmc.gtpm.client.model.item.FacadeUnbakedModel;
 import com.modularmc.gtpm.client.model.machine.MachineModelLoader;
 import com.modularmc.gtpm.client.model.pipe.PipeModel;
@@ -53,6 +55,7 @@ import com.modularmc.gtpm.integration.map.layer.builtin.OreRenderLayer;
 import com.modularmc.gtpm.utils.data.RuntimeBlockstateProvider;
 import com.modularmc.gtpm.utils.input.SyncedKeyMapping;
 
+import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerScreen;
 
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -91,7 +94,10 @@ public class ClientProxy {
 
     @SubscribeEvent
     public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(UIRegistry.MENU.get(), ModularUIContainerScreen::new);
+        event.<ModularUIContainerMenu, ModularUIContainerScreen>register(UIRegistry.MENU.get(),
+                (menu, inventory, title) -> menu instanceof GTMachineUIContainerMenu machineMenu ?
+                        new GTMachineContainerScreen(machineMenu, inventory, title) :
+                        new ModularUIContainerScreen(menu, inventory, title));
     }
 
     @SubscribeEvent

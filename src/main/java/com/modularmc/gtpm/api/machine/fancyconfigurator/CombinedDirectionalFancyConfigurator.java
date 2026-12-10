@@ -10,6 +10,7 @@ import com.modularmc.gtpm.api.gui.element.GTItemSlotElement;
 import com.modularmc.gtpm.api.gui.element.GTLabelElement;
 import com.modularmc.gtpm.api.gui.element.GTToggleButtonElement;
 import com.modularmc.gtpm.api.gui.factory.CoverUIHelper;
+import com.modularmc.gtpm.api.gui.factory.GTMachineUIContainerMenu;
 import com.modularmc.gtpm.api.gui.fancy.FancyMachineUIWidget;
 import com.modularmc.gtpm.api.gui.fancy.IFancyUIProvider;
 import com.modularmc.gtpm.api.gui.texture.IGuiTexture;
@@ -223,11 +224,9 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
         return PAGE_HEIGHT;
     }
 
-    /** Restores the selected side only for the machine this page configures. */
-    public boolean selectSide(BlockPos pos, Direction side) {
-        if (!machine.getBlockPos().equals(pos)) return false;
-        selectedSide = side;
-        return true;
+    /** Checks that the editor still belongs to this page's selected machine face. */
+    public boolean isSelectedDirection(BlockPos pos, Direction side) {
+        return selectedSide == side && machine.getBlockPos().equals(pos);
     }
 
     boolean handleSceneFaceClick(Direction side, int button) {
@@ -563,7 +562,11 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
         if (side == null || cover == null || !CoverUIHelper.canOpen(cover, player)) {
             return;
         }
-        coverContainer.rpcToServer("openDirectionalCover", side);
+        if (player.containerMenu instanceof GTMachineUIContainerMenu menu && menu.getDirectionalCover() != null) {
+            menu.closeDirectionalCover();
+        } else {
+            coverContainer.rpcToServer("openDirectionalCover", player.containerMenu.containerId, side);
+        }
         event.stopImmediatePropagation();
         event.hasHandler = true;
     }

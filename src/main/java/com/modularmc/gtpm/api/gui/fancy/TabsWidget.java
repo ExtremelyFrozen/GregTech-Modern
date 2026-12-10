@@ -111,10 +111,6 @@ public class TabsWidget extends UIElement {
         rebuildTabs();
     }
 
-    List<IFancyUIProvider> subTabs() {
-        return List.copyOf(subTabs);
-    }
-
     /**
      * Attaches a sub-tab provider that remains stable for the current home page and cache key.
      *

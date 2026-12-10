@@ -2,12 +2,14 @@ package com.modularmc.gtpm.api.gui.factory;
 
 import com.modularmc.gtpm.api.cover.CoverBehavior;
 
-import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 
+import org.jetbrains.annotations.Nullable;
+
+import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
 /**
@@ -26,21 +28,27 @@ public final class CoverUIHelper {
         return open(cover, player, cover.coverHolder.getBlockPos(), () -> true);
     }
 
-    /** Opens the movable cover editor with a return route to the validated machine menu. */
+    /** Opens a cover editor in the player's active machine menu. */
     public static boolean openFromDirection(CoverBehavior cover, ServerPlayer player) {
-        if (!(player.containerMenu instanceof ModularUIContainerMenu menu) ||
-                !(menu.uiHolder instanceof MachineUIHolder machineHolder) || !menu.stillValid(player)) {
-            return open(cover, player);
-        }
-        if (!(cover instanceof CoverUIProvider)) return false;
-        CoverUIHolder holder = CoverUIHolder.directional(player, cover, machineHolder);
-        return holder.isStillValid(player) &&
-                UIRegistry.open(player, UIRegistry.DIRECTIONAL_COVER, holder);
+        return player.containerMenu instanceof GTMachineUIContainerMenu menu &&
+                menu.openDirectionalCover(cover, player);
     }
 
-    /** Returns from the directional editor only while its cover menu is still valid. */
-    public static boolean returnFromDirection(CoverBehavior cover, ServerPlayer player) {
-        return player.containerMenu instanceof GTCoverUIContainerMenu menu && menu.returnToMachine(cover, player);
+    /** Resolves the current cover editor holder for menu-bound widgets. */
+    public static @Nullable CoverUIHolder getActiveHolder(@Nullable AbstractContainerMenu menu) {
+        if (menu instanceof GTCoverUIContainerMenu coverMenu) return (CoverUIHolder) coverMenu.uiHolder;
+        if (menu instanceof GTMachineUIContainerMenu machineMenu) return machineMenu.getDirectionalCover();
+        return null;
+    }
+
+    /** Validates a cover widget action against its exact cover and current editor session. */
+    public static boolean matchesActionSession(ServerPlayer player, CoverBehavior cover, UUID sessionId) {
+        var menu = player.containerMenu;
+        var holder = getActiveHolder(menu);
+        return holder != null && holder.getCover() == cover && menu.stillValid(player) &&
+                holder.matchesActionSession(player, cover.coverHolder.getBlockPos(), cover.attachedSide,
+                        cover.coverDefinition.getId(), sessionId) &&
+                player.containerMenu == menu;
     }
 
     /**

@@ -37,7 +37,6 @@ public final class UIRegistry {
     public static final ResourceLocation MACHINE = GTPM.id("machine");
     public static final ResourceLocation HELD_ITEM = GTPM.id("held_item");
     public static final ResourceLocation COVER = GTPM.id("cover");
-    static final ResourceLocation DIRECTIONAL_COVER = GTPM.id("directional_cover");
 
     private static final Object2ObjectOpenHashMap<ResourceLocation, UIFactory> FACTORIES = new Object2ObjectOpenHashMap<>();
     public static final Supplier<MenuType<ModularUIContainerMenu>> MENU = REGISTRATE
@@ -50,7 +49,6 @@ public final class UIRegistry {
         register(MACHINE, MachineBlockUIHolder::read);
         register(HELD_ITEM, HeldItemUIHolderContext::read);
         register(COVER, CoverUIHolder::read);
-        register(DIRECTIONAL_COVER, CoverUIHolder::readDirectional);
         GTUIEditorMenu.register();
     }
 

@@ -93,7 +93,7 @@ public final class MachineBlockUIHolder implements MachineUIHolder, MenuProvider
 
     @Override
     public ModularUIContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
-        return new ModularUIContainerMenu(UIRegistry.MENU.get(), containerId, inventory, this);
+        return new GTMachineUIContainerMenu(UIRegistry.MENU.get(), containerId, inventory, this);
     }
 
     @Override

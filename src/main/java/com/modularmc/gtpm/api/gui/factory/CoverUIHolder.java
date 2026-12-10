@@ -3,9 +3,6 @@ package com.modularmc.gtpm.api.gui.factory;
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.capability.GTCapabilityHelper;
 import com.modularmc.gtpm.api.cover.CoverBehavior;
-import com.modularmc.gtpm.api.gui.fancy.DirectionalCoverPanel;
-import com.modularmc.gtpm.api.machine.MetaMachine;
-import com.modularmc.gtpm.api.machine.feature.IUIMachine;
 import com.modularmc.gtpm.api.sync_system.managed.ISyncManaged;
 
 import com.lowdragmc.lowdraglib2.gui.factory.IContainerUIHolder;
@@ -52,8 +49,6 @@ public final class CoverUIHolder implements UICoverHolder, MenuProvider, IContai
     @Nullable
     private UUID actionSessionId;
     private boolean serverCloseNotified;
-    private boolean directional;
-    private @Nullable MetaMachine returnMachine;
     private @Nullable ISyncManaged coverUIState;
 
     public CoverUIHolder(Player player, CoverBehavior cover) {
@@ -100,27 +95,17 @@ public final class CoverUIHolder implements UICoverHolder, MenuProvider, IContai
     }
 
     static ModularUIContainerMenu read(int windowId, Inventory inventory, RegistryFriendlyByteBuf data) {
-        return read(windowId, inventory, data, false);
-    }
-
-    static ModularUIContainerMenu readDirectional(int windowId, Inventory inventory, RegistryFriendlyByteBuf data) {
-        return read(windowId, inventory, data, true);
-    }
-
-    private static ModularUIContainerMenu read(int windowId, Inventory inventory, RegistryFriendlyByteBuf data,
-                                               boolean directional) {
         CoverUIHolder holder = new CoverUIHolder(inventory.player,
                 data.readBlockPos(), data.readBlockPos(), data.readEnum(Direction.class), data.readResourceLocation(),
                 data.readUUID());
-        holder.directional = directional;
         return new GTCoverUIContainerMenu(UIRegistry.MENU.get(), windowId, inventory, holder);
     }
 
-    static CoverUIHolder directional(ServerPlayer player, CoverBehavior cover, MachineUIHolder machineHolder) {
-        CoverUIHolder holder = new CoverUIHolder(player, cover);
-        holder.directional = true;
-        holder.returnMachine = machineHolder.getMachine();
-        return holder;
+    static CoverUIHolder directional(Player player, CoverBehavior cover, BlockPos interactionAnchor,
+                                     BooleanSupplier interactionAnchorValid, UUID sessionId) {
+        return new CoverUIHolder(player, cover.coverHolder.getBlockPos(), cover.attachedSide,
+                cover.coverDefinition.getId(), requireProvider(cover), sessionId,
+                interactionAnchor, interactionAnchorValid);
     }
 
     @Override
@@ -228,6 +213,10 @@ public final class CoverUIHolder implements UICoverHolder, MenuProvider, IContai
 
     @Override
     public ModularUI createUI(Player player) {
+        return UIRegistry.createUI(createCoverUI(player), player);
+    }
+
+    UI createCoverUI(Player player) {
         requireInteractionAnchorValid("before UI creation");
         if (!(getCover() instanceof CoverUIProvider uiProvider)) {
             throw new IllegalStateException("Cover does not expose an LDLib2 UI for the opened holder.");
@@ -240,39 +229,13 @@ public final class CoverUIHolder implements UICoverHolder, MenuProvider, IContai
             throw new IllegalStateException("Cover LDLib2 UI provider returned null.");
         }
         coverUIState = ui.rootElement instanceof ISyncManaged managed ? managed : null;
-        UI original = ui;
-        if (directional) {
-            Runnable back = () -> {
-                CoverBehavior cover = getCover();
-                if (cover != null) cover.coverHolder.rpcToServer("returnFromDirectionalCover", side);
-            };
-            ui = DirectionalCoverPanel.wrap(ui, getDisplayName(), back);
-        }
-        ModularUI modularUI = UIRegistry.createUI(ui, player);
-        if (ui != original) modularUI.shouldCloseOnEsc(false);
         requireInteractionAnchorValid("after UI creation");
-        return modularUI;
+        return ui;
     }
 
     @Nullable
     ISyncManaged getCoverUIState() {
         return coverUIState;
-    }
-
-    boolean returnToMachine(CoverBehavior cover, ServerPlayer player) {
-        if (!directional || !isStillValid(player) || getCover() != cover) {
-            return false;
-        }
-        MetaMachine machine = returnMachine;
-        if (machine instanceof IUIMachine provider && !machine.isRemoved() && machine.getLevel() == player.level() &&
-                MetaMachine.getMachine(player.level(), machine.getBlockPos()) == machine &&
-                provider.openUI(machine, player)) {
-            cover.coverHolder.rpcToPlayer(player, "restoreDirectionalCoverPage", player.containerMenu.containerId,
-                    side);
-            return true;
-        }
-        player.closeContainer();
-        return true;
     }
 
     void close(Player player) {

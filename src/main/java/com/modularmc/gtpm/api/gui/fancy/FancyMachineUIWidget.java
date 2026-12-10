@@ -1,7 +1,9 @@
 package com.modularmc.gtpm.api.gui.fancy;
 
+import com.modularmc.gtpm.api.capability.ICoverable;
 import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
+import com.modularmc.gtpm.api.gui.factory.GTMachineUIContainerMenu;
 import com.modularmc.gtpm.api.gui.factory.MachineUIHolder;
 import com.modularmc.gtpm.api.gui.factory.MachineUIHolderContext;
 import com.modularmc.gtpm.api.machine.MetaMachine;
@@ -143,21 +145,18 @@ public class FancyMachineUIWidget extends UIElement {
         navigate(newPage, currentHomePage);
     }
 
-    void restoreDirectionalPage(BlockPos pos, Direction side) {
-        if (!holder.getPos().equals(pos)) {
-            for (IFancyUIProvider page : allPages) {
-                if (page instanceof MetaMachine machine && machine.getBlockPos().equals(pos)) {
-                    navigate(page, page);
-                    break;
-                }
-            }
-        }
-        for (IFancyUIProvider tab : sideTabsElement.subTabs()) {
-            if (tab instanceof CombinedDirectionalFancyConfigurator directional && directional.selectSide(pos, side)) {
-                navigate(directional);
-                return;
-            }
-        }
+    /** Checks whether the current local direction page can accept the requested editor. */
+    public boolean isShowingDirection(BlockPos pos, Direction side) {
+        return currentPage instanceof CombinedDirectionalFancyConfigurator directional &&
+                directional.isSelectedDirection(pos, side);
+    }
+
+    /** Authorizes covers belonging to the opening machine or one of its current part pages. */
+    public boolean hasCoverPage(ICoverable coverable) {
+        MetaMachine machine = holder.getMachine();
+        if (machine != null && machine.getCoverContainer() == coverable) return true;
+        return mainPage.getSubTabs().stream()
+                .anyMatch(page -> page instanceof MetaMachine part && part.getCoverContainer() == coverable);
     }
 
     protected void navigate(IFancyUIProvider nextPage, IFancyUIProvider nextHomePage) {
@@ -227,6 +226,10 @@ public class FancyMachineUIWidget extends UIElement {
     }
 
     protected void setupFancyUI(IFancyUIProvider fancyUI, boolean showInventory) {
+        if (openingPlayer.level().isClientSide() && getModularUI() != null &&
+                getModularUI().getMenu() instanceof GTMachineUIContainerMenu menu) {
+            menu.closeDirectionalCover();
+        }
         clearUI();
         sideTabsElement.selectTab(fancyUI);
         titleBar.updateState(fancyUI, !previousPages.isEmpty(),

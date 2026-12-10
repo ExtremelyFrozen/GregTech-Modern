@@ -1,6 +1,5 @@
 package com.modularmc.gtpm.api.gui.factory;
 
-import com.modularmc.gtpm.api.cover.CoverBehavior;
 import com.modularmc.gtpm.api.sync_system.managed.ISyncManaged;
 import com.modularmc.gtpm.api.sync_system.managed.SyncMenu;
 
@@ -42,10 +41,6 @@ public final class GTCoverUIContainerMenu extends ModularUIContainerMenu impleme
     @Override
     public @Nullable ISyncManaged getSyncManaged() {
         return holder.getCoverUIState();
-    }
-
-    boolean returnToMachine(CoverBehavior cover, ServerPlayer player) {
-        return player.containerMenu == this && holder.returnToMachine(cover, player);
     }
 
     @Override
