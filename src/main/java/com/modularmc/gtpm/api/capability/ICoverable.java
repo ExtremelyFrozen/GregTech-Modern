@@ -8,6 +8,7 @@ import com.modularmc.gtpm.api.blockentity.ITickSubscription;
 import com.modularmc.gtpm.api.cover.CoverBehavior;
 import com.modularmc.gtpm.api.cover.CoverDefinition;
 import com.modularmc.gtpm.api.gui.factory.CoverUIHelper;
+import com.modularmc.gtpm.api.gui.fancy.DirectionalCoverPanel;
 import com.modularmc.gtpm.api.item.tool.ToolHelper;
 import com.modularmc.gtpm.api.machine.TickableSubscription;
 import com.modularmc.gtpm.api.registry.GTRegistries;
@@ -89,8 +90,23 @@ public interface ICoverable extends ITickSubscription, ISyncManaged, ICopyable {
 
     @RPCMethod
     default boolean openDirectionalCover(RPCSender sender, Direction side) {
+        ServerPlayer player = sender.asPlayer();
         var cover = getCoverAtSide(side);
-        return cover != null && CoverUIHelper.open(cover, sender.asPlayer());
+        return player != null && cover != null && CoverUIHelper.openFromDirection(cover, player);
+    }
+
+    @RPCMethod
+    default boolean returnFromDirectionalCover(RPCSender sender, Direction side) {
+        ServerPlayer player = sender.asPlayer();
+        var cover = getCoverAtSide(side);
+        return player != null && cover != null && CoverUIHelper.returnFromDirection(cover, player);
+    }
+
+    @RPCMethod
+    default void restoreDirectionalCoverPage(RPCSender sender, int containerId, Direction side) {
+        if (sender.isServer()) {
+            GTPM.runOnClient(() -> () -> DirectionalCoverPanel.restorePage(containerId, getBlockPos(), side));
+        }
     }
 
     @Override

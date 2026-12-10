@@ -7,12 +7,18 @@ import com.modularmc.gtpm.api.gui.element.GTImageElement;
 import com.modularmc.gtpm.api.gui.factory.MachineUIHolder;
 import com.modularmc.gtpm.api.gui.texture.IGuiTexture;
 import com.modularmc.gtpm.api.gui.texture.TextTexture;
+import com.modularmc.gtpm.config.GTPMConfigHolder;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Button.State;
 import com.lowdragmc.lowdraglib2.gui.ui.event.HoverTooltips;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvent;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
+import com.lowdragmc.lowdraglib2.gui.ui.layout.LayoutProperties;
+import com.lowdragmc.lowdraglib2.gui.ui.style.PropertyRegistry;
+import com.lowdragmc.lowdraglib2.gui.ui.style.animation.Transition;
+import com.lowdragmc.lowdraglib2.math.interpolate.Eases;
+import com.lowdragmc.lowdraglib2.utils.animation.Animation;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -24,6 +30,7 @@ import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * LDLib2 left-side Fancy configurator panel.
@@ -144,12 +151,18 @@ public class ConfiguratorPanel extends UIElement {
 
         @Nullable
         private final UIElement view;
+        private float dragX;
+        private float dragY;
 
         private Tab(IFancyConfigurator configurator, int index) {
             this.configurator = configurator;
             UITemplate.setBounds(this, 0, index * (TAB_SIZE + TAB_GAP), TAB_SIZE, TAB_SIZE);
             UITemplate.setBackgroundTexture(this, texture);
-            style(style -> style.overflowVisible(true));
+            setOverflowVisible(false);
+            addEventListener(UIEvents.MOUSE_DOWN, this::onPanelPress);
+            addEventListener(UIEvents.DRAG_SOURCE_UPDATE, this::onPanelDrag);
+            addEventListener(UIEvents.MOUSE_UP, event -> event.hasHandler = true);
+            addEventListener(UIEvents.MOUSE_WHEEL, event -> event.hasHandler = true);
 
             this.button = new GTButtonElement(0, 0, TAB_SIZE, TAB_SIZE, IGuiTexture.EMPTY,
                     this::onClick) {
@@ -161,9 +174,11 @@ public class ConfiguratorPanel extends UIElement {
                 }
             };
             button.noText();
+            button.getLayout().leftAuto().right(0);
             button.style(style -> style.zIndex(310));
             button.addEventListener(UIEvents.HOVER_TOOLTIPS, this::applyTooltip);
             button.addEventListener(UIEvents.MOUSE_WHEEL, this::onMouseWheel);
+            button.addEventListener(UIEvents.MOUSE_DOWN, this::onMiddleClick);
 
             this.icon = new GTImageElement(TAB_SIZE - ICON_SIZE - border, border, ICON_SIZE, ICON_SIZE,
                     configurator.getIcon(State.DEFAULT));
@@ -188,23 +203,38 @@ public class ConfiguratorPanel extends UIElement {
         }
 
         private UIElement createView(IFancyConfigurator configurator) {
-            int width = configurator.getConfiguratorWidth() + border * 2;
-            int height = configurator.getConfiguratorHeight() + TAB_SIZE + border;
+            int bodyWidth = configurator.getConfiguratorWidth();
+            int bodyHeight = configurator.getConfiguratorHeight();
+            int width = Math.max(TAB_SIZE, bodyWidth + border * 2);
+            int height = bodyHeight + TAB_SIZE + border;
             UIElement createdView = UITemplate.setBounds(new UIElement(), 0, 0, width, height);
             UITemplate.setBackgroundTexture(createdView, texture);
             createdView.style(style -> style.overflowVisible(true));
+            createdView.setAllowHitTest(false);
 
             UIElement configuratorBody = configurator.createConfigurator();
-            UITemplate.setBounds(configuratorBody, border, TAB_SIZE,
-                    configurator.getConfiguratorWidth(),
-                    configurator.getConfiguratorHeight());
+            UITemplate.setBounds(configuratorBody, border, TAB_SIZE, bodyWidth, bodyHeight);
             createdView.addChild(configuratorBody);
-            createdView.addChild(new GTImageElement(border + ICON_SIZE + 1, border,
-                    configurator.getConfiguratorWidth() - TAB_SIZE - 1,
-                    TAB_SIZE - border,
-                    GuiTextures.text(configurator.getTitle().getString())
-                            .setType(TextTexture.TextType.LEFT_HIDE)
-                            .setWidth(configurator.getConfiguratorWidth() - TAB_SIZE)));
+            int titleWidth = Math.max(0, bodyWidth - TAB_SIZE - 1);
+            TextTexture titleText = GuiTextures.text(configurator.getTitle().getString())
+                    .setType(TextTexture.TextType.LEFT_HIDE).setWidth(titleWidth);
+            GTImageElement title = new GTImageElement(border + ICON_SIZE + 1, border, titleWidth,
+                    TAB_SIZE - border, titleText);
+            title.setAllowHitTest(false);
+            createdView.addChild(title);
+            configuratorBody.addEventListener(UIEvents.LAYOUT_CHANGED, event -> {
+                int actualWidth = Math.round(configuratorBody.getSizeWidth());
+                int actualHeight = Math.round(configuratorBody.getSizeHeight());
+                int viewWidth = Math.max(TAB_SIZE, actualWidth + border * 2);
+                int viewHeight = actualHeight + TAB_SIZE + border;
+                var bounds = UITemplate.getBounds(createdView);
+                if (bounds.width() == viewWidth && bounds.height() == viewHeight) return;
+                createdView.getLayout().width(viewWidth).height(viewHeight);
+                int available = Math.max(0, actualWidth - TAB_SIZE - 1);
+                title.getLayout().width(available);
+                titleText.setWidth(available);
+                if (expanded == this) setExpandedBounds(viewWidth, viewHeight);
+            });
             return createdView;
         }
 
@@ -216,14 +246,16 @@ public class ConfiguratorPanel extends UIElement {
             }
         }
 
-        private void onClick(UIEvent event) {
+        private void onMiddleClick(UIEvent event) {
             if (event.button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE &&
                     configurator instanceof IFancyCustomMiddleClickAction middleClickAction) {
                 middleClickAction.onMiddleClick(event);
                 event.stopImmediatePropagation();
                 event.hasHandler = true;
-                return;
             }
+        }
+
+        private void onClick(UIEvent event) {
             if (configurator instanceof IFancyConfiguratorButton configuratorButton) {
                 configuratorButton.onClick(event);
                 return;
@@ -239,23 +271,36 @@ public class ConfiguratorPanel extends UIElement {
             if (view == null) {
                 return;
             }
-            int viewWidth = configurator.getConfiguratorWidth() + border * 2;
-            int viewHeight = configurator.getConfiguratorHeight() + TAB_SIZE + border;
-            int expandedX = -viewWidth + (tabs.size() > 1 ? -EXPANDED_GAP : TAB_SIZE);
-            UITemplate.setBounds(this, expandedX, 0, viewWidth, viewHeight);
-            positionButton(viewWidth - TAB_SIZE);
+            usePanelTransition(false);
+            var bounds = UITemplate.getBounds(view);
+            setExpandedBounds(bounds.width(), bounds.height());
             view.setVisible(true);
             view.setActive(true);
             style(style -> style.zIndex(300));
         }
 
+        private void setExpandedBounds(int viewWidth, int viewHeight) {
+            float expandedX = -viewWidth + (tabs.size() > 1 ? -EXPANDED_GAP : TAB_SIZE);
+            float expandedY = 0;
+            var ui = getModularUI();
+            if (ui != null) {
+                float panelX = ConfiguratorPanel.this.getPositionX();
+                float panelY = ConfiguratorPanel.this.getPositionY();
+                expandedX = Math.max(-panelX, Math.min(expandedX, ui.getScreenWidth() - panelX - viewWidth));
+                expandedY = Math.max(-panelY, Math.min(0, ui.getScreenHeight() - panelY - viewHeight));
+            }
+            getLayout().left(expandedX).top(expandedY).width(viewWidth).height(viewHeight);
+        }
+
         private void collapseTo(int x, int y) {
+            usePanelTransition(true);
             if (view != null) {
                 view.setVisible(false);
                 view.setActive(false);
             }
             UITemplate.setBounds(this, x, y, TAB_SIZE, TAB_SIZE);
-            positionButton(0);
+            dragX = dragY = 0;
+            transform(transform -> transform.translate(0, 0));
             style(style -> style.zIndex(0));
         }
 
@@ -263,8 +308,34 @@ public class ConfiguratorPanel extends UIElement {
             event.hoverTooltips = new HoverTooltips(configurator.getTooltips(), null, null, ItemStack.EMPTY);
         }
 
-        private void positionButton(int x) {
-            UITemplate.setBounds(button, x, 0, TAB_SIZE, TAB_SIZE);
+        private void usePanelTransition(boolean animateDragOffset) {
+            float duration = GTPMConfigHolder.INSTANCE.client.animationTime / 1000f;
+            if (duration <= 0) return;
+            Animation animation = new Animation(duration, 0, Eases.QUAD_OUT);
+            getStyle().set(PropertyRegistry.TRANSITION, new Transition(animateDragOffset ? Map.of(
+                    LayoutProperties.LEFT, animation, LayoutProperties.TOP, animation,
+                    LayoutProperties.WIDTH, animation, LayoutProperties.HEIGHT, animation,
+                    PropertyRegistry.TRANSFORM_2D, animation) :
+                    Map.of(
+                            LayoutProperties.LEFT, animation, LayoutProperties.TOP, animation,
+                            LayoutProperties.WIDTH, animation, LayoutProperties.HEIGHT, animation)));
+        }
+
+        private void onPanelPress(UIEvent event) {
+            if (expanded == this && event.target == this && event.button == GLFW.GLFW_MOUSE_BUTTON_LEFT &&
+                    getLocalMouse(event.x, event.y).y < getPositionY() + TAB_SIZE) {
+                startDrag(this, null);
+            }
+            event.hasHandler = true;
+        }
+
+        private void onPanelDrag(UIEvent event) {
+            if (expanded != this || event.dragHandler.getDraggingObject() != this) return;
+            var delta = ConfiguratorPanel.this.getLocalMouseNormal(event.deltaX, event.deltaY);
+            dragX += delta.x;
+            dragY += delta.y;
+            transform(transform -> transform.translate(dragX, dragY));
+            event.hasHandler = true;
         }
     }
 }

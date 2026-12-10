@@ -15,6 +15,8 @@ import com.modularmc.registrate.localization.annotation.Variant;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.data.Horizontal;
+import com.lowdragmc.lowdraglib2.gui.ui.data.ScrollDisplay;
+import com.lowdragmc.lowdraglib2.gui.ui.data.ScrollerMode;
 import com.lowdragmc.lowdraglib2.gui.ui.data.Vertical;
 
 import net.minecraft.network.chat.Component;
@@ -37,6 +39,8 @@ public class PageSwitcher implements IFancyUIProvider {
 
     private static final int WIDTH = 176;
     private static final int HEIGHT = 166;
+    private static final int LIST_INSET = 10;
+    private static final int SCROLLBAR_WIDTH = 8;
     private static final int BUTTON_SIZE = 25;
     private static final int ICON_SIZE = 17;
     private static final int COLUMN_WIDTH = 30;
@@ -49,18 +53,31 @@ public class PageSwitcher implements IFancyUIProvider {
     private final GTScrollerViewElement scrollableGroup;
 
     private List<IFancyUIProvider> pages = List.of();
-    private IFancyUIProvider currentPage;
 
     public PageSwitcher(Consumer<IFancyUIProvider> onPageSwitched) {
         this.onPageSwitched = onPageSwitched;
         this.container = UITemplate.setBounds(new UIElement(), 0, 0, WIDTH, HEIGHT);
-        this.scrollableGroup = new GTScrollerViewElement(8, 8, WIDTH - 16, HEIGHT - 16);
+        this.scrollableGroup = new GTScrollerViewElement(LIST_INSET, LIST_INSET, WIDTH - 2 * LIST_INSET,
+                HEIGHT - 2 * LIST_INSET);
+        scrollableGroup.scrollerStyle(style -> style.mode(ScrollerMode.VERTICAL)
+                .verticalScrollDisplay(ScrollDisplay.AUTO).horizontalScrollDisplay(ScrollDisplay.NEVER)
+                .minScrollPixel(13).maxScrollPixel(13));
+        scrollableGroup.viewPort(port -> port.layout(layout -> layout.paddingAll(0))
+                .style(style -> style.backgroundTexture(IGuiTexture.EMPTY)));
+        scrollableGroup.verticalScroller(scroller -> {
+            scroller.getLayout().width(SCROLLBAR_WIDTH).gapRow(0);
+            scroller.headButton(button -> button.setDisplay(false));
+            scroller.tailButton(button -> button.setDisplay(false));
+            scroller.scrollContainer(track -> track.style(style -> style
+                    .backgroundTexture(GuiTextures.SLIDER_BACKGROUND_VERTICAL)));
+            scroller.scrollBar(thumb -> thumb.buttonStyle(style -> style.baseTexture(GuiTextures.BUTTON)
+                    .hoverTexture(GuiTextures.BUTTON).pressedTexture(GuiTextures.BUTTON)));
+        });
         container.addChild(scrollableGroup);
     }
 
     public void setPageList(List<IFancyUIProvider> allPages, IFancyUIProvider currentPage) {
         this.pages = allPages;
-        this.currentPage = currentPage;
         rebuildPageButtons();
     }
 
@@ -133,11 +150,7 @@ public class PageSwitcher implements IFancyUIProvider {
         UIElement pageElement = UITemplate.setBounds(new UIElement(), x, y, BUTTON_SIZE, BUTTON_SIZE);
         GTButtonElement button = new GTButtonElement(0, 0, BUTTON_SIZE, BUTTON_SIZE);
         button.noText();
-        if (page == currentPage) {
-            button.setButtonTextures(GuiTextures.BUTTON, GuiTextures.BUTTON, GuiTextures.BUTTON);
-        } else {
-            button.setButtonTexture(GuiTextures.BUTTON);
-        }
+        button.setButtonTexture(GuiTextures.BACKGROUND);
         button.setOnClick(event -> onPageSwitched.accept(page));
         button.style(style -> style.tooltips(page.getTitle()));
         GTImageElement icon = new GTImageElement(4, 4, ICON_SIZE, ICON_SIZE, page.getTabIcon());

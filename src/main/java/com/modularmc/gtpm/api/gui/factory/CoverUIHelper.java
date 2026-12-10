@@ -2,6 +2,8 @@ package com.modularmc.gtpm.api.gui.factory;
 
 import com.modularmc.gtpm.api.cover.CoverBehavior;
 
+import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -22,6 +24,23 @@ public final class CoverUIHelper {
      */
     public static boolean open(CoverBehavior cover, ServerPlayer player) {
         return open(cover, player, cover.coverHolder.getBlockPos(), () -> true);
+    }
+
+    /** Opens the movable cover editor with a return route to the validated machine menu. */
+    public static boolean openFromDirection(CoverBehavior cover, ServerPlayer player) {
+        if (!(player.containerMenu instanceof ModularUIContainerMenu menu) ||
+                !(menu.uiHolder instanceof MachineUIHolder machineHolder) || !menu.stillValid(player)) {
+            return open(cover, player);
+        }
+        if (!(cover instanceof CoverUIProvider)) return false;
+        CoverUIHolder holder = CoverUIHolder.directional(player, cover, machineHolder);
+        return holder.isStillValid(player) &&
+                UIRegistry.open(player, UIRegistry.DIRECTIONAL_COVER, holder);
+    }
+
+    /** Returns from the directional editor only while its cover menu is still valid. */
+    public static boolean returnFromDirection(CoverBehavior cover, ServerPlayer player) {
+        return player.containerMenu instanceof GTCoverUIContainerMenu menu && menu.returnToMachine(cover, player);
     }
 
     /**

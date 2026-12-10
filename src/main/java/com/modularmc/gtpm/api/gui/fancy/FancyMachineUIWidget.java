@@ -5,6 +5,8 @@ import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.factory.MachineUIHolder;
 import com.modularmc.gtpm.api.gui.factory.MachineUIHolderContext;
 import com.modularmc.gtpm.api.machine.MetaMachine;
+import com.modularmc.gtpm.api.machine.fancyconfigurator.CombinedDirectionalFancyConfigurator;
+import com.modularmc.gtpm.config.GTPMConfigHolder;
 
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerScreen;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
@@ -12,6 +14,8 @@ import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEventListener;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 
@@ -35,7 +39,8 @@ public class FancyMachineUIWidget extends UIElement {
     private static final int MIN_PAGE_HEIGHT = 86;
     private static final int PLAYER_INVENTORY_WIDTH = 162;
     private static final int PLAYER_INVENTORY_ELEMENT_HEIGHT = 76;
-    private static final int PLAYER_INVENTORY_FRAME_HEIGHT = 82;
+    private static final int PLAYER_INVENTORY_FRAME_HEIGHT = 86;
+    private static final int PLAYER_INVENTORY_TOP_INSET = 5;
     private static final int DEFAULT_BORDER = 4;
 
     private final IFancyUIProvider mainPage;
@@ -89,7 +94,8 @@ public class FancyMachineUIWidget extends UIElement {
         this.holder = holder;
         this.contextualSubTabs = List.copyOf(contextualSubTabs);
         UITemplate.setBounds(this, 0, 0, width, height);
-        UITemplate.setBackgroundTexture(this, GuiTextures.BACKGROUND);
+        int color = Long.decode(GTPMConfigHolder.INSTANCE.client.defaultUIColor).intValue() | 0xFF000000;
+        UITemplate.setBackgroundTexture(this, GuiTextures.BACKGROUND.copy().setColor(color));
         style(style -> style.overflowVisible(true));
 
         this.pageContainer = UITemplate.setBounds(new UIElement(), 0, 0, width, height);
@@ -135,6 +141,23 @@ public class FancyMachineUIWidget extends UIElement {
 
     protected void navigate(IFancyUIProvider newPage) {
         navigate(newPage, currentHomePage);
+    }
+
+    void restoreDirectionalPage(BlockPos pos, Direction side) {
+        if (!holder.getPos().equals(pos)) {
+            for (IFancyUIProvider page : allPages) {
+                if (page instanceof MetaMachine machine && machine.getBlockPos().equals(pos)) {
+                    navigate(page, page);
+                    break;
+                }
+            }
+        }
+        for (IFancyUIProvider tab : sideTabsElement.subTabs()) {
+            if (tab instanceof CombinedDirectionalFancyConfigurator directional && directional.selectSide(pos, side)) {
+                navigate(directional);
+                return;
+            }
+        }
     }
 
     protected void navigate(IFancyUIProvider nextPage, IFancyUIProvider nextHomePage) {
@@ -219,7 +242,6 @@ public class FancyMachineUIWidget extends UIElement {
         // The machine screen owns root positioning; page rebuilds only update the shell dimensions.
         getLayout().width(contentWidth).height(rootHeight);
         UITemplate.setBounds(pageContainer, 0, 0, contentWidth, contentHeight);
-        UITemplate.setBackgroundTexture(pageContainer, GuiTextures.BACKGROUND);
         UITemplate.setBounds(sideTabsElement, -20, 0, 24, contentHeight);
         tooltipsPanel.moveTo(contentWidth + 2, 2);
         titleBar.resize(contentWidth);
@@ -288,7 +310,8 @@ public class FancyMachineUIWidget extends UIElement {
         if (playerInventory == null) {
             return;
         }
-        UITemplate.setBounds(playerInventory, (contentWidth - PLAYER_INVENTORY_WIDTH) / 2, contentHeight,
+        UITemplate.setBounds(playerInventory, (contentWidth - PLAYER_INVENTORY_WIDTH) / 2,
+                contentHeight + PLAYER_INVENTORY_TOP_INSET,
                 PLAYER_INVENTORY_WIDTH, PLAYER_INVENTORY_ELEMENT_HEIGHT);
         playerInventory.setVisible(showInventory);
         playerInventory.setActive(showInventory);

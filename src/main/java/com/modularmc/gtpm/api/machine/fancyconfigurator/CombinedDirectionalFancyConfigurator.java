@@ -29,6 +29,7 @@ import com.lowdragmc.lowdraglib2.gui.ui.data.Horizontal;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvent;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -220,6 +221,13 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
     @Override
     public int getPageHeight() {
         return PAGE_HEIGHT;
+    }
+
+    /** Restores the selected side only for the machine this page configures. */
+    public boolean selectSide(BlockPos pos, Direction side) {
+        if (!machine.getBlockPos().equals(pos)) return false;
+        selectedSide = side;
+        return true;
     }
 
     boolean handleSceneFaceClick(Direction side, int button) {

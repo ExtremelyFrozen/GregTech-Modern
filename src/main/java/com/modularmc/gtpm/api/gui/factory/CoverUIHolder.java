@@ -3,6 +3,10 @@ package com.modularmc.gtpm.api.gui.factory;
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.capability.GTCapabilityHelper;
 import com.modularmc.gtpm.api.cover.CoverBehavior;
+import com.modularmc.gtpm.api.gui.fancy.DirectionalCoverPanel;
+import com.modularmc.gtpm.api.machine.MetaMachine;
+import com.modularmc.gtpm.api.machine.feature.IUIMachine;
+import com.modularmc.gtpm.api.sync_system.managed.ISyncManaged;
 
 import com.lowdragmc.lowdraglib2.gui.factory.IContainerUIHolder;
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
@@ -48,6 +52,9 @@ public final class CoverUIHolder implements UICoverHolder, MenuProvider, IContai
     @Nullable
     private UUID actionSessionId;
     private boolean serverCloseNotified;
+    private boolean directional;
+    private @Nullable MetaMachine returnMachine;
+    private @Nullable ISyncManaged coverUIState;
 
     public CoverUIHolder(Player player, CoverBehavior cover) {
         this(player, cover.coverHolder.getBlockPos(), cover.attachedSide, cover.coverDefinition.getId(),
@@ -93,10 +100,27 @@ public final class CoverUIHolder implements UICoverHolder, MenuProvider, IContai
     }
 
     static ModularUIContainerMenu read(int windowId, Inventory inventory, RegistryFriendlyByteBuf data) {
+        return read(windowId, inventory, data, false);
+    }
+
+    static ModularUIContainerMenu readDirectional(int windowId, Inventory inventory, RegistryFriendlyByteBuf data) {
+        return read(windowId, inventory, data, true);
+    }
+
+    private static ModularUIContainerMenu read(int windowId, Inventory inventory, RegistryFriendlyByteBuf data,
+                                               boolean directional) {
         CoverUIHolder holder = new CoverUIHolder(inventory.player,
                 data.readBlockPos(), data.readBlockPos(), data.readEnum(Direction.class), data.readResourceLocation(),
                 data.readUUID());
+        holder.directional = directional;
         return new GTCoverUIContainerMenu(UIRegistry.MENU.get(), windowId, inventory, holder);
+    }
+
+    static CoverUIHolder directional(ServerPlayer player, CoverBehavior cover, MachineUIHolder machineHolder) {
+        CoverUIHolder holder = new CoverUIHolder(player, cover);
+        holder.directional = true;
+        holder.returnMachine = machineHolder.getMachine();
+        return holder;
     }
 
     @Override
@@ -215,9 +239,40 @@ public final class CoverUIHolder implements UICoverHolder, MenuProvider, IContai
         if (ui == null) {
             throw new IllegalStateException("Cover LDLib2 UI provider returned null.");
         }
+        coverUIState = ui.rootElement instanceof ISyncManaged managed ? managed : null;
+        UI original = ui;
+        if (directional) {
+            Runnable back = () -> {
+                CoverBehavior cover = getCover();
+                if (cover != null) cover.coverHolder.rpcToServer("returnFromDirectionalCover", side);
+            };
+            ui = DirectionalCoverPanel.wrap(ui, getDisplayName(), back);
+        }
         ModularUI modularUI = UIRegistry.createUI(ui, player);
+        if (ui != original) modularUI.shouldCloseOnEsc(false);
         requireInteractionAnchorValid("after UI creation");
         return modularUI;
+    }
+
+    @Nullable
+    ISyncManaged getCoverUIState() {
+        return coverUIState;
+    }
+
+    boolean returnToMachine(CoverBehavior cover, ServerPlayer player) {
+        if (!directional || !isStillValid(player) || getCover() != cover) {
+            return false;
+        }
+        MetaMachine machine = returnMachine;
+        if (machine instanceof IUIMachine provider && !machine.isRemoved() && machine.getLevel() == player.level() &&
+                MetaMachine.getMachine(player.level(), machine.getBlockPos()) == machine &&
+                provider.openUI(machine, player)) {
+            cover.coverHolder.rpcToPlayer(player, "restoreDirectionalCoverPage", player.containerMenu.containerId,
+                    side);
+            return true;
+        }
+        player.closeContainer();
+        return true;
     }
 
     void close(Player player) {
