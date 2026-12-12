@@ -1,6 +1,5 @@
 package com.modularmc.gtpm.integration.ae2.gui.element;
 
-import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.element.GTLabelElement;
 import com.modularmc.gtpm.api.gui.factory.MachineUIHolder;
@@ -8,6 +7,7 @@ import com.modularmc.gtpm.integration.ae2.machine.MEPatternBufferPartMachine;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.data.Horizontal;
+import com.lowdragmc.lowdraglib2.gui.ui.data.TextWrap;
 import com.lowdragmc.lowdraglib2.gui.ui.data.Vertical;
 
 import net.minecraft.network.chat.Component;
@@ -27,18 +27,20 @@ public final class MEPatternBufferPageElement extends UIElement {
     public static final int HEIGHT = 70;
     private static final int INSET = 8;
     private static final int GRID_TOP = 14;
+    private static final int EDITOR_X = WIDTH - INSET - MEPatternBufferNameEditorElement.WIDTH;
 
     @Getter
     private final List<AEPatternViewSlotElement> patternSlots;
     @Getter
     private final GTLabelElement networkStatusLabel;
+    @Getter
+    private final MEPatternBufferNameEditorElement nameEditor;
 
     /**
      * Builds the 9x3 pattern grid and displays the machine's synchronized network status.
      */
     public MEPatternBufferPageElement(MEPatternBufferPartMachine machine, Level level, MachineUIHolder holder) {
         UITemplate.setBounds(this, 0, 0, WIDTH, HEIGHT);
-        style(style -> style.backgroundTexture(GuiTextures.BACKGROUND_INVERSE));
 
         int patternSlotCount = machine.getPatternInventory().getSlots();
         List<AEPatternViewSlotElement> slots = new ArrayList<>(patternSlotCount);
@@ -52,22 +54,38 @@ public final class MEPatternBufferPageElement extends UIElement {
         }
         patternSlots = List.copyOf(slots);
 
-        networkStatusLabel = new GTLabelElement(INSET, 2, WIDTH - 2 * INSET, 10,
-                networkStatus(machine)) {
+        nameEditor = new MEPatternBufferNameEditorElement(EDITOR_X, 2, machine);
+        networkStatusLabel = new GTLabelElement(INSET, 2, statusWidth(), 10, networkStatus(machine)) {
+
+            private boolean online = machine.isOnline();
+            private boolean editing;
 
             @Override
             public void screenTick() {
-                Component status = networkStatus(machine);
-                setValue(status);
-                getStyle().tooltips(status);
+                if (editing != nameEditor.isEditing()) {
+                    editing = nameEditor.isEditing();
+                    getLayout().width(statusWidth());
+                }
+                if (online != machine.isOnline()) {
+                    online = machine.isOnline();
+                    setValue(networkStatus(machine));
+                    getStyle().tooltips(getValue());
+                }
                 super.screenTick();
             }
         };
         networkStatusLabel.setId("me_network_status");
         networkStatusLabel.setTextAlignHorizontal(Horizontal.LEFT)
+                .setTextWrap(TextWrap.HIDE)
                 .setTextAlignVertical(Vertical.CENTER);
-        networkStatusLabel.getStyle().overflowVisible(false);
-        addChild(networkStatusLabel);
+        networkStatusLabel.getStyle().overflowVisible(false).tooltips(networkStatus(machine));
+        addChildren(networkStatusLabel, nameEditor);
+    }
+
+    private int statusWidth() {
+        int reserved = nameEditor.isEditing() ? MEPatternBufferNameEditorElement.WIDTH :
+                MEPatternBufferNameEditorElement.BUTTON_SIZE;
+        return WIDTH - 2 * INSET - reserved - 2;
     }
 
     private static Component networkStatus(MEPatternBufferPartMachine machine) {

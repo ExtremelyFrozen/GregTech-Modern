@@ -42,9 +42,15 @@ public final class AEPatternViewSlotElement extends GTItemSlotElement {
         setCanTake(player -> openingValid.getAsBoolean());
         setChangeListener(changeListener);
         setBackgroundTexture(GuiTextures.SLOT);
-        slotStyle(style -> style
-                .slotOverlay(GuiTextures.PATTERN_OVERLAY)
-                .showSlotOverlayOnlyEmpty(true));
+    }
+
+    @Override
+    public void drawBackgroundTexture(GUIContext context) {
+        super.drawBackgroundTexture(context);
+        if (!getSlot().hasItem()) {
+            context.drawTexture(GuiTextures.PATTERN_OVERLAY, getPositionX(), getPositionY(),
+                    getSizeWidth(), getSizeHeight());
+        }
     }
 
     /**
