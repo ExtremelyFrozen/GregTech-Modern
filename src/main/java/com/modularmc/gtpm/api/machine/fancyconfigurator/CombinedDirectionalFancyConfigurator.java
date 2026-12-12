@@ -107,8 +107,7 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
     public static final int PAGE_HEIGHT = 80;
 
     private static final int SCENE_MARGIN = 4;
-    private static final int SCENE_WIDTH = PAGE_WIDTH - SCENE_MARGIN * 2;
-    private static final int SCENE_HEIGHT = PAGE_HEIGHT - SCENE_MARGIN * 2;
+    private static final int CONTROL_MARGIN = 6;
     private static final int CONTROL_SIZE = 18;
     private static final int CONTROL_GAP = 1;
     private static final int CONTROL_ROW_GAP = 3;
@@ -142,6 +141,8 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
     @Nullable
     private final DirectionalAutoOutputMachine output;
 
+    private int pageWidth = PAGE_WIDTH;
+    private int pageHeight = PAGE_HEIGHT;
     @Nullable
     private Direction selectedSide;
 
@@ -169,19 +170,24 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
 
     @Override
     public UIElement createUIWidget(FancyMachineUIWidget shell) {
-        UIElement root = UITemplate.setBounds(new UIElement(), 0, 0, PAGE_WIDTH, PAGE_HEIGHT);
+        var frame = shell.getPageBounds();
+        pageWidth = frame.width() - 2 * SCENE_MARGIN;
+        pageHeight = frame.height();
+        int sceneWidth = pageWidth - 2 * SCENE_MARGIN;
+        int sceneHeight = pageHeight - 2 * SCENE_MARGIN;
+        UIElement root = UITemplate.setBounds(new UIElement(), 0, 0, pageWidth, pageHeight);
         root.style(style -> style.backgroundTexture(GuiTextures.BACKGROUND_INVERSE));
 
         UIElement sceneContainer = UITemplate.setBounds(new UIElement(), SCENE_MARGIN, SCENE_MARGIN,
-                SCENE_WIDTH, SCENE_HEIGHT);
+                sceneWidth, sceneHeight);
         sceneContainer.style(style -> style.backgroundTexture(ColorPattern.BLACK.rectTexture()));
         root.addChild(sceneContainer);
 
         if (supportsItemOutput()) {
-            root.addChild(new ItemAutoOutputLabel());
+            root.addChild(new ItemAutoOutputLabel(sceneWidth));
         }
         if (supportsFluidOutput()) {
-            root.addChild(new FluidAutoOutputLabel());
+            root.addChild(new FluidAutoOutputLabel(sceneWidth));
         }
         if (supportsItemOutput()) {
             root.addChild(createItemControls());
@@ -189,12 +195,12 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
         if (supportsFluidOutput()) {
             root.addChild(createFluidControls());
         }
-        root.addChild(createCoverControls());
+        root.addChild(new CoverControls());
 
         if (machine.isRemote()) {
             GTPM.runOnClient(
                     () -> () -> DirectionalSceneFactory.attachScene(sceneContainer, machine, output,
-                            SCENE_WIDTH, SCENE_HEIGHT, this::handleSceneFaceClick));
+                            sceneWidth, sceneHeight, this::handleSceneFaceClick));
         }
         return root;
     }
@@ -216,12 +222,12 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
 
     @Override
     public int getPageWidth() {
-        return PAGE_WIDTH;
+        return pageWidth;
     }
 
     @Override
     public int getPageHeight() {
-        return PAGE_HEIGHT;
+        return pageHeight;
     }
 
     /** Checks that the editor still belongs to this page's selected machine face. */
@@ -231,6 +237,7 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
 
     boolean handleSceneFaceClick(Direction side, int button) {
         if (selectedSide != side) {
+            if (player.containerMenu instanceof GTMachineUIContainerMenu menu) menu.closeDirectionalCover();
             selectedSide = side;
             return true;
         }
@@ -293,8 +300,8 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
     }
 
     private UIElement createItemControls() {
-        UIElement controls = UITemplate.setBounds(new UIElement(), 6,
-                PAGE_HEIGHT - SCENE_MARGIN - CONTROL_SIZE, CONTROL_GROUP_WIDTH, CONTROL_SIZE);
+        UIElement controls = UITemplate.setBounds(new UIElement(), CONTROL_MARGIN,
+                pageHeight - CONTROL_MARGIN - CONTROL_SIZE, CONTROL_GROUP_WIDTH, CONTROL_SIZE);
         controls.addChild(new ItemOutputModeButton());
         controls.addChild(new GTToggleButtonElement(CONTROL_SIZE + CONTROL_GAP, 0, CONTROL_SIZE, CONTROL_SIZE,
                 GuiTextures.BUTTON_ITEM_OUTPUT,
@@ -305,11 +312,11 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
     }
 
     private UIElement createFluidControls() {
-        int y = PAGE_HEIGHT - SCENE_MARGIN - CONTROL_SIZE;
+        int y = pageHeight - CONTROL_MARGIN - CONTROL_SIZE;
         if (output.supportsAutoOutputItems()) {
             y -= CONTROL_SIZE + CONTROL_ROW_GAP;
         }
-        UIElement controls = UITemplate.setBounds(new UIElement(), 6, y,
+        UIElement controls = UITemplate.setBounds(new UIElement(), CONTROL_MARGIN, y,
                 CONTROL_GROUP_WIDTH, CONTROL_SIZE);
         controls.addChild(new FluidOutputModeButton());
         controls.addChild(new GTToggleButtonElement(CONTROL_SIZE + CONTROL_GAP, 0, CONTROL_SIZE, CONTROL_SIZE,
@@ -317,18 +324,6 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
                 output::allowsFluidInputFromOutputSide, output::setAllowFluidInputFromOutputSide)
                 .setShouldUseBaseBackground()
                 .setTooltipText("gtpm.gui.fluid_auto_output.allow_input"));
-        return controls;
-    }
-
-    private UIElement createCoverControls() {
-        UIElement controls = UITemplate.setBounds(new UIElement(),
-                PAGE_WIDTH - SCENE_MARGIN - CONTROL_GROUP_WIDTH,
-                PAGE_HEIGHT - SCENE_MARGIN - CONTROL_SIZE,
-                CONTROL_GROUP_WIDTH, CONTROL_SIZE);
-        controls.addChild(new CoverConfigButton());
-        CoverSlotElement coverSlot = new CoverSlotElement();
-        UITemplate.setBounds(coverSlot, CONTROL_SIZE + CONTROL_GAP, 0, CONTROL_SIZE, CONTROL_SIZE);
-        controls.addChild(coverSlot);
         return controls;
     }
 
@@ -437,8 +432,8 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
 
     private final class ItemAutoOutputLabel extends GTLabelElement {
 
-        private ItemAutoOutputLabel() {
-            super(SCENE_MARGIN, SCENE_MARGIN, SCENE_WIDTH / 2, 9,
+        private ItemAutoOutputLabel(int sceneWidth) {
+            super(SCENE_MARGIN, SCENE_MARGIN, sceneWidth / 2, 9,
                     Component.translatable("gtpm.gui.auto_output.name"));
             setTextColor(ITEM_COLOR);
             setTextShadow(false);
@@ -459,8 +454,8 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
 
     private final class FluidAutoOutputLabel extends GTLabelElement {
 
-        private FluidAutoOutputLabel() {
-            super(SCENE_MARGIN + SCENE_WIDTH / 2, SCENE_MARGIN, SCENE_WIDTH / 2, 9,
+        private FluidAutoOutputLabel(int sceneWidth) {
+            super(SCENE_MARGIN + sceneWidth / 2, SCENE_MARGIN, sceneWidth / 2, 9,
                     Component.translatable("gtpm.gui.auto_output.name"));
             setTextColor(FLUID_COLOR);
             setTextShadow(false);
@@ -480,12 +475,22 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
         }
     }
 
-    private final class CoverConfigButton extends GTButtonElement {
+    // The parent must keep ticking while both controls are disabled, so selecting a face can reveal them.
+    private final class CoverControls extends UIElement {
 
-        private CoverConfigButton() {
-            super(0, 0, CONTROL_SIZE, CONTROL_SIZE, COVER_CONFIG_TEXTURE,
-                    CombinedDirectionalFancyConfigurator.this::onCoverConfigClick);
-            noText();
+        private final GTButtonElement configure = new GTButtonElement(0, 0, CONTROL_SIZE, CONTROL_SIZE,
+                COVER_CONFIG_TEXTURE, CombinedDirectionalFancyConfigurator.this::onCoverConfigClick).noText();
+        private final GTItemSlotElement slot = new GTItemSlotElement();
+
+        private CoverControls() {
+            UITemplate.setBounds(this, pageWidth - CONTROL_MARGIN - CONTROL_GROUP_WIDTH,
+                    pageHeight - CONTROL_MARGIN - CONTROL_SIZE, CONTROL_GROUP_WIDTH, CONTROL_SIZE);
+            setAllowHitTest(false);
+            UITemplate.setBounds(slot, CONTROL_SIZE + CONTROL_GAP, 0, CONTROL_SIZE, CONTROL_SIZE);
+            slot.setCanPutItems(false).setCanTakeItems(false);
+            slot.setBackgroundTexture(GuiTextures.group(GuiTextures.SLOT, GuiTextures.IO_CONFIG_COVER_SLOT_OVERLAY));
+            slot.addEventListener(UIEvents.MOUSE_DOWN, CombinedDirectionalFancyConfigurator.this::onCoverSlotClick);
+            addChildren(configure, slot);
             refreshState();
         }
 
@@ -497,36 +502,13 @@ public final class CombinedDirectionalFancyConfigurator implements IFancyUIProvi
 
         private void refreshState() {
             CoverBehavior cover = getSelectedCover();
-            boolean configurable = cover != null &&
-                    CoverUIHelper.canOpen(cover, player);
-            setVisible(configurable);
-            setActive(configurable);
-        }
-    }
-
-    private final class CoverSlotElement extends GTItemSlotElement {
-
-        private CoverSlotElement() {
-            setCanPutItems(false);
-            setCanTakeItems(false);
-            setBackgroundTexture(GuiTextures.group(GuiTextures.SLOT, GuiTextures.IO_CONFIG_COVER_SLOT_OVERLAY));
-            addEventListener(UIEvents.MOUSE_DOWN, CombinedDirectionalFancyConfigurator.this::onCoverSlotClick);
-            refreshState();
-        }
-
-        @Override
-        public void screenTick() {
-            refreshState();
-            super.screenTick();
-        }
-
-        private void refreshState() {
-            Direction side = selectedSide;
-            boolean active = side != null;
-            setVisible(active);
-            setActive(active);
-            CoverBehavior cover = getSelectedCover();
-            setItem(cover == null ? ItemStack.EMPTY : cover.getAttachItem().copy(), false);
+            boolean configurable = cover != null && CoverUIHelper.canOpen(cover, player);
+            configure.setVisible(configurable);
+            configure.setActive(configurable);
+            slot.setVisible(selectedSide != null);
+            slot.setActive(selectedSide != null);
+            ItemStack item = cover == null ? ItemStack.EMPTY : cover.getAttachItem();
+            if (!ItemStack.matches(item, slot.getValue())) slot.setItem(item.copy(), false);
         }
     }
 

@@ -141,6 +141,11 @@ public class FancyMachineUIWidget extends UIElement {
         return this;
     }
 
+    /** Returns the current upper frame, excluding the player inventory, before a side page is built. */
+    public UITemplate.Bounds getPageBounds() {
+        return UITemplate.getBounds(pageContainer);
+    }
+
     protected void navigate(IFancyUIProvider newPage) {
         navigate(newPage, currentHomePage);
     }
