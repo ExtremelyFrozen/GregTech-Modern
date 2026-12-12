@@ -1,7 +1,6 @@
 package com.modularmc.gtpm.api.gui.element;
 
 import com.modularmc.gtpm.GTPM;
-import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.utils.GTUtil;
 
@@ -11,11 +10,8 @@ import com.modularmc.registrate.localization.annotation.Translation;
 import com.modularmc.registrate.localization.annotation.Variant;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
-import com.lowdragmc.lowdraglib2.gui.ui.data.Horizontal;
-import com.lowdragmc.lowdraglib2.gui.ui.data.Vertical;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
 import java.util.function.IntConsumer;
@@ -61,10 +57,11 @@ public class GTIntInputElement extends UIElement {
         int buttonWidth = Mth.clamp(width / 5, 15, 40);
         int textFieldWidth = width - 2 * buttonWidth - 4;
 
-        addChild(createStepButton(0, 0, buttonWidth, height, "-", -1));
+        addChild(GTButtonElement.numericStep(0, buttonWidth, height, "-", this::currentStep, event -> changeValue(-1)));
         this.textField = createTextField(buttonWidth + 2, 0, textFieldWidth, height);
         addChild(textField);
-        addChild(createStepButton(buttonWidth + textFieldWidth + 4, 0, buttonWidth, height, "+", 1));
+        addChild(GTButtonElement.numericStep(buttonWidth + textFieldWidth + 4, buttonWidth, height, "+",
+                this::currentStep, event -> changeValue(1)));
         refreshText(false);
     }
 
@@ -103,19 +100,6 @@ public class GTIntInputElement extends UIElement {
         if (!textField.isFocused()) {
             refreshText(false);
         }
-    }
-
-    private GTButtonElement createStepButton(int x, int y, int width, int height, String text, int direction) {
-        GTButtonElement button = new GTButtonElement(x, y, width, height, GuiTextures.VANILLA_BUTTON,
-                event -> changeValue(direction));
-        button.setText(text, false);
-        button.textStyle(style -> style
-                .textColor(0x404040)
-                .textShadow(false)
-                .textAlignHorizontal(Horizontal.CENTER)
-                .textAlignVertical(Vertical.CENTER));
-        button.style(style -> style.tooltips(Component.translatable("gui.widget.incrementButton.default_tooltip")));
-        return button;
     }
 
     private GTTextFieldElement createTextField(int x, int y, int width, int height) {

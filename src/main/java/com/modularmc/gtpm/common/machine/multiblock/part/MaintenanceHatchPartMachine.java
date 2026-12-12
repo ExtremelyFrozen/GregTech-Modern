@@ -7,8 +7,8 @@ import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.element.GTButtonElement;
 import com.modularmc.gtpm.api.gui.element.GTComponentPanelElement;
-import com.modularmc.gtpm.api.gui.element.GTImageElement;
 import com.modularmc.gtpm.api.gui.element.GTItemSlotElement;
+import com.modularmc.gtpm.api.gui.element.GTScrollerViewElement;
 import com.modularmc.gtpm.api.gui.factory.MachineUIHolder;
 import com.modularmc.gtpm.api.gui.fancy.TooltipsPanel;
 import com.modularmc.gtpm.api.item.tool.GTToolType;
@@ -36,6 +36,8 @@ import com.modularmc.registrate.localization.annotation.Variant;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
+import com.lowdragmc.lowdraglib2.gui.ui.data.ScrollDisplay;
+import com.lowdragmc.lowdraglib2.gui.ui.data.ScrollerMode;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -416,8 +418,14 @@ public class MaintenanceHatchPartMachine extends TieredPartMachine
         UITemplate.setBounds(root, 0, 0, rootWidth, rootHeight);
         root.style(style -> style.backgroundTexture(GuiTextures.BACKGROUND_INVERSE));
         if (isConfigurable) {
-            root.addChild(new GTImageElement(4, 4, 150 - 8, 70 - 8, GuiTextures.DISPLAY));
-            root.addChild(createDurationPanel(player, holder));
+            GTScrollerViewElement display = new GTScrollerViewElement(4, 4, rootWidth - 8, rootHeight - 8);
+            display.viewPort(port -> port.layout(layout -> layout.paddingAll(0))
+                    .style(style -> style.backgroundTexture(GuiTextures.DISPLAY)));
+            display.scrollerStyle(style -> style.mode(ScrollerMode.VERTICAL)
+                    .verticalScrollDisplay(ScrollDisplay.NEVER).horizontalScrollDisplay(ScrollDisplay.NEVER)
+                    .minScrollPixel(13).maxScrollPixel(13));
+            display.addScrollViewChild(createDurationPanel(player, holder));
+            root.addChild(display);
         }
         root.addChild(createDuctTapeSlot(rootWidth));
         root.addChild(createMaintenanceButton(player, holder, rootWidth));
@@ -425,7 +433,7 @@ public class MaintenanceHatchPartMachine extends TieredPartMachine
     }
 
     private GTComponentPanelElement createDurationPanel(Player player, MachineUIHolder holder) {
-        return new GTComponentPanelElement(8, 9, list -> {
+        return new GTComponentPanelElement(4, 5, list -> {
             list.add(getTextWidgetText("duration", this::getDurationMultiplier));
             list.add(getTextWidgetText("time", this::getTimeMultiplier));
             var buttonText = Component.translatable("gtpm.maintenance.configurable_duration.modify");

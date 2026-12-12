@@ -5,7 +5,11 @@ import com.modularmc.gtpm.api.cover.CoverBehavior;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 
+import org.jetbrains.annotations.Nullable;
+
+import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
 /**
@@ -22,6 +26,29 @@ public final class CoverUIHelper {
      */
     public static boolean open(CoverBehavior cover, ServerPlayer player) {
         return open(cover, player, cover.coverHolder.getBlockPos(), () -> true);
+    }
+
+    /** Opens a cover editor in the player's active machine menu. */
+    public static boolean openFromDirection(CoverBehavior cover, ServerPlayer player) {
+        return player.containerMenu instanceof GTMachineUIContainerMenu menu &&
+                menu.openDirectionalCover(cover, player);
+    }
+
+    /** Resolves the current cover editor holder for menu-bound widgets. */
+    public static @Nullable CoverUIHolder getActiveHolder(@Nullable AbstractContainerMenu menu) {
+        if (menu instanceof GTCoverUIContainerMenu coverMenu) return (CoverUIHolder) coverMenu.uiHolder;
+        if (menu instanceof GTMachineUIContainerMenu machineMenu) return machineMenu.getDirectionalCover();
+        return null;
+    }
+
+    /** Validates a cover widget action against its exact cover and current editor session. */
+    public static boolean matchesActionSession(ServerPlayer player, CoverBehavior cover, UUID sessionId) {
+        var menu = player.containerMenu;
+        var holder = getActiveHolder(menu);
+        return holder != null && holder.getCover() == cover && menu.stillValid(player) &&
+                holder.matchesActionSession(player, cover.coverHolder.getBlockPos(), cover.attachedSide,
+                        cover.coverDefinition.getId(), sessionId) &&
+                player.containerMenu == menu;
     }
 
     /**

@@ -40,7 +40,7 @@ public final class GTCoverUIContainerMenu extends ModularUIContainerMenu impleme
 
     @Override
     public @Nullable ISyncManaged getSyncManaged() {
-        return getModularUI().ui.rootElement instanceof ISyncManaged managed ? managed : null;
+        return holder.getCoverUIState();
     }
 
     @Override

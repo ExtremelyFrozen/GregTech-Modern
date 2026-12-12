@@ -218,6 +218,8 @@ public class MEPatternBufferPartMachine extends MEBusPartMachine
             return;
         }
         customName = newName;
+        syncDataHolder.markClientSyncFieldDirty("customName");
+        needPatternSync = true;
     }
 
     @Override

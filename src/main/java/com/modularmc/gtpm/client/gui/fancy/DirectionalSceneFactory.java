@@ -7,6 +7,7 @@ import com.modularmc.gtpm.api.machine.MetaMachine;
 import com.modularmc.gtpm.api.machine.feature.DirectionalAutoOutputMachine;
 
 import com.lowdragmc.lowdraglib2.client.scene.ISceneBlockRenderHook;
+import com.lowdragmc.lowdraglib2.client.scene.WorldSceneRenderer;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvent;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
@@ -18,6 +19,8 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -58,6 +61,8 @@ public final class DirectionalSceneFactory {
         if (renderer == null) {
             throw new IllegalStateException("LDLib2 directional scene did not create a renderer.");
         }
+        // Only the machine is selectable. Neighbours provide visual context and can obscure the depth sample.
+        renderer.setOnLookingAt(null);
         List<BlockPos> adjacentPositions = getAdjacentPositions(machinePos);
         TrackedDummyWorld dummyWorld = scene.getDummyWorld();
         if (dummyWorld == null) {
@@ -130,25 +135,87 @@ public final class DirectionalSceneFactory {
         }
 
         @Override
-        protected void onMouseDown(UIEvent event) {
-            super.onMouseDown(event);
-            clickTracker.press(event.button, lastHoverPosFace);
-            if (event.button == 1 && isHover()) {
-                lastClickPosFace = lastHoverPosFace;
+        public void renderBlockOverLay(WorldSceneRenderer renderer) {
+            // The last neighbouring block layer uses ONE + ONE. Restore alpha blending before drawing the
+            // outlines and the rest of the machine UI, including any empty inventory slots.
+            RenderSystem.defaultBlendFunc();
+            var ui = getModularUI();
+            var hit = isHover() && ui != null ? pickMachine(ui.getLastMouseX(), ui.getLastMouseY()) : null;
+            lastHoverPosFace = faceOf(hit);
+            lastHoverItem = null;
+            if (hit != null && ui.player != null) {
+                var state = renderer.world.getBlockState(machinePos);
+                lastHoverItem = state.getBlock().getCloneItemStack(state, hit, renderer.world, machinePos, ui.player);
             }
+            var highlighted = dragging ? lastClickPosFace : lastHoverPosFace;
+            if (renderFacing && lastSelectedPosFace != null) {
+                drawFacingBorder(new PoseStack(), lastSelectedPosFace, 0xff00ff00);
+            }
+            if (renderFacing && highlighted != null && !highlighted.equals(lastSelectedPosFace)) {
+                drawFacingBorder(new PoseStack(), highlighted, 0xffffffff);
+            }
+            if (afterWorldRender != null) afterWorldRender.accept(this);
+        }
+
+        // LDLib updates its depth pick after the overlay pass. Trace the current pointer against the machine
+        // shape directly, using the same perspective camera for hover, press and release.
+        private @Nullable BlockHitResult pickMachine(float mouseX, float mouseY) {
+            if (renderer == null || dummyWorld == null || getContentWidth() <= 0 || getPaddingHeight() <= 0) {
+                return null;
+            }
+            float x = mouseX - getContentX();
+            float y = mouseY - getContentY();
+            float width = getContentWidth();
+            float height = getPaddingHeight();
+            if (x < 0 || x >= width || y < 0 || y >= height) return null;
+
+            Vec3 eye = new Vec3(renderer.getEyePos());
+            Vec3 forward = new Vec3(renderer.getLookAt()).subtract(eye).normalize();
+            Vec3 right = forward.cross(new Vec3(renderer.getWorldUp())).normalize();
+            Vec3 up = right.cross(forward);
+            double scale = renderer.getViewHalfHeight(1) / height;
+            Vec3 ray = forward.add(right.scale((2 * x - width) * scale)).add(up.scale((height - 2 * y) * scale));
+            Vec3 end = eye.add(ray.scale(eye.distanceTo(Vec3.atCenterOf(machinePos)) + 1));
+            var state = dummyWorld.getBlockState(machinePos);
+            return dummyWorld.clipWithInteractionOverride(eye, end, machinePos, state.getShape(dummyWorld, machinePos),
+                    state);
+        }
+
+        private @Nullable BlockPosFace faceOf(@Nullable BlockHitResult hit) {
+            return hit == null ? null : new BlockPosFace(machinePos, hit.getDirection());
+        }
+
+        private @Nullable BlockPosFace pickFace(UIEvent event) {
+            var mouse = getLocalMouse(event.x, event.y);
+            return faceOf(pickMachine(mouse.x, mouse.y));
+        }
+
+        @Override
+        protected void onMouseDown(UIEvent event) {
+            if (event.target != this || !intractable) return;
+            super.onMouseDown(event);
+            lastClickPosFace = pickFace(event);
+            clickTracker.press(event.button, lastClickPosFace);
+            event.hasHandler = true;
+        }
+
+        @Override
+        protected void onDragSourceUpdate(UIEvent event) {
+            if (event.deltaX != 0 || event.deltaY != 0) clickTracker.cancel();
+            super.onDragSourceUpdate(event);
+            event.hasHandler = true;
         }
 
         @Override
         protected void onMouseUp(UIEvent event) {
             dragging = false;
             var modularUI = getModularUI();
-            boolean samePressTarget = modularUI != null && modularUI.getLastMouseDownElement() == this;
+            boolean samePressTarget = event.target == this && modularUI != null &&
+                    modularUI.getLastMouseDownElement() == this;
             DirectionalFaceClickTracker.FaceClick click = clickTracker.release(event.button,
-                    lastHoverPosFace, samePressTarget);
+                    pickFace(event), samePressTarget);
             lastClickPosFace = null;
-            if (click == null || !click.face().pos().equals(machinePos)) {
-                return;
-            }
+            if (click == null) return;
 
             lastSelectedPosFace = click.face();
             if (faceClickHandler.test(click.face().facing(), click.button())) {
@@ -160,6 +227,8 @@ public final class DirectionalSceneFactory {
         private void cancelFaceClickOnMouseLeave(UIEvent event) {
             clickTracker.cancel();
             lastClickPosFace = null;
+            lastHoverPosFace = null;
+            lastHoverItem = null;
         }
 
         private void resetInteractionAfterExternalDrag(UIEvent event) {

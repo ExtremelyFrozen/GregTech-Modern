@@ -88,9 +88,11 @@ public interface ICoverable extends ITickSubscription, ISyncManaged, ICopyable {
     }
 
     @RPCMethod
-    default boolean openDirectionalCover(RPCSender sender, Direction side) {
+    default boolean openDirectionalCover(RPCSender sender, int containerId, Direction side) {
+        ServerPlayer player = sender.asPlayer();
         var cover = getCoverAtSide(side);
-        return cover != null && CoverUIHelper.open(cover, sender.asPlayer());
+        return player != null && cover != null && player.containerMenu.containerId == containerId &&
+                CoverUIHelper.openFromDirection(cover, player);
     }
 
     @Override

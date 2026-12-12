@@ -45,7 +45,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public final class GTDynamicItemSlotContainerMenu extends ModularUIContainerMenu {
+public final class GTDynamicItemSlotContainerMenu extends GTMachineUIContainerMenu {
 
     private final DynamicItemSlotMachineUIHolder holder;
     private final GTDynamicItemSlotSessionElement sessionElement;

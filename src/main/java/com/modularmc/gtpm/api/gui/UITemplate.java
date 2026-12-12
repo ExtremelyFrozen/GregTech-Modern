@@ -23,10 +23,16 @@ import org.w3c.dom.Node;
 
 public class UITemplate {
 
+    private static final class PlayerInventoryElement extends UIElement {}
+
+    public static boolean isPlayerInventory(UIElement element) {
+        return element instanceof PlayerInventoryElement;
+    }
+
     public static UIElement bindPlayerInventory(Inventory inventoryPlayer, IGuiTexture imageLocation, int x,
                                                 int y,
                                                 boolean addHotbar) {
-        UIElement root = new UIElement();
+        UIElement root = new PlayerInventoryElement();
         setBounds(root, x, y, 162, 54 + (addHotbar ? 22 : 0));
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {

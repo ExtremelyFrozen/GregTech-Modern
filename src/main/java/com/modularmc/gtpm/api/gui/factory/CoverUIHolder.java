@@ -3,6 +3,7 @@ package com.modularmc.gtpm.api.gui.factory;
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.capability.GTCapabilityHelper;
 import com.modularmc.gtpm.api.cover.CoverBehavior;
+import com.modularmc.gtpm.api.sync_system.managed.ISyncManaged;
 
 import com.lowdragmc.lowdraglib2.gui.factory.IContainerUIHolder;
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
@@ -48,6 +49,7 @@ public final class CoverUIHolder implements UICoverHolder, MenuProvider, IContai
     @Nullable
     private UUID actionSessionId;
     private boolean serverCloseNotified;
+    private @Nullable ISyncManaged coverUIState;
 
     public CoverUIHolder(Player player, CoverBehavior cover) {
         this(player, cover.coverHolder.getBlockPos(), cover.attachedSide, cover.coverDefinition.getId(),
@@ -97,6 +99,13 @@ public final class CoverUIHolder implements UICoverHolder, MenuProvider, IContai
                 data.readBlockPos(), data.readBlockPos(), data.readEnum(Direction.class), data.readResourceLocation(),
                 data.readUUID());
         return new GTCoverUIContainerMenu(UIRegistry.MENU.get(), windowId, inventory, holder);
+    }
+
+    static CoverUIHolder directional(Player player, CoverBehavior cover, BlockPos interactionAnchor,
+                                     BooleanSupplier interactionAnchorValid, UUID sessionId) {
+        return new CoverUIHolder(player, cover.coverHolder.getBlockPos(), cover.attachedSide,
+                cover.coverDefinition.getId(), requireProvider(cover), sessionId,
+                interactionAnchor, interactionAnchorValid);
     }
 
     @Override
@@ -204,6 +213,10 @@ public final class CoverUIHolder implements UICoverHolder, MenuProvider, IContai
 
     @Override
     public ModularUI createUI(Player player) {
+        return UIRegistry.createUI(createCoverUI(player), player);
+    }
+
+    UI createCoverUI(Player player) {
         requireInteractionAnchorValid("before UI creation");
         if (!(getCover() instanceof CoverUIProvider uiProvider)) {
             throw new IllegalStateException("Cover does not expose an LDLib2 UI for the opened holder.");
@@ -215,9 +228,14 @@ public final class CoverUIHolder implements UICoverHolder, MenuProvider, IContai
         if (ui == null) {
             throw new IllegalStateException("Cover LDLib2 UI provider returned null.");
         }
-        ModularUI modularUI = UIRegistry.createUI(ui, player);
+        coverUIState = ui.rootElement instanceof ISyncManaged managed ? managed : null;
         requireInteractionAnchorValid("after UI creation");
-        return modularUI;
+        return ui;
+    }
+
+    @Nullable
+    ISyncManaged getCoverUIState() {
+        return coverUIState;
     }
 
     void close(Player player) {

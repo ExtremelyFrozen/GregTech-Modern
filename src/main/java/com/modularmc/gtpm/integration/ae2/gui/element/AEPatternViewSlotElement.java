@@ -42,9 +42,15 @@ public final class AEPatternViewSlotElement extends GTItemSlotElement {
         setCanTake(player -> openingValid.getAsBoolean());
         setChangeListener(changeListener);
         setBackgroundTexture(GuiTextures.SLOT);
-        slotStyle(style -> style
-                .slotOverlay(GuiTextures.PATTERN_OVERLAY)
-                .showSlotOverlayOnlyEmpty(true));
+    }
+
+    @Override
+    public void drawBackgroundTexture(GUIContext context) {
+        super.drawBackgroundTexture(context);
+        if (!getSlot().hasItem()) {
+            context.drawTexture(GuiTextures.PATTERN_OVERLAY, getPositionX(), getPositionY(),
+                    getSizeWidth(), getSizeHeight());
+        }
     }
 
     /**
@@ -60,8 +66,12 @@ public final class AEPatternViewSlotElement extends GTItemSlotElement {
     }
 
     private ItemStack displayStack(ItemStack pattern) {
-        if (!(pattern.getItem() instanceof EncodedPatternItem<?>)) {
+        if (!(pattern.getItem() instanceof EncodedPatternItem<?> encodedPattern)) {
             return pattern;
+        }
+        if (level.isClientSide()) {
+            ItemStack output = encodedPattern.getOutput(pattern);
+            return output.isEmpty() ? pattern : output;
         }
         var details = PatternDetailsHelper.decodePattern(pattern, level);
         if (details == null) {

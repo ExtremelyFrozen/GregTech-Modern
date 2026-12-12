@@ -8,6 +8,7 @@ import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.element.GTButtonElement;
 import com.modularmc.gtpm.api.gui.element.GTItemSlotElement;
 import com.modularmc.gtpm.api.gui.element.GTLabelElement;
+import com.modularmc.gtpm.api.gui.element.GTScrollerViewElement;
 import com.modularmc.gtpm.api.gui.texture.IGuiTexture;
 import com.modularmc.gtpm.api.machine.multiblock.MultiblockControllerMachine;
 import com.modularmc.gtpm.api.multiblock.MultiblockBlockInfo;
@@ -28,6 +29,8 @@ import com.modularmc.registrate.localization.annotation.Variant;
 import com.lowdragmc.lowdraglib2.client.scene.ISceneBlockRenderHook;
 import com.lowdragmc.lowdraglib2.client.scene.WorldSceneRenderer;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
+import com.lowdragmc.lowdraglib2.gui.ui.data.ScrollDisplay;
+import com.lowdragmc.lowdraglib2.gui.ui.data.ScrollerMode;
 import com.lowdragmc.lowdraglib2.gui.ui.data.TextWrap;
 import com.lowdragmc.lowdraglib2.gui.ui.event.HoverTooltips;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvent;
@@ -65,6 +68,7 @@ import lombok.Setter;
 import org.joml.Vector3f;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 import java.util.Locale;
@@ -236,8 +240,8 @@ import java.util.function.Consumer;
                                 source = "Exact tier candidate: %s (%s)",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "精确等级候选：%s（%s）")),
                        @Variant(id = "preview.zoom",
-                                source = "Use mousewheel or right-click + drag to zoom",
-                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "使用鼠标滚轮或右键拖拽以缩放")),
+                                source = "Scroll to zoom, or middle-click and drag to pan",
+                                translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "滚轮缩放，中键拖动以平移")),
                        @Variant(id = "configuration.main",
                                 source = "Main structure",
                                 translations = @Translation(locale = MinecraftLocale.ZH_CN, text = "主体结构")),
@@ -314,13 +318,11 @@ public final class ClientMultiblockPreviewElement extends UIElement {
     @Nullable
     private Level sourceLevel;
     private final PreviewScene scene;
-    private final UIElement materialViewport;
+    private final GTScrollerViewElement materialViewport;
     private final UIElement predicateViewport = new UIElement();
     private final Object2ObjectMap<GTItemSlotElement, List<ItemStack>> predicateItems = new Object2ObjectLinkedOpenHashMap<>();
     private @Nullable Consumer<ItemStack> updateJEIMaterial;
     private @Nullable Consumer<ItemStack> updateJEIPredicate;
-    private final GTButtonElement previousMaterials;
-    private final GTButtonElement nextMaterials;
     private final ObjectList<GTItemSlotElement> materialSlots = new ObjectArrayList<>();
     private ObjectList<List<ItemStack>> materialCandidates = ObjectList.of();
     private final GTButtonElement focusButton;
@@ -330,14 +332,12 @@ public final class ClientMultiblockPreviewElement extends UIElement {
     private final boolean showAvailability;
     @Setter
     private @Nullable Consumer<Cell> onSelected;
-    private int materialViewportWidth;
     private float sceneAspect;
     private final Long2ObjectMap<StructurePreview.Cell> sceneCells = new Long2ObjectOpenHashMap<>();
     private final LongList loadedPositions = new LongArrayList();
     private final LongList hatchPositions = new LongArrayList();
     private LongList renderedPositions = LongList.of();
     private final PreviewCellRenderHook renderHook = new PreviewCellRenderHook();
-    private int materialPage;
     private long renderedViewRevision;
     private @Nullable BlockState cameraControllerState;
     private boolean removed;
@@ -349,7 +349,6 @@ public final class ClientMultiblockPreviewElement extends UIElement {
         this.state = state;
         this.showAvailability = showAvailability;
         getStyle().backgroundTexture(GuiTextures.BACKGROUND_INVERSE);
-        materialViewportWidth = width - 36;
         layout(layout -> {
             layout.positionType(TaffyPosition.ABSOLUTE);
             layout.width(width);
@@ -374,28 +373,23 @@ public final class ClientMultiblockPreviewElement extends UIElement {
         scene.addEventListener(UIEvents.HOVER_TOOLTIPS, this::addCellTooltips);
         addChild(scene);
 
-        materialViewport = new UIElement();
-        materialViewport.layout(layout -> layout.positionType(TaffyPosition.ABSOLUTE)
-                .left(18).top(height - MATERIAL_BAR_HEIGHT + 3).width(materialViewportWidth).height(18));
-        materialViewport.setOverflowVisible(false);
-        previousMaterials = navigationButton(2, height - MATERIAL_BAR_HEIGHT + 3,
-                "gtpm.multiblock.preview.tooltip.previous_materials");
-        previousMaterials.getLayout().width(14);
-        previousMaterials.setText(Component.literal("<"));
-        previousMaterials.setOnClick(event -> {
-            materialPage--;
-            updateMaterialPage();
-            event.stopPropagation();
+        materialViewport = new GTScrollerViewElement(3, height - MATERIAL_BAR_HEIGHT + 1, width - 6, 22);
+        materialViewport.scrollerStyle(style -> style.mode(ScrollerMode.HORIZONTAL)
+                .horizontalScrollDisplay(ScrollDisplay.AUTO).verticalScrollDisplay(ScrollDisplay.NEVER)
+                .minScrollPixel(13).maxScrollPixel(13));
+        materialViewport.viewPort(port -> port.layout(layout -> layout.paddingAll(0))
+                .style(style -> style.backgroundTexture(IGuiTexture.EMPTY)));
+        materialViewport.horizontalScroller(scroller -> {
+            scroller.getLayout().height(4).gapColumn(0);
+            scroller.headButton(button -> button.setDisplay(false));
+            scroller.tailButton(button -> button.setDisplay(false));
+            scroller.scrollContainer(
+                    track -> track.style(style -> style.backgroundTexture(GuiTextures.SLIDER_BACKGROUND)));
+            scroller.scrollBar(thumb -> thumb.buttonStyle(style -> style.baseTexture(GuiTextures.BUTTON)
+                    .hoverTexture(GuiTextures.BUTTON).pressedTexture(GuiTextures.BUTTON)));
         });
-        nextMaterials = navigationButton(width - 16, height - MATERIAL_BAR_HEIGHT + 3,
-                "gtpm.multiblock.preview.tooltip.next_materials");
-        nextMaterials.getLayout().width(14);
-        nextMaterials.setText(Component.literal(">"));
-        nextMaterials.setOnClick(event -> {
-            materialPage++;
-            updateMaterialPage();
-            event.stopPropagation();
-        });
+        materialViewport.viewPort.addEventListener(UIEvents.MOUSE_DOWN, this::startMaterialDrag, true);
+        materialViewport.viewPort.addEventListener(UIEvents.DRAG_SOURCE_UPDATE, this::dragMaterials);
         // The container survives material changes; per-slot recipe widgets would retain removed slots.
         if (GTPM.MODS.isEMILoaded()) {
             EmiIngredient.recipeItemSlot(materialViewport, () -> getHoveredItem(materialViewport));
@@ -407,7 +401,7 @@ public final class ClientMultiblockPreviewElement extends UIElement {
             updateJEIPredicate = JeiIngredient.recipeItemSlot(predicateViewport,
                     () -> getHoveredItem(predicateViewport));
         }
-        addChildren(materialViewport, previousMaterials, nextMaterials);
+        addChild(materialViewport);
 
         focusButton = navigationButton(width - 22, 4, "gtpm.multiblock.preview.tooltip.focus");
         focusButton.setOnClick(event -> {
@@ -456,20 +450,16 @@ public final class ClientMultiblockPreviewElement extends UIElement {
 
     public void resize(int width, int height) {
         getLayout().width(width).height(height);
-        materialViewportWidth = width - 36;
         int sceneHeight = height - (fullscreen ? 0 : MATERIAL_BAR_HEIGHT);
         sceneAspect = (float) width / sceneHeight;
         scene.getLayout().width(width).height(sceneHeight);
-        materialViewport.getLayout().top(height - MATERIAL_BAR_HEIGHT + 3).width(materialViewportWidth);
-        previousMaterials.getLayout().top(height - MATERIAL_BAR_HEIGHT + 3);
-        nextMaterials.getLayout().left(width - 16).top(height - MATERIAL_BAR_HEIGHT + 3);
+        materialViewport.getLayout().top(height - MATERIAL_BAR_HEIGHT + 1).width(width - 6);
         focusButton.getLayout().left(width - (fullscreen ? 108 : 22)).top(fullscreen ? 8 : 4);
         layerButton.getLayout().left(width - (fullscreen ? 88 : 22)).top(fullscreen ? 8 : 24);
         hatchButton.getLayout().left(width - (fullscreen ? 68 : 22)).top(fullscreen ? 8 : 44);
         diagnosticLabel.getLayout().top(height - MATERIAL_BAR_HEIGHT - 14).width(width - 16);
         layoutCandidates(height);
         fitCamera();
-        updateMaterialPage();
     }
 
     public void setFullscreen(boolean fullscreen) {
@@ -487,7 +477,7 @@ public final class ClientMultiblockPreviewElement extends UIElement {
     public void reset(StructurePreview preview) {
         clearCandidates();
         state = new PreviewVisibility(preview);
-        materialPage = 0;
+        materialViewport.horizontalScroller.setNormalizedValue(0);
         rebuildPreview(true);
     }
 
@@ -628,7 +618,7 @@ public final class ClientMultiblockPreviewElement extends UIElement {
 
     private void rebuildMaterials() {
         if (updateJEIMaterial != null) updateJEIMaterial.accept(ItemStack.EMPTY);
-        materialViewport.clearAllChildren();
+        materialViewport.clearAllScrollViewChildren();
         materialSlots.clear();
         materialCandidates = state.getPreview().materials().stream()
                 .<List<ItemStack>>map(material -> material.candidates().stream()
@@ -636,17 +626,12 @@ public final class ClientMultiblockPreviewElement extends UIElement {
                                 .copyWithCount((int) Math.min(material.required(), Integer.MAX_VALUE)))
                         .collect(ObjectImmutableList.toList()))
                 .collect(ObjectImmutableList.toList());
-        if (materialCandidates.isEmpty()) {
-            updateMaterialPage();
-            return;
-        }
         for (int index = 0; index < materialCandidates.size(); index++) {
             GTItemSlotElement slot = getSlot(index);
-            materialViewport.addChild(slot);
+            materialViewport.addScrollViewChild(slot);
             materialSlots.add(slot);
         }
         updateMaterialIcons(System.currentTimeMillis() / 1000);
-        updateMaterialPage();
     }
 
     private GTItemSlotElement getSlot(int slotIndex) {
@@ -667,19 +652,25 @@ public final class ClientMultiblockPreviewElement extends UIElement {
         return slot;
     }
 
-    private void updateMaterialPage() {
-        if (updateJEIMaterial != null) updateJEIMaterial.accept(ItemStack.EMPTY);
-        int perPage = Math.max(1, materialViewportWidth / 18);
-        int lastPage = Math.max(0, (materialSlots.size() - 1) / perPage);
-        materialPage = Math.clamp(materialPage, 0, lastPage);
-        int first = materialPage * perPage;
-        // Keep every ingredient in the XEI tree; the viewport clips slots outside the current page.
-        for (int index = 0; index < materialSlots.size(); index++) {
-            materialSlots.get(index).getLayout().left((index - first) * 18);
+    private void startMaterialDrag(UIEvent event) {
+        if (event.button == GLFW.GLFW_MOUSE_BUTTON_LEFT && materialScrollRange() > 0) {
+            materialViewport.viewPort.startDrag(materialViewport, null);
         }
-        materialViewport.getLayout().width(perPage * 18);
-        previousMaterials.setActive(materialPage > 0);
-        nextMaterials.setActive(materialPage < lastPage);
+    }
+
+    private void dragMaterials(UIEvent event) {
+        if (event.dragHandler.getDraggingObject() != materialViewport) return;
+        float range = materialScrollRange();
+        if (range > 0) {
+            var scrollbar = materialViewport.horizontalScroller;
+            float delta = materialViewport.viewPort.getLocalMouseNormal(event.deltaX, event.deltaY).x;
+            scrollbar.setNormalizedValue(scrollbar.getNormalizedValue() - delta / range);
+        }
+        event.hasHandler = true;
+    }
+
+    private float materialScrollRange() {
+        return materialViewport.getContainerWidth() - materialViewport.viewPort.getContentWidth();
     }
 
     private void updateMaterialIcons(long cycle) {

@@ -1,5 +1,6 @@
 package com.modularmc.gtpm.api.machine.feature;
 
+import com.modularmc.gtpm.api.gui.factory.GTMachineUIContainerMenu;
 import com.modularmc.gtpm.api.gui.factory.MachineBlockUIHolder;
 import com.modularmc.gtpm.api.gui.factory.MachineUIHolder;
 import com.modularmc.gtpm.api.gui.factory.UIRegistry;
@@ -56,7 +57,7 @@ public interface IUIMachine extends IMachineFeature {
                                                     RegistryFriendlyByteBuf data) {
         holder.getMachine().getSyncDataHolder().deserializeFieldData(inventory.player.registryAccess(),
                 SyncFieldData.STREAM_CODEC.decode(data), true, true, true);
-        return new ModularUIContainerMenu(UIRegistry.MENU.get(), windowId, inventory, holder);
+        return new GTMachineUIContainerMenu(UIRegistry.MENU.get(), windowId, inventory, holder);
     }
 
     /**

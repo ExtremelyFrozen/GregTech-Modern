@@ -5,8 +5,7 @@ import com.modularmc.gtpm.api.cover.CoverBehavior;
 import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.element.GTItemSlotElement;
-import com.modularmc.gtpm.api.gui.factory.CoverUIHolder;
-import com.modularmc.gtpm.api.gui.factory.GTCoverUIContainerMenu;
+import com.modularmc.gtpm.api.gui.factory.CoverUIHelper;
 import com.modularmc.gtpm.api.gui.factory.HeldItemMenu;
 import com.modularmc.gtpm.api.gui.factory.HeldItemUIHolder;
 import com.modularmc.gtpm.api.machine.MachineCoverContainer;
@@ -85,9 +84,8 @@ public abstract class FilterHandler<T, F extends Filter<T, F>> implements ISyncM
             public void screenTick() {
                 super.screenTick();
                 var ui = getModularUI();
-                if (ui == null || !(ui.getMenu() instanceof GTCoverUIContainerMenu menu) ||
-                        !(menu.uiHolder instanceof CoverUIHolder holder))
-                    return;
+                var holder = ui == null ? null : CoverUIHelper.getActiveHolder(ui.getMenu());
+                if (holder == null || holder.getCover() != container) return;
                 int revision = filterRevision;
                 if (displayedRevision == revision && displayedFilter instanceof TagFilter<?, ?> && isChildFocused()) {
                     return;
@@ -101,6 +99,7 @@ public abstract class FilterHandler<T, F extends Filter<T, F>> implements ISyncM
                     ItemStack edited = loadedItem;
                     UUID session = holder.getActionSessionId();
                     current.setOnUpdated(updated -> {
+                        if (getModularUI() != ui || CoverUIHelper.getActiveHolder(ui.getMenu()) != holder) return;
                         onFilterUpdated.accept(updated);
                         rpcToServer("editCoverFilter", session, revision, edited.copyWithCount(1));
                     });
@@ -206,9 +205,7 @@ public abstract class FilterHandler<T, F extends Filter<T, F>> implements ISyncM
     private void editCoverFilter(RPCSender sender, UUID session, int revision, ItemStack configured) {
         var player = sender.asPlayer();
         if (player == null || !(container instanceof CoverBehavior cover) ||
-                !(player.containerMenu instanceof GTCoverUIContainerMenu menu) ||
-                !menu.matchesActionSession(player, cover.coverHolder.getBlockPos(), cover.attachedSide,
-                        cover.coverDefinition.getId(), session))
+                !CoverUIHelper.matchesActionSession(player, cover, session))
             return;
         if (revision == filterRevision && ItemStack.isSameItem(filterItem, configured) && !filterItem.isEmpty()) {
             applyConfiguration(getFilter(), configured);
