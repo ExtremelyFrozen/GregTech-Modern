@@ -10,6 +10,9 @@ import com.modularmc.gtpm.api.gui.texture.IGuiTexture;
 import com.modularmc.gtpm.api.gui.texture.TextTexture;
 import com.modularmc.gtpm.config.GTPMConfigHolder;
 
+import com.lowdragmc.lowdraglib2.gui.slot.LocalSlot;
+import com.lowdragmc.lowdraglib2.gui.sync.rpc.RPCEmitter;
+import com.lowdragmc.lowdraglib2.gui.sync.rpc.RPCEventBuilder;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Button.State;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.ItemSlot;
@@ -138,6 +141,9 @@ public class ConfiguratorPanel extends UIElement {
     }
 
     public void collapseTab() {
+        if (expanded == null) return;
+        var ui = getModularUI();
+        if (ui != null && ui.getDragHandler().getDraggingObject() == expanded) ui.getDragHandler().stopDrag();
         for (int index = 0; index < tabs.size(); index++) {
             tabs.get(index).collapseTo(0, index * (TAB_SIZE + TAB_GAP));
         }
@@ -165,6 +171,8 @@ public class ConfiguratorPanel extends UIElement {
 
         @Nullable
         private final UIElement view;
+        @Nullable
+        private final RPCEmitter slotVisibility;
         private float dragX;
         private float dragY;
 
@@ -202,12 +210,30 @@ public class ConfiguratorPanel extends UIElement {
 
             if (configurator instanceof IFancyConfiguratorButton) {
                 this.view = null;
+                this.slotVisibility = null;
             } else {
                 this.view = createView(configurator);
                 this.view.setVisible(false);
                 this.view.setActive(false);
                 addChild(this.view);
+                // Only permanent inventory tabs need server-side selection. Covers have a separate slot session.
+                boolean hasSlots = !(this instanceof FloatingTab) && view.selfAndAllChildren().anyMatch(
+                        child -> child instanceof ItemSlot item && !(item.getSlot() instanceof LocalSlot));
+                this.slotVisibility = hasSlots ? addRPCEvent(RPCEventBuilder.simple(Boolean.class, view::setActive)) :
+                        null;
             }
+        }
+
+        /** Whether this tab's bound slots can participate in menu actions on this side. */
+        public boolean hasOpenInventory() {
+            return view != null && view.isActive();
+        }
+
+        private void setViewOpen(boolean open) {
+            if (view == null || view.isActive() == open) return;
+            view.setVisible(open);
+            view.setActive(open);
+            if (slotVisibility != null && player.level().isClientSide()) slotVisibility.send(open);
         }
 
         @Override
@@ -298,8 +324,7 @@ public class ConfiguratorPanel extends UIElement {
             usePanelTransition(false);
             var bounds = UITemplate.getBounds(view);
             setExpandedBounds(bounds.width(), bounds.height());
-            view.setVisible(true);
-            view.setActive(true);
+            setViewOpen(true);
             style(style -> style.zIndex(300));
         }
 
@@ -318,10 +343,7 @@ public class ConfiguratorPanel extends UIElement {
 
         private void collapseTo(int x, int y) {
             usePanelTransition(true);
-            if (view != null) {
-                view.setVisible(false);
-                view.setActive(false);
-            }
+            setViewOpen(false);
             UITemplate.setBounds(this, x, y, TAB_SIZE, TAB_SIZE);
             dragX = dragY = 0;
             getLayout().marginLeft(0).marginTop(0);

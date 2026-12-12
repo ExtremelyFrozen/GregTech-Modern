@@ -59,7 +59,7 @@ public class FancyMachineUIWidget extends UIElement {
     @Getter
     private final TabsWidget sideTabsElement;
     @Getter
-    private final ConfiguratorPanel configuratorPanel;
+    private ConfiguratorPanel configuratorPanel;
     @Getter
     private final TooltipsPanel tooltipsPanel;
     private final PageSwitcher pageSwitcher;
@@ -68,6 +68,7 @@ public class FancyMachineUIWidget extends UIElement {
      */
     private final List<IFancyUIProvider> contextualSubTabs;
     private final Map<IFancyUIProvider, UIElement> pageCache = new IdentityHashMap<>();
+    private final Map<IFancyUIProvider, ConfiguratorPanel> configuratorPanels = new IdentityHashMap<>();
     private final Deque<NavigationEntry> previousPages = new ArrayDeque<>();
 
     @Nullable
@@ -113,9 +114,9 @@ public class FancyMachineUIWidget extends UIElement {
         this.titleBar = new TitleBarWidget(width, event -> navigateBack(), event -> openPageSwitcher());
         this.sideTabsElement = new TabsWidget(this::navigate, inventory.player, holder, -20, 0, 24, height, true);
         this.tooltipsPanel = new TooltipsPanel(width + 2, 2);
-        this.configuratorPanel = new ConfiguratorPanel(inventory.player, holder, -26, height);
         this.pageSwitcher = new PageSwitcher(this::switchPage);
-        addChildren(titleBar, sideTabsElement, tooltipsPanel, configuratorPanel);
+        addChildren(titleBar, sideTabsElement, tooltipsPanel);
+        this.configuratorPanel = getOrCreateConfiguratorPanel(mainPage);
 
         initializePages();
     }
@@ -263,8 +264,9 @@ public class FancyMachineUIWidget extends UIElement {
         UITemplate.setBounds(page, (contentWidth - pageWidth) / 2, (contentHeight - pageHeight) / 2,
                 pageWidth, pageHeight);
 
-        configuratorPanel.setHolder(fancyUI instanceof MetaMachine machine ? getHolder(machine) : holder);
-        fancyUI.attachConfigurators(configuratorPanel);
+        configuratorPanel = getOrCreateConfiguratorPanel(fancyUI);
+        configuratorPanel.setVisible(true);
+        configuratorPanel.setActive(true);
         configuratorPanel.moveTo(-26, rootHeight - configuratorPanel.getPanelContentHeight() - border);
         fancyUI.attachTooltips(tooltipsPanel);
 
@@ -282,7 +284,9 @@ public class FancyMachineUIWidget extends UIElement {
             page.setVisible(false);
             page.setActive(false);
         }
-        configuratorPanel.clear();
+        configuratorPanel.collapseTab();
+        configuratorPanel.setVisible(false);
+        configuratorPanel.setActive(false);
         tooltipsPanel.clear();
     }
 
@@ -292,6 +296,8 @@ public class FancyMachineUIWidget extends UIElement {
             UIElement createdPage = getOrCreatePage(page);
             createdPage.setVisible(false);
             createdPage.setActive(false);
+            // Navigation is client-local. Bind each home page's real slots on both sides before the menu opens.
+            getOrCreateConfiguratorPanel(page);
         }
         performNavigation(mainPage, mainPage);
     }
@@ -301,6 +307,18 @@ public class FancyMachineUIWidget extends UIElement {
             UIElement createdPage = key.createUIWidget(this);
             pageContainer.addChild(createdPage);
             return createdPage;
+        });
+    }
+
+    private ConfiguratorPanel getOrCreateConfiguratorPanel(IFancyUIProvider page) {
+        return configuratorPanels.computeIfAbsent(page, key -> {
+            var pageHolder = key instanceof MetaMachine machine ? getHolder(machine) : holder;
+            var panel = new ConfiguratorPanel(openingPlayer, pageHolder, -26, 0);
+            key.attachConfigurators(panel);
+            panel.setVisible(false);
+            panel.setActive(false);
+            addChild(panel);
+            return panel;
         });
     }
 
