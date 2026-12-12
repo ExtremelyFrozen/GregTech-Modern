@@ -3,6 +3,7 @@ package com.modularmc.gtpm.api.gui.factory;
 import com.modularmc.gtpm.GTPM;
 import com.modularmc.gtpm.api.cover.CoverBehavior;
 import com.modularmc.gtpm.api.gui.UITemplate;
+import com.modularmc.gtpm.api.gui.fancy.ConfiguratorPanel;
 import com.modularmc.gtpm.api.gui.fancy.DirectionalCoverPanel;
 import com.modularmc.gtpm.api.gui.fancy.FancyMachineUIWidget;
 import com.modularmc.gtpm.api.gui.slot.DirectionalCoverSlot;
@@ -44,7 +45,7 @@ final class DirectionalCoverSession {
     private final List<DirectionalCoverSlot> slots;
     private @Nullable Editor editor;
 
-    private record Editor(CoverUIHolder holder, DirectionalCoverPanel panel, List<ItemSlot> items) {}
+    private record Editor(CoverUIHolder holder, ConfiguratorPanel.FloatingTab panel, List<ItemSlot> items) {}
 
     DirectionalCoverSession(GTMachineUIContainerMenu menu, FancyMachineUIWidget shell,
                             List<DirectionalCoverSlot> slots) {
@@ -105,8 +106,8 @@ final class DirectionalCoverSession {
                 throw new IllegalArgumentException("Directional cover UI requires " + items.size() +
                         " slots but the machine menu reserves " + slots.size());
             }
-            var panel = new DirectionalCoverPanel(content, Math.max(32, Math.round(width.getValue())),
-                    Math.max(1, contentHeight), holder.getDisplayName(), this::requestClose);
+            var configurator = new DirectionalCoverPanel(content, Math.round(width.getValue()), contentHeight);
+            var panel = shell.getConfiguratorPanel().new FloatingTab(configurator, this::requestClose);
             ui.stylesheets.forEach(panel::addLocalStylesheet);
             return new Editor(holder, panel, items);
         } catch (RuntimeException exception) {
@@ -124,7 +125,7 @@ final class DirectionalCoverSession {
                 slots.get(index).mount(item);
                 menu.asModularUIHolderMenu().ldlib2$addSlot(item);
             }
-            shell.addChild(opened.panel());
+            opened.panel().open();
             return true;
         } catch (RuntimeException exception) {
             var holder = opened.holder();
@@ -138,12 +139,7 @@ final class DirectionalCoverSession {
     @Nullable
     CoverUIHolder getActiveHolder() {
         var current = editor;
-        return current != null && current.panel().getParent() == shell ? current.holder() : null;
-    }
-
-    boolean isMouseOver(double mouseX, double mouseY) {
-        var current = editor;
-        return current != null && current.panel().isMouseOver((float) mouseX, (float) mouseY);
+        return current != null && current.panel().getParent() == shell.getConfiguratorPanel() ? current.holder() : null;
     }
 
     boolean requestClose() {
@@ -309,7 +305,6 @@ final class DirectionalCoverSession {
                             session.editor = opened;
                             clearSlotInteraction(session.menu);
                             if (session.mount(opened)) {
-                                opened.panel().show();
                                 RPCPacketDistributor.rpcToServer("ready_directional_cover", containerId, sessionId);
                                 return;
                             }

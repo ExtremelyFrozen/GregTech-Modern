@@ -60,10 +60,6 @@ public class GTMachineUIContainerMenu extends ModularUIContainerMenu {
         return directionalCover != null && directionalCover.requestClose();
     }
 
-    public boolean isOverDirectionalCover(double mouseX, double mouseY) {
-        return directionalCover != null && directionalCover.isMouseOver(mouseX, mouseY);
-    }
-
     void resetDirectionalCoverDrag() {
         resetQuickCraft();
     }

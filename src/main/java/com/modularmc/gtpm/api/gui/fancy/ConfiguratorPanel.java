@@ -4,6 +4,7 @@ import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.element.GTButtonElement;
 import com.modularmc.gtpm.api.gui.element.GTImageElement;
+import com.modularmc.gtpm.api.gui.element.GTLabelElement;
 import com.modularmc.gtpm.api.gui.factory.MachineUIHolder;
 import com.modularmc.gtpm.api.gui.texture.IGuiTexture;
 import com.modularmc.gtpm.api.gui.texture.TextTexture;
@@ -11,6 +12,7 @@ import com.modularmc.gtpm.config.GTPMConfigHolder;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Button.State;
+import com.lowdragmc.lowdraglib2.gui.ui.elements.ItemSlot;
 import com.lowdragmc.lowdraglib2.gui.ui.event.HoverTooltips;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvent;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
@@ -20,8 +22,11 @@ import com.lowdragmc.lowdraglib2.gui.ui.style.animation.Transition;
 import com.lowdragmc.lowdraglib2.math.interpolate.Eases;
 import com.lowdragmc.lowdraglib2.utils.animation.Animation;
 
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -62,12 +67,22 @@ public class ConfiguratorPanel extends UIElement {
         this.x = x;
         this.y = y;
         UITemplate.setBounds(this, x, y, TAB_SIZE, 0);
+        setAllowHitTest(false);
         style(style -> style.overflowVisible(true));
     }
 
-    /**
-     * Returns the machine holder captured when the owning Fancy screen opened.
-     */
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void appendExtraAreas(List<Rect2i> extraAreas) {
+        if (!isDisplayed() || !isVisible()) return;
+        // The panel is only an anchor. Each tab clips its contents to its own animated frame.
+        for (var tab : getChildren()) {
+            if (!tab.isDisplayed() || !tab.isVisible()) continue;
+            extraAreas.add(new Rect2i(Math.round(tab.getPositionX()), Math.round(tab.getPositionY()),
+                    Math.round(tab.getSizeWidth()), Math.round(tab.getSizeHeight())));
+        }
+    }
+
     public void clear() {
         clearAllChildren();
         tabs.clear();
@@ -112,11 +127,10 @@ public class ConfiguratorPanel extends UIElement {
 
     public void expandTab(Tab tab) {
         expanded = tab;
+        tab.expand();
         int index = 0;
         for (Tab otherTab : tabs) {
-            if (otherTab == tab) {
-                otherTab.expand();
-            } else {
+            if (otherTab != tab) {
                 otherTab.collapseTo(0, index * (TAB_SIZE + TAB_GAP));
                 index++;
             }
@@ -175,7 +189,7 @@ public class ConfiguratorPanel extends UIElement {
             };
             button.noText();
             button.getLayout().leftAuto().right(0);
-            button.style(style -> style.zIndex(310));
+            button.style(style -> style.zIndex(1));
             button.addEventListener(UIEvents.HOVER_TOOLTIPS, this::applyTooltip);
             button.addEventListener(UIEvents.MOUSE_WHEEL, this::onMouseWheel);
             button.addEventListener(UIEvents.MOUSE_DOWN, this::onMiddleClick);
@@ -202,6 +216,16 @@ public class ConfiguratorPanel extends UIElement {
             super.screenTick();
         }
 
+        @Override
+        protected void onLayoutChanged() {
+            super.onLayoutChanged();
+            if (expanded == this && view != null) {
+                // Moving a parent changes absolute slot coordinates without changing the slot's own layout.
+                view.selfAndAllChildren().filter(ItemSlot.class::isInstance)
+                        .map(ItemSlot.class::cast).forEach(ItemSlot::updateSlotPosition);
+            }
+        }
+
         private UIElement createView(IFancyConfigurator configurator) {
             int bodyWidth = configurator.getConfiguratorWidth();
             int bodyHeight = configurator.getConfiguratorHeight();
@@ -215,10 +239,10 @@ public class ConfiguratorPanel extends UIElement {
             UIElement configuratorBody = configurator.createConfigurator();
             UITemplate.setBounds(configuratorBody, border, TAB_SIZE, bodyWidth, bodyHeight);
             createdView.addChild(configuratorBody);
-            int titleWidth = Math.max(0, bodyWidth - TAB_SIZE - 1);
+            int titleWidth = Math.max(0, bodyWidth - TAB_SIZE - 5);
             TextTexture titleText = GuiTextures.text(configurator.getTitle().getString())
                     .setType(TextTexture.TextType.LEFT_HIDE).setWidth(titleWidth);
-            GTImageElement title = new GTImageElement(border + ICON_SIZE + 1, border, titleWidth,
+            GTImageElement title = new GTImageElement(border + 5, border, titleWidth,
                     TAB_SIZE - border, titleText);
             title.setAllowHitTest(false);
             createdView.addChild(title);
@@ -230,7 +254,7 @@ public class ConfiguratorPanel extends UIElement {
                 var bounds = UITemplate.getBounds(createdView);
                 if (bounds.width() == viewWidth && bounds.height() == viewHeight) return;
                 createdView.getLayout().width(viewWidth).height(viewHeight);
-                int available = Math.max(0, actualWidth - TAB_SIZE - 1);
+                int available = Math.max(0, actualWidth - TAB_SIZE - 5);
                 title.getLayout().width(available);
                 titleText.setWidth(available);
                 if (expanded == this) setExpandedBounds(viewWidth, viewHeight);
@@ -255,7 +279,7 @@ public class ConfiguratorPanel extends UIElement {
             }
         }
 
-        private void onClick(UIEvent event) {
+        protected void onClick(UIEvent event) {
             if (configurator instanceof IFancyConfiguratorButton configuratorButton) {
                 configuratorButton.onClick(event);
                 return;
@@ -300,7 +324,7 @@ public class ConfiguratorPanel extends UIElement {
             }
             UITemplate.setBounds(this, x, y, TAB_SIZE, TAB_SIZE);
             dragX = dragY = 0;
-            transform(transform -> transform.translate(0, 0));
+            getLayout().marginLeft(0).marginTop(0);
             style(style -> style.zIndex(0));
         }
 
@@ -315,15 +339,17 @@ public class ConfiguratorPanel extends UIElement {
             getStyle().set(PropertyRegistry.TRANSITION, new Transition(animateDragOffset ? Map.of(
                     LayoutProperties.LEFT, animation, LayoutProperties.TOP, animation,
                     LayoutProperties.WIDTH, animation, LayoutProperties.HEIGHT, animation,
-                    PropertyRegistry.TRANSFORM_2D, animation) :
+                    LayoutProperties.MARGIN_LEFT, animation, LayoutProperties.MARGIN_TOP, animation) :
                     Map.of(
                             LayoutProperties.LEFT, animation, LayoutProperties.TOP, animation,
                             LayoutProperties.WIDTH, animation, LayoutProperties.HEIGHT, animation)));
         }
 
         private void onPanelPress(UIEvent event) {
-            if (expanded == this && event.target == this && event.button == GLFW.GLFW_MOUSE_BUTTON_LEFT &&
-                    getLocalMouse(event.x, event.y).y < getPositionY() + TAB_SIZE) {
+            if (expanded == this && event.button == GLFW.GLFW_MOUSE_BUTTON_LEFT &&
+                    (event.target == this || event.target instanceof GTLabelElement) &&
+                    isMouseOver(getPositionX(), getPositionY(), getSizeWidth() - TAB_SIZE, TAB_SIZE, event.x,
+                            event.y)) {
                 startDrag(this, null);
             }
             event.hasHandler = true;
@@ -334,8 +360,45 @@ public class ConfiguratorPanel extends UIElement {
             var delta = ConfiguratorPanel.this.getLocalMouseNormal(event.deltaX, event.deltaY);
             dragX += delta.x;
             dragY += delta.y;
-            transform(transform -> transform.translate(dragX, dragY));
+            // A render transform does not move LDLib's cached XEI exclusions or vanilla slot positions.
+            // Keep the drag offset separate from the animated left/top of the expanding tab.
+            getLayout().marginLeft(Math.round(dragX)).marginTop(Math.round(dragY));
             event.hasHandler = true;
+        }
+    }
+
+    /** Temporary editor using the same anchor and drag geometry as the ordinary configurator tabs. */
+    public final class FloatingTab extends Tab {
+
+        private final Runnable close;
+
+        public FloatingTab(IFancyConfigurator configurator, Runnable close) {
+            super(configurator, 0);
+            this.close = close;
+            setFocusable(true);
+        }
+
+        public void open() {
+            ConfiguratorPanel.this.addChild(this);
+            expandTab(this);
+            if (player.level().isClientSide()) {
+                var ui = getModularUI();
+                initScreen(ui.getScreenWidth(), ui.getScreenHeight());
+                focus();
+            }
+        }
+
+        @Override
+        protected void onClick(UIEvent event) {
+            event.hasHandler = true;
+            event.stopImmediatePropagation();
+            close.run();
+        }
+
+        @Override
+        protected void onRemoved() {
+            if (expanded == this) expanded = null;
+            super.onRemoved();
         }
     }
 }

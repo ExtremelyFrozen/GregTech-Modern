@@ -27,8 +27,8 @@ public final class GTMachineContainerScreen extends ModularUIContainerScreen {
 
     @Override
     protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop, int mouseButton) {
-        return !machineMenu.isOverDirectionalCover(mouseX, mouseY) &&
-                super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseButton);
+        return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseButton) &&
+                machineMenu.getModularUI().hitTestAtScreen((float) mouseX, (float) mouseY) == null;
     }
 
     /** Clears any vanilla click or distribution preview that referred to the editor's previous slots. */
