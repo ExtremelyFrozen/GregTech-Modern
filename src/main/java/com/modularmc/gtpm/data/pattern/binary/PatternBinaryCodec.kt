@@ -34,7 +34,7 @@ object PatternBinaryCodec {
 	private const val HEADER_SIZE = Int.SIZE_BYTES * 4
 	private val zstdLevel = Zstd.maxCompressionLevel()
 	private const val MAX_PAYLOAD_BYTES = 16 * 1024 * 1024
-	private val maxFileBytes = HEADER_SIZE + Zstd.compressBound(MAX_PAYLOAD_BYTES.toLong())
+	internal val maxFileBytes = HEADER_SIZE + Zstd.compressBound(MAX_PAYLOAD_BYTES.toLong()).toInt()
 
 	@JvmStatic
 	@Throws(IOException::class)
