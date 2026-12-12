@@ -25,16 +25,16 @@ public final class MEPatternBufferPageElement extends UIElement {
 
     public static final int WIDTH = 178;
     public static final int HEIGHT = 70;
+    private static final int INSET = 8;
+    private static final int GRID_TOP = 14;
 
     @Getter
     private final List<AEPatternViewSlotElement> patternSlots;
     @Getter
     private final GTLabelElement networkStatusLabel;
-    @Getter
-    private final MEPatternBufferNameEditorElement nameEditor;
 
     /**
-     * Builds the 9x3 pattern grid and opening-local rename state around synchronized machine data.
+     * Builds the 9x3 pattern grid and displays the machine's synchronized network status.
      */
     public MEPatternBufferPageElement(MEPatternBufferPartMachine machine, Level level, MachineUIHolder holder) {
         UITemplate.setBounds(this, 0, 0, WIDTH, HEIGHT);
@@ -46,28 +46,28 @@ public final class MEPatternBufferPageElement extends UIElement {
             int patternIndex = index;
             AEPatternViewSlotElement slot = new AEPatternViewSlotElement(
                     machine.getPatternInventory(), patternIndex, level, () -> machine.onPatternChange(patternIndex));
-            UITemplate.setBounds(slot, 8 + index % 9 * 18, 14 + index / 9 * 18, 18, 18);
+            UITemplate.setBounds(slot, INSET + index % 9 * 18, GRID_TOP + index / 9 * 18, 18, 18);
             slots.add(slot);
             addChild(slot);
         }
         patternSlots = List.copyOf(slots);
 
-        networkStatusLabel = new GTLabelElement(8, 2, 90, 10,
+        networkStatusLabel = new GTLabelElement(INSET, 2, WIDTH - 2 * INSET, 10,
                 networkStatus(machine)) {
 
             @Override
             public void screenTick() {
-                setValue(networkStatus(machine));
+                Component status = networkStatus(machine);
+                setValue(status);
+                getStyle().tooltips(status);
                 super.screenTick();
             }
         };
         networkStatusLabel.setId("me_network_status");
         networkStatusLabel.setTextAlignHorizontal(Horizontal.LEFT)
                 .setTextAlignVertical(Vertical.CENTER);
+        networkStatusLabel.getStyle().overflowVisible(false);
         addChild(networkStatusLabel);
-
-        nameEditor = new MEPatternBufferNameEditorElement(100, 2, machine);
-        addChild(nameEditor);
     }
 
     private static Component networkStatus(MEPatternBufferPartMachine machine) {

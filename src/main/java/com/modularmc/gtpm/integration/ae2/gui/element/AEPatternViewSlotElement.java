@@ -60,8 +60,12 @@ public final class AEPatternViewSlotElement extends GTItemSlotElement {
     }
 
     private ItemStack displayStack(ItemStack pattern) {
-        if (!(pattern.getItem() instanceof EncodedPatternItem<?>)) {
+        if (!(pattern.getItem() instanceof EncodedPatternItem<?> encodedPattern)) {
             return pattern;
+        }
+        if (level.isClientSide()) {
+            ItemStack output = encodedPattern.getOutput(pattern);
+            return output.isEmpty() ? pattern : output;
         }
         var details = PatternDetailsHelper.decodePattern(pattern, level);
         if (details == null) {
