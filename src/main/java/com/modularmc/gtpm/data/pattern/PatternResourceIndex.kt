@@ -96,7 +96,7 @@ internal class PatternResourceIndex(private val roots: List<Path>, private val m
 			} else {
 				when (type) {
 					StructureDefinitionType.JSON -> PatternJsonCodec.decode(key, bytes)
-					StructureDefinitionType.BINARY_ZSTD -> PatternBinaryCodec.read(file, key)
+					StructureDefinitionType.BINARY_ZSTD -> PatternBinaryCodec.decode(key, bytes)
 				}
 			}
 			val target = type.file(mirror, key)
