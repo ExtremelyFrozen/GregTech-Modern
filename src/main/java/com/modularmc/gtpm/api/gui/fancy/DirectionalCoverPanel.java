@@ -29,7 +29,7 @@ public record DirectionalCoverPanel(UIElement content, int width, int height) im
 
     @Override
     public List<Component> getTooltips() {
-        return List.of(Component.translatable("gui.close"));
+        return List.of();
     }
 
     @Override

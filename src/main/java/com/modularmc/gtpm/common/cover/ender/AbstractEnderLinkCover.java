@@ -524,6 +524,8 @@ public abstract class AbstractEnderLinkCover<T extends VirtualEntry> extends Cov
             this.holder = holder;
             this.cover = cover;
             this.mainGroup = UITemplate.setBounds(new UIElement(), 0, 0, GROUP_WIDTH, 137);
+            // This group overlaps the title bar. Only its controls should intercept title clicks.
+            this.mainGroup.setAllowHitTest(false);
             this.channelsGroup = new GTScrollerViewElement(0, 20, 170, 110);
             this.mainChannelGroup = UITemplate.setBounds(new UIElement(), 10, 20, 156, 20);
             setId("ender_link_root");

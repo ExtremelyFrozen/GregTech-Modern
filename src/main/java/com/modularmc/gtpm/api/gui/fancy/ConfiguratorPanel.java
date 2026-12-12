@@ -4,7 +4,6 @@ import com.modularmc.gtpm.api.gui.GuiTextures;
 import com.modularmc.gtpm.api.gui.UITemplate;
 import com.modularmc.gtpm.api.gui.element.GTButtonElement;
 import com.modularmc.gtpm.api.gui.element.GTImageElement;
-import com.modularmc.gtpm.api.gui.element.GTLabelElement;
 import com.modularmc.gtpm.api.gui.factory.MachineUIHolder;
 import com.modularmc.gtpm.api.gui.texture.IGuiTexture;
 import com.modularmc.gtpm.api.gui.texture.TextTexture;
@@ -368,8 +367,8 @@ public class ConfiguratorPanel extends UIElement {
         }
 
         private void onPanelPress(UIEvent event) {
-            if (expanded == this && event.button == GLFW.GLFW_MOUSE_BUTTON_LEFT &&
-                    (event.target == this || event.target instanceof GTLabelElement) &&
+            // Labels and layout groups can fill a cover's title row. Leave presses handled by a control to it.
+            if (expanded == this && event.bubbleListeners.getFirst().left() == this &&
                     isMouseOver(getPositionX(), getPositionY(), getSizeWidth() - TAB_SIZE, TAB_SIZE, event.x,
                             event.y)) {
                 startDrag(this, null);
