@@ -1,81 +1,56 @@
 {
-	"machine": "gtpm:large_maceration_tower",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:secure_maceration_casing"
-					},
-					"minCount": 55
+					"limit": {
+						"of": {
+							"block": "gtpm:secure_maceration_casing"
+						},
+						"min": 55
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
+					"part": [
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						},
-						{ "abilities": "import_items", "previewCount": 1 },
-						{ "abilities": "export_items", "previewCount": 1 },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "parallel_hatch", "maxCount": 1, "previewCount": 1 }
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
 					]
 				}
 			]
 		},
 		"G": {
-			"type": "gtpm:block",
-			"ids": "gtpm:crushing_wheels"
+			"block": "gtpm:crushing_wheels"
 		},
-		"A": {
-			"type": "gtpm:air"
-		}
+		"A": "air"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "XXXXX", "XXXXX", "XXXXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "XGGGX", "XGGGX", "XAAAX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "XGGGX", "XGGGX", "XAAAX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "XGGGX", "XGGGX", "XAAAX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "XXXXX", "XX~XX", "XXXXX"]]
-			}
+		"slices": [
+			["XXXXX", "XXXXX", "XXXXX", "XXXXX"],
+			["XXXXX", "XGGGX", "XGGGX", "XAAAX"],
+			["XXXXX", "XGGGX", "XGGGX", "XAAAX"],
+			["XXXXX", "XGGGX", "XGGGX", "XAAAX"],
+			["XXXXX", "XXXXX", "XX~XX", "XXXXX"]
 		]
-	},
-	"constraints": []
+	}
 }

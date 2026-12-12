@@ -1,83 +1,67 @@
 {
-	"machine": "gtpm:tungstensteel_large_boiler",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"P": {
-			"type": "gtpm:block",
-			"ids": "gtpm:tungstensteel_pipe_casing"
+			"block": "gtpm:tungstensteel_pipe_casing"
 		},
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:tungstensteel_firebox_casing"
-					},
-					"minCount": 3
+					"limit": {
+						"of": {
+							"block": "gtpm:tungstensteel_firebox_casing"
+						},
+						"min": 3
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "import_fluids", "minCount": 1, "previewCount": 1 },
-						{ "abilities": "import_items", "maxCount": 1, "previewCount": 1 },
-						{ "abilities": "muffler", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
+					"part": [
+						{
+							"ability": "import_fluids",
+							"min": 1,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"max": 1,
+							"preview": 1
+						},
+						{
+							"ability": "muffler",
+							"count": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
 					]
 				}
 			]
 		},
 		"C": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:robust_machine_casing"
-					},
-					"minCount": 20
+					"limit": {
+						"of": {
+							"block": "gtpm:robust_machine_casing"
+						},
+						"min": 20
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"abilities": "export_fluids",
-					"minCount": 1,
-					"previewCount": 1
+					"part": {
+						"ability": "export_fluids",
+						"min": 1,
+						"preview": 1
+					}
 				}
 			]
 		}
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXX", "CCC", "CCC", "CCC"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "CPC", "CPC", "CCC"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "C~C", "CCC", "CCC"]]
-			}
+		"slices": [
+			["XXX", "CCC", "CCC", "CCC"],
+			["XXX", "CPC", "CPC", "CCC"],
+			["XXX", "C~C", "CCC", "CCC"]
 		]
-	},
-	"constraints": []
+	}
 }

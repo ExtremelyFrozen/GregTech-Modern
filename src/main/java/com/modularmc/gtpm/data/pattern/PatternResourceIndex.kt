@@ -53,7 +53,7 @@ internal class PatternResourceIndex(private val roots: List<Path>, private val m
 		CompletableFuture.allOf(*tasks.toTypedArray()).join()
 		for (task in tasks) {
 			val entry = task.join()
-			entries[StructurePatternKey.fromResourceId(entry.definition.structure)] = entry
+			entries[entry.definition.key] = entry
 		}
 		for ((key, entry) in previous) {
 			if (entries[key]?.type != entry.type) removeMirror(key, entry)
@@ -95,11 +95,10 @@ internal class PatternResourceIndex(private val roots: List<Path>, private val m
 				previous.definition
 			} else {
 				when (type) {
-					StructureDefinitionType.JSON -> PatternJsonCodec.read(file, key.resourceId())
-					StructureDefinitionType.BINARY_ZSTD -> PatternBinaryCodec.read(file, key.resourceId())
+					StructureDefinitionType.JSON -> PatternJsonCodec.decode(key, bytes)
+					StructureDefinitionType.BINARY_ZSTD -> PatternBinaryCodec.read(file, key)
 				}
 			}
-			check(definition.machine == key.machineId && definition.structure == key.resourceId()) { "Pattern identity does not match $key at $file" }
 			val target = type.file(mirror, key)
 			if (!unchanged || !Files.isRegularFile(target, NOFOLLOW_LINKS)) {
 				checkMirror(target, type, key)

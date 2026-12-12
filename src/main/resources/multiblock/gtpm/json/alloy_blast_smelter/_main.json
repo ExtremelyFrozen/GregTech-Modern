@@ -1,86 +1,46 @@
 {
-	"machine": "gtpm:alloy_blast_smelter",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:high_temperature_smelting_casing"
-					},
-					"minCount": 30
+					"limit": {
+						"of": {
+							"block": "gtpm:high_temperature_smelting_casing"
+						},
+						"min": 30
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "import_items" },
-						{ "abilities": "export_items" },
-						{ "abilities": "import_fluids" },
-						{ "abilities": "export_fluids" },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
+					"part": [
+						"import_items",
+						"export_items",
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
 					]
 				}
 			]
 		},
-		"C": {
-			"type": "gtpm:coil"
-		},
+		"C": "coil",
 		"M": {
-			"type": "gtpm:part",
-			"abilities": "muffler"
+			"part": "muffler"
 		},
 		"G": {
-			"type": "gtpm:block",
-			"ids": "gtpm:heat_vent"
+			"block": "gtpm:heat_vent"
 		},
-		"A": {
-			"type": "gtpm:air"
-		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"A": "air",
+		"#": "any"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["#XXX#", "#CCC#", "#GGG#", "#CCC#", "#XXX#"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "CAAAC", "GAAAG", "CAAAC", "XXXXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "CAAAC", "GAAAG", "CAAAC", "XXMXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "CAAAC", "GAAAG", "CAAAC", "XXXXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["#X~X#", "#CCC#", "#GGG#", "#CCC#", "#XXX#"]]
-			}
+		"slices": [
+			["#XXX#", "#CCC#", "#GGG#", "#CCC#", "#XXX#"],
+			["XXXXX", "CAAAC", "GAAAG", "CAAAC", "XXXXX"],
+			["XXXXX", "CAAAC", "GAAAG", "CAAAC", "XXMXX"],
+			["XXXXX", "CAAAC", "GAAAG", "CAAAC", "XXXXX"],
+			["#X~X#", "#CCC#", "#GGG#", "#CCC#", "#XXX#"]
 		]
-	},
-	"constraints": []
+	}
 }

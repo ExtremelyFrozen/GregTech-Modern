@@ -1,156 +1,79 @@
 {
-	"machine": "gtpm:zpm_fusion_reactor",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"G": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:block",
-					"ids": "gtpm:fusion_glass"
+					"block": "gtpm:fusion_glass"
 				},
 				{
-					"type": "gtpm:block",
-					"ids": "gtpm:fusion_casing_mk2"
+					"block": "gtpm:fusion_casing_mk2"
 				}
 			]
 		},
 		"E": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:block",
-					"ids": "gtpm:fusion_casing_mk2"
+					"block": "gtpm:fusion_casing_mk2"
 				},
 				{
-					"type": "gtpm:part",
-					"abilities": "input_energy",
-					"allowedTiers": [7, 8],
-					"minCount": 1,
-					"previewCount": 16
+					"part": {
+						"ability": "input_energy",
+						"allowedTiers": [7, 8],
+						"min": 1,
+						"preview": 16
+					}
 				}
 			]
 		},
 		"C": {
-			"type": "gtpm:block",
-			"ids": "gtpm:fusion_casing_mk2"
+			"block": "gtpm:fusion_casing_mk2"
 		},
 		"K": {
-			"type": "gtpm:block",
-			"ids": "gtpm:fusion_coil"
+			"block": "gtpm:fusion_coil"
 		},
 		"O": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:block",
-					"ids": "gtpm:fusion_casing_mk2"
+					"block": "gtpm:fusion_casing_mk2"
 				},
 				{
-					"type": "gtpm:part",
-					"abilities": "export_fluids"
+					"part": "export_fluids"
 				}
 			]
 		},
-		"A": {
-			"type": "gtpm:air"
-		},
+		"A": "air",
 		"I": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:block",
-					"ids": "gtpm:fusion_casing_mk2"
+					"block": "gtpm:fusion_casing_mk2"
 				},
 				{
-					"type": "gtpm:part",
-					"abilities": "import_fluids",
-					"minCount": 2
+					"part": {
+						"ability": "import_fluids",
+						"min": 2
+					}
 				}
 			]
 		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"#": "any"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["###############", "######OGO######", "###############"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["######ICI######", "####GGAAAGG####", "######ICI######"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["####CC###CC####", "###EAAOGOAAE###", "####CC###CC####"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["###C#######C###", "##EKEG###GEKE##", "###C#######C###"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["##C#########C##", "#GAE#######EAG#", "##C#########C##"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["##C#########C##", "#GAG#######GAG#", "##C#########C##"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["#I###########I#", "OAO#########OAO", "#I###########I#"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["#C###########C#", "GAG#########GAG", "#C###########C#"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["#I###########I#", "OAO#########OAO", "#I###########I#"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["##C#########C##", "#GAG#######GAG#", "##C#########C##"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["##C#########C##", "#GAE#######EAG#", "##C#########C##"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["###C#######C###", "##EKEG###GEKE##", "###C#######C###"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["####CC###CC####", "###EAAOGOAAE###", "####CC###CC####"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["######ICI######", "####GGAAAGG####", "######ICI######"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["###############", "######O~O######", "###############"]]
-			}
+		"slices": [
+			["###############", "######OGO######", "###############"],
+			["######ICI######", "####GGAAAGG####", "######ICI######"],
+			["####CC###CC####", "###EAAOGOAAE###", "####CC###CC####"],
+			["###C#######C###", "##EKEG###GEKE##", "###C#######C###"],
+			["##C#########C##", "#GAE#######EAG#", "##C#########C##"],
+			["##C#########C##", "#GAG#######GAG#", "##C#########C##"],
+			["#I###########I#", "OAO#########OAO", "#I###########I#"],
+			["#C###########C#", "GAG#########GAG", "#C###########C#"],
+			["#I###########I#", "OAO#########OAO", "#I###########I#"],
+			["##C#########C##", "#GAG#######GAG#", "##C#########C##"],
+			["##C#########C##", "#GAE#######EAG#", "##C#########C##"],
+			["###C#######C###", "##EKEG###GEKE##", "###C#######C###"],
+			["####CC###CC####", "###EAAOGOAAE###", "####CC###CC####"],
+			["######ICI######", "####GGAAAGG####", "######ICI######"],
+			["###############", "######O~O######", "###############"]
 		]
-	},
-	"constraints": []
+	}
 }

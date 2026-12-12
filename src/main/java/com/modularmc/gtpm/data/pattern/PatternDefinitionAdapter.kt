@@ -31,10 +31,10 @@ object PatternDefinitionAdapter {
 
 	@JvmStatic
 	fun compile(owner: MultiblockMachineDefinition, key: StructurePatternKey, baseline: MultiBlockPattern, definition: PatternDefinition): MultiBlockPattern {
-		require(definition.machine == owner.id || definition.machine == definition.structure) { "Pattern machine does not match $key" }
+		require(definition.key == key && key.machineId == owner.id) { "Pattern ${definition.key} does not match $key for ${owner.id}" }
 		val predicates = Char2ObjectLinkedOpenHashMap(definition.predicates)
 		predicates['~'] = PatternPredicateDefinition("java", "", mapOf("runtime" to PatternPredicate.controller(owner)), emptyList())
 		predicates['@'] = predicates['~']!!
-		return MultiBlockPattern.fromDefinition(definition.copy(machine = owner.id, predicates = predicates)).also { it.condition = baseline.condition }
+		return MultiBlockPattern.fromDefinition(definition.copy(predicates = predicates)).also { it.condition = baseline.condition }
 	}
 }

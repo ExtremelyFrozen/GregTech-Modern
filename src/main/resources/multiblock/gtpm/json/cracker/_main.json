@@ -1,92 +1,69 @@
 {
-	"machine": "gtpm:cracker",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"O": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:clean_machine_casing"
-					},
-					"minCount": 12
+					"limit": {
+						"of": {
+							"block": "gtpm:clean_machine_casing"
+						},
+						"min": 12
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "import_items" },
-						{ "abilities": "export_items" },
-						{ "abilities": "import_fluids" },
-						{ "abilities": "export_fluids" },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "muffler", "minCount": 1, "maxCount": 1 }
+					"part": [
+						"import_items",
+						"export_items",
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "muffler",
+							"count": 1
+						}
 					]
 				}
 			]
 		},
 		"H": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:clean_machine_casing"
-					},
-					"minCount": 12
+					"limit": {
+						"of": {
+							"block": "gtpm:clean_machine_casing"
+						},
+						"min": 12
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "import_items" },
-						{ "abilities": "export_items" },
-						{ "abilities": "import_fluids" },
-						{ "abilities": "export_fluids" },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "muffler", "minCount": 1, "maxCount": 1 }
+					"part": [
+						"import_items",
+						"export_items",
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "muffler",
+							"count": 1
+						}
 					]
 				}
 			]
 		},
-		"C": {
-			"type": "gtpm:coil"
-		},
-		"#": {
-			"type": "gtpm:air"
-		}
+		"C": "coil",
+		"#": "air"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["HCHCH", "HCHCH", "HCHCH"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["HCHCH", "H###H", "HCHCH"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["HCHCH", "HC~CH", "HCHCH"]]
-			}
+		"slices": [
+			["HCHCH", "HCHCH", "HCHCH"],
+			["HCHCH", "H###H", "HCHCH"],
+			["HCHCH", "HC~CH", "HCHCH"]
 		]
-	},
-	"constraints": []
+	}
 }

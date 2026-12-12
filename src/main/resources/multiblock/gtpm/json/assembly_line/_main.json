@@ -1,113 +1,78 @@
 {
-	"machine": "gtpm:assembly_line",
-	"axes": {
-		"depth": "right",
-		"height": "up",
-		"width": "back"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"axes": ["right", "up", "back"],
+	"where": {
 		"F": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:block",
-					"ids": "gtpm:solid_machine_casing"
+					"block": "gtpm:solid_machine_casing"
 				},
 				{
-					"type": "gtpm:part",
-					"abilities": [
-						"import_fluids_1x",
-						"import_fluids_4x",
-						"import_fluids_9x"
-					],
-					"maxCount": 4
+					"part": {
+						"ability": [
+							"import_fluids_1x",
+							"import_fluids_4x",
+							"import_fluids_9x"
+						],
+						"max": 4
+					}
 				}
 			]
 		},
 		"O": {
-			"type": "gtpm:part",
-			"abilities": "export_items"
+			"part": "export_items"
 		},
 		"Y": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:block",
-					"ids": "gtpm:solid_machine_casing"
+					"block": "gtpm:solid_machine_casing"
 				},
 				{
-					"type": "gtpm:part",
-					"abilities": "input_energy",
-					"minCount": 1,
-					"maxCount": 2
+					"part": {
+						"ability": "input_energy",
+						"min": 1,
+						"max": 2
+					}
 				}
 			]
 		},
 		"I": {
-			"type": "gtpm:block",
-			"ids": "gtpm:ulv_input_bus"
+			"block": "gtpm:ulv_input_bus"
 		},
 		"G": {
-			"type": "gtpm:block",
-			"ids": "gtpm:assembly_line_grating"
+			"block": "gtpm:assembly_line_grating"
 		},
 		"A": {
-			"type": "gtpm:block",
-			"ids": "gtpm:assembly_line_casing"
+			"block": "gtpm:assembly_line_casing"
 		},
 		"R": {
-			"type": "gtpm:block",
-			"ids": "gtpm:laminated_glass"
+			"block": "gtpm:laminated_glass"
 		},
 		"T": {
-			"type": "gtpm:block",
-			"ids": "gtpm:assembly_line_unit"
+			"block": "gtpm:assembly_line_unit"
 		},
 		"D": {
-			"type": "gtpm:data_hatch_or",
-			"alternative": {
-				"type": "gtpm:block",
-				"ids": "gtpm:assembly_line_grating"
+			"data_hatch_or": {
+				"block": "gtpm:assembly_line_grating"
 			}
 		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"#": "any"
 	},
-	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["FIF", "RTR", "~AG", "#Y#"]]
-			},
-			{
-				"type": "repeat",
+	"body": [
+		{
+			"fixed": [["FIF", "RTR", "~AG", "#Y#"]]
+		},
+		{
+			"repeat": {
 				"id": "unit_1",
-				"axis": "depth",
-				"direction": "positive",
 				"min": 3,
 				"max": 15,
 				"body": {
-					"type": "fixed",
-					"layers": [["FIF", "RTR", "DAG", "#Y#"]]
+					"fixed": [["FIF", "RTR", "DAG", "#Y#"]]
 				}
-			},
-			{
-				"type": "fixed",
-				"layers": [["FOF", "RTR", "DAG", "#Y#"]]
 			}
-		]
-	},
-	"constraints": []
+		},
+		{
+			"fixed": [["FOF", "RTR", "DAG", "#Y#"]]
+		}
+	]
 }

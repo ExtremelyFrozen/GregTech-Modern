@@ -1,78 +1,60 @@
 {
-	"machine": "gtpm:pyrolyse_oven",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:ulv_machine_casing"
-					},
-					"minCount": 6
+					"limit": {
+						"of": {
+							"block": "gtpm:ulv_machine_casing"
+						},
+						"min": 6
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
+					"part": [
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						},
-						{ "abilities": "import_items", "previewCount": 1 },
-						{ "abilities": "export_items", "previewCount": 1 },
-						{ "abilities": "import_fluids", "previewCount": 1 },
-						{ "abilities": "export_fluids", "previewCount": 1 },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "muffler", "minCount": 1, "maxCount": 1 }
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "muffler",
+							"count": 1
+						}
 					]
 				}
 			]
 		},
-		"C": {
-			"type": "gtpm:coil"
-		},
-		"#": {
-			"type": "gtpm:air"
-		}
+		"C": "coil",
+		"#": "air"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXX", "XXX", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["CCC", "C#C", "CCC"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["CCC", "C#C", "CCC"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "X~X", "XXX"]]
-			}
+		"slices": [
+			["XXX", "XXX", "XXX"],
+			["CCC", "C#C", "CCC"],
+			["CCC", "C#C", "CCC"],
+			["XXX", "X~X", "XXX"]
 		]
-	},
-	"constraints": []
+	}
 }

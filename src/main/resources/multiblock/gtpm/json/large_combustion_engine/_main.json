@@ -1,80 +1,55 @@
 {
-	"machine": "gtpm:large_combustion_engine",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:block",
-			"ids": "gtpm:stable_machine_casing"
+			"block": "gtpm:stable_machine_casing"
 		},
 		"G": {
-			"type": "gtpm:block",
-			"ids": "gtpm:titanium_gearbox"
+			"block": "gtpm:titanium_gearbox"
 		},
 		"C": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:stable_machine_casing"
-					},
-					"minCount": 3
+					"limit": {
+						"of": {
+							"block": "gtpm:stable_machine_casing"
+						},
+						"min": 3
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "import_fluids", "previewCount": 1 },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "muffler", "minCount": 1, "maxCount": 1 }
+					"part": [
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "muffler",
+							"count": 1
+						}
 					]
 				}
 			]
 		},
 		"D": {
-			"type": "gtpm:part",
-			"abilities": "output_energy",
-			"allowedTiers": [4, 5, 6, 7, 8, 9]
+			"part": {
+				"ability": "output_energy",
+				"allowedTiers": [4, 5, 6, 7, 8, 9]
+			}
 		},
 		"A": {
-			"type": "gtpm:block",
-			"ids": "gtpm:engine_intake_casing"
+			"block": "gtpm:engine_intake_casing"
 		}
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXX", "XDX", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XCX", "CGC", "XCX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XCX", "CGC", "XCX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["AAA", "A~A", "AAA"]]
-			}
+		"slices": [
+			["XXX", "XDX", "XXX"],
+			["XCX", "CGC", "XCX"],
+			["XCX", "CGC", "XCX"],
+			["AAA", "A~A", "AAA"]
 		]
-	},
-	"constraints": []
+	}
 }

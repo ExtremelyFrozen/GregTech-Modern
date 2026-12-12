@@ -1,70 +1,54 @@
 {
-	"machine": "gtpm:vacuum_freezer",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:frostproof_machine_casing"
-					},
-					"minCount": 14
+					"limit": {
+						"of": {
+							"block": "gtpm:frostproof_machine_casing"
+						},
+						"min": 14
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
+					"part": [
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						},
-						{ "abilities": "import_items", "previewCount": 1 },
-						{ "abilities": "export_items", "previewCount": 1 },
-						{ "abilities": "import_fluids", "previewCount": 1 },
-						{ "abilities": "export_fluids", "previewCount": 1 },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
 					]
 				}
 			]
 		},
-		"#": {
-			"type": "gtpm:air"
-		}
+		"#": "air"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXX", "XXX", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "X#X", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "X~X", "XXX"]]
-			}
+		"slices": [
+			["XXX", "XXX", "XXX"],
+			["XXX", "X#X", "XXX"],
+			["XXX", "X~X", "XXX"]
 		]
-	},
-	"constraints": []
+	}
 }

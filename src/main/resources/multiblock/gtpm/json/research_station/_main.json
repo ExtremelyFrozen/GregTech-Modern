@@ -1,99 +1,53 @@
 {
-	"machine": "gtpm:research_station",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:block",
-			"ids": "gtpm:computer_casing"
+			"block": "gtpm:computer_casing"
 		},
-		"-": {
-			"type": "gtpm:air"
-		},
+		"-": "air",
 		"V": {
-			"type": "gtpm:block",
-			"ids": "gtpm:computer_heat_vent"
+			"block": "gtpm:computer_heat_vent"
 		},
 		"A": {
-			"type": "gtpm:block",
-			"ids": "gtpm:advanced_computer_casing"
+			"block": "gtpm:advanced_computer_casing"
 		},
 		"P": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:block",
-					"ids": "gtpm:computer_casing"
+					"block": "gtpm:computer_casing"
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
+					"part": [
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						},
 						{
-							"abilities": "computation_data_reception",
-							"minCount": 1,
-							"maxCount": 1
+							"ability": "computation_data_reception",
+							"count": 1
 						},
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
 					]
 				}
 			]
 		},
 		"H": {
-			"type": "gtpm:part",
-			"abilities": "object_holder"
+			"part": "object_holder"
 		}
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXX", "VVV", "PPP", "PPP", "PPP", "VVV", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "VAV", "AAA", "AAA", "AAA", "VAV", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "VAV", "XAX", "X~X", "XAX", "VAV", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "XAX", "---", "---", "---", "XAX", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [[" X ", "XAX", "---", "---", "---", "XAX", " X "]]
-			},
-			{
-				"type": "fixed",
-				"layers": [[" X ", "XAX", "-A-", "-H-", "-A-", "XAX", " X "]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["   ", "XXX", "---", "---", "---", "XXX", "   "]]
-			}
+		"slices": [
+			["XXX", "VVV", "PPP", "PPP", "PPP", "VVV", "XXX"],
+			["XXX", "VAV", "AAA", "AAA", "AAA", "VAV", "XXX"],
+			["XXX", "VAV", "XAX", "X~X", "XAX", "VAV", "XXX"],
+			["XXX", "XAX", "---", "---", "---", "XAX", "XXX"],
+			[" X ", "XAX", "---", "---", "---", "XAX", " X "],
+			[" X ", "XAX", "-A-", "-H-", "-A-", "XAX", " X "],
+			["   ", "XXX", "---", "---", "---", "XXX", "   "]
 		]
-	},
-	"constraints": []
+	}
 }

@@ -1,76 +1,49 @@
 {
-	"machine": "gtpm:steam_oven",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:steam_machine_casing"
-					},
-					"minCount": 6
+					"limit": {
+						"of": {
+							"block": "gtpm:steam_machine_casing"
+						},
+						"min": 6
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "steam_import_items", "previewCount": 1 },
-						{ "abilities": "steam_export_items", "previewCount": 1 }
+					"part": [
+						{
+							"ability": "steam_import_items",
+							"preview": 1
+						},
+						{
+							"ability": "steam_export_items",
+							"preview": 1
+						}
 					]
 				}
 			]
 		},
 		"F": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:block",
-					"ids": "gtpm:bronze_firebox_casing"
+					"block": "gtpm:bronze_firebox_casing"
 				},
 				{
-					"type": "gtpm:part",
-					"abilities": "steam",
-					"minCount": 1,
-					"maxCount": 1
+					"part": {
+						"ability": "steam",
+						"count": 1
+					}
 				}
 			]
 		},
-		"#": {
-			"type": "gtpm:air"
-		}
+		"#": "air"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["FFF", "XXX", " X "]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["FFF", "X#X", " X "]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["FFF", "X~X", " X "]]
-			}
+		"slices": [
+			["FFF", "XXX", " X "],
+			["FFF", "X#X", " X "],
+			["FFF", "X~X", " X "]
 		]
-	},
-	"constraints": []
+	}
 }

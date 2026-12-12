@@ -1,90 +1,56 @@
 {
-	"machine": "gtpm:large_brewer",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:corrosion_proof_casing"
-					},
-					"minCount": 50
+					"limit": {
+						"of": {
+							"block": "gtpm:corrosion_proof_casing"
+						},
+						"min": 50
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "import_items" },
-						{ "abilities": "export_items" },
+					"part": [
+						"import_items",
+						"export_items",
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						},
-						{ "abilities": "import_fluids" },
-						{ "abilities": "export_fluids" },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "parallel_hatch", "maxCount": 1, "previewCount": 1 }
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
 					]
 				}
 			]
 		},
 		"P": {
-			"type": "gtpm:block",
-			"ids": "gtpm:steel_pipe_casing"
+			"block": "gtpm:steel_pipe_casing"
 		},
 		"C": {
-			"type": "gtpm:block",
-			"ids": "gtpm:molybdenum_disilicide_coil_block"
+			"block": "gtpm:molybdenum_disilicide_coil_block"
 		},
-		"A": {
-			"type": "gtpm:air"
-		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"A": "air",
+		"#": "any"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["#XXX#", "#XXX#", "#XXX#", "#XXX#", "#####"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "XCCCX", "XAAAX", "XXAXX", "##X##"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "XCPCX", "XAPAX", "XAPAX", "#XXX#"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "XCCCX", "XAAAX", "XXAXX", "##X##"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["#XXX#", "#X~X#", "#XXX#", "#XXX#", "#####"]]
-			}
+		"slices": [
+			["#XXX#", "#XXX#", "#XXX#", "#XXX#", "#####"],
+			["XXXXX", "XCCCX", "XAAAX", "XXAXX", "##X##"],
+			["XXXXX", "XCPCX", "XAPAX", "XAPAX", "#XXX#"],
+			["XXXXX", "XCCCX", "XAAAX", "XXAXX", "##X##"],
+			["#XXX#", "#X~X#", "#XXX#", "#XXX#", "#####"]
 		]
-	},
-	"constraints": []
+	}
 }

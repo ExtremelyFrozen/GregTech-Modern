@@ -1,413 +1,334 @@
 {
-	"machine": "gtpm:rotary_hearth_furnace",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:high_temperature_smelting_casing"
-					},
-					"minCount": 360
+					"limit": {
+						"of": {
+							"block": "gtpm:high_temperature_smelting_casing"
+						},
+						"min": 360
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
+					"part": [
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						},
-						{ "abilities": "import_items", "previewCount": 1 },
-						{ "abilities": "export_items", "previewCount": 1 },
-						{ "abilities": "import_fluids", "previewCount": 1 },
-						{ "abilities": "export_fluids", "previewCount": 1 },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "parallel_hatch", "maxCount": 1, "previewCount": 1 }
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
 					]
 				}
 			]
 		},
 		"H": {
-			"type": "gtpm:restricted",
-			"predicate": {
-				"type": "gtpm:block",
-				"ids": "gtpm:high_temperature_smelting_casing"
-			},
-			"minCount": 360
+			"limit": {
+				"of": {
+					"block": "gtpm:high_temperature_smelting_casing"
+				},
+				"min": 360
+			}
 		},
-		"C": {
-			"type": "gtpm:coil"
-		},
+		"C": "coil",
 		"M": {
-			"type": "gtpm:part",
-			"abilities": "muffler"
+			"part": "muffler"
 		},
 		"F": {
-			"type": "gtpm:frame",
-			"materials": "gtpm:naquadah_alloy"
+			"frame": "gtpm:naquadah_alloy"
 		},
 		"T": {
-			"type": "gtpm:block",
-			"ids": "gtpm:robust_machine_casing"
+			"block": "gtpm:robust_machine_casing"
 		},
 		"B": {
-			"type": "gtpm:block",
-			"ids": "gtpm:tungstensteel_firebox_casing"
+			"block": "gtpm:tungstensteel_firebox_casing"
 		},
 		"P": {
-			"type": "gtpm:block",
-			"ids": "gtpm:tungstensteel_pipe_casing"
+			"block": "gtpm:tungstensteel_pipe_casing"
 		},
 		"I": {
-			"type": "gtpm:block",
-			"ids": "gtpm:extreme_engine_intake_casing"
+			"block": "gtpm:extreme_engine_intake_casing"
 		},
 		"V": {
-			"type": "gtpm:block",
-			"ids": "gtpm:heat_vent"
+			"block": "gtpm:heat_vent"
 		},
-		"A": {
-			"type": "gtpm:air"
-		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"A": "air",
+		"#": "any"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"##XXXXXXXXX##",
-						"##XXXXXXXXX##",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"#XXXXXXXXXXX#",
-						"#XXXXXXXXXXX#",
-						"###F#####F###",
-						"###F#####F###",
-						"###FFFFFFF###",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"####FFFFF####",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXXXXXXXX",
-						"XXXXVVVVVXXXX",
-						"##F#######F##",
-						"##F#######F##",
-						"##FFFHHHFFF##",
-						"##F#######F##",
-						"##F#######F##",
-						"##F#######F##",
-						"##F#######F##",
-						"##F#######F##",
-						"##FFFHHHFFF##",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"###TTTTTTT###"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXXXXXXXX",
-						"XXXXXXXXXXXXX",
-						"#F####P####F#",
-						"#F####P####F#",
-						"#FFHHHPHHHFF#",
-						"######P######",
-						"######P######",
-						"######P######",
-						"######P######",
-						"######P######",
-						"##FHHHPHHHF##",
-						"######P######",
-						"######P######",
-						"######P######",
-						"######P######",
-						"######P######",
-						"##TTTTPTTTT##"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXXXXXXXX",
-						"XXVXXXXXXXVXX",
-						"####BBPBB####",
-						"####TITIT####",
-						"#FFHHHHHHHFF#",
-						"####BITIB####",
-						"####CCCCC####",
-						"####CCCCC####",
-						"####CCCCC####",
-						"####BITIB####",
-						"#FFHHHHHHHFF#",
-						"####BITIB####",
-						"####CCCCC####",
-						"####CCCCC####",
-						"####CCCCC####",
-						"####BITIB####",
-						"##TTTTPTTTT##"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXXXXXXXX",
-						"XXVXXXXXXXVXX",
-						"####BAAAB####",
-						"####IAAAI####",
-						"#FHHHAAAHHHF#",
-						"####IAAAI####",
-						"####CAAAC####",
-						"####CAAAC####",
-						"####CAAAC####",
-						"####IAAAI####",
-						"#FHHHAAAHHHF#",
-						"####IAAAI####",
-						"####CAAAC####",
-						"####CAAAC####",
-						"####CAAAC####",
-						"####IAAAI####",
-						"##TTTTPTTTT##"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXXXXXXXX",
-						"XXVXXXXXXXVXX",
-						"###PPAAAPP###",
-						"###PTAAATP###",
-						"#FHPHAAAHPHF#",
-						"###PTAAATP###",
-						"###PCAAACP###",
-						"###PCAAACP###",
-						"###PCAAACP###",
-						"###PTAAATP###",
-						"#FHPHAAAHPHF#",
-						"###PTAAATP###",
-						"###PCAAACP###",
-						"###PCAAACP###",
-						"###PCAAACP###",
-						"###PTAAATP###",
-						"##TPPPMPPPT##"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXXXXXXXX",
-						"XXVXXXXXXXVXX",
-						"####BAAAB####",
-						"####IAAAI####",
-						"#FHHHAAAHHHF#",
-						"####IAAAI####",
-						"####CAAAC####",
-						"####CAAAC####",
-						"####CAAAC####",
-						"####IAAAI####",
-						"#FHHHAAAHHHF#",
-						"####IAAAI####",
-						"####CAAAC####",
-						"####CAAAC####",
-						"####CAAAC####",
-						"####IAAAI####",
-						"##TTTTPTTTT##"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXXXXXXXX",
-						"XXVXXXXXXXVXX",
-						"####BBPBB####",
-						"####TITIT####",
-						"#FFHHHHHHHFF#",
-						"####BITIB####",
-						"####CCCCC####",
-						"####CCCCC####",
-						"####CCCCC####",
-						"####BITIB####",
-						"#FFHHHHHHHFF#",
-						"####BITIB####",
-						"####CCCCC####",
-						"####CCCCC####",
-						"####CCCCC####",
-						"####BITIB####",
-						"##TTTTPTTTT##"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXXXXXXXX",
-						"XXXXXXXXXXXXX",
-						"#F####P####F#",
-						"#F####P####F#",
-						"#FFHHHPHHHFF#",
-						"######P######",
-						"######P######",
-						"######P######",
-						"######P######",
-						"######P######",
-						"##FHHHPHHHF##",
-						"######P######",
-						"######P######",
-						"######P######",
-						"######P######",
-						"######P######",
-						"##TTTTPTTTT##"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXXXXXXXX",
-						"XXXXVVVVVXXXX",
-						"##F#######F##",
-						"##F#######F##",
-						"##FFFHHHFFF##",
-						"##F#######F##",
-						"##F#######F##",
-						"##F#######F##",
-						"##F#######F##",
-						"##F#######F##",
-						"##FFFHHHFFF##",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"###TTTTTTT###"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"#XXXXXXXXXXX#",
-						"#XXXXXXXXXXX#",
-						"###F#####F###",
-						"###F#####F###",
-						"###FFFFFFF###",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"####FFFFF####",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"##XXXXXXXXX##",
-						"##XXXX~XXXX##",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############",
-						"#############"
-					]
-				]
-			}
+		"slices": [
+			[
+				"##XXXXXXXXX##",
+				"##XXXXXXXXX##",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############"
+			],
+			[
+				"#XXXXXXXXXXX#",
+				"#XXXXXXXXXXX#",
+				"###F#####F###",
+				"###F#####F###",
+				"###FFFFFFF###",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"####FFFFF####",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXXXVVVVVXXXX",
+				"##F#######F##",
+				"##F#######F##",
+				"##FFFHHHFFF##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##FFFHHHFFF##",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"###TTTTTTT###"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXXXXXXXXXXXX",
+				"#F####P####F#",
+				"#F####P####F#",
+				"#FFHHHPHHHFF#",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"##FHHHPHHHF##",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXVXXXXXXXVXX",
+				"####BBPBB####",
+				"####TITIT####",
+				"#FFHHHHHHHFF#",
+				"####BITIB####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####BITIB####",
+				"#FFHHHHHHHFF#",
+				"####BITIB####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####BITIB####",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXVXXXXXXXVXX",
+				"####BAAAB####",
+				"####IAAAI####",
+				"#FHHHAAAHHHF#",
+				"####IAAAI####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####IAAAI####",
+				"#FHHHAAAHHHF#",
+				"####IAAAI####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####IAAAI####",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXVXXXXXXXVXX",
+				"###PPAAAPP###",
+				"###PTAAATP###",
+				"#FHPHAAAHPHF#",
+				"###PTAAATP###",
+				"###PCAAACP###",
+				"###PCAAACP###",
+				"###PCAAACP###",
+				"###PTAAATP###",
+				"#FHPHAAAHPHF#",
+				"###PTAAATP###",
+				"###PCAAACP###",
+				"###PCAAACP###",
+				"###PCAAACP###",
+				"###PTAAATP###",
+				"##TPPPMPPPT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXVXXXXXXXVXX",
+				"####BAAAB####",
+				"####IAAAI####",
+				"#FHHHAAAHHHF#",
+				"####IAAAI####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####IAAAI####",
+				"#FHHHAAAHHHF#",
+				"####IAAAI####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####IAAAI####",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXVXXXXXXXVXX",
+				"####BBPBB####",
+				"####TITIT####",
+				"#FFHHHHHHHFF#",
+				"####BITIB####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####BITIB####",
+				"#FFHHHHHHHFF#",
+				"####BITIB####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####BITIB####",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXXXXXXXXXXXX",
+				"#F####P####F#",
+				"#F####P####F#",
+				"#FFHHHPHHHFF#",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"##FHHHPHHHF##",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXXXVVVVVXXXX",
+				"##F#######F##",
+				"##F#######F##",
+				"##FFFHHHFFF##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##FFFHHHFFF##",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"###TTTTTTT###"
+			],
+			[
+				"#XXXXXXXXXXX#",
+				"#XXXXXXXXXXX#",
+				"###F#####F###",
+				"###F#####F###",
+				"###FFFFFFF###",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"####FFFFF####",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############"
+			],
+			[
+				"##XXXXXXXXX##",
+				"##XXXX~XXXX##",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############"
+			]
 		]
-	},
-	"constraints": []
+	}
 }

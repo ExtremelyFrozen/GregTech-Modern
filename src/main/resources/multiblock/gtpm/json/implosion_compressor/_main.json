@@ -1,70 +1,42 @@
 {
-	"machine": "gtpm:implosion_compressor",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:solid_machine_casing"
-					},
-					"minCount": 14
+					"limit": {
+						"of": {
+							"block": "gtpm:solid_machine_casing"
+						},
+						"min": 14
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "import_items" },
-						{ "abilities": "export_items" },
+					"part": [
+						"import_items",
+						"export_items",
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						},
-						{ "abilities": "import_fluids" },
-						{ "abilities": "export_fluids" },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
 					]
 				}
 			]
 		},
-		"#": {
-			"type": "gtpm:air"
-		}
+		"#": "air"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXX", "XXX", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "X#X", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "X~X", "XXX"]]
-			}
+		"slices": [
+			["XXX", "XXX", "XXX"],
+			["XXX", "X#X", "XXX"],
+			["XXX", "X~X", "XXX"]
 		]
-	},
-	"constraints": []
+	}
 }

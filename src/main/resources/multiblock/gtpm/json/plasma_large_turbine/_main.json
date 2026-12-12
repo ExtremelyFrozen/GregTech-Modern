@@ -1,83 +1,58 @@
 {
-	"machine": "gtpm:plasma_large_turbine",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"G": {
-			"type": "gtpm:block",
-			"ids": "gtpm:tungstensteel_gearbox"
+			"block": "gtpm:tungstensteel_gearbox"
 		},
 		"C": {
-			"type": "gtpm:block",
-			"ids": "gtpm:tungstensteel_turbine_casing"
+			"block": "gtpm:tungstensteel_turbine_casing"
 		},
 		"R": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:rotor_holder",
-						"tier": 5
-					},
-					"minCount": 1,
-					"maxCount": 1
+					"limit": {
+						"of": {
+							"rotor_holder": 5
+						},
+						"count": 1
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"abilities": "output_energy",
-					"minCount": 1,
-					"maxCount": 1
+					"part": {
+						"ability": "output_energy",
+						"count": 1
+					}
 				}
 			]
 		},
 		"H": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:block",
-					"ids": "gtpm:tungstensteel_turbine_casing"
+					"block": "gtpm:tungstensteel_turbine_casing"
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "import_fluids", "previewCount": 1 },
-						{ "abilities": "export_fluids", "previewCount": 1 },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 }
+					"part": [
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
 					]
 				}
 			]
 		}
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["CCCC", "CHHC", "CCCC"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["CHHC", "RGGR", "CHHC"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["CCCC", "C~HC", "CCCC"]]
-			}
+		"slices": [
+			["CCCC", "CHHC", "CCCC"],
+			["CHHC", "RGGR", "CHHC"],
+			["CCCC", "C~HC", "CCCC"]
 		]
-	},
-	"constraints": []
+	}
 }

@@ -211,8 +211,7 @@ class PatternBuilder private constructor(charDir: RelativeDirection, stringDir: 
 			predicates[entry.charKey] = PatternPredicateDefinition("java", "", Object2ObjectMaps.singleton<String, Any>("runtime", entry.value!!), ObjectLists.emptyList())
 		}
 		return PatternDefinition(
-			definition.id,
-			definitionKey.resourceId(),
+			definitionKey,
 			PatternAxes(
 				toPatternDirection(structureDir.aisleDir()),
 				toPatternDirection(structureDir.stringDir()),

@@ -1,90 +1,68 @@
 {
-	"machine": "gtpm:large_arc_smelter",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:high_temperature_smelting_casing"
-					},
-					"minCount": 45
+					"limit": {
+						"of": {
+							"block": "gtpm:high_temperature_smelting_casing"
+						},
+						"min": 45
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
+					"part": [
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						},
-						{ "abilities": "import_items", "previewCount": 1 },
-						{ "abilities": "export_items", "previewCount": 1 },
-						{ "abilities": "import_fluids", "previewCount": 1 },
-						{ "abilities": "export_fluids", "previewCount": 1 },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "parallel_hatch", "maxCount": 1, "previewCount": 1 }
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
 					]
 				}
 			]
 		},
 		"C": {
-			"type": "gtpm:block",
-			"ids": "gtpm:molybdenum_disilicide_coil_block"
+			"block": "gtpm:molybdenum_disilicide_coil_block"
 		},
 		"M": {
-			"type": "gtpm:part",
-			"abilities": "muffler"
+			"part": "muffler"
 		},
-		"A": {
-			"type": "gtpm:air"
-		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"A": "air",
+		"#": "any"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["#XXX#", "#XXX#", "#XXX#", "#XXX#"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "XCACX", "XCACX", "XXXXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "XAAAX", "XAAAX", "XXMXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXX", "XACAX", "XACAX", "XXXXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["#XXX#", "#X~X#", "#XXX#", "#XXX#"]]
-			}
+		"slices": [
+			["#XXX#", "#XXX#", "#XXX#", "#XXX#"],
+			["XXXXX", "XCACX", "XCACX", "XXXXX"],
+			["XXXXX", "XAAAX", "XAAAX", "XXMXX"],
+			["XXXXX", "XACAX", "XACAX", "XXXXX"],
+			["#XXX#", "#X~X#", "#XXX#", "#XXX#"]
 		]
-	},
-	"constraints": []
+	}
 }

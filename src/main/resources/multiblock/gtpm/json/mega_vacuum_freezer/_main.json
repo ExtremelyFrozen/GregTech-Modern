@@ -1,162 +1,123 @@
 {
-	"machine": "gtpm:mega_vacuum_freezer",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:frostproof_machine_casing"
-					},
-					"minCount": 140
+					"limit": {
+						"of": {
+							"block": "gtpm:frostproof_machine_casing"
+						},
+						"min": 140
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
+					"part": [
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						},
-						{ "abilities": "import_items", "previewCount": 1 },
-						{ "abilities": "export_items", "previewCount": 1 },
-						{ "abilities": "import_fluids", "previewCount": 1 },
-						{ "abilities": "export_fluids", "previewCount": 1 },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "parallel_hatch", "maxCount": 1, "previewCount": 1 }
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
 					]
 				}
 			]
 		},
 		"G": {
-			"type": "gtpm:block",
-			"ids": "gtpm:tempered_glass"
+			"block": "gtpm:tempered_glass"
 		},
 		"K": {
-			"type": "gtpm:block",
-			"ids": "gtpm:clean_machine_casing"
+			"block": "gtpm:clean_machine_casing"
 		},
 		"P": {
-			"type": "gtpm:block",
-			"ids": "gtpm:tungstensteel_pipe_casing"
+			"block": "gtpm:tungstensteel_pipe_casing"
 		},
 		"V": {
-			"type": "gtpm:block",
-			"ids": "gtpm:heat_vent"
+			"block": "gtpm:heat_vent"
 		},
-		"A": {
-			"type": "gtpm:air"
-		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"A": "air",
+		"#": "any"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXX#KKK",
-						"XXXXXXX#KVK",
-						"XXXXXXX#KVK",
-						"XXXXXXX#KVK",
-						"XXXXXXX#KKK",
-						"XXXXXXX####",
-						"XXXXXXX####"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXX#KVK",
-						"XPPPPPPPPPV",
-						"XPAPAPX#VPV",
-						"XPPPPPPPPPV",
-						"XPAPAPX#KVK",
-						"XPPPPPX####",
-						"XXXXXXX####"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXX#KVK",
-						"XPAPAPX#VPV",
-						"XAAAAAX#VPV",
-						"XPAAAPX#VPV",
-						"XAAAAAX#KVK",
-						"XPAPAPX####",
-						"XXXXXXX####"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXX#KVK",
-						"XPAPAPPPPPV",
-						"XAAAAAX#VPV",
-						"XPAAAPPPPPV",
-						"XAAAAAX#KVK",
-						"XPAPAPX####",
-						"XXXXXXX####"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"XXXXXXX#KKK",
-						"XPPPPPX#KVK",
-						"XPA#APX#KVK",
-						"XPAAAPX#KVK",
-						"XPAAAPX#KKK",
-						"XPPPPPX####",
-						"XXXXXXX####"
-					]
-				]
-			},
-			{
-				"type": "fixed",
-				"layers": [
-					[
-						"#XXXXX#####",
-						"#XX~XX#####",
-						"#XGGGX#####",
-						"#XGGGX#####",
-						"#XGGGX#####",
-						"#XXXXX#####",
-						"###########"
-					]
-				]
-			}
+		"slices": [
+			[
+				"XXXXXXX#KKK",
+				"XXXXXXX#KVK",
+				"XXXXXXX#KVK",
+				"XXXXXXX#KVK",
+				"XXXXXXX#KKK",
+				"XXXXXXX####",
+				"XXXXXXX####"
+			],
+			[
+				"XXXXXXX#KVK",
+				"XPPPPPPPPPV",
+				"XPAPAPX#VPV",
+				"XPPPPPPPPPV",
+				"XPAPAPX#KVK",
+				"XPPPPPX####",
+				"XXXXXXX####"
+			],
+			[
+				"XXXXXXX#KVK",
+				"XPAPAPX#VPV",
+				"XAAAAAX#VPV",
+				"XPAAAPX#VPV",
+				"XAAAAAX#KVK",
+				"XPAPAPX####",
+				"XXXXXXX####"
+			],
+			[
+				"XXXXXXX#KVK",
+				"XPAPAPPPPPV",
+				"XAAAAAX#VPV",
+				"XPAAAPPPPPV",
+				"XAAAAAX#KVK",
+				"XPAPAPX####",
+				"XXXXXXX####"
+			],
+			[
+				"XXXXXXX#KKK",
+				"XPPPPPX#KVK",
+				"XPA#APX#KVK",
+				"XPAAAPX#KVK",
+				"XPAAAPX#KKK",
+				"XPPPPPX####",
+				"XXXXXXX####"
+			],
+			[
+				"#XXXXX#####",
+				"#XX~XX#####",
+				"#XGGGX#####",
+				"#XGGGX#####",
+				"#XGGGX#####",
+				"#XXXXX#####",
+				"###########"
+			]
 		]
-	},
-	"constraints": []
+	}
 }

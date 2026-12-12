@@ -1,9 +1,8 @@
 package com.modularmc.gtpm.data.pattern.binary
 
 import com.modularmc.gtpm.api.multiblock.pattern.model.PatternDefinition
+import com.modularmc.gtpm.data.pattern.StructurePatternKey
 import com.modularmc.gtpm.data.pattern.json.PatternJsonCodec
-
-import net.minecraft.resources.ResourceLocation
 
 import com.github.luben.zstd.Zstd
 import com.github.luben.zstd.ZstdInputStream
@@ -38,11 +37,7 @@ object PatternBinaryCodec {
 
 	@JvmStatic
 	@Throws(IOException::class)
-	fun read(file: Path): PatternDefinition = read(file, fileResource(file))
-
-	@JvmStatic
-	@Throws(IOException::class)
-	fun read(file: Path, structure: ResourceLocation): PatternDefinition = FileChannel.open(file).use { channel ->
+	fun read(file: Path, key: StructurePatternKey): PatternDefinition = FileChannel.open(file).use { channel ->
 		if (channel.size() > maxFileBytes) throw IOException("Compressed pattern definition exceeds $maxFileBytes bytes: $file")
 		val input = DataInputStream(Channels.newInputStream(channel).buffered())
 		val magic = input.readInt()
@@ -60,7 +55,7 @@ object PatternBinaryCodec {
 			}
 		}
 		if (crc32(payload) != checksum) throw IOException("Pattern binary checksum mismatch in $file")
-		decodePayload(payload, file, structure)
+		decodePayload(payload, file, key)
 	}
 
 	@JvmStatic
@@ -104,15 +99,13 @@ object PatternBinaryCodec {
 		}
 	}
 
-	private fun decodePayload(payload: ByteArray, file: Path, structure: ResourceLocation): PatternDefinition {
+	private fun decodePayload(payload: ByteArray, file: Path, key: StructurePatternKey): PatternDefinition {
 		DataInputStream(ByteArrayInputStream(payload)).use { input ->
 			val length = readVarInt(input)
 			if (length != input.available()) throw IOException("Pattern binary JSON length mismatch in $file")
-			return PatternJsonCodec.decode(structure, JsonParser.parseReader(input.reader(StandardCharsets.UTF_8)))
+			return PatternJsonCodec.decode(key, JsonParser.parseReader(input.reader(StandardCharsets.UTF_8)))
 		}
 	}
-
-	private fun fileResource(file: Path): ResourceLocation = ResourceLocation.parse("gtpm:" + file.fileName.toString().removeSuffix(".bin.zst"))
 
 	private fun compress(payload: ByteArray): ByteArray = ByteArrayOutputStream(payload.size).use { bytes ->
 		ZstdOutputStream(bytes, zstdLevel).use { output ->

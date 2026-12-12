@@ -1,62 +1,28 @@
 {
-	"machine": "gtpm:primitive_pump",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:block",
-			"ids": "gtpm:pump_deck"
+			"block": "gtpm:pump_deck"
 		},
 		"F": {
-			"type": "gtpm:frame",
-			"materials": "gtpm:treated_wood"
+			"frame": "gtpm:treated_wood"
 		},
 		"H": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:part",
-					"abilities": "pump_fluid_hatch"
+					"part": "pump_fluid_hatch"
 				},
 				{
-					"type": "gtpm:block",
-					"ids": ["gtpm:ulv_output_hatch", "gtpm:lv_output_hatch"]
+					"block": ["gtpm:ulv_output_hatch", "gtpm:lv_output_hatch"]
 				}
 			]
 		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"#": "any"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXXX", "##F#", "##F#"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXHX", "F##F", "FFFF"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["~XXX", "##F#", "##F#"]]
-			}
+		"slices": [
+			["XXXX", "##F#", "##F#"],
+			["XXHX", "F##F", "FFFF"],
+			["~XXX", "##F#", "##F#"]
 		]
-	},
-	"constraints": []
+	}
 }

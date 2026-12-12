@@ -1,88 +1,65 @@
 {
-	"machine": "gtpm:large_circuit_assembler",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:large_scale_assembler_casing"
-					},
-					"minCount": 55
+					"limit": {
+						"of": {
+							"block": "gtpm:large_scale_assembler_casing"
+						},
+						"min": 55
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "import_items", "previewCount": 1 },
-						{ "abilities": "export_items", "previewCount": 1 },
-						{ "abilities": "import_fluids", "previewCount": 1 },
-						{ "abilities": "input_energy", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "parallel_hatch", "maxCount": 1, "previewCount": 1 }
+					"part": [
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "input_energy",
+							"count": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
 					]
 				}
 			]
 		},
 		"T": {
-			"type": "gtpm:block",
-			"ids": "gtpm:tempered_glass"
+			"block": "gtpm:tempered_glass"
 		},
 		"G": {
-			"type": "gtpm:block",
-			"ids": "gtpm:assembly_line_grating"
+			"block": "gtpm:assembly_line_grating"
 		},
 		"P": {
-			"type": "gtpm:block",
-			"ids": "gtpm:tungstensteel_pipe_casing"
+			"block": "gtpm:tungstensteel_pipe_casing"
 		},
-		"A": {
-			"type": "gtpm:air"
-		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"A": "air",
+		"#": "any"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXXXXXX", "XXXXXXX", "XXXXXXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXXXX", "XPPPPPX", "XGGGGGX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXXXX", "XAAAAPX", "XGGGGGX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXXXXXX", "XTTTTXX", "XXXXXXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["#####XX", "#####~X", "#####XX"]]
-			}
+		"slices": [
+			["XXXXXXX", "XXXXXXX", "XXXXXXX"],
+			["XXXXXXX", "XPPPPPX", "XGGGGGX"],
+			["XXXXXXX", "XAAAAPX", "XGGGGGX"],
+			["XXXXXXX", "XTTTTXX", "XXXXXXX"],
+			["#####XX", "#####~X", "#####XX"]
 		]
-	},
-	"constraints": []
+	}
 }

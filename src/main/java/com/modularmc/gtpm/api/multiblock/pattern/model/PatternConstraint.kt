@@ -9,7 +9,7 @@ sealed interface PatternConstraint {
 
 	@NullMarked
 	sealed interface Scope {
-		class All : Scope
+		data object All : Scope
 
 		data class Fragment(val id: String) : Scope
 

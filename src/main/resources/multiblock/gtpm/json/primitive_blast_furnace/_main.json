@@ -1,56 +1,18 @@
 {
-	"machine": "gtpm:primitive_blast_furnace",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:block",
-			"ids": "gtpm:firebricks"
+			"block": "gtpm:firebricks"
 		},
-		"#": {
-			"type": "gtpm:air"
-		},
+		"#": "air",
 		"&": {
-			"type": "gtpm:concatenated",
-			"predicates": [
-				{
-					"type": "gtpm:air"
-				},
-				{
-					"type": "gtpm:snow"
-				}
-			]
+			"concat": ["air", "snow"]
 		}
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXX", "XXX", "XXX", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "X&X", "X#X", "X#X"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "X~X", "XXX", "XXX"]]
-			}
+		"slices": [
+			["XXX", "XXX", "XXX", "XXX"],
+			["XXX", "X&X", "X#X", "X#X"],
+			["XXX", "X~X", "XXX", "XXX"]
 		]
-	},
-	"constraints": []
+	}
 }

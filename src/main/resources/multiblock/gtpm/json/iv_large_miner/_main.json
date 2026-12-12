@@ -1,71 +1,43 @@
 {
-	"machine": "gtpm:iv_large_miner",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:block",
-					"ids": "gtpm:stable_machine_casing"
+					"block": "gtpm:stable_machine_casing"
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "export_items", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "import_fluids", "minCount": 1, "maxCount": 1 },
+					"part": [
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "export_items",
+							"count": 1
+						},
+						{
+							"ability": "import_fluids",
+							"count": 1
+						},
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						}
 					]
 				}
 			]
 		},
 		"C": {
-			"type": "gtpm:block",
-			"ids": "gtpm:stable_machine_casing"
+			"block": "gtpm:stable_machine_casing"
 		},
 		"F": {
-			"type": "gtpm:block",
-			"ids": "gtpm:titanium_frame"
+			"block": "gtpm:titanium_frame"
 		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"#": "any"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXX", "#F#", "#F#", "#F#", "###", "###", "###"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "FCF", "FCF", "FCF", "#F#", "#F#", "#F#"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["X~X", "#F#", "#F#", "#F#", "###", "###", "###"]]
-			}
+		"slices": [
+			["XXX", "#F#", "#F#", "#F#", "###", "###", "###"],
+			["XXX", "FCF", "FCF", "FCF", "#F#", "#F#", "#F#"],
+			["X~X", "#F#", "#F#", "#F#", "###", "###", "###"]
 		]
-	},
-	"constraints": []
+	}
 }

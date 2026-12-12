@@ -1,82 +1,51 @@
 {
-	"machine": "gtpm:large_autoclave",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:watertight_casing"
-					},
-					"minCount": 30
+					"limit": {
+						"of": {
+							"block": "gtpm:watertight_casing"
+						},
+						"min": 30
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
-						{ "abilities": "import_items" },
-						{ "abilities": "export_items" },
+					"part": [
+						"import_items",
+						"export_items",
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						},
-						{ "abilities": "import_fluids" },
-						{ "abilities": "maintenance", "minCount": 1, "maxCount": 1 },
-						{ "abilities": "parallel_hatch", "maxCount": 1, "previewCount": 1 }
+						"import_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
 					]
 				}
 			]
 		},
 		"T": {
-			"type": "gtpm:block",
-			"ids": "gtpm:steel_pipe_casing"
+			"block": "gtpm:steel_pipe_casing"
 		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"#": "any"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXX", "XXX", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "XTX", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "XTX", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "XTX", "XXX"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "X~X", "XXX"]]
-			}
+		"slices": [
+			["XXX", "XXX", "XXX"],
+			["XXX", "XTX", "XXX"],
+			["XXX", "XTX", "XXX"],
+			["XXX", "XTX", "XXX"],
+			["XXX", "X~X", "XXX"]
 		]
-	},
-	"constraints": []
+	}
 }

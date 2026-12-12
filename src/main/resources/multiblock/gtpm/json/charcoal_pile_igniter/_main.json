@@ -1,249 +1,202 @@
 {
-	"machine": "gtpm:charcoal_pile_igniter",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {
-		"width": {
-			"type": "integer",
-			"min": 3,
-			"max": 11
-		},
-		"depth": {
-			"type": "integer",
-			"min": 3,
-			"max": 11
-		},
-		"height": {
-			"type": "integer",
-			"min": 3,
-			"max": 6
-		}
+	"params": {
+		"width": [3, 11],
+		"depth": [3, 11],
+		"height": [3, 6]
 	},
 	"fragments": {
 		"row": {
-			"parameters": {
+			"params": {
 				"B": "token",
 				"I": "token",
 				"C": "token"
 			},
 			"body": {
-				"type": "sequence",
-				"axis": "width",
-				"children": [
+				"left": [
 					{
-						"type": "fixed",
-						"layers": [["B"]]
+						"fixed": [["B"]]
 					},
 					{
-						"type": "repeat",
-						"id": "left_interior",
-						"axis": "width",
-						"direction": "positive",
-						"min": 0,
-						"max": 4,
-						"count": {
-							"parameter": "width",
-							"offset": -3,
-							"divisor": 2
-						},
-						"body": {
-							"type": "fixed",
-							"layers": [["I"]]
+						"repeat": {
+							"id": "left_interior",
+							"axis": "left",
+							"max": 4,
+							"count": {
+								"dim": "width",
+								"offset": -3,
+								"div": 2
+							},
+							"body": {
+								"fixed": [["I"]]
+							}
 						}
 					},
 					{
-						"type": "fixed",
-						"layers": [["C"]]
+						"fixed": [["C"]]
 					},
 					{
-						"type": "repeat",
-						"id": "right_interior",
-						"axis": "width",
-						"direction": "positive",
-						"min": 0,
-						"max": 4,
-						"count": {
-							"parameter": "width",
-							"offset": -2,
-							"divisor": 2
-						},
-						"body": {
-							"type": "fixed",
-							"layers": [["I"]]
+						"repeat": {
+							"id": "right_interior",
+							"axis": "left",
+							"max": 4,
+							"count": {
+								"dim": "width",
+								"offset": -2,
+								"div": 2
+							},
+							"body": {
+								"fixed": [["I"]]
+							}
 						}
 					},
 					{
-						"type": "fixed",
-						"layers": [["B"]]
+						"fixed": [["B"]]
 					}
 				]
 			}
 		},
 		"plane": {
-			"parameters": {
+			"params": {
 				"B": "token",
 				"E": "token",
 				"I": "token",
 				"C": "token"
 			},
-			"body": {
-				"type": "sequence",
-				"axis": "depth",
-				"children": [
-					{
-						"type": "fragment",
-						"id": "row",
-						"bindings": {
+			"body": [
+				{
+					"use": {
+						"row": {
 							"B": "B",
 							"I": "E",
 							"C": "E"
 						}
-					},
-					{
-						"type": "repeat",
+					}
+				},
+				{
+					"repeat": {
 						"id": "front_interior",
-						"axis": "depth",
-						"direction": "positive",
-						"min": 0,
 						"max": 4,
 						"count": {
-							"parameter": "depth",
+							"dim": "depth",
 							"offset": -3,
-							"divisor": 2
+							"div": 2
 						},
 						"body": {
-							"type": "fragment",
-							"id": "row",
-							"bindings": {
-								"B": "E",
-								"I": "I",
-								"C": "I"
+							"use": {
+								"row": {
+									"B": "E",
+									"I": "I",
+									"C": "I"
+								}
 							}
 						}
-					},
-					{
-						"type": "fragment",
-						"id": "row",
-						"bindings": {
+					}
+				},
+				{
+					"use": {
+						"row": {
 							"B": "E",
 							"I": "I",
 							"C": "C"
 						}
-					},
-					{
-						"type": "repeat",
+					}
+				},
+				{
+					"repeat": {
 						"id": "back_interior",
-						"axis": "depth",
-						"direction": "positive",
-						"min": 0,
 						"max": 4,
 						"count": {
-							"parameter": "depth",
+							"dim": "depth",
 							"offset": -2,
-							"divisor": 2
+							"div": 2
 						},
 						"body": {
-							"type": "fragment",
-							"id": "row",
-							"bindings": {
-								"B": "E",
-								"I": "I",
-								"C": "I"
+							"use": {
+								"row": {
+									"B": "E",
+									"I": "I",
+									"C": "I"
+								}
 							}
 						}
-					},
-					{
-						"type": "fragment",
-						"id": "row",
-						"bindings": {
+					}
+				},
+				{
+					"use": {
+						"row": {
 							"B": "B",
 							"I": "E",
 							"C": "E"
 						}
 					}
-				]
-			}
+				}
+			]
 		}
 	},
-	"predicates": {
-		"A": {
-			"type": "gtpm:any"
-		},
+	"where": {
+		"A": "any",
 		"B": {
-			"type": "gtpm:block",
-			"ids": "minecraft:bricks"
+			"block": "minecraft:bricks"
 		},
 		"W": {
-			"type": "gtpm:block_tag",
-			"tag": "gtpm:charcoal_pile_igniter_walls"
+			"block_tag": "gtpm:charcoal_pile_igniter_walls"
 		},
 		"L": {
-			"type": "gtpm:concatenated",
-			"predicates": [
-				{ "type": "gtpm:block_tag", "tag": "minecraft:logs_that_burn" },
-				{ "type": "gtpm:air" }
-			],
-			"facts": ["charcoal.interior"]
+			"is": {
+				"concat": [
+					{
+						"block_tag": "minecraft:logs_that_burn"
+					},
+					"air"
+				]
+			},
+			"facts": "charcoal.interior"
 		}
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "height",
-		"children": [
+		"up": [
 			{
-				"type": "fragment",
-				"id": "plane",
-				"bindings": {
-					"B": "A",
-					"E": "A",
-					"I": "B",
-					"C": "B"
-				}
-			},
-			{
-				"type": "repeat",
-				"id": "walls",
-				"axis": "height",
-				"direction": "positive",
-				"min": 1,
-				"max": 4,
-				"count": {
-					"parameter": "height",
-					"offset": -2,
-					"divisor": 1
-				},
-				"body": {
-					"type": "fragment",
-					"id": "plane",
-					"bindings": {
+				"use": {
+					"plane": {
 						"B": "A",
-						"E": "W",
-						"I": "L",
-						"C": "L"
+						"E": "A",
+						"I": "B",
+						"C": "B"
 					}
 				}
 			},
 			{
-				"type": "fragment",
-				"id": "plane",
-				"bindings": {
-					"B": "A",
-					"E": "A",
-					"I": "W",
-					"C": "~"
+				"repeat": {
+					"id": "walls",
+					"axis": "up",
+					"min": 1,
+					"max": 4,
+					"count": {
+						"dim": "height",
+						"offset": -2
+					},
+					"body": {
+						"use": {
+							"plane": {
+								"B": "A",
+								"E": "W",
+								"I": "L",
+								"C": "L"
+							}
+						}
+					}
+				}
+			},
+			{
+				"use": {
+					"plane": {
+						"B": "A",
+						"E": "A",
+						"I": "W",
+						"C": "~"
+					}
 				}
 			}
 		]
-	},
-	"constraints": []
+	}
 }

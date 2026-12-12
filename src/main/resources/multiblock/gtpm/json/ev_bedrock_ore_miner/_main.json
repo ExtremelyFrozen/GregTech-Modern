@@ -1,74 +1,45 @@
 {
-	"machine": "gtpm:ev_bedrock_ore_miner",
-	"axes": {
-		"depth": "front",
-		"height": "up",
-		"width": "left"
-	},
-	"orientation": {
-		"allowMirror": false,
-		"allowExtendedFacing": false
-	},
-	"origin": {
-		"token": "controller"
-	},
-	"parameters": {},
-	"fragments": {},
-	"predicates": {
+	"where": {
 		"X": {
-			"type": "gtpm:concatenated",
-			"predicates": [
+			"concat": [
 				{
-					"type": "gtpm:restricted",
-					"predicate": {
-						"type": "gtpm:block",
-						"ids": "gtpm:robust_machine_casing"
-					},
-					"minCount": 3
+					"limit": {
+						"of": {
+							"block": "gtpm:robust_machine_casing"
+						},
+						"min": 3
+					}
 				},
 				{
-					"type": "gtpm:part",
-					"parts": [
+					"part": [
 						{
-							"abilities": "input_energy",
-							"minCount": 1,
-							"maxCount": 2,
-							"previewCount": 1
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
 						},
-						{ "abilities": "export_items", "maxCount": 1, "previewCount": 1 }
+						{
+							"ability": "export_items",
+							"max": 1,
+							"preview": 1
+						}
 					]
 				}
 			]
 		},
 		"C": {
-			"type": "gtpm:block",
-			"ids": "gtpm:robust_machine_casing"
+			"block": "gtpm:robust_machine_casing"
 		},
 		"F": {
-			"type": "gtpm:block",
-			"ids": "gtpm:tungsten_steel_frame"
+			"block": "gtpm:tungsten_steel_frame"
 		},
-		"#": {
-			"type": "gtpm:any"
-		}
+		"#": "any"
 	},
 	"body": {
-		"type": "sequence",
-		"axis": "depth",
-		"children": [
-			{
-				"type": "fixed",
-				"layers": [["XXX", "#F#", "#F#", "#F#", "###", "###", "###"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["XXX", "FCF", "FCF", "FCF", "#F#", "#F#", "#F#"]]
-			},
-			{
-				"type": "fixed",
-				"layers": [["X~X", "#F#", "#F#", "#F#", "###", "###", "###"]]
-			}
+		"slices": [
+			["XXX", "#F#", "#F#", "#F#", "###", "###", "###"],
+			["XXX", "FCF", "FCF", "FCF", "#F#", "#F#", "#F#"],
+			["X~X", "#F#", "#F#", "#F#", "###", "###", "###"]
 		]
-	},
-	"constraints": []
+	}
 }
