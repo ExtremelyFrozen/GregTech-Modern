@@ -1,0 +1,56 @@
+{
+	"where": {
+		"A": {
+			"block": "gtpm:advanced_computer_casing"
+		},
+		"V": {
+			"block": "gtpm:computer_heat_vent"
+		},
+		"X": {
+			"part": "hpca_component"
+		},
+		"C": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:computer_casing"
+						},
+						"min": 5
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"max": 1
+						},
+						{
+							"ability": "computation_data_transmission",
+							"count": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
+					]
+				}
+			]
+		}
+	},
+	"body": {
+		"slices": [
+			["AA", "CC", "CC", "CC", "AA"],
+			["VA", "XV", "XV", "XV", "VA"],
+			["VA", "XV", "XV", "XV", "VA"],
+			["VA", "XV", "XV", "XV", "VA"],
+			["~A", "CC", "CC", "CC", "AA"]
+		]
+	}
+}

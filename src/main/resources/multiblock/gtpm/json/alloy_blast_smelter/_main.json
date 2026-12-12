@@ -1,0 +1,46 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:high_temperature_smelting_casing"
+						},
+						"min": 30
+					}
+				},
+				{
+					"part": [
+						"import_items",
+						"export_items",
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
+					]
+				}
+			]
+		},
+		"C": "coil",
+		"M": {
+			"part": "muffler"
+		},
+		"G": {
+			"block": "gtpm:heat_vent"
+		},
+		"A": "air",
+		"#": "any"
+	},
+	"body": {
+		"slices": [
+			["#XXX#", "#CCC#", "#GGG#", "#CCC#", "#XXX#"],
+			["XXXXX", "CAAAC", "GAAAG", "CAAAC", "XXXXX"],
+			["XXXXX", "CAAAC", "GAAAG", "CAAAC", "XXMXX"],
+			["XXXXX", "CAAAC", "GAAAG", "CAAAC", "XXXXX"],
+			["#X~X#", "#CCC#", "#GGG#", "#CCC#", "#XXX#"]
+		]
+	}
+}

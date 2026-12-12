@@ -1,0 +1,78 @@
+{
+	"axes": ["right", "up", "back"],
+	"where": {
+		"F": {
+			"concat": [
+				{
+					"block": "gtpm:solid_machine_casing"
+				},
+				{
+					"part": {
+						"ability": [
+							"import_fluids_1x",
+							"import_fluids_4x",
+							"import_fluids_9x"
+						],
+						"max": 4
+					}
+				}
+			]
+		},
+		"O": {
+			"part": "export_items"
+		},
+		"Y": {
+			"concat": [
+				{
+					"block": "gtpm:solid_machine_casing"
+				},
+				{
+					"part": {
+						"ability": "input_energy",
+						"min": 1,
+						"max": 2
+					}
+				}
+			]
+		},
+		"I": {
+			"block": "gtpm:ulv_input_bus"
+		},
+		"G": {
+			"block": "gtpm:assembly_line_grating"
+		},
+		"A": {
+			"block": "gtpm:assembly_line_casing"
+		},
+		"R": {
+			"block": "gtpm:laminated_glass"
+		},
+		"T": {
+			"block": "gtpm:assembly_line_unit"
+		},
+		"D": {
+			"data_hatch_or": {
+				"block": "gtpm:assembly_line_grating"
+			}
+		},
+		"#": "any"
+	},
+	"body": [
+		{
+			"fixed": [["FIF", "RTR", "~AG", "#Y#"]]
+		},
+		{
+			"repeat": {
+				"id": "unit_1",
+				"min": 3,
+				"max": 15,
+				"body": {
+					"fixed": [["FIF", "RTR", "DAG", "#Y#"]]
+				}
+			}
+		},
+		{
+			"fixed": [["FOF", "RTR", "DAG", "#Y#"]]
+		}
+	]
+}

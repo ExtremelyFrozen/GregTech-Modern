@@ -1,0 +1,57 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:stress_proof_casing"
+						},
+						"min": 40
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"G": {
+			"block": "gtpm:steel_gearbox"
+		},
+		"C": {
+			"block": "gtpm:tempered_glass"
+		},
+		"A": "air"
+	},
+	"body": {
+		"slices": [
+			["XXXXXXX", "XXXXXXX", "XXXXXXX"],
+			["XXXXXXX", "XAXGGGX", "XXXXXXX"],
+			["XXXXXXX", "X~XCCCX", "XXXXXXX"]
+		]
+	}
+}

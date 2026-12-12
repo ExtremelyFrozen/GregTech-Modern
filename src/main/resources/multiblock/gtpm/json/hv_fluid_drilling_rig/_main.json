@@ -1,0 +1,45 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:stable_machine_casing"
+						},
+						"min": 3
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"C": {
+			"block": "gtpm:stable_machine_casing"
+		},
+		"F": {
+			"block": "gtpm:titanium_frame"
+		},
+		"#": "any"
+	},
+	"body": {
+		"slices": [
+			["XXX", "#F#", "#F#", "#F#", "###", "###", "###"],
+			["XXX", "FCF", "FCF", "FCF", "#F#", "#F#", "#F#"],
+			["X~X", "#F#", "#F#", "#F#", "###", "###", "###"]
+		]
+	}
+}

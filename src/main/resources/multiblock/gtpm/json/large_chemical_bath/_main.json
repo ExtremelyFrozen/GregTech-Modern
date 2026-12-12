@@ -1,0 +1,54 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:watertight_casing"
+						},
+						"min": 55
+					}
+				},
+				{
+					"part": [
+						"import_items",
+						"export_items",
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"T": {
+			"block": "gtpm:titanium_pipe_casing"
+		},
+		"A": "air"
+	},
+	"body": {
+		"slices": [
+			["XXXXX", "XXXXX", "XXXXX"],
+			["XXXXX", "XTTTX", "XAAAX"],
+			["XXXXX", "XAAAX", "XAAAX"],
+			["XXXXX", "XAAAX", "XAAAX"],
+			["XXXXX", "XAAAX", "XAAAX"],
+			["XXXXX", "XTTTX", "XAAAX"],
+			["XXXXX", "XX~XX", "XXXXX"]
+		]
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:high_power_casing"
+						},
+						"min": 12
+					}
+				},
+				"active_transformer_hatches"
+			]
+		},
+		"C": {
+			"block": "gtpm:superconducting_coil"
+		}
+	},
+	"body": {
+		"slices": [
+			["XXX", "XXX", "XXX"],
+			["XXX", "XCX", "XXX"],
+			["XXX", "X~X", "XXX"]
+		]
+	}
+}

@@ -1,0 +1,75 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:stress_proof_casing"
+						},
+						"min": 40
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"P": {
+			"block": "gtpm:titanium_pipe_casing"
+		},
+		"G": {
+			"block": "gtpm:tempered_glass"
+		},
+		"A": "air",
+		"#": "any"
+	},
+	"body": [
+		{
+			"fixed": [["##XXX", "##XXX", "##XXX"]]
+		},
+		{
+			"repeat": {
+				"id": "unit_1",
+				"min": 2,
+				"max": 2,
+				"body": {
+					"fixed": [["##XXX", "##XPX", "##XGX"]]
+				}
+			}
+		},
+		{
+			"fixed": [["XXXXX", "XXXPX", "XXXGX"]]
+		},
+		{
+			"fixed": [["XXXXX", "XAXPX", "XXXGX"]]
+		},
+		{
+			"fixed": [["XXXXX", "X~XXX", "XXXXX"]]
+		}
+	]
+}

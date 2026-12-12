@@ -1,0 +1,62 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:nonconducting_casing"
+						},
+						"min": 30
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"C": {
+			"block": "gtpm:electrolytic_cell"
+		}
+	},
+	"body": {
+		"slices": [
+			["XXXXX", "XXXXX", "XXXXX"],
+			["XXXXX", "XCCCX", "XCCCX"],
+			["XXXXX", "XCCCX", "XCCCX"],
+			["XXXXX", "XX~XX", "XXXXX"]
+		]
+	}
+}

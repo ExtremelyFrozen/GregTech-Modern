@@ -1,0 +1,50 @@
+{
+	"where": {
+		"A": {
+			"block": "gtpm:advanced_computer_casing"
+		},
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:computer_casing"
+						},
+						"min": 7
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "computation_data_transmission",
+							"min": 1,
+							"preview": 1
+						},
+						{
+							"ability": "computation_data_reception",
+							"min": 1,
+							"preview": 2
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
+					]
+				}
+			]
+		}
+	},
+	"body": {
+		"slices": [
+			["XXX", "XXX", "XXX"],
+			["XXX", "XAX", "XXX"],
+			["XXX", "X~X", "XXX"]
+		]
+	}
+}

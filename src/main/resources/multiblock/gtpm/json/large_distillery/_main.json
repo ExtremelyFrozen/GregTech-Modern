@@ -1,0 +1,94 @@
+{
+	"axes": ["up", "back", "right"],
+	"where": {
+		"#": "any",
+		"A": "air",
+		"P": {
+			"block": "gtpm:steel_pipe_casing"
+		},
+		"Z": {
+			"limit": {
+				"of": {
+					"block": "gtpm:watertight_casing"
+				},
+				"min": 40
+			}
+		},
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:watertight_casing"
+						},
+						"min": 40
+					}
+				},
+				{
+					"part": {
+						"ability": ["export_fluids_1x", "export_fluids"],
+						"layerMax": 1,
+						"preview": 1
+					}
+				}
+			]
+		},
+		"Y": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:watertight_casing"
+						},
+						"min": 40
+					}
+				},
+				{
+					"part": [
+						"import_items",
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2
+						},
+						{
+							"ability": "import_fluids",
+							"min": 1
+						},
+						"export_items",
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		}
+	},
+	"body": [
+		{
+			"fixed": [["#YYY#", "YYYYY", "YYYYY", "YYYYY", "#YYY#"]]
+		},
+		{
+			"fixed": [["#Y~Y#", "YAAAY", "YAAAY", "YAAAY", "#YYY#"]]
+		},
+		{
+			"repeat": {
+				"id": "unit_2",
+				"min": 1,
+				"max": 12,
+				"body": {
+					"fixed": [["##X##", "#XAX#", "XAPAX", "#XAX#", "##X##"]]
+				}
+			}
+		},
+		{
+			"fixed": [["#####", "#ZZZ#", "#ZZZ#", "#ZZZ#", "#####"]]
+		}
+	]
+}

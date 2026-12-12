@@ -1,0 +1,57 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:vibration_safe_casing"
+						},
+						"min": 50
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"K": {
+			"block": "gtpm:assembly_line_grating"
+		},
+		"A": "air",
+		"#": "any"
+	},
+	"body": {
+		"slices": [
+			["#X#X#", "#X#X#", "#XXX#", "XXXXX", "#XXX#"],
+			["XXXXX", "XAXAX", "XKKKX", "XKKKX", "X###X"],
+			["#XXX#", "#XAX#", "XKKKX", "XKKKX", "X###X"],
+			["XXXXX", "XAXAX", "XKKKX", "XKKKX", "X###X"],
+			["#X#X#", "#X#X#", "#X~X#", "XXXXX", "#XXX#"]
+		]
+	}
+}

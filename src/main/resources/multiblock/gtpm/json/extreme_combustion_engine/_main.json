@@ -1,0 +1,55 @@
+{
+	"where": {
+		"X": {
+			"block": "gtpm:robust_machine_casing"
+		},
+		"G": {
+			"block": "gtpm:tungstensteel_gearbox"
+		},
+		"C": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:robust_machine_casing"
+						},
+						"min": 3
+					}
+				},
+				{
+					"part": [
+						"import_items",
+						"export_items",
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "muffler",
+							"count": 1
+						}
+					]
+				}
+			]
+		},
+		"D": {
+			"part": {
+				"ability": "output_energy",
+				"allowedTiers": [5, 6, 7, 8, 9, 10]
+			}
+		},
+		"A": {
+			"block": "gtpm:extreme_engine_intake_casing"
+		}
+	},
+	"body": {
+		"slices": [
+			["XXX", "XDX", "XXX"],
+			["XCX", "CGC", "XCX"],
+			["XCX", "CGC", "XCX"],
+			["AAA", "A~A", "AAA"]
+		]
+	}
+}

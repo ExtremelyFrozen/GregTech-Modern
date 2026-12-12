@@ -1,0 +1,202 @@
+{
+	"params": {
+		"width": [3, 11],
+		"depth": [3, 11],
+		"height": [3, 6]
+	},
+	"fragments": {
+		"row": {
+			"params": {
+				"B": "token",
+				"I": "token",
+				"C": "token"
+			},
+			"body": {
+				"left": [
+					{
+						"fixed": [["B"]]
+					},
+					{
+						"repeat": {
+							"id": "left_interior",
+							"axis": "left",
+							"max": 4,
+							"count": {
+								"dim": "width",
+								"offset": -3,
+								"div": 2
+							},
+							"body": {
+								"fixed": [["I"]]
+							}
+						}
+					},
+					{
+						"fixed": [["C"]]
+					},
+					{
+						"repeat": {
+							"id": "right_interior",
+							"axis": "left",
+							"max": 4,
+							"count": {
+								"dim": "width",
+								"offset": -2,
+								"div": 2
+							},
+							"body": {
+								"fixed": [["I"]]
+							}
+						}
+					},
+					{
+						"fixed": [["B"]]
+					}
+				]
+			}
+		},
+		"plane": {
+			"params": {
+				"B": "token",
+				"E": "token",
+				"I": "token",
+				"C": "token"
+			},
+			"body": [
+				{
+					"use": {
+						"row": {
+							"B": "B",
+							"I": "E",
+							"C": "E"
+						}
+					}
+				},
+				{
+					"repeat": {
+						"id": "front_interior",
+						"max": 4,
+						"count": {
+							"dim": "depth",
+							"offset": -3,
+							"div": 2
+						},
+						"body": {
+							"use": {
+								"row": {
+									"B": "E",
+									"I": "I",
+									"C": "I"
+								}
+							}
+						}
+					}
+				},
+				{
+					"use": {
+						"row": {
+							"B": "E",
+							"I": "I",
+							"C": "C"
+						}
+					}
+				},
+				{
+					"repeat": {
+						"id": "back_interior",
+						"max": 4,
+						"count": {
+							"dim": "depth",
+							"offset": -2,
+							"div": 2
+						},
+						"body": {
+							"use": {
+								"row": {
+									"B": "E",
+									"I": "I",
+									"C": "I"
+								}
+							}
+						}
+					}
+				},
+				{
+					"use": {
+						"row": {
+							"B": "B",
+							"I": "E",
+							"C": "E"
+						}
+					}
+				}
+			]
+		}
+	},
+	"where": {
+		"A": "any",
+		"B": {
+			"block": "minecraft:bricks"
+		},
+		"W": {
+			"block_tag": "gtpm:charcoal_pile_igniter_walls"
+		},
+		"L": {
+			"is": {
+				"concat": [
+					{
+						"block_tag": "minecraft:logs_that_burn"
+					},
+					"air"
+				]
+			},
+			"facts": "charcoal.interior"
+		}
+	},
+	"body": {
+		"up": [
+			{
+				"use": {
+					"plane": {
+						"B": "A",
+						"E": "A",
+						"I": "B",
+						"C": "B"
+					}
+				}
+			},
+			{
+				"repeat": {
+					"id": "walls",
+					"axis": "up",
+					"min": 1,
+					"max": 4,
+					"count": {
+						"dim": "height",
+						"offset": -2
+					},
+					"body": {
+						"use": {
+							"plane": {
+								"B": "A",
+								"E": "W",
+								"I": "L",
+								"C": "L"
+							}
+						}
+					}
+				}
+			},
+			{
+				"use": {
+					"plane": {
+						"B": "A",
+						"E": "A",
+						"I": "W",
+						"C": "~"
+					}
+				}
+			}
+		]
+	}
+}

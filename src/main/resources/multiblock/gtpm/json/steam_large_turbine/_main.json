@@ -1,0 +1,58 @@
+{
+	"where": {
+		"G": {
+			"block": "gtpm:steel_gearbox"
+		},
+		"C": {
+			"block": "gtpm:steel_turbine_casing"
+		},
+		"R": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"rotor_holder": 3
+						},
+						"count": 1
+					}
+				},
+				{
+					"part": {
+						"ability": "output_energy",
+						"count": 1
+					}
+				}
+			]
+		},
+		"H": {
+			"concat": [
+				{
+					"block": "gtpm:steel_turbine_casing"
+				},
+				{
+					"part": [
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
+					]
+				}
+			]
+		}
+	},
+	"body": {
+		"slices": [
+			["CCCC", "CHHC", "CCCC"],
+			["CHHC", "RGGR", "CHHC"],
+			["CCCC", "C~HC", "CCCC"]
+		]
+	}
+}

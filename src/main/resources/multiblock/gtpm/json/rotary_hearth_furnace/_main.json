@@ -1,0 +1,334 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:high_temperature_smelting_casing"
+						},
+						"min": 360
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"H": {
+			"limit": {
+				"of": {
+					"block": "gtpm:high_temperature_smelting_casing"
+				},
+				"min": 360
+			}
+		},
+		"C": "coil",
+		"M": {
+			"part": "muffler"
+		},
+		"F": {
+			"frame": "gtpm:naquadah_alloy"
+		},
+		"T": {
+			"block": "gtpm:robust_machine_casing"
+		},
+		"B": {
+			"block": "gtpm:tungstensteel_firebox_casing"
+		},
+		"P": {
+			"block": "gtpm:tungstensteel_pipe_casing"
+		},
+		"I": {
+			"block": "gtpm:extreme_engine_intake_casing"
+		},
+		"V": {
+			"block": "gtpm:heat_vent"
+		},
+		"A": "air",
+		"#": "any"
+	},
+	"body": {
+		"slices": [
+			[
+				"##XXXXXXXXX##",
+				"##XXXXXXXXX##",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############"
+			],
+			[
+				"#XXXXXXXXXXX#",
+				"#XXXXXXXXXXX#",
+				"###F#####F###",
+				"###F#####F###",
+				"###FFFFFFF###",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"####FFFFF####",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXXXVVVVVXXXX",
+				"##F#######F##",
+				"##F#######F##",
+				"##FFFHHHFFF##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##FFFHHHFFF##",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"###TTTTTTT###"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXXXXXXXXXXXX",
+				"#F####P####F#",
+				"#F####P####F#",
+				"#FFHHHPHHHFF#",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"##FHHHPHHHF##",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXVXXXXXXXVXX",
+				"####BBPBB####",
+				"####TITIT####",
+				"#FFHHHHHHHFF#",
+				"####BITIB####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####BITIB####",
+				"#FFHHHHHHHFF#",
+				"####BITIB####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####BITIB####",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXVXXXXXXXVXX",
+				"####BAAAB####",
+				"####IAAAI####",
+				"#FHHHAAAHHHF#",
+				"####IAAAI####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####IAAAI####",
+				"#FHHHAAAHHHF#",
+				"####IAAAI####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####IAAAI####",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXVXXXXXXXVXX",
+				"###PPAAAPP###",
+				"###PTAAATP###",
+				"#FHPHAAAHPHF#",
+				"###PTAAATP###",
+				"###PCAAACP###",
+				"###PCAAACP###",
+				"###PCAAACP###",
+				"###PTAAATP###",
+				"#FHPHAAAHPHF#",
+				"###PTAAATP###",
+				"###PCAAACP###",
+				"###PCAAACP###",
+				"###PCAAACP###",
+				"###PTAAATP###",
+				"##TPPPMPPPT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXVXXXXXXXVXX",
+				"####BAAAB####",
+				"####IAAAI####",
+				"#FHHHAAAHHHF#",
+				"####IAAAI####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####IAAAI####",
+				"#FHHHAAAHHHF#",
+				"####IAAAI####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####CAAAC####",
+				"####IAAAI####",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXVXXXXXXXVXX",
+				"####BBPBB####",
+				"####TITIT####",
+				"#FFHHHHHHHFF#",
+				"####BITIB####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####BITIB####",
+				"#FFHHHHHHHFF#",
+				"####BITIB####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####CCCCC####",
+				"####BITIB####",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXXXXXXXXXXXX",
+				"#F####P####F#",
+				"#F####P####F#",
+				"#FFHHHPHHHFF#",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"##FHHHPHHHF##",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"######P######",
+				"##TTTTPTTTT##"
+			],
+			[
+				"XXXXXXXXXXXXX",
+				"XXXXVVVVVXXXX",
+				"##F#######F##",
+				"##F#######F##",
+				"##FFFHHHFFF##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##F#######F##",
+				"##FFFHHHFFF##",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"###TTTTTTT###"
+			],
+			[
+				"#XXXXXXXXXXX#",
+				"#XXXXXXXXXXX#",
+				"###F#####F###",
+				"###F#####F###",
+				"###FFFFFFF###",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"####FFFFF####",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############"
+			],
+			[
+				"##XXXXXXXXX##",
+				"##XXXX~XXXX##",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############",
+				"#############"
+			]
+		]
+	}
+}

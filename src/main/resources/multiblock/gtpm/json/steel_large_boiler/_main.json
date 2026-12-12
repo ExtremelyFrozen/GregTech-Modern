@@ -1,0 +1,67 @@
+{
+	"where": {
+		"P": {
+			"block": "gtpm:steel_pipe_casing"
+		},
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:steel_firebox_casing"
+						},
+						"min": 3
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "import_fluids",
+							"min": 1,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"max": 1,
+							"preview": 1
+						},
+						{
+							"ability": "muffler",
+							"count": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
+					]
+				}
+			]
+		},
+		"C": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:solid_machine_casing"
+						},
+						"min": 20
+					}
+				},
+				{
+					"part": {
+						"ability": "export_fluids",
+						"min": 1,
+						"preview": 1
+					}
+				}
+			]
+		}
+	},
+	"body": {
+		"slices": [
+			["XXX", "CCC", "CCC", "CCC"],
+			["XXX", "CPC", "CPC", "CCC"],
+			["XXX", "C~C", "CCC", "CCC"]
+		]
+	}
+}

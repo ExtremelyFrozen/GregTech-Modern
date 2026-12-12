@@ -1,0 +1,8 @@
+{
+	"where": {
+		"B": "central_monitor_components"
+	},
+	"body": {
+		"fixed": [["B~B", "BBB", "BBB", "BBB"]]
+	}
+}

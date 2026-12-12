@@ -1,0 +1,72 @@
+{
+	"where": {
+		"X": {
+			"block": "gtpm:computer_heat_vent"
+		},
+		"D": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:computer_casing"
+						},
+						"min": 3
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "data_access",
+							"preview": 3
+						},
+						{
+							"ability": "optical_data_transmission",
+							"min": 1,
+							"preview": 1
+						},
+						{
+							"ability": "optical_data_reception",
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"A": {
+			"block": "gtpm:computer_casing"
+		},
+		"C": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:high_power_casing"
+						},
+						"min": 4
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
+					]
+				}
+			]
+		}
+	},
+	"body": {
+		"slices": [
+			["XDDDX", "XDDDX", "XDDDX"],
+			["XDDDX", "XAAAX", "XDDDX"],
+			["XCCCX", "XC~CX", "XCCCX"]
+		]
+	}
+}

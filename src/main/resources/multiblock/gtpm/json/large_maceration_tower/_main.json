@@ -1,0 +1,56 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:secure_maceration_casing"
+						},
+						"min": 55
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"G": {
+			"block": "gtpm:crushing_wheels"
+		},
+		"A": "air"
+	},
+	"body": {
+		"slices": [
+			["XXXXX", "XXXXX", "XXXXX", "XXXXX"],
+			["XXXXX", "XGGGX", "XGGGX", "XAAAX"],
+			["XXXXX", "XGGGX", "XGGGX", "XAAAX"],
+			["XXXXX", "XGGGX", "XGGGX", "XAAAX"],
+			["XXXXX", "XXXXX", "XX~XX", "XXXXX"]
+		]
+	}
+}

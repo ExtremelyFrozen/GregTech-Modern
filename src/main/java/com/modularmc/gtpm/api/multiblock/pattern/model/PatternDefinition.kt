@@ -2,8 +2,7 @@ package com.modularmc.gtpm.api.multiblock.pattern.model
 
 import com.modularmc.gtpm.api.multiblock.pattern.model.expression.PatternSizeConstraint
 import com.modularmc.gtpm.api.multiblock.pattern.model.measurement.PatternMeasurement
-
-import net.minecraft.resources.ResourceLocation
+import com.modularmc.gtpm.data.pattern.StructurePatternKey
 
 import it.unimi.dsi.fastutil.chars.Char2ObjectMap
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap
@@ -15,8 +14,7 @@ import org.jspecify.annotations.NullMarked
 /** Canonical source model shared by Java DSL, JSON and compressed binary definitions. */
 @NullMarked
 data class PatternDefinition(
-	val machine: ResourceLocation,
-	val structure: ResourceLocation,
+	val key: StructurePatternKey,
 	val axes: PatternAxes,
 	val orientation: PatternOrientation,
 	val origin: PatternOrigin,
@@ -29,9 +27,9 @@ data class PatternDefinition(
 	val sizeConstraints: ObjectList<PatternSizeConstraint> = ObjectLists.emptyList(),
 ) {
 	/** Collection conversion is confined to the source/codec interoperability boundary. */
+	@JvmOverloads
 	constructor(
-		machine: ResourceLocation,
-		structure: ResourceLocation,
+		key: StructurePatternKey,
 		axes: PatternAxes,
 		orientation: PatternOrientation,
 		origin: PatternOrigin,
@@ -42,5 +40,5 @@ data class PatternDefinition(
 		constraints: List<PatternConstraint>,
 		measurements: List<PatternMeasurement> = ObjectLists.emptyList(),
 		sizeConstraints: List<PatternSizeConstraint> = ObjectLists.emptyList(),
-	) : this(machine, structure, axes, orientation, origin, PatternSourceEntries.objects(parameters), PatternSourceEntries.objects(fragments), PatternSourceEntries.characters(predicates), body, ObjectArrayList(constraints), ObjectArrayList(measurements), ObjectArrayList(sizeConstraints))
+	) : this(key, axes, orientation, origin, PatternSourceEntries.objects(parameters), PatternSourceEntries.objects(fragments), PatternSourceEntries.characters(predicates), body, ObjectArrayList(constraints), ObjectArrayList(measurements), ObjectArrayList(sizeConstraints))
 }

@@ -1,0 +1,49 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:large_scale_assembler_casing"
+						},
+						"min": 40
+					}
+				},
+				{
+					"part": [
+						"import_items",
+						"export_items",
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "input_energy",
+							"count": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"G": {
+			"block": "gtpm:tempered_glass"
+		},
+		"A": "air",
+		"#": "any"
+	},
+	"body": {
+		"slices": [
+			["XXXXXXXXX", "XXXXXXXXX", "XXXXXXXXX"],
+			["XXXXXXXXX", "XAAAXAAAX", "XGGGXXXXX"],
+			["XXXXXXXXX", "XGGGXX~XX", "XGGGX###X"]
+		]
+	}
+}

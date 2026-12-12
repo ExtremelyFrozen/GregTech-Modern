@@ -1,0 +1,123 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:frostproof_machine_casing"
+						},
+						"min": 140
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"G": {
+			"block": "gtpm:tempered_glass"
+		},
+		"K": {
+			"block": "gtpm:clean_machine_casing"
+		},
+		"P": {
+			"block": "gtpm:tungstensteel_pipe_casing"
+		},
+		"V": {
+			"block": "gtpm:heat_vent"
+		},
+		"A": "air",
+		"#": "any"
+	},
+	"body": {
+		"slices": [
+			[
+				"XXXXXXX#KKK",
+				"XXXXXXX#KVK",
+				"XXXXXXX#KVK",
+				"XXXXXXX#KVK",
+				"XXXXXXX#KKK",
+				"XXXXXXX####",
+				"XXXXXXX####"
+			],
+			[
+				"XXXXXXX#KVK",
+				"XPPPPPPPPPV",
+				"XPAPAPX#VPV",
+				"XPPPPPPPPPV",
+				"XPAPAPX#KVK",
+				"XPPPPPX####",
+				"XXXXXXX####"
+			],
+			[
+				"XXXXXXX#KVK",
+				"XPAPAPX#VPV",
+				"XAAAAAX#VPV",
+				"XPAAAPX#VPV",
+				"XAAAAAX#KVK",
+				"XPAPAPX####",
+				"XXXXXXX####"
+			],
+			[
+				"XXXXXXX#KVK",
+				"XPAPAPPPPPV",
+				"XAAAAAX#VPV",
+				"XPAAAPPPPPV",
+				"XAAAAAX#KVK",
+				"XPAPAPX####",
+				"XXXXXXX####"
+			],
+			[
+				"XXXXXXX#KKK",
+				"XPPPPPX#KVK",
+				"XPA#APX#KVK",
+				"XPAAAPX#KVK",
+				"XPAAAPX#KKK",
+				"XPPPPPX####",
+				"XXXXXXX####"
+			],
+			[
+				"#XXXXX#####",
+				"#XX~XX#####",
+				"#XGGGX#####",
+				"#XGGGX#####",
+				"#XGGGX#####",
+				"#XXXXX#####",
+				"###########"
+			]
+		]
+	}
+}

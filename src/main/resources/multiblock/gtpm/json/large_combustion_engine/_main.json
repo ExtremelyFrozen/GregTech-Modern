@@ -1,0 +1,55 @@
+{
+	"where": {
+		"X": {
+			"block": "gtpm:stable_machine_casing"
+		},
+		"G": {
+			"block": "gtpm:titanium_gearbox"
+		},
+		"C": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:stable_machine_casing"
+						},
+						"min": 3
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "muffler",
+							"count": 1
+						}
+					]
+				}
+			]
+		},
+		"D": {
+			"part": {
+				"ability": "output_energy",
+				"allowedTiers": [4, 5, 6, 7, 8, 9]
+			}
+		},
+		"A": {
+			"block": "gtpm:engine_intake_casing"
+		}
+	},
+	"body": {
+		"slices": [
+			["XXX", "XDX", "XXX"],
+			["XCX", "CGC", "XCX"],
+			["XCX", "CGC", "XCX"],
+			["AAA", "A~A", "AAA"]
+		]
+	}
+}

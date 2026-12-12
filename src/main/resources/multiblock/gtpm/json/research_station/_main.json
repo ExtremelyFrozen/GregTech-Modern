@@ -1,0 +1,53 @@
+{
+	"where": {
+		"X": {
+			"block": "gtpm:computer_casing"
+		},
+		"-": "air",
+		"V": {
+			"block": "gtpm:computer_heat_vent"
+		},
+		"A": {
+			"block": "gtpm:advanced_computer_casing"
+		},
+		"P": {
+			"concat": [
+				{
+					"block": "gtpm:computer_casing"
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "computation_data_reception",
+							"count": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
+					]
+				}
+			]
+		},
+		"H": {
+			"part": "object_holder"
+		}
+	},
+	"body": {
+		"slices": [
+			["XXX", "VVV", "PPP", "PPP", "PPP", "VVV", "XXX"],
+			["XXX", "VAV", "AAA", "AAA", "AAA", "VAV", "XXX"],
+			["XXX", "VAV", "XAX", "X~X", "XAX", "VAV", "XXX"],
+			["XXX", "XAX", "---", "---", "---", "XAX", "XXX"],
+			[" X ", "XAX", "---", "---", "---", "XAX", " X "],
+			[" X ", "XAX", "-A-", "-H-", "-A-", "XAX", " X "],
+			["   ", "XXX", "---", "---", "---", "XXX", "   "]
+		]
+	}
+}

@@ -1,0 +1,65 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:large_scale_assembler_casing"
+						},
+						"min": 55
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "input_energy",
+							"count": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"T": {
+			"block": "gtpm:tempered_glass"
+		},
+		"G": {
+			"block": "gtpm:assembly_line_grating"
+		},
+		"P": {
+			"block": "gtpm:tungstensteel_pipe_casing"
+		},
+		"A": "air",
+		"#": "any"
+	},
+	"body": {
+		"slices": [
+			["XXXXXXX", "XXXXXXX", "XXXXXXX"],
+			["XXXXXXX", "XPPPPPX", "XGGGGGX"],
+			["XXXXXXX", "XAAAAPX", "XGGGGGX"],
+			["XXXXXXX", "XTTTTXX", "XXXXXXX"],
+			["#####XX", "#####~X", "#####XX"]
+		]
+	}
+}

@@ -46,22 +46,36 @@ sealed interface PatternNode {
 		constructor(axis: PatternDirection, children: List<PatternNode>) : this(axis, ObjectArrayList(children))
 	}
 
-	data class Repeat @JvmOverloads constructor(
-		val id: String,
-		val axis: PatternDirection,
-		val direction: PatternRepeatDirection,
-		val minimum: Int,
-		val maximum: Int,
-		val body: PatternNode,
-		val minimumParameter: String = "",
-		val maximumParameter: String = "",
-		val axisParameter: String = "",
-		val count: Count? = null,
-		val countExpression: PatternIntegerExpression? = null,
-	) : PatternNode {
-		/** Reuses a root dimension; offsets and integer division place both odd and even sized centers. */
-		data class Count(val parameter: String, val offset: Int = 0, val divisor: Int = 1) {
-			fun resolve(value: Int): Int = Math.floorDiv(Math.addExact(value, offset), divisor)
+	/** A repeat axis or bound, resolved in the current fragment scope before describing the layout. */
+	sealed interface Argument<T> {
+		data class Constant<T>(val value: T) : Argument<T>
+
+		data class Reference<T>(val name: String) : Argument<T> {
+			init {
+				require(name.isNotBlank()) { "Empty repeat parameter reference" }
+			}
+		}
+	}
+
+	data class Repeat @JvmOverloads constructor(val id: String, val axis: Argument<PatternDirection>, val direction: PatternRepeatDirection, val minimum: Argument<Int>, val maximum: Argument<Int>, val body: PatternNode, val count: Count = Count.Auto) : PatternNode {
+		@JvmOverloads
+		constructor(id: String, axis: PatternDirection, direction: PatternRepeatDirection, minimum: Int, maximum: Int, body: PatternNode, count: Count = Count.Auto) :
+			this(id, Argument.Constant(axis), direction, Argument.Constant(minimum), Argument.Constant(maximum), body, count)
+
+		/** Only Auto and unmeasured Dimension counts participate in repeat discovery. */
+		sealed interface Count {
+			data object Auto : Count
+
+			/** Shared root dimension, split around the controller by floor((value + offset) / divisor). */
+			data class Dimension @JvmOverloads constructor(val parameter: String, val offset: Int = 0, val divisor: Int = 1) : Count {
+				init {
+					require(parameter.isNotBlank() && divisor > 0) { "Invalid repeat dimension '$parameter' with divisor $divisor" }
+				}
+
+				fun resolve(value: Int): Int = Math.floorDiv(Math.addExact(value, offset), divisor)
+			}
+
+			data class Expression(val expression: PatternIntegerExpression) : Count
 		}
 	}
 

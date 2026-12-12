@@ -1,0 +1,69 @@
+{
+	"where": {
+		"O": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:clean_machine_casing"
+						},
+						"min": 12
+					}
+				},
+				{
+					"part": [
+						"import_items",
+						"export_items",
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "muffler",
+							"count": 1
+						}
+					]
+				}
+			]
+		},
+		"H": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:clean_machine_casing"
+						},
+						"min": 12
+					}
+				},
+				{
+					"part": [
+						"import_items",
+						"export_items",
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "muffler",
+							"count": 1
+						}
+					]
+				}
+			]
+		},
+		"C": "coil",
+		"#": "air"
+	},
+	"body": {
+		"slices": [
+			["HCHCH", "HCHCH", "HCHCH"],
+			["HCHCH", "H###H", "HCHCH"],
+			["HCHCH", "HC~CH", "HCHCH"]
+		]
+	}
+}

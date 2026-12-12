@@ -31,14 +31,34 @@ title: 多方块结构开发
 
 两套结构均以同一主机为锚点。设计可同时搭建的命名结构时，重叠位置应满足各自的谓词。使用 `appendDefinition()` 可以把当前结构键的资源定义引入构建器。需要把代码定义作为资源缺失时的回退时，在工厂中写入可独立成型的布局。
 
-结构模型使用 `PatternDefinition`，包含坐标轴、谓词、节点、约束、参数与测量。Kotlin 代码可通过 `PatternBuilder` 的 `fragment`、`node`、`measurement` 和 `sizeConstraint` 添加布局。`PatternJsonCodec` 读取 JSON。`PatternBinaryCodec` 读取和写入同一模型的压缩二进制表示，机器与命名结构 ID 来自资源键。
+## 结构对象与资源
+
+Java DSL、JSON 和二进制都使用 `PatternDefinition`。`definition.getKey()` 返回唯一的 `StructurePatternKey`。使用 `type.file(root, key)` 生成路径，使用 `type.key(root.relativize(file))` 反解。`root` 指向 `multiblock/` 目录。下例从一棵源目录读取 JSON，再把二进制发布到另一棵目录。
+
+```java
+var key = StructurePatternKey.main(ResourceLocation.parse("gtpm:distillation_tower"));
+var json = StructureDefinitionType.JSON;
+var binary = StructureDefinitionType.BINARY_ZSTD;
+var source = PatternJsonCodec.read(json.file(inputRoot, key), key);
+var target = binary.file(outputRoot, source.getKey());
+PatternBinaryCodec.write(target, source);
+var restored = PatternBinaryCodec.read(target, binary.key(outputRoot.relativize(target)));
+```
+
+`PatternJsonCodec.encode(definition)` 与 `decode(key, JsonElement)` 可在内存中读写 JSON。`PatternBinaryCodec.encode(definition)` 与 `decode(key, byte[])` 直接读写一个带内容长度和校验的 Zstd 帧。节点、绑定、表达式和约束按类型逐字段编码，重复字符串在单个定义中共享。解压体上限为 16 MiB。文件写入使用同目录临时文件和原子替换。两种格式均由路径提供身份，无版本、迁移或旧格式读取逻辑。要发布二进制，仅打包对应的二进制文件。
+
+`PatternNode.Repeat` 的 `axis`、`minimum`、`maximum` 分别使用 `PatternNode.Argument.Constant` 或 `Reference`。Java 也可通过接收具体方向和两个整数的构造器声明常量。`Count.Auto.INSTANCE` 使用重复探测，`Count.Dimension` 共享根尺寸，`Count.Expression` 直接求值。片段参数绑定在布局展开前完成。不要合并有独立层号的固定单元，使用 [`slices` 简写](../../Modpacks/Other-Topics/Multiblock-Structures.md#节点与顺序) 可保留这些单元。
+
+`StructureCache` 通过已加载模组的文件索引选择来源。重载时按源文件内容的 SHA-256 摘要复用未变化的定义，并使选中范围的已编译结构失效。只有已索引的对应键、格式和内容摘要都匹配时才会清除旧副本。磁盘镜像不参与来源选择。
 
 
 ## 注册可序列化的结构谓词
 
-在 `IGTAddon.registerStructurePredicateTypes()` 中调用 `GTRegistrate.structurePredicate(name, codec)`。它注册实现 `StructurePredicate` 的类型与其 `MapCodec`，JSON 中的 `type` 使用附属模组的命名空间。内置类型和附属类型会在机器定义使用结构 Codec 前完成注册。
+在 `IGTAddon.registerStructurePredicateTypes()` 中使用 `GTRegistrate.structurePredicate(name).codec(codec).register()` 注册实现 `StructurePredicate` 的类型。附属 JSON 以带命名空间的类型 ID 为键，载荷对象保留 `MapCodec` 的字段名，例如 `{"example:temperature":{"minimum":300}}`。无参数类型可写成 `"example:empty"`。
 
-`observePosition` 通过世界状态生成匹配观察结果。`candidateStates` 与 `previewChoices` 提供供预览、终端和等级选择使用的候选。`collectDependencies` 声明匹配读取的位置，成型检测按这些位置跟踪方块变化。`diagnose` 为匹配失败提供 Jade 所用的原因。 [StructurePredicate 源码](https://github.com/ModularMCLib/GregTech-Post-Modern/blob/1.21/src/main/java/com/modularmclib/gtpm/api/multiblock/structurepredicate/StructurePredicate.kt)
+资源加载可早于附属注册。编译时 `PredicateRegistry` 按 ID 查找类型，`PredicateType` 通过 `JavaOps` 将属性交给注册的 `MapCodec`，未知类型会报告 ID。`PatternBuilder.where` 等入口持有的 Java 运行时谓词仅供进程内匹配。序列化时请使用带注册类型和数据属性的 `PatternPredicateDefinition`，两种写入器都会拒绝 `java` 运行时对象。
+
+`observePosition` 通过世界状态生成匹配观察结果。`candidateStates` 与 `previewChoices` 提供供预览、终端和等级选择使用的候选。`collectDependencies` 声明匹配读取的位置，成型检测按这些位置跟踪方块变化。`diagnose` 为匹配失败提供 Jade 所用的原因。 [StructurePredicate 源码](https://github.com/ModularMCLib/GregTech-Post-Modern/blob/1.21/src/main/java/com/modularmc/gtpm/api/multiblock/structurepredicate/StructurePredicate.kt)
 
 
 ## 注册材料来源

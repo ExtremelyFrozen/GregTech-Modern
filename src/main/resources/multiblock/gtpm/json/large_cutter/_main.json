@@ -1,0 +1,63 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:shock_proof_cutting_casing"
+						},
+						"min": 65
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"G": {
+			"block": "gtpm:tempered_glass"
+		},
+		"C": {
+			"block": "gtpm:slicing_blades"
+		},
+		"A": "air",
+		"#": "any"
+	},
+	"body": {
+		"slices": [
+			["XXXXXXX", "XXXXXXX", "XXXXXXX", "##XXXXX"],
+			["XXXXXXX", "XAXCCCX", "XXXAAAX", "##XXXXX"],
+			["XXXXXXX", "XAXCCCX", "XXXAAAX", "##XXXXX"],
+			["XXXXXXX", "X~XGGGX", "XXXGGGX", "##XXXXX"]
+		]
+	}
+}

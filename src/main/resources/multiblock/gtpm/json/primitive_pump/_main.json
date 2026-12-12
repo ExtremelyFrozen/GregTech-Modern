@@ -1,0 +1,28 @@
+{
+	"where": {
+		"X": {
+			"block": "gtpm:pump_deck"
+		},
+		"F": {
+			"frame": "gtpm:treated_wood"
+		},
+		"H": {
+			"concat": [
+				{
+					"part": "pump_fluid_hatch"
+				},
+				{
+					"block": ["gtpm:ulv_output_hatch", "gtpm:lv_output_hatch"]
+				}
+			]
+		},
+		"#": "any"
+	},
+	"body": {
+		"slices": [
+			["XXXX", "##F#", "##F#"],
+			["XXHX", "F##F", "FFFF"],
+			["~XXX", "##F#", "##F#"]
+		]
+	}
+}

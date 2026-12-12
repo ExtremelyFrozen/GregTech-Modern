@@ -1,0 +1,51 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:heatproof_machine_casing"
+						},
+						"min": 9
+					}
+				},
+				{
+					"part": [
+						"import_items",
+						"export_items",
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						"import_fluids",
+						"export_fluids",
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"M": {
+			"part": "muffler"
+		},
+		"C": "coil",
+		"#": "air"
+	},
+	"body": {
+		"slices": [
+			["XXX", "CCC", "CCC", "XXX"],
+			["XXX", "C#C", "C#C", "XMX"],
+			["X~X", "CCC", "CCC", "XXX"]
+		]
+	}
+}

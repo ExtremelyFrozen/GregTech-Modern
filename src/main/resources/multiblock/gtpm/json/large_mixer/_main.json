@@ -1,0 +1,71 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:reaction_safe_mixing_casing"
+						},
+						"min": 50
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"F": {
+			"frame": "gtpm:hastelloy_x"
+		},
+		"G": {
+			"block": "gtpm:stainless_steel_gearbox"
+		},
+		"P": {
+			"block": "gtpm:titanium_pipe_casing"
+		},
+		"A": "air",
+		"#": "any"
+	},
+	"body": {
+		"slices": [
+			["#XXX#", "#XXX#", "#XXX#", "#XXX#", "#XXX#", "##F##"],
+			["XXXXX", "XAPAX", "XAAAX", "XAPAX", "XAAAX", "##F##"],
+			["XXXXX", "XPPPX", "XAPAX", "XPPPX", "XAGAX", "FFGFF"],
+			["XXXXX", "XAPAX", "XAAAX", "XAPAX", "XAAAX", "##F##"],
+			["#XXX#", "#X~X#", "#XXX#", "#XXX#", "#XXX#", "##F##"]
+		]
+	}
+}

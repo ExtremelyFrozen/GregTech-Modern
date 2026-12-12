@@ -1,0 +1,40 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:steam_machine_casing"
+						},
+						"min": 14
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "steam_import_items",
+							"preview": 1
+						},
+						{
+							"ability": "steam_export_items",
+							"preview": 1
+						},
+						{
+							"ability": "steam",
+							"count": 1
+						}
+					]
+				}
+			]
+		},
+		"#": "air"
+	},
+	"body": {
+		"slices": [
+			["XXX", "XXX", "XXX"],
+			["XXX", "X#X", "XXX"],
+			["XXX", "X~X", "XXX"]
+		]
+	}
+}

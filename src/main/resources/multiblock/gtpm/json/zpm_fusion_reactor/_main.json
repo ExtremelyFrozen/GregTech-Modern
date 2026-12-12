@@ -1,0 +1,79 @@
+{
+	"where": {
+		"G": {
+			"concat": [
+				{
+					"block": "gtpm:fusion_glass"
+				},
+				{
+					"block": "gtpm:fusion_casing_mk2"
+				}
+			]
+		},
+		"E": {
+			"concat": [
+				{
+					"block": "gtpm:fusion_casing_mk2"
+				},
+				{
+					"part": {
+						"ability": "input_energy",
+						"allowedTiers": [7, 8],
+						"min": 1,
+						"preview": 16
+					}
+				}
+			]
+		},
+		"C": {
+			"block": "gtpm:fusion_casing_mk2"
+		},
+		"K": {
+			"block": "gtpm:fusion_coil"
+		},
+		"O": {
+			"concat": [
+				{
+					"block": "gtpm:fusion_casing_mk2"
+				},
+				{
+					"part": "export_fluids"
+				}
+			]
+		},
+		"A": "air",
+		"I": {
+			"concat": [
+				{
+					"block": "gtpm:fusion_casing_mk2"
+				},
+				{
+					"part": {
+						"ability": "import_fluids",
+						"min": 2
+					}
+				}
+			]
+		},
+		"#": "any"
+	},
+	"body": {
+		"slices": [
+			["###############", "######OGO######", "###############"],
+			["######ICI######", "####GGAAAGG####", "######ICI######"],
+			["####CC###CC####", "###EAAOGOAAE###", "####CC###CC####"],
+			["###C#######C###", "##EKEG###GEKE##", "###C#######C###"],
+			["##C#########C##", "#GAE#######EAG#", "##C#########C##"],
+			["##C#########C##", "#GAG#######GAG#", "##C#########C##"],
+			["#I###########I#", "OAO#########OAO", "#I###########I#"],
+			["#C###########C#", "GAG#########GAG", "#C###########C#"],
+			["#I###########I#", "OAO#########OAO", "#I###########I#"],
+			["##C#########C##", "#GAG#######GAG#", "##C#########C##"],
+			["##C#########C##", "#GAE#######EAG#", "##C#########C##"],
+			["###C#######C###", "##EKEG###GEKE##", "###C#######C###"],
+			["####CC###CC####", "###EAAOGOAAE###", "####CC###CC####"],
+			["######ICI######", "####GGAAAGG####", "######ICI######"],
+			["###############", "######O~O######", "###############"]
+		]
+	}
+}

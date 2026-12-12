@@ -1,0 +1,54 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:frostproof_machine_casing"
+						},
+						"min": 14
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "import_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "export_fluids",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						}
+					]
+				}
+			]
+		},
+		"#": "air"
+	},
+	"body": {
+		"slices": [
+			["XXX", "XXX", "XXX"],
+			["XXX", "X#X", "XXX"],
+			["XXX", "X~X", "XXX"]
+		]
+	}
+}

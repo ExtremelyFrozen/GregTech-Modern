@@ -1,0 +1,28 @@
+{
+	"where": {
+		"C": {
+			"concat": [
+				{
+					"block": "gtpm:wood_wall"
+				},
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:wooden_tank_valve"
+						},
+						"max": 2,
+						"preview": 0
+					}
+				}
+			]
+		},
+		"#": "air"
+	},
+	"body": {
+		"slices": [
+			["CCC", "CCC", "CCC"],
+			["CCC", "C#C", "CCC"],
+			["CCC", "C~C", "CCC"]
+		]
+	}
+}

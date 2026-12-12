@@ -1,0 +1,452 @@
+{
+	"params": {
+		"left": [2, 7],
+		"right": [2, 7],
+		"front": [2, 7],
+		"back": [2, 7],
+		"down": [4, 14]
+	},
+	"measure": [
+		{
+			"id": "left_edge",
+			"param": "left",
+			"dir": "left",
+			"until": {
+				"block": ["gtpm:plascrete", "gtpm:cleanroom_glass"]
+			}
+		},
+		{
+			"id": "right_edge",
+			"param": "right",
+			"dir": "right",
+			"until": {
+				"block": ["gtpm:plascrete", "gtpm:cleanroom_glass"]
+			}
+		},
+		{
+			"id": "front_edge",
+			"param": "front",
+			"dir": "front",
+			"until": {
+				"block": ["gtpm:plascrete", "gtpm:cleanroom_glass"]
+			}
+		},
+		{
+			"id": "back_edge",
+			"param": "back",
+			"dir": "back",
+			"until": {
+				"block": ["gtpm:plascrete", "gtpm:cleanroom_glass"]
+			}
+		},
+		{
+			"id": "floor",
+			"param": "down",
+			"dir": "down",
+			"until": {
+				"concat": [
+					{
+						"block": ["gtpm:plascrete", "gtpm:cleanroom_glass"]
+					},
+					{
+						"block_tag": "gtpm:cleanroom_floors"
+					}
+				]
+			}
+		}
+	],
+	"size": [
+		{
+			"<=": [
+				{
+					"-": ["$left", "$right"]
+				},
+				1
+			],
+			"message": "Cleanroom left and right radii differ by more than one"
+		},
+		{
+			"<=": [
+				{
+					"-": ["$right", "$left"]
+				},
+				1
+			],
+			"message": "Cleanroom left and right radii differ by more than one"
+		},
+		{
+			"<=": [
+				{
+					"-": ["$front", "$back"]
+				},
+				1
+			],
+			"message": "Cleanroom front and back radii differ by more than one"
+		},
+		{
+			"<=": [
+				{
+					"-": ["$back", "$front"]
+				},
+				1
+			],
+			"message": "Cleanroom front and back radii differ by more than one"
+		}
+	],
+	"fragments": {
+		"row": {
+			"params": {
+				"B": "token",
+				"I": "token",
+				"C": "token"
+			},
+			"body": {
+				"left": [
+					{
+						"fixed": [["B"]]
+					},
+					{
+						"repeat": {
+							"id": "left_interior",
+							"axis": "left",
+							"min": 1,
+							"max": 6,
+							"count": {
+								"-": ["$right", 1]
+							},
+							"body": {
+								"fixed": [["I"]]
+							}
+						}
+					},
+					{
+						"fixed": [["C"]]
+					},
+					{
+						"repeat": {
+							"id": "right_interior",
+							"axis": "left",
+							"min": 1,
+							"max": 6,
+							"count": {
+								"-": ["$left", 1]
+							},
+							"body": {
+								"fixed": [["I"]]
+							}
+						}
+					},
+					{
+						"fixed": [["B"]]
+					}
+				]
+			}
+		},
+		"plane": {
+			"params": {
+				"B": "token",
+				"I": "token",
+				"C": "token"
+			},
+			"body": [
+				{
+					"use": {
+						"row": {
+							"B": "B",
+							"I": "B",
+							"C": "B"
+						}
+					}
+				},
+				{
+					"repeat": {
+						"id": "front_interior",
+						"min": 1,
+						"max": 6,
+						"count": {
+							"-": ["$back", 1]
+						},
+						"body": {
+							"use": {
+								"row": {
+									"B": "B",
+									"I": "I",
+									"C": "I"
+								}
+							}
+						}
+					}
+				},
+				{
+					"use": {
+						"row": {
+							"B": "B",
+							"I": "I",
+							"C": "C"
+						}
+					}
+				},
+				{
+					"repeat": {
+						"id": "back_interior",
+						"min": 1,
+						"max": 6,
+						"count": {
+							"-": ["$front", 1]
+						},
+						"body": {
+							"use": {
+								"row": {
+									"B": "B",
+									"I": "I",
+									"C": "I"
+								}
+							}
+						}
+					}
+				},
+				{
+					"use": {
+						"row": {
+							"B": "B",
+							"I": "B",
+							"C": "B"
+						}
+					}
+				}
+			]
+		},
+		"room": {
+			"params": {
+				"D": "token",
+				"F": "token",
+				"I": "token",
+				"K": "token",
+				"~": "token",
+				"passthroughLimit": [6, 56]
+			},
+			"where": {
+				"A": {
+					"concat": [
+						{
+							"block": ["gtpm:plascrete", "gtpm:cleanroom_glass"]
+						},
+						{
+							"part": {
+								"ability": "input_energy",
+								"min": 1,
+								"max": 2
+							}
+						},
+						{
+							"limit": {
+								"of": {
+									"block": [
+										"gtpm:maintenance_hatch",
+										"gtpm:auto_maintenance_hatch"
+									]
+								},
+								"count": 1
+							}
+						},
+						{
+							"part": {
+								"ability": "passthrough_hatch",
+								"max": "$passthroughLimit"
+							}
+						}
+					]
+				},
+				"W": {
+					"concat": [
+						{
+							"block": ["gtpm:plascrete", "gtpm:cleanroom_glass"]
+						},
+						{
+							"part": {
+								"ability": "input_energy",
+								"min": 1,
+								"max": 2
+							}
+						},
+						{
+							"limit": {
+								"of": {
+									"block": [
+										"gtpm:maintenance_hatch",
+										"gtpm:auto_maintenance_hatch"
+									]
+								},
+								"count": 1
+							}
+						},
+						{
+							"part": {
+								"ability": "passthrough_hatch",
+								"max": "$passthroughLimit"
+							}
+						},
+						{
+							"limit": {
+								"of": {
+									"block_tag": {
+										"tag": "gtpm:cleanroom_doors",
+										"previewStates": [
+											{
+												"Name": "minecraft:iron_door",
+												"Properties": {
+													"half": "lower"
+												}
+											},
+											{
+												"Name": "minecraft:iron_door",
+												"Properties": {
+													"half": "upper"
+												}
+											}
+										]
+									}
+								},
+								"max": 8
+							}
+						}
+					]
+				},
+				"E": {
+					"concat": [
+						{
+							"block": ["gtpm:plascrete", "gtpm:cleanroom_glass"]
+						},
+						{
+							"block_tag": "gtpm:cleanroom_floors"
+						},
+						{
+							"part": {
+								"ability": "input_energy",
+								"min": 1,
+								"max": 2
+							}
+						},
+						{
+							"limit": {
+								"of": {
+									"block": [
+										"gtpm:maintenance_hatch",
+										"gtpm:auto_maintenance_hatch"
+									]
+								},
+								"count": 1
+							}
+						},
+						{
+							"part": {
+								"ability": "passthrough_hatch",
+								"max": "$passthroughLimit"
+							}
+						}
+					]
+				}
+			},
+			"body": {
+				"up": [
+					{
+						"use": {
+							"plane": {
+								"B": "A",
+								"I": "E",
+								"C": "K"
+							}
+						}
+					},
+					{
+						"repeat": {
+							"id": "walls",
+							"axis": "up",
+							"min": 3,
+							"max": 13,
+							"count": {
+								"-": ["$down", 1]
+							},
+							"body": {
+								"use": {
+									"plane": {
+										"B": "W",
+										"I": "I",
+										"C": "I"
+									}
+								}
+							}
+						}
+					},
+					{
+						"use": {
+							"plane": {
+								"B": "D",
+								"I": "F",
+								"C": "~"
+							}
+						}
+					}
+				]
+			}
+		}
+	},
+	"where": {
+		"D": {
+			"block": "gtpm:plascrete"
+		},
+		"F": "filter",
+		"I": {
+			"is": "cleanroom_inner",
+			"facts": "cleanroom.interior"
+		},
+		"K": {
+			"concat": [
+				{
+					"block": ["gtpm:plascrete", "gtpm:cleanroom_glass"]
+				},
+				{
+					"block_tag": "gtpm:cleanroom_floors"
+				}
+			]
+		}
+	},
+	"body": {
+		"use": {
+			"room": {
+				"D": "D",
+				"F": "F",
+				"I": "I",
+				"K": "K",
+				"~": "~",
+				"passthroughLimit": {
+					"expr": {
+						"/": [
+							{
+								"*": [
+									{
+										"+": [
+											{
+												"+": ["$left", "$right"]
+											},
+											1
+										]
+									},
+									{
+										"+": [
+											{
+												"+": ["$front", "$back"]
+											},
+											1
+										]
+									}
+								]
+							},
+							4
+						]
+					}
+				}
+			}
+		}
+	}
+}

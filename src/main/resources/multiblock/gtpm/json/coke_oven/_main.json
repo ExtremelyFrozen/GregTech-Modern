@@ -1,0 +1,27 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"block": "gtpm:coke_oven_bricks"
+				},
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:coke_oven_hatch"
+						},
+						"max": 5
+					}
+				}
+			]
+		},
+		"#": "air"
+	},
+	"body": {
+		"slices": [
+			["XXX", "XXX", "XXX"],
+			["XXX", "X#X", "XXX"],
+			["XXX", "X~X", "XXX"]
+		]
+	}
+}

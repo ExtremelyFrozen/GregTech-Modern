@@ -1,0 +1,69 @@
+{
+	"axes": ["up", "back", "right"],
+	"where": {
+		"C": {
+			"block": "gtpm:palladium_substation_casing"
+		},
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:palladium_substation_casing"
+						},
+						"min": 14
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": [
+								"input_energy",
+								"substation_input_energy",
+								"input_laser"
+							],
+							"min": 1
+						},
+						{
+							"ability": [
+								"output_energy",
+								"substation_output_energy",
+								"output_laser"
+							],
+							"min": 1
+						}
+					]
+				}
+			]
+		},
+		"G": {
+			"block": "gtpm:laminated_glass"
+		},
+		"B": "power_substation_batteries"
+	},
+	"body": [
+		{
+			"fixed": [["XX~XX", "XXXXX", "XXXXX", "XXXXX", "XXXXX"]]
+		},
+		{
+			"fixed": [["XXXXX", "XCCCX", "XCCCX", "XCCCX", "XXXXX"]]
+		},
+		{
+			"repeat": {
+				"id": "unit_2",
+				"min": 1,
+				"max": 18,
+				"body": {
+					"fixed": [["GGGGG", "GBBBG", "GBBBG", "GBBBG", "GGGGG"]]
+				}
+			}
+		},
+		{
+			"fixed": [["GGGGG", "GGGGG", "GGGGG", "GGGGG", "GGGGG"]]
+		}
+	]
+}

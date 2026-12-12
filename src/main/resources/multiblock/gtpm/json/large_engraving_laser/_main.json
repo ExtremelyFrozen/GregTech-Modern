@@ -1,0 +1,62 @@
+{
+	"where": {
+		"X": {
+			"concat": [
+				{
+					"limit": {
+						"of": {
+							"block": "gtpm:laser_safe_engraving_casing"
+						},
+						"min": 50
+					}
+				},
+				{
+					"part": [
+						{
+							"ability": "input_energy",
+							"min": 1,
+							"max": 2,
+							"preview": 1
+						},
+						{
+							"ability": "import_items",
+							"preview": 1
+						},
+						{
+							"ability": "export_items",
+							"preview": 1
+						},
+						{
+							"ability": "maintenance",
+							"count": 1
+						},
+						{
+							"ability": "parallel_hatch",
+							"max": 1,
+							"preview": 1
+						}
+					]
+				}
+			]
+		},
+		"C": {
+			"block": "gtpm:tungstensteel_pipe_casing"
+		},
+		"G": {
+			"block": "gtpm:tempered_glass"
+		},
+		"K": {
+			"block": "gtpm:assembly_line_grating"
+		},
+		"A": "air"
+	},
+	"body": {
+		"slices": [
+			["XXXXX", "XXGXX", "XXGXX", "XXXXX"],
+			["XXXXX", "XAAAX", "XAAAX", "XKKKX"],
+			["XXXXX", "GAAAG", "GACAG", "XKXKX"],
+			["XXXXX", "XAAAX", "XAAAX", "XKKKX"],
+			["XX~XX", "XXGXX", "XXGXX", "XXXXX"]
+		]
+	}
+}
